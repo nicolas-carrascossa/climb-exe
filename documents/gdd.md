@@ -254,6 +254,8 @@ Desenvolvemos também a arquitetura dos mapas, as spritesheets do personagem pri
 
 Dificuldades: Tivemos dificuldades na implementação do código da primeira versão do jogo, programação do background, realização do spritesheet e na adaptação ao framework Phaser. Além disso, a criação do design como o desenvolvimento dos personagens e do logo em plataformas como Piskel e Pixilart, foi difícil e exigiu resiliência para manter a consistência da densidade de pixels.
 
+Para os próximos passos, planejamos criar do roteiro detalhado, desenvolver a mecânica dos puzzles da primeira fase e aprimorar a comunicação e interação com NPC’s.
+
 ## 4.2. Desenvolvimento básico do jogo (sprint 2)
 
 *Descreva e ilustre aqui o desenvolvimento da versão básica do jogo, explicando brevemente o que foi entregue em termos de código e jogo. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e próximos passos.*
