@@ -77,10 +77,18 @@
 *Exemplo de tabela de requisitos*
 \# | Requisito  
 --- | ---
-1 | O controle do personagem será realizado usando as teclas WASD para navegação pelas fases
-2 | O personagem perde uma vida toda vez que tocar em um inimigo ou em algum projétil inimigo
-3 | O jogo deve possuir uma tela de abertura para o jogador selecionar se quer jogar sozinho ou em dupla
-4 | ...
+1 | A narrativa do jogo deve apresentar uma abordagem que não humanize a IA;
+2 | O jogo deve apresentar uma experiência interativa e engajada sem o uso de quizzes e vídeos (ferramentas de cursos tradicionais);
+3 | Os puzzles e os mini-games devem ser inspirados nos conteúdos dos cursos AI Fundamentals: Foundations for Understanding AI, AI Literacy e Artificial Intelligence Fundamentals da IBM SkillsBuild;
+4 | O jogo deve ser executado em navegadores web para garantir acessibilidade aos estudantes e integração com os cursos IBM SkillsBuild;
+5 | O jogo não deve reter dados pessoais dos jogadores;
+6 | O jogo não deve conter logo da IBM;
+7 | O jogo deve integrar conceitos técnicos dos cursos apresentados pelo IBM SkillsBuild dentro de mecânicas de puzzle, de modo que a resolução do desafio depende da compreensão do conteúdo - proposta de revisão;
+8 | A narrativa do jogo conterá dilemas éticos relacionados ao uso indevido da Inteligência Artificial (IA) pela empresa na qual o protagonista trabalha;
+9 | O controle do personagem será realizado usando as teclas WASD para navegação pelas fases;
+10 | O jogo deve apresentar, no mínimo, 3 fases, as quais representam os níveis de hierarquia do protagonista dentro do mundo corporativo, sendo elas: Estagiário, Gestor e Diretor;
+11 | O jogador só poderá avançar para a próxima fase após a resolução correta de todos os puzzles técnicos da fase atual;
+12 | O jogo deve utilizar estética pixel art 16-bit como parte da identidade visual.
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
@@ -230,6 +238,30 @@ Figura 1: detalhe da cena da partida do herói para a missão, usando sua nave
 ## 4.1. Desenvolvimento preliminar do jogo (sprint 1)
 
 *Descreva e ilustre aqui o desenvolvimento da sua primeira versão do jogo, explicando brevemente o que foi entregue em termos de código e jogo. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e próximos passos.*
+
+A primeira versão do jogo conta com um tutorial que apresenta a jogabilidade e os comandos básicos (teclas WASD) para que o usuário compreenda a mecânica de interação do sistema. Desenvolvemos o background, utilizando estética de 16 bits, um cenário de escritório, além da tela inicial com o logo do produto.
+
+Ademais, foram integrados no jogo o personagem principal, o antagonista (chefe/vilão) e NPC’s que compõem o ecossistema corporativo e a narrativa especificada a seguir.
+
+No início do jogo, nosso protagonista começará no escritório de uma empresa de inteligência artificial, onde ele será contratado como estagiário e dará início à sua jornada corporativa. Ao longo das fases, o jogador descobre práticas antiéticas na empresa e busca aprender conceitos de IA (baseados nos cursos IBM SkillsBuild: AI Fundamentals: Foundations for Understanding AI, AI Literacy e Artificial Intelligence Fundamentals) para subir de cargo e corrigi-las.
+
+Em termos de código, entregamos a tela de título, a qual apresenta o nome e o botão de start com uma transição para o sistema. Nessa parte, criamos um contêiner HTML que some ao clicar no botão de start do jogo. A ideia foi criar uma interface inicial mais leve antes de carregar o jogo.
+
+`const startContainer = document.querySelector('#start-container');
+const startButton = document.querySelector("#start-button");
+let play = false;
+startButton.addEventListener('click', ()=>{
+    startContainer.style.display = 'none';
+    play = true;
+})`
+
+Além disso, implementamos a configuração inicial do game e o gerenciamento das cenas baseada em tilemap feita pelo software Tiled, a fim de facilitar a criação das fases planejadas do jogo.
+
+`this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json')`
+
+Desenvolvemos também a arquitetura dos mapas, as spritesheets do personagem principal e do chefe, com a movimentação do player (protagonista/estagiário), o movimento de colisão nos obstáculos do cenário e um prompt de interação com NPC.
+
+Dificuldades: Tivemos dificuldades na implementação do código da primeira versão do jogo, programação do background, realização do spritesheet e na adaptação ao framework Phaser. Além disso, a criação do design como o desenvolvimento dos personagens e do logo em plataformas como Piskel e Pixilart, foi difícil e exigiu resiliência para manter a consistência da densidade de pixels.
 
 ## 4.2. Desenvolvimento básico do jogo (sprint 2)
 
