@@ -3,13 +3,11 @@
 
 # GDD - Game Design Document - Módulo 1 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
-
-## Nome do Grupo
+## Nome do Grupo: Climb.exe
 
 #### Nomes dos integrantes do grupo
 
-
+Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leonel D’Angelo, Nicolas Rigolin Carrascossa, Vanessa Carli Andrade e Vitor Medrado Lisboa.
 
 ## Sumário
 
@@ -70,11 +68,6 @@
 
 ## 1.2. Requisitos do Projeto (sprints 1 e 2)
 
-*Posicione aqui a lista de requisitos levantados para o projeto, sejam pedidos do parceiro ou invenções do grupo. Descreva-os de forma objetiva, de modo que seja possível entender claramente como implementá-los tecnicamente.*
-
-*ATUALIZE ESTA SEÇÃO SEMPRE QUE ALGUM REQUISITO MUDAR EM SEU PROJETO*
-
-*Exemplo de tabela de requisitos*
 \# | Requisito  
 --- | ---
 1 | A narrativa do jogo deve apresentar uma abordagem que não humanize a IA;
@@ -236,8 +229,6 @@ Figura 1: detalhe da cena da partida do herói para a missão, usando sua nave
 # <a name="c4"></a>4. Desenvolvimento do Jogo
 
 ## 4.1. Desenvolvimento preliminar do jogo (sprint 1)
-
-*Descreva e ilustre aqui o desenvolvimento da sua primeira versão do jogo, explicando brevemente o que foi entregue em termos de código e jogo. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e próximos passos.*
 
 A primeira versão do jogo conta com um tutorial que apresenta a jogabilidade e os comandos básicos (teclas WASD) para que o usuário compreenda a mecânica de interação do sistema. Desenvolvemos o background, utilizando estética de 16 bits, um cenário de escritório, além da tela inicial com o logo do produto.
 
