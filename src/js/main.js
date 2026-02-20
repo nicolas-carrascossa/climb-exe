@@ -1,11 +1,11 @@
 // Configuração da tela de start
-const startContainer = document.querySelector('#start-container');
-const startButton = document.querySelector("#start-button");
-let play = false;
-startButton.addEventListener('click', ()=>{
-    startContainer.style.display = 'none';
-    play = true;
-})
+// const startContainer = document.querySelector('#start-container');
+// const startButton = document.querySelector("#start-button");
+let play = true;
+// startButton.addEventListener('click', ()=>{
+//     startContainer.style.display = 'none';
+//     play = true;
+// })
 
 // Configuração e criação do cenário do Phaser
 const config = {
@@ -16,7 +16,7 @@ const config = {
     backgroundColor: 0x000000, // ✅ evita o null.r (pode ser qualquer cor)
     physics: {
         default: 'arcade',
-        arcade: { debug: false }
+        arcade: { debug: true }
     },
     scene: { preload, create, update }
 };
@@ -36,9 +36,13 @@ let eKey;
 function preload() {
     // Carregamento das sprites e do JSON (feito via Tiled) do mapa
     this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json')
-    this.load.spritesheet('player', 'assets/sprites/main_character.png', {
+    // this.load.spritesheet('player', 'assets/sprites/main_character.png', {
+    //     frameWidth: 32,
+    //     frameHeight: 32
+    // });
+    this.load.spritesheet('player', 'assets/sprites/female_character.png', {
         frameWidth: 32,
-        frameHeight: 32
+        frameHeight: 48
     });
     this.load.spritesheet('boss', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', {
         frameWidth: 16,
@@ -73,8 +77,9 @@ function create() {
     const topWallLayer = map.createLayer('topwall', tilesets, 0, 0);
 
     // Criar player
-    player = this.physics.add.sprite(768, 1900, 'player').setScale(2);
-    player.body.setSize(13, 15);
+    player = this.physics.add.sprite(768, 1900, 'player');
+    player.body.setSize(19, 32);
+    player.body.setOffset(6, 16);
 
     // Criar NPC "Chefe"
     boss = this.physics.add.sprite(1010, 620, 'boss').setScale(2);
@@ -119,28 +124,28 @@ function create() {
 
 
     // Animações
-    this.anims.create({
-        key: 'idle',
-        frames: this.anims.generateFrameNumbers('player', { start: 0, end: 1 }),
-        frameRate: 2,
-        repeat: -1
-    });
+    // this.anims.create({
+    //     key: 'idle',
+    //     frames: this.anims.generateFrameNumbers('player', { start: 0, end: 1 }),
+    //     frameRate: 2,
+    //     repeat: -1
+    // });
     this.anims.create({
         key: 'walk-lateral',
-        frames: this.anims.generateFrameNumbers('player', { start: 16, end: 19 }),
-        frameRate: 8,
+        frames: this.anims.generateFrameNumbers('player', { frames: [6, 7, 8, 7]}),
+        frameRate: 5,
         repeat: -1
     });
     this.anims.create({
         key: 'walk-up',
-        frames: this.anims.generateFrameNumbers('player', { start: 20, end: 23 }),
-        frameRate: 8,
+        frames: this.anims.generateFrameNumbers('player', { frames: [9, 10, 11, 10]}),
+        frameRate: 5,
         repeat: -1
     });
     this.anims.create({
         key: 'walk-down',
-        frames: this.anims.generateFrameNumbers('player', { start: 12, end: 15 }),
-        frameRate: 8,
+        frames: this.anims.generateFrameNumbers('player', { frames: [0, 1, 2, 1]}),
+        frameRate: 5,
         repeat: -1
     });
 
