@@ -1,0 +1,42 @@
+body {
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+}
+
+canvas {
+    height: 100%;
+    background: transparent;
+    align-self: center;
+    margin: auto auto
+}
+
+#start-container {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    z-index: 99;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("../img/start_screen.jpeg");
+    background-size:cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+#start-container img {
+    margin-top: 60vh;
+    height: 20vh;
+}
+
+#start-container img:active {
+    box-shadow: -7px -6px 6px 5px rgba(0,0,0,0.75);
+    -webkit-box-shadow: -7px -6px 6px 5px rgba(0,0,0,0.75);
+    -moz-box-shadow: -7px -6px 6px 5px rgba(0,0,0,0.75);
+    transform: scale(0.9);
+    border-radius: 10px;
+}
