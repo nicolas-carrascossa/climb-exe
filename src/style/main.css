@@ -22,7 +22,7 @@ canvas {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-image: url("../img/start_screen.jpeg");
+    background-image: url("../../assets/img/start_screen.jpeg");
     background-size:cover;
     background-repeat: no-repeat;
     background-position: center;
