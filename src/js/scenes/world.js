@@ -4,6 +4,20 @@ class World extends Phaser.Scene {
             key: 'World',
             backgroundColor: '#000000'
         });
+
+        this.player = null;
+        this.boss = null;
+        this.keyObjects = null;
+        this.promptText = null;
+        this.dialogueBox = null;
+        this.dialogueText = null;
+        this.cursors = null;
+        this.isDialogueActive = false;
+        this.canInteract = false;
+        this.currentAnim = '';
+        this.isMoving = false;
+        this.tileSize = 32;
+        this.eKey = null;
     }
 
     preload() {
@@ -51,15 +65,15 @@ class World extends Phaser.Scene {
         const topWallLayer = map.createLayer('topwall', tilesets, 0, 0);
 
         // Criar player
-        player = this.physics.add.sprite(768, 1900, 'player');
-        player.body.setSize(19, 32);
-        player.body.setOffset(6, 16);
+        this.player = this.physics.add.sprite(768, 1900, 'player');
+        this.player.body.setSize(19, 32);
+        this.player.body.setOffset(6, 16);
 
         // Criar NPC "Chefe"
-        boss = this.physics.add.sprite(1010, 620, 'boss').setScale(2);
+        this.boss = this.physics.add.sprite(1010, 620, 'boss').setScale(2);
 
         // Criar caixa de texto
-        promptText = this.add.text(
+        this.promptText = this.add.text(
             450, 400, '',
             { 
                 fontSize: '14px', 
@@ -69,11 +83,11 @@ class World extends Phaser.Scene {
             }
         ).setOrigin(0.5).setVisible(false).setScrollFactor(0).setDepth(100);
 
-        dialogueBox = this.add.rectangle(
+        this.dialogueBox = this.add.rectangle(
             450, 400, 220, 80, 0x000000, 0.9
         ).setVisible(false).setScrollFactor(0).setDepth(100);
 
-        dialogueText = this.add.text(
+        this.dialogueText = this.add.text(
             350, 370, '', 
             { 
                 fontSize: '13px', 
@@ -83,11 +97,11 @@ class World extends Phaser.Scene {
         ).setVisible(false).setScrollFactor(0).setDepth(100);
 
         // Ativar colisão do player
-        player.setCollideWorldBounds(true);
+        this.player.setCollideWorldBounds(true);
 
         // Variáveis que guardam os objetos que representam as teclas usadas no jogo
-        eKey = this.input.keyboard.addKey('E');
-        keyObjects = this.input.keyboard.addKeys({
+        this.eKey = this.input.keyboard.addKey('E');
+        this.keyObjects = this.input.keyboard.addKeys({
             W: "W",
             A: "A",
             S: "S",
@@ -131,15 +145,15 @@ class World extends Phaser.Scene {
         })
 
         // Rodar a animação do boss infinitamente
-        boss.anims.play('idle-boss');
+        this.boss.anims.play('idle-boss');
 
         // Colisão de cada camada sendo definida exlcuindo apenas os blocos vazios do colisor
         wallLayer.setCollisionByExclusion([-1]);
         doorLayer.setCollisionByExclusion([-1]);
         decoLayer.setCollisionByExclusion([-1]);
-        this.physics.add.collider(player, wallLayer);
-        this.physics.add.collider(player, doorLayer);
-        this.physics.add.collider(player, decoLayer);
+        this.physics.add.collider(this.player, wallLayer);
+        this.physics.add.collider(this.player, doorLayer);
+        this.physics.add.collider(this.player, decoLayer);
 
 
         // Altura das camadas e objetos
@@ -149,8 +163,8 @@ class World extends Phaser.Scene {
         doorLayer.setDepth(30);
         decoLayer.setDepth(40);
         decoObjLayer.setDepth(50);
-        player.setDepth(55);
-        boss.setDepth(55);
+        this.player.setDepth(55);
+        this.boss.setDepth(55);
         topWallLayer.setDepth(65);
 
 
@@ -159,102 +173,97 @@ class World extends Phaser.Scene {
 
         // Configuração da câmera
         this.cameras.main.setBounds(0, 0, 1536, 2560);
-        this.cameras.main.startFollow(player);
+        this.cameras.main.startFollow(this.player);
         this.cameras.main.setZoom(1)
     }
 
     update() {
-        // Bloqueio de controle durante a tela de start
-        if (!play) {
-            return;
-        }
-
         // Velocidade padrão
         const speed = 150;
 
         // Interação com o Chefe
         let distanceBoss = Phaser.Math.Distance.Between(
-            player.x, player.y,
-            boss.x, boss.y
+            this.player.x, this.player.y,
+            this.boss.x, this.boss.y
         );
 
-        if (isDialogueActive) {
-            player.setVelocity(0);
+        if (this.isDialogueActive) {
+            this.player.setVelocity(0);
             
-            if (Phaser.Input.Keyboard.JustDown(eKey)) {
+            if (Phaser.Input.Keyboard.JustDown(this.eKey)) {
                 this.closeDialogue();
             }
             return;
         }
 
         if (distanceBoss <= 100) {
-            canInteract = true;
-            promptText.setText('[E] Fala com o Chefe');
-            promptText.setVisible(true);
+            this.canInteract = true;
+            this.promptText.setText('[E] Fala com o Chefe');
+            this.promptText.setVisible(true);
 
-            if (Phaser.Input.Keyboard.JustDown(eKey)) {
+            if (Phaser.Input.Keyboard.JustDown(this.eKey)) {
                 this.openTextBox();
             }
         } else {
-            canInteract = false;
-            promptText.setVisible(false);
+            this.canInteract = false;
+            this.promptText.setVisible(false);
         }
 
         // Lógica de movimentação e animação de caminhar
-        player.setVelocity(0);
+        this.player.setVelocity(0);
 
-        if (keyObjects.A.isDown) {
-            player.setFlip(true, false);
+        if (this.keyObjects.A.isDown) {
+            this.player.setFlip(true, false);
             this.playAnim("walk-lateral");
-        } else if (keyObjects.D.isDown) {
-            player.setFlip(false, false);
+        } else if (this.keyObjects.D.isDown) {
+            this.player.setFlip(false, false);
             this.playAnim('walk-lateral');
-        } else if (keyObjects.W.isDown) {
+        } else if (this.keyObjects.W.isDown) {
             this.playAnim('walk-up');
-        } else if (keyObjects.S.isDown) {
+        } else if (this.keyObjects.S.isDown) {
             this.playAnim('walk-down')
         } else {
-            playAnim('idle')
+            this.playAnim('idle')
         }
 
-        if (keyObjects.A.isDown) {
-            player.setVelocityX(-speed);
+        if (this.keyObjects.A.isDown) {
+            this.player.setVelocityX(-speed);
         }
-        if (keyObjects.D.isDown) {
-            player.setVelocityX(speed);
+        if (this.keyObjects.D.isDown) {
+            this.player.setVelocityX(speed);
         }
-        if (keyObjects.W.isDown) {
-            player.setVelocityY(-speed);
+        if (this.keyObjects.W.isDown) {
+            this.player.setVelocityY(-speed);
         }
-        if (keyObjects.S.isDown) {
-            player.setVelocityY(speed);
+        if (this.keyObjects.S.isDown) {
+            this.player.setVelocityY(speed);
         }
     }
 
     playAnim(key) {
-        if (currentAnim !== key) {
+        if (this.currentAnim !== key) {
             if (key === 'idle') {
-                player.anims.stop();
-                currentAnim = key;
+                this.player.anims.stop();
+                this.currentAnim = key;
                 return;
             }
-            player.anims.play(key, true);
-            currentAnim = key;
+            this.player.anims.play(key, true);
+            this.currentAnim = key;
         }
     }
 
     openTextBox() {
-        isDialogueActive = true;
-        promptText.setVisible(false);
-        dialogueBox.setVisible(true);
-        dialogueText.setVisible(true);
-        dialogueText.setText('Olá! Eu sou uma prova de conceito');
+        this.isDialogueActive = true;
+        this.promptText.setVisible(false);
+        this.dialogueBox.setVisible(true);
+        this.dialogueText.setVisible(true);
+        this.dialogueText.setText('Olá! Eu sou uma prova de conceito');
     }
 
     closeDialogue() {
-        isDialogueActive = false;
-        dialogueBox.setVisible(false);
-        dialogueText.setVisible(false);
+        this.isDialogueActive = false;
+        this.dialogueBox.setVisible(false);
+        this.dialogueText.setVisible(false);
     }
 }
 
