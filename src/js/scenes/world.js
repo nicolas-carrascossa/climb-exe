@@ -45,7 +45,6 @@ class World extends Phaser.Scene {
         const floorLayer    = map.createLayer('floor',        tilesets, 0, 0);
         const wallLayer     = map.createLayer('wall',         tilesets, 0, 0);
         const wallDecoLayer = map.createLayer('wall_deco',    tilesets, 0, 0);
-        const doorLayer     = map.createLayer('door',         tilesets, 0, 0);
         const decoLayer     = map.createLayer('deco',         tilesets, 0, 0);
         const decoObjLayer  = map.createLayer('deco_objects', tilesets, 0, 0);
         const topWallLayer  = map.createLayer('topwall',      tilesets, 0, 0);
@@ -107,10 +106,8 @@ class World extends Phaser.Scene {
 
         // ── Colisões ──────────────────────────────────
         wallLayer.setCollisionByExclusion([-1]);
-        doorLayer.setCollisionByExclusion([-1]);
         decoLayer.setCollisionByExclusion([-1]);
         this.physics.add.collider(this.player, wallLayer);
-        this.physics.add.collider(this.player, doorLayer);
         this.physics.add.collider(this.player, decoLayer);
         this.physics.add.collider(this.player, this.npc);
 
@@ -118,7 +115,6 @@ class World extends Phaser.Scene {
         floorLayer.setDepth(0);
         wallLayer.setDepth(10);
         wallDecoLayer.setDepth(20);
-        doorLayer.setDepth(30);
         decoLayer.setDepth(40);
         decoObjLayer.setDepth(50);
         this.player.setDepth(55);
