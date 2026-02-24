@@ -5,158 +5,116 @@ class World extends Phaser.Scene {
             backgroundColor: '#000000'
         });
 
-        this.player = null;
-        this.boss = null;
-        this.keyObjects = null;
-        this.promptText = null;
-        this.dialogueBox = null;
-        this.dialogueText = null;
-        this.cursors = null;
-        this.isDialogueActive = false;
-        this.canInteract = false;
+        this.player      = null;
+        this.npc         = null;
+        this.keyObjects  = null;
         this.currentAnim = '';
-        this.isMoving = false;
-        this.tileSize = 32;
-        this.eKey = null;
+        this.tileSize    = 32;
+        this.keyE        = null;
+        this.bossFalas   = [];
     }
 
     preload() {
-        // Carregamento das sprites e do JSON (feito via Tiled) do mapa
-        this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json')
-        // this.load.spritesheet('player', 'assets/sprites/main_character.png', {
-        //     frameWidth: 32,
-        //     frameHeight: 32
-        // });
+        this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json');
+
         this.load.spritesheet('player', 'assets/sprites/female_character.png', {
             frameWidth: 32,
             frameHeight: 48
         });
+
         this.load.spritesheet('boss', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', {
-            frameWidth: 16,
-            frameHeight: 16
+            frameWidth: 32,
+            frameHeight: 32
         });
 
-        // Carregando tiles
         this.load.image('modern-edits-a5', 'assets/mapas/tutorial/modern-edits-a5.png');
         this.load.image('INTERIOR MODERNO B', 'assets/mapas/tutorial/INTERIOR MODERNO B.png');
         this.load.image('modern-edits-b', 'assets/mapas/tutorial/modern-edits-b.png');
         this.load.image('tilesets_modern___mack_by_milkian_dbz1aoz', 'assets/mapas/tutorial/tilesets_modern___mack_by_milkian_dbz1aoz.png');
         this.load.image('INTERIOR MODERNO C', 'assets/mapas/tutorial/INTERIOR MODERNO C.png');
         this.load.image('tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj', 'assets/mapas/tutorial/tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj.png');
-        this.load.image('WorkerSheetBrownWhite', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png');
         this.load.image('Interiors_free_32x32', 'assets/mapas/tutorial/Interiors_free_32x32.png');
         this.load.image('Room_Builder_free_32x32', 'assets/mapas/tutorial/Room_Builder_free_32x32.png');
     }
 
     create() {
-        // Carregando Tile Map (background)
+        // ── Mapa ─────────────────────────────────────
         const map = this.make.tilemap({ key: 'tutorial', width: 1536, height: 2560 });
-
-        // Conecta automaticamente todos tilesets do JSON
         const tilesets = map.tilesets.map(ts => map.addTilesetImage(ts.name, ts.name));
 
-        // Criar as camadas (nomes iguais aos do Tiled)
-        const floorLayer = map.createLayer('floor', tilesets, 0, 0);
-        const wallLayer = map.createLayer('wall', tilesets, 0, 0);
-        const wallDecoLayer = map.createLayer('wall_deco', tilesets, 0, 0);
-        const doorLayer = map.createLayer('door', tilesets, 0, 0);
-        const decoLayer = map.createLayer('deco', tilesets, 0, 0);
-        const decoObjLayer = map.createLayer('deco_objects', tilesets, 0, 0);
-        const topWallLayer = map.createLayer('topwall', tilesets, 0, 0);
+        const floorLayer    = map.createLayer('floor',        tilesets, 0, 0);
+        const wallLayer     = map.createLayer('wall',         tilesets, 0, 0);
+        const wallDecoLayer = map.createLayer('wall_deco',    tilesets, 0, 0);
+        const doorLayer     = map.createLayer('door',         tilesets, 0, 0);
+        const decoLayer     = map.createLayer('deco',         tilesets, 0, 0);
+        const decoObjLayer  = map.createLayer('deco_objects', tilesets, 0, 0);
+        const topWallLayer  = map.createLayer('topwall',      tilesets, 0, 0);
 
-        // Criar player
+        // ── Diálogos do boss ──────────────────────────
+        this.bossFalas = [
+            { speaker: 'BOSS',    type: 'boss',   text: 'Bem-vindo ao escritório.\nVocê é o novo contratado?' },
+            { speaker: 'BOSS',    type: 'boss',   text: 'Qual é o seu nome?' },
+            { speaker: 'PLAYER',  type: 'input',  text: '' },
+            { speaker: 'BOSS',    type: 'boss',   text: 'Certo, {NAME}.\nEspero que esteja pronto para trabalhar.' },
+            { speaker: '{NAME}',  type: 'player', text: 'Estou pronto!' },
+        ];
+
+        // ── Player ────────────────────────────────────
         this.player = this.physics.add.sprite(768, 1900, 'player');
         this.player.body.setSize(19, 32);
         this.player.body.setOffset(6, 16);
-
-        // Criar NPC "Chefe"
-        this.boss = this.physics.add.sprite(1010, 620, 'boss').setScale(2);
-
-        // Criar caixa de texto
-        this.promptText = this.add.text(
-            450, 400, '',
-            { 
-                fontSize: '14px', 
-                backgroundColor: '#333', 
-                padding: { x: 8, y: 4 },
-                color: '#fff'
-            }
-        ).setOrigin(0.5).setVisible(false).setScrollFactor(0).setDepth(100);
-
-        this.dialogueBox = this.add.rectangle(
-            450, 400, 220, 80, 0x000000, 0.9
-        ).setVisible(false).setScrollFactor(0).setDepth(100);
-
-        this.dialogueText = this.add.text(
-            350, 370, '', 
-            { 
-                fontSize: '13px', 
-                color: '#fff', 
-                wordWrap: { width: 210 } 
-            }
-        ).setVisible(false).setScrollFactor(0).setDepth(100);
-
-        // Ativar colisão do player
         this.player.setCollideWorldBounds(true);
 
-        // Variáveis que guardam os objetos que representam as teclas usadas no jogo
-        this.eKey = this.input.keyboard.addKey('E');
-        this.keyObjects = this.input.keyboard.addKeys({
-            W: "W",
-            A: "A",
-            S: "S",
-            D: "D",
-            interact: "E"
-        })
+        // ── Boss NPC ──────────────────────────────────
+        this.npc = this.physics.add.sprite(1009, 616, 'boss');
+        this.npc.setImmovable(true);
+        this.npc.body.allowGravity = false;
+        this.npc.body.setSize(20, 28);
+        this.npc.body.setOffset(6, 4);
 
+        // ── Teclas ────────────────────────────────────
+        this.keyE = this.input.keyboard.addKey('E');
+        this.keyObjects = this.input.keyboard.addKeys({ W: 'W', A: 'A', S: 'S', D: 'D' });
 
-
-        // Animações
-        // this.anims.create({
-        //     key: 'idle',
-        //     frames: this.anims.generateFrameNumbers('player', { start: 0, end: 1 }),
-        //     frameRate: 2,
-        //     repeat: -1
-        // });
+        // ── Animações do player ───────────────────────
         this.anims.create({
             key: 'walk-lateral',
-            frames: this.anims.generateFrameNumbers('player', { frames: [6, 7, 8, 7]}),
+            frames: this.anims.generateFrameNumbers('player', { frames: [6, 7, 8, 7] }),
             frameRate: 5,
             repeat: -1
         });
         this.anims.create({
             key: 'walk-up',
-            frames: this.anims.generateFrameNumbers('player', { frames: [9, 10, 11, 10]}),
+            frames: this.anims.generateFrameNumbers('player', { frames: [9, 10, 11, 10] }),
             frameRate: 5,
             repeat: -1
         });
         this.anims.create({
             key: 'walk-down',
-            frames: this.anims.generateFrameNumbers('player', { frames: [0, 1, 2, 1]}),
+            frames: this.anims.generateFrameNumbers('player', { frames: [0, 1, 2, 1] }),
             frameRate: 5,
             repeat: -1
         });
 
+        // ── Animação idle do boss ─────────────────────
         this.anims.create({
             key: 'idle-boss',
-            frames: this.anims.generateFrameNumbers('boss', {start: 0, end: 3}),
+            frames: this.anims.generateFrameNumbers('boss', { start: 0, end: 3 }),
             frameRate: 3,
             repeat: -1
-        })
+        });
+        this.npc.anims.play('idle-boss');
 
-        // Rodar a animação do boss infinitamente
-        this.boss.anims.play('idle-boss');
-
-        // Colisão de cada camada sendo definida exlcuindo apenas os blocos vazios do colisor
+        // ── Colisões ──────────────────────────────────
         wallLayer.setCollisionByExclusion([-1]);
         doorLayer.setCollisionByExclusion([-1]);
         decoLayer.setCollisionByExclusion([-1]);
         this.physics.add.collider(this.player, wallLayer);
         this.physics.add.collider(this.player, doorLayer);
         this.physics.add.collider(this.player, decoLayer);
+        this.physics.add.collider(this.player, this.npc);
 
-
-        // Altura das camadas e objetos
+        // ── Profundidade das camadas ──────────────────
         floorLayer.setDepth(0);
         wallLayer.setDepth(10);
         wallDecoLayer.setDepth(20);
@@ -164,80 +122,51 @@ class World extends Phaser.Scene {
         decoLayer.setDepth(40);
         decoObjLayer.setDepth(50);
         this.player.setDepth(55);
-        this.boss.setDepth(55);
+        this.npc.setDepth(55);
         topWallLayer.setDepth(65);
 
-
-        // Configuração das barreiras do mundo
+        // ── Mundo e câmera ────────────────────────────
         this.physics.world.setBounds(0, 0, 1536, 2560);
-
-        // Configuração da câmera
         this.cameras.main.setBounds(0, 0, 1536, 2560);
         this.cameras.main.startFollow(this.player);
-        this.cameras.main.setZoom(1)
+        this.cameras.main.setZoom(1);
     }
 
     update() {
-        // Velocidade padrão
         const speed = 150;
-
-        // Interação com o Chefe
-        let distanceBoss = Phaser.Math.Distance.Between(
-            this.player.x, this.player.y,
-            this.boss.x, this.boss.y
-        );
-
-        if (this.isDialogueActive) {
-            this.player.setVelocity(0);
-            
-            if (Phaser.Input.Keyboard.JustDown(this.eKey)) {
-                this.closeDialogue();
-            }
-            return;
-        }
-
-        if (distanceBoss <= 100) {
-            this.canInteract = true;
-            this.promptText.setText('[E] Fala com o Chefe');
-            this.promptText.setVisible(true);
-
-            if (Phaser.Input.Keyboard.JustDown(this.eKey)) {
-                this.openTextBox();
-            }
-        } else {
-            this.canInteract = false;
-            this.promptText.setVisible(false);
-        }
-
-        // Lógica de movimentação e animação de caminhar
         this.player.setVelocity(0);
 
+        // ── Movimento e animação ──────────────────────
         if (this.keyObjects.A.isDown) {
             this.player.setFlip(true, false);
-            this.playAnim("walk-lateral");
+            this.playAnim('walk-lateral');
         } else if (this.keyObjects.D.isDown) {
             this.player.setFlip(false, false);
             this.playAnim('walk-lateral');
         } else if (this.keyObjects.W.isDown) {
             this.playAnim('walk-up');
         } else if (this.keyObjects.S.isDown) {
-            this.playAnim('walk-down')
+            this.playAnim('walk-down');
         } else {
-            this.playAnim('idle')
+            this.playAnim('idle');
         }
 
-        if (this.keyObjects.A.isDown) {
-            this.player.setVelocityX(-speed);
+        if (this.keyObjects.A.isDown) this.player.setVelocityX(-speed);
+        if (this.keyObjects.D.isDown) this.player.setVelocityX(speed);
+        if (this.keyObjects.W.isDown) this.player.setVelocityY(-speed);
+        if (this.keyObjects.S.isDown) this.player.setVelocityY(speed);
+
+        // ── Interação com o boss ──────────────────────
+        const distancia = Phaser.Math.Distance.Between(
+            this.player.x, this.player.y,
+            this.npc.x,    this.npc.y
+        );
+
+        if (distancia < 80 && Phaser.Input.Keyboard.JustDown(this.keyE)) {
+            this._abrirDialogo(this.bossFalas);
         }
-        if (this.keyObjects.D.isDown) {
-            this.player.setVelocityX(speed);
-        }
-        if (this.keyObjects.W.isDown) {
-            this.player.setVelocityY(-speed);
-        }
-        if (this.keyObjects.S.isDown) {
-            this.player.setVelocityY(speed);
-        }
+
+        document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
     }
 
     playAnim(key) {
@@ -252,18 +181,18 @@ class World extends Phaser.Scene {
         }
     }
 
-    openTextBox() {
-        this.isDialogueActive = true;
-        this.promptText.setVisible(false);
-        this.dialogueBox.setVisible(true);
-        this.dialogueText.setVisible(true);
-        this.dialogueText.setText('Olá! Eu sou uma prova de conceito');
-    }
+    _abrirDialogo(falas) {
+        if (this.scene.isActive('DialogScene')) return;
 
-    closeDialogue() {
-        this.isDialogueActive = false;
-        this.dialogueBox.setVisible(false);
-        this.dialogueText.setVisible(false);
+        this.player.setVelocity(0);
+        this.scene.pause();
+
+        this.scene.launch('DialogScene', {
+            dialog: falas,
+            onEnd: () => {
+                this.scene.resume();
+            }
+        });
     }
 }
 
