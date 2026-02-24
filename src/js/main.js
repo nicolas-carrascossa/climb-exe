@@ -1,4 +1,5 @@
 import World from "./scenes/world.js";
+import Start from "./scenes/start.js";
 // Configuração da tela de start
 // const startContainer = document.querySelector('#start-container');
 // const startButton = document.querySelector("#start-button");
@@ -23,7 +24,7 @@ const config = {
     dom: {
         createContainer: true
     },
-    scene: [World]
+    scene: [Start, World]
 };
 
 const game = new Phaser.Game(config);
