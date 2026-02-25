@@ -73,11 +73,24 @@ class Puzzle1Scene extends Phaser.Scene {
   }
 
   configurarInput() {
+    // Salva a posição inicial no dragStart
+    this.input.on("dragstart", (pointer, gameObject) => {
+      const container = gameObject.parentContainer;
+
+      container.startX = container.x;
+      container.startY = container.y;
+
+      // offset entre o mouse e o container
+      container.dragOffsetX = pointer.x - container.x;
+      container.dragOffsetY = pointer.y - container.y;
+    });
+
     // Evento disparado enquanto o objeto é arrastado
-    this.input.on("drag", (pointer, gameObject, dragX, dragY) => {
-      // Como o gameObject é o fundo (dentro do container), movemos o container pai
-      gameObject.parentContainer.x = dragX;
-      gameObject.parentContainer.y = dragY;
+    this.input.on("drag", (pointer, gameObject) => {
+      const container = gameObject.parentContainer;
+
+      container.x = pointer.x - container.dragOffsetX;
+      container.y = pointer.y - container.dragOffsetY;
     });
 
     // Evento disparado quando o objeto entra na zona de drop (feedback visual)
@@ -118,11 +131,11 @@ class Puzzle1Scene extends Phaser.Scene {
 
   retornarPeca(gameObject) {
     const container = gameObject.parentContainer;
-    // movimento de "deslizar" de volta ser suave
+
     this.tweens.add({
       targets: container,
-      x: gameObject.input.dragStartX,
-      y: gameObject.input.dragStartY,
+      x: container.startX,
+      y: container.startY,
       duration: 300,
       ease: "Power2",
     });
