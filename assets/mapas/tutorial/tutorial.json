@@ -1,4 +1,12 @@
 { "compressionlevel":-1,
+ "editorsettings":
+    {
+     "export":
+        {
+         "format":"json",
+         "target":"..\/..\/..\/..\/..\/..\/OneDrive\/Documentos\/tutorial.json"
+        }
+    },
  "height":80,
  "infinite":false,
  "layers":[
@@ -290,6 +298,12 @@
                  "height":64,
                  "id":17,
                  "name":"computers_room",
+                 "properties":[
+                        {
+                         "name":"block",
+                         "type":"bool",
+                         "value":false
+                        }],
                  "rotation":0,
                  "type":"glass",
                  "visible":true,
@@ -301,6 +315,12 @@
                  "height":64,
                  "id":19,
                  "name":"meeting_room",
+                 "properties":[
+                        {
+                         "name":"block",
+                         "type":"bool",
+                         "value":true
+                        }],
                  "rotation":0,
                  "type":"glass",
                  "visible":true,
@@ -312,6 +332,12 @@
                  "height":64,
                  "id":20,
                  "name":"boss_room",
+                 "properties":[
+                        {
+                         "name":"block",
+                         "type":"bool",
+                         "value":false
+                        }],
                  "rotation":0,
                  "type":"glass",
                  "visible":true,
@@ -598,7 +624,7 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":14,
+ "nextlayerid":15,
  "nextobjectid":21,
  "orientation":"orthogonal",
  "renderorder":"right-down",
