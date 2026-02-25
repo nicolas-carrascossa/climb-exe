@@ -12,6 +12,7 @@ class World extends Phaser.Scene {
         this.tileSize    = 32;
         this.keyE        = null;
         this.bossFalas   = [];
+        this.doors = [];
     }
 
     preload() {
@@ -78,6 +79,7 @@ class World extends Phaser.Scene {
         });
 
         const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
+        this.doors = doorObjects; // Armazena as portas para referência futura
         doorObjects.forEach(door => { // Propriedade personalizada para bloquear a porta
             this.physics.add.existing(door, true);
             door.body.setSize(64, 64);
@@ -85,6 +87,7 @@ class World extends Phaser.Scene {
             door.y -= 4; // Ajusta a posição para centralizar o sprite
             door.setDepth(100);
             door.opened = false;
+            door.block = door.getData('block');
             const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 64);
             this.physics.add.existing(batenteEsquerdo, true);
             this.physics.add.collider(this.player, batenteEsquerdo);
@@ -96,7 +99,7 @@ class World extends Phaser.Scene {
             this.physics.add.collider(this.player, door, null, 
                 // Esta callback verifica pixel por pixel
                 (obj1, obj2) => {
-                    if (!door.opened && !door.getData('block')) {
+                    if (!door.opened && !door.block) {
                         door.anims.play('open_door', true);
                         door.once('animationcomplete', () => {
                             door.opened = true;
@@ -230,6 +233,14 @@ class World extends Phaser.Scene {
             dialog: falas,
             onEnd: () => {
                 this.scene.resume();
+            }
+        });
+    }
+
+    unlockDoor(door) {
+        this.doors.forEach(d => {
+            if (d.getData('name') === door) {
+                d.block = false;
             }
         });
     }
