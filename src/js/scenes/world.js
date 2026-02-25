@@ -14,6 +14,7 @@ class World extends Phaser.Scene {
         this.secretariaFalas = [];
         this.doors = [];
         this.interactionMensage = null;
+        this.speed = 150;
     }
 
     preload() {
@@ -194,28 +195,8 @@ class World extends Phaser.Scene {
     }
 
     update() {
-        const speed = 150;
-        this.player.setVelocity(0);
-
-        // ── Movimento e animação ──────────────────────
-        if (this.keyObjects.A.isDown) {
-            this.player.setFlip(true, false);
-            this.playAnim('walk-lateral');
-        } else if (this.keyObjects.D.isDown) {
-            this.player.setFlip(false, false);
-            this.playAnim('walk-lateral');
-        } else if (this.keyObjects.W.isDown) {
-            this.playAnim('walk-up');
-        } else if (this.keyObjects.S.isDown) {
-            this.playAnim('walk-down');
-        } else {
-            this.playAnim('idle');
-        }
-
-        if (this.keyObjects.A.isDown) this.player.setVelocityX(-speed);
-        if (this.keyObjects.D.isDown) this.player.setVelocityX(speed);
-        if (this.keyObjects.W.isDown) this.player.setVelocityY(-speed);
-        if (this.keyObjects.S.isDown) this.player.setVelocityY(speed);
+        this.movePlayer();
+        this.animPlayer();
 
         // ── Interação com a secretaria ──────────────────────
         const distancia = Phaser.Math.Distance.Between(
@@ -236,6 +217,32 @@ class World extends Phaser.Scene {
         // }
 
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
+    }
+
+    movePlayer() {
+        this.player.setVelocity(0);
+
+        if (this.keyObjects.A.isDown) this.player.setVelocityX(-this.speed);
+        if (this.keyObjects.D.isDown) this.player.setVelocityX(this.speed);
+        if (this.keyObjects.W.isDown) this.player.setVelocityY(-this.speed);
+        if (this.keyObjects.S.isDown) this.player.setVelocityY(this.speed);
+    }
+
+    animPlayer() {
+        // ── Movimento e animação ──────────────────────
+        if (this.keyObjects.A.isDown) {
+            this.player.setFlip(true, false);
+            this.playAnim('walk-lateral');
+        } else if (this.keyObjects.D.isDown) {
+            this.player.setFlip(false, false);
+            this.playAnim('walk-lateral');
+        } else if (this.keyObjects.W.isDown) {
+            this.playAnim('walk-up');
+        } else if (this.keyObjects.S.isDown) {
+            this.playAnim('walk-down');
+        } else {
+            this.playAnim('idle');
+        }
     }
 
     playAnim(key) {
