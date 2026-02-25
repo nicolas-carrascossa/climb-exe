@@ -12,6 +12,7 @@ class World extends Phaser.Scene {
         this.tileSize    = 32;
         this.keyE        = null;
         this.secretariaFalas   = [];
+        this.doors = [];
     }
 
     preload() {
@@ -35,6 +36,10 @@ class World extends Phaser.Scene {
         this.load.image('tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj', 'assets/mapas/tutorial/tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj.png');
         this.load.image('Interiors_free_32x32', 'assets/mapas/tutorial/Interiors_free_32x32.png');
         this.load.image('Room_Builder_free_32x32', 'assets/mapas/tutorial/Room_Builder_free_32x32.png');
+        this.load.spritesheet('glass_door', 'assets/sprites/door.png', {
+            frameWidth: 64,
+            frameHeight: 64
+        });
     }
 
     create() {
@@ -42,12 +47,14 @@ class World extends Phaser.Scene {
         const map = this.make.tilemap({ key: 'tutorial', width: 1536, height: 2560 });
         const tilesets = map.tilesets.map(ts => map.addTilesetImage(ts.name, ts.name));
 
-        const floorLayer    = map.createLayer('floor',        tilesets, 0, 0);
-        const wallLayer     = map.createLayer('wall',         tilesets, 0, 0);
-        const wallDecoLayer = map.createLayer('wall_deco',    tilesets, 0, 0);
-        const decoLayer     = map.createLayer('deco',         tilesets, 0, 0);
+        const floorLayer    = map.createLayer('floor', tilesets, 0, 0);
+        const wallLayer     = map.createLayer('wall', tilesets, 0, 0);
+        const wallDecoLayer = map.createLayer('wall_deco', tilesets, 0, 0);
+        const decoLayer     = map.createLayer('deco', tilesets, 0, 0);
         const decoObjLayer  = map.createLayer('deco_objects', tilesets, 0, 0);
-        const topWallLayer  = map.createLayer('topwall',      tilesets, 0, 0);
+        const topWallLayer  = map.createLayer('topwall', tilesets, 0, 0);
+        const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
+
 
         // ── Diálogos do boss ──────────────────────────
         this.secretariaFalas = [
@@ -63,6 +70,85 @@ class World extends Phaser.Scene {
         this.player.body.setSize(19, 32);
         this.player.body.setOffset(6, 16);
         this.player.setCollideWorldBounds(true);
+
+        this.anims.create({
+            key: 'open_door',
+            frames: this.anims.generateFrameNumbers('glass_door', { start: 0, end: 6 }),
+            frameRate: 10,
+            repeat: 0
+        });
+
+        const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
+        this.doors = doorObjects; // Armazena as portas para referência futura
+        doorObjects.forEach(door => { // Propriedade personalizada para bloquear a porta
+            this.physics.add.existing(door, true);
+            door.body.setSize(64, 64);
+            door.setScale(1.8, 2.2);
+            door.y -= 4; // Ajusta a posição para centralizar o sprite
+            door.setDepth(100);
+            door.opened = false;
+            door.block = door.getData('block');
+            const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 64);
+            this.physics.add.existing(batenteEsquerdo, true);
+            this.physics.add.collider(this.player, batenteEsquerdo);
+            
+            // Cria zona para o batente DIREITO
+            const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 64);
+            this.physics.add.existing(batenteDireito, true);
+            this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
+            this.physics.add.collider(this.player, door, null, 
+                // Esta callback verifica pixel por pixel
+                (obj1, obj2) => {
+                    if (!door.opened && !door.block) {
+                        door.anims.play('open_door', true);
+                        door.once('animationcomplete', () => {
+                            door.opened = true;
+                        })
+                    }
+                    return !door.opened; // Se a porta estiver aberta, permite passagem
+                }
+            );
+        })
+
+        
+        this.anims.create({
+            key: 'open_door',
+            frames: this.anims.generateFrameNumbers('glass_door', { start: 0, end: 6 }),
+            frameRate: 10,
+            repeat: 0
+        });
+
+        const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
+        this.doors = doorObjects; // Armazena as portas para referência futura
+        doorObjects.forEach(door => { // Propriedade personalizada para bloquear a porta
+            this.physics.add.existing(door, true);
+            door.body.setSize(64, 64);
+            door.setScale(1.8, 2.2);
+            door.y -= 4; // Ajusta a posição para centralizar o sprite
+            door.setDepth(100);
+            door.opened = false;
+            door.block = door.getData('block');
+            const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 64);
+            this.physics.add.existing(batenteEsquerdo, true);
+            this.physics.add.collider(this.player, batenteEsquerdo);
+            
+            // Cria zona para o batente DIREITO
+            const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 64);
+            this.physics.add.existing(batenteDireito, true);
+            this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
+            this.physics.add.collider(this.player, door, null, 
+                // Esta callback verifica pixel por pixel
+                (obj1, obj2) => {
+                    if (!door.opened && !door.block) {
+                        door.anims.play('open_door', true);
+                        door.once('animationcomplete', () => {
+                            door.opened = true;
+                        })
+                    }
+                    return !door.opened; // Se a porta estiver aberta, permite passagem
+                }
+            );
+        })
 
         // ── Secretaria NPC ──────────────────────────────────
         this.npc = this.physics.add.sprite(1009, 616, 'secretaria');
@@ -187,6 +273,14 @@ class World extends Phaser.Scene {
             dialog: falas,
             onEnd: () => {
                 this.scene.resume();
+            }
+        });
+    }
+
+    unlockDoor(door) {
+        this.doors.forEach(d => {
+            if (d.getData('name') === door) {
+                d.block = false;
             }
         });
     }
