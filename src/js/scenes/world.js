@@ -7,6 +7,7 @@ class World extends Phaser.Scene {
 
         this.player = null;
         this.boss = null;
+        this.secretary = null;
         this.keyObjects = null;
         this.promptText = null;
         this.dialogueBox = null;
@@ -18,15 +19,23 @@ class World extends Phaser.Scene {
         this.isMoving = false;
         this.tileSize = 32;
         this.eKey = null;
+        this.speed = 150;
+
+        this.currentDialogue = 0;
+
+        this.tutorialDialog = [
+            "SECRETÁRIA: Bom dia! Você deve ser a nova estagiária, certo? Seja bem-vinda à Climb.exe!",
+            "ESTAGIÁRIA: Sim, sou eu! Estou animada para começar.",
+            "SECRETÁRIA: Ótimo! Antes de liberar sua entrada no sistema de alocação, nosso sistema precisa validar alguns conhecimentos básicos.",
+            "SECRETÁRIA: É um procedimento padrão.",
+            "SECRETÁRIA: Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparada?"
+        ];
+
     }
 
     preload() {
         // Carregamento das sprites e do JSON (feito via Tiled) do mapa
-        this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json')
-        // this.load.spritesheet('player', 'assets/sprites/main_character.png', {
-        //     frameWidth: 32,
-        //     frameHeight: 32
-        // });
+        this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json');
         this.load.spritesheet('player', 'assets/sprites/female_character.png', {
             frameWidth: 32,
             frameHeight: 48
@@ -34,6 +43,10 @@ class World extends Phaser.Scene {
         this.load.spritesheet('boss', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', {
             frameWidth: 16,
             frameHeight: 16
+        });
+        this.load.spritesheet('secretary', 'assets/sprites/secretary_character.png', {
+            frameWidth: 32,
+            frameHeight: 48
         });
 
         // Carregando tiles
@@ -72,6 +85,9 @@ class World extends Phaser.Scene {
         // Criar NPC "Chefe"
         this.boss = this.physics.add.sprite(1010, 620, 'boss').setScale(2);
 
+        // Cria NPC secretária
+        this.secretary = this.physics.add.sprite(1200, 1370, 'secretary');
+
         // Criar caixa de texto
         this.promptText = this.add.text(
             450, 400, '',
@@ -84,7 +100,7 @@ class World extends Phaser.Scene {
         ).setOrigin(0.5).setVisible(false).setScrollFactor(0).setDepth(100);
 
         this.dialogueBox = this.add.rectangle(
-            450, 400, 220, 80, 0x000000, 0.9
+            450, 410, 220, 100, 0x000000, 0.9
         ).setVisible(false).setScrollFactor(0).setDepth(100);
 
         this.dialogueText = this.add.text(
@@ -109,15 +125,13 @@ class World extends Phaser.Scene {
             interact: "E"
         })
 
-
-
         // Animações
-        // this.anims.create({
-        //     key: 'idle',
-        //     frames: this.anims.generateFrameNumbers('player', { start: 0, end: 1 }),
-        //     frameRate: 2,
-        //     repeat: -1
-        // });
+        this.anims.create({
+            key: 'idle',
+            frames: this.anims.generateFrameNumbers('player', { start: 0, end: 1 }),
+            frameRate: 2,
+            repeat: -1
+        });
         this.anims.create({
             key: 'walk-lateral',
             frames: this.anims.generateFrameNumbers('player', { frames: [6, 7, 8, 7]}),
@@ -155,7 +169,6 @@ class World extends Phaser.Scene {
         this.physics.add.collider(this.player, doorLayer);
         this.physics.add.collider(this.player, decoLayer);
 
-
         // Altura das camadas e objetos
         floorLayer.setDepth(0);
         wallLayer.setDepth(10);
@@ -167,7 +180,6 @@ class World extends Phaser.Scene {
         this.boss.setDepth(55);
         topWallLayer.setDepth(65);
 
-
         // Configuração das barreiras do mundo
         this.physics.world.setBounds(0, 0, 1536, 2560);
 
@@ -178,53 +190,92 @@ class World extends Phaser.Scene {
     }
 
     update() {
-        // Velocidade padrão
-        const speed = 150;
-
-        // Interação com o Chefe
+        // Interação com NPC's (chefe e secretária)
         let distanceBoss = Phaser.Math.Distance.Between(
             this.player.x, this.player.y,
             this.boss.x, this.boss.y
         );
+        let distanceSecretary = Phaser.Math.Distance.Between(
+            this.player.x, this.player.y,
+            this.secretary.x, this.secretary.y
+        );
 
-        if (this.isDialogueActive) {
-            this.player.setVelocity(0);
+        if (distanceBoss <= 100 && this.currentDialogue == 0) {
+            if (this.isDialogueActive) {
+                this.speed = 0;
             
-            if (Phaser.Input.Keyboard.JustDown(this.eKey)) {
-                this.closeDialogue();
+                if (Phaser.Input.Keyboard.JustDown(this.eKey)) {
+                    this.closeDialogue();
+                }
+                return;
+            } else {
+                this.promptText.setText('[E] Fale com o Chefe');
+                this.promptText.setVisible(true);
+                this.speed = 150;
             }
-            return;
-        }
+            if (Phaser.Input.Keyboard.JustDown(this.eKey)) {
+                this.openTextBox('Olá! Eu sou uma prova de conceito');
+            }
 
-        if (distanceBoss <= 100) {
-            this.canInteract = true;
-            this.promptText.setText('[E] Fala com o Chefe');
-            this.promptText.setVisible(true);
+        } else if (distanceSecretary <= 100) {        
+            if (this.isDialogueActive) {
+                this.speed = 0;
+            } else {
+                this.promptText.setText('[E] Fale com a secretária');
+                this.promptText.setVisible(true);
+                this.speed = 150;
+            }
 
             if (Phaser.Input.Keyboard.JustDown(this.eKey)) {
-                this.openTextBox();
-            }
+                if (this.currentDialogue > 4) {
+                    this.closeDialogue();
+                    this.currentDialogue = 0;
+                } else {
+                    this.openTextBox(this.tutorialDialog[this.currentDialogue]);
+                    this.currentDialogue++;
+                }
+            } 
+
         } else {
-            this.canInteract = false;
+            //this.canInteract = false;
             this.promptText.setVisible(false);
         }
 
-        // Lógica de movimentação e animação de caminhar
-        this.player.setVelocity(0);
+        this.animatePlayer();
+        this.movePlayer(this.speed);
+    }
 
-        if (this.keyObjects.A.isDown) {
-            this.player.setFlip(true, false);
-            this.playAnim("walk-lateral");
-        } else if (this.keyObjects.D.isDown) {
-            this.player.setFlip(false, false);
-            this.playAnim('walk-lateral');
-        } else if (this.keyObjects.W.isDown) {
-            this.playAnim('walk-up');
-        } else if (this.keyObjects.S.isDown) {
-            this.playAnim('walk-down')
-        } else {
-            this.playAnim('idle')
+    playAnim(key) {
+        if (this.currentAnim !== key) {
+            if (key === 'idle') {
+                this.player.anims.stop();
+                this.currentAnim = key;
+                return;
+            }
+            this.player.anims.play(key, true);
+            this.currentAnim = key;
         }
+    }
+
+    openTextBox(dialog) {
+        this.isDialogueActive = true;
+        
+        this.promptText.setVisible(false);
+        this.dialogueBox.setVisible(true);
+        this.dialogueText.setVisible(true);
+        this.dialogueText.setText(dialog);
+    }
+
+    closeDialogue() {
+        this.isDialogueActive = false;
+
+        this.dialogueBox.setVisible(false);
+        this.dialogueText.setVisible(false);
+    }
+
+    movePlayer(speed) {
+        // Lógica da movimentação do player
+        this.player.setVelocity(0);
 
         if (this.keyObjects.A.isDown) {
             this.player.setVelocityX(-speed);
@@ -240,30 +291,22 @@ class World extends Phaser.Scene {
         }
     }
 
-    playAnim(key) {
-        if (this.currentAnim !== key) {
-            if (key === 'idle') {
-                this.player.anims.stop();
-                this.currentAnim = key;
-                return;
-            }
-            this.player.anims.play(key, true);
-            this.currentAnim = key;
+    animatePlayer() {
+        // Lógica de animação de caminhar
+
+        if (this.keyObjects.A.isDown) {
+            this.player.setFlip(true, false);
+            this.playAnim("walk-lateral");
+        } else if (this.keyObjects.D.isDown) {
+            this.player.setFlip(false, false);
+            this.playAnim('walk-lateral');
+        } else if (this.keyObjects.W.isDown) {
+            this.playAnim('walk-up');
+        } else if (this.keyObjects.S.isDown) {
+            this.playAnim('walk-down')
+        } else {
+            this.playAnim('idle')
         }
-    }
-
-    openTextBox() {
-        this.isDialogueActive = true;
-        this.promptText.setVisible(false);
-        this.dialogueBox.setVisible(true);
-        this.dialogueText.setVisible(true);
-        this.dialogueText.setText('Olá! Eu sou uma prova de conceito');
-    }
-
-    closeDialogue() {
-        this.isDialogueActive = false;
-        this.dialogueBox.setVisible(false);
-        this.dialogueText.setVisible(false);
     }
 }
 

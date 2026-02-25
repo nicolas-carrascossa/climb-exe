@@ -2,7 +2,8 @@ import World from "./scenes/world.js";
 // Configuração da tela de start
 // const startContainer = document.querySelector('#start-container');
 // const startButton = document.querySelector("#start-button");
-let play = true;
+// let play = true;
+
 // startButton.addEventListener('click', ()=>{
 //     startContainer.style.display = 'none';
 //     play = true;
