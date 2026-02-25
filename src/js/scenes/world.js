@@ -71,45 +71,6 @@ class World extends Phaser.Scene {
         this.player.body.setOffset(6, 16);
         this.player.setCollideWorldBounds(true);
 
-        this.anims.create({
-            key: 'open_door',
-            frames: this.anims.generateFrameNumbers('glass_door', { start: 0, end: 6 }),
-            frameRate: 10,
-            repeat: 0
-        });
-
-        const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
-        this.doors = doorObjects; // Armazena as portas para referência futura
-        doorObjects.forEach(door => { // Propriedade personalizada para bloquear a porta
-            this.physics.add.existing(door, true);
-            door.body.setSize(64, 64);
-            door.setScale(1.8, 2.2);
-            door.y -= 4; // Ajusta a posição para centralizar o sprite
-            door.setDepth(100);
-            door.opened = false;
-            door.block = door.getData('block');
-            const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 64);
-            this.physics.add.existing(batenteEsquerdo, true);
-            this.physics.add.collider(this.player, batenteEsquerdo);
-            
-            // Cria zona para o batente DIREITO
-            const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 64);
-            this.physics.add.existing(batenteDireito, true);
-            this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
-            this.physics.add.collider(this.player, door, null, 
-                // Esta callback verifica pixel por pixel
-                (obj1, obj2) => {
-                    if (!door.opened && !door.block) {
-                        door.anims.play('open_door', true);
-                        door.once('animationcomplete', () => {
-                            door.opened = true;
-                        })
-                    }
-                    return !door.opened; // Se a porta estiver aberta, permite passagem
-                }
-            );
-        })
-
         
         this.anims.create({
             key: 'open_door',
