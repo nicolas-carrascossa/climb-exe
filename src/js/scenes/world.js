@@ -5,14 +5,15 @@ class World extends Phaser.Scene {
             backgroundColor: '#000000'
         });
 
-        this.player      = null;
-        this.npc         = null;
-        this.keyObjects  = null;
+        this.player = null;
+        this.npc = null;
+        this.keyObjects = null;
         this.currentAnim = '';
-        this.tileSize    = 32;
-        this.keyE        = null;
-        this.secretariaFalas   = [];
+        this.tileSize = 32;
+        this.keyE = null;
+        this.secretariaFalas = [];
         this.doors = [];
+        this.interactionMensage = null;
     }
 
     preload() {
@@ -72,6 +73,15 @@ class World extends Phaser.Scene {
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'É um procedimento padrão.' },
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparada?' },
         ];
+
+        this.interactionMensage = this.add.text(
+                350, 370, '', 
+                { 
+                    fontSize: '13px', 
+                    color: '#fff', 
+                    wordWrap: { width: 210 } 
+                }
+            ).setVisible(false).setScrollFactor(0).setDepth(100);
 
         // ── Player ────────────────────────────────────
         this.player = this.physics.add.sprite(768, 1900, 'player');
@@ -213,9 +223,17 @@ class World extends Phaser.Scene {
             this.npc.x,    this.npc.y
         );
 
-        if (distancia < 80 && Phaser.Input.Keyboard.JustDown(this.keyE)) {
-            this._abrirDialogo(this.secretariaFalas);
+        if (distancia < 80) {
+            this.interactionMensage.setVisible(true).setText('Pressione E para interagir');
+            if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
+                this._abrirDialogo(this.secretariaFalas);
+            }
+        } else {
+            this.interactionMensage.setVisible(false);
         }
+        // if (distancia < 80 && Phaser.Input.Keyboard.JustDown(this.keyE)) {
+        //     this._abrirDialogo(this.secretariaFalas);
+        // }
 
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
     }
