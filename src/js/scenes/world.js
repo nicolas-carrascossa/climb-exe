@@ -40,6 +40,10 @@ class World extends Phaser.Scene {
             frameWidth: 64,
             frameHeight: 64
         });
+        this.load.spritesheet('secretaria', 'assets/sprites/secretaria.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
     }
 
     create() {
@@ -58,11 +62,15 @@ class World extends Phaser.Scene {
 
         // ── Diálogos do boss ──────────────────────────
         this.secretariaFalas = [
-            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bem-vindo ao escritório.\nVocê é o novo contratado?' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bom dia!\n Você deve ser a nova estagiária, certo? Seja bem-vinda à Climb.exe!' },
+            { speaker: 'PLAYER',  type: 'player', text: 'Sim, sou eu!' },
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Qual é o seu nome?' },
             { speaker: 'PLAYER',  type: 'input',  text: '' },
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Certo, {NAME}.\nEspero que esteja pronto para trabalhar.' },
             { speaker: '{NAME}',  type: 'player', text: 'Estou pronto!' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Ótimo! Antes de liberar sua entrada no sistema de alocação, nosso sistema precisa validar alguns conhecimentos básicos.' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'É um procedimento padrão.' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparada?' },
         ];
 
         // ── Player ────────────────────────────────────
@@ -89,12 +97,12 @@ class World extends Phaser.Scene {
             door.setDepth(100);
             door.opened = false;
             door.block = door.getData('block');
-            const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 64);
+            const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 62);
             this.physics.add.existing(batenteEsquerdo, true);
             this.physics.add.collider(this.player, batenteEsquerdo);
             
             // Cria zona para o batente DIREITO
-            const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 64);
+            const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 62);
             this.physics.add.existing(batenteDireito, true);
             this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
             this.physics.add.collider(this.player, door, null, 
@@ -112,11 +120,11 @@ class World extends Phaser.Scene {
         })
 
         // ── Secretaria NPC ──────────────────────────────────
-        this.npc = this.physics.add.sprite(1009, 616, 'secretaria');
+        this.npc = this.physics.add.sprite(1386, 1415, 'secretaria', 4);
         this.npc.setImmovable(true);
         this.npc.body.allowGravity = false;
-        this.npc.body.setSize(20, 28); // ajustar 
-        this.npc.body.setOffset(6, 4); // ajustar
+        this.npc.body.setSize(19, 32);
+        this.npc.body.setOffset(6, 16);
 
         // ── Teclas ────────────────────────────────────
         this.keyE = this.input.keyboard.addKey('E');
