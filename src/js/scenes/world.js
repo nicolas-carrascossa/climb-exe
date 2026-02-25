@@ -11,7 +11,7 @@ class World extends Phaser.Scene {
         this.currentAnim = '';
         this.tileSize    = 32;
         this.keyE        = null;
-        this.bossFalas   = [];
+        this.secretariaFalas   = [];
     }
 
     preload() {
@@ -22,7 +22,7 @@ class World extends Phaser.Scene {
             frameHeight: 48
         });
 
-        this.load.spritesheet('boss', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', {
+        this.load.spritesheet('boss', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', { //mudar e ajustar para sprite da secretaria
             frameWidth: 32,
             frameHeight: 32
         });
@@ -50,11 +50,11 @@ class World extends Phaser.Scene {
         const topWallLayer  = map.createLayer('topwall',      tilesets, 0, 0);
 
         // ── Diálogos do boss ──────────────────────────
-        this.bossFalas = [
-            { speaker: 'BOSS',    type: 'boss',   text: 'Bem-vindo ao escritório.\nVocê é o novo contratado?' },
-            { speaker: 'BOSS',    type: 'boss',   text: 'Qual é o seu nome?' },
+        this.secretariaFalas = [
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bem-vindo ao escritório.\nVocê é o novo contratado?' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Qual é o seu nome?' },
             { speaker: 'PLAYER',  type: 'input',  text: '' },
-            { speaker: 'BOSS',    type: 'boss',   text: 'Certo, {NAME}.\nEspero que esteja pronto para trabalhar.' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Certo, {NAME}.\nEspero que esteja pronto para trabalhar.' },
             { speaker: '{NAME}',  type: 'player', text: 'Estou pronto!' },
         ];
 
@@ -64,12 +64,12 @@ class World extends Phaser.Scene {
         this.player.body.setOffset(6, 16);
         this.player.setCollideWorldBounds(true);
 
-        // ── Boss NPC ──────────────────────────────────
-        this.npc = this.physics.add.sprite(1009, 616, 'boss');
+        // ── Secretaria NPC ──────────────────────────────────
+        this.npc = this.physics.add.sprite(1009, 616, 'secretaria');
         this.npc.setImmovable(true);
         this.npc.body.allowGravity = false;
-        this.npc.body.setSize(20, 28);
-        this.npc.body.setOffset(6, 4);
+        this.npc.body.setSize(20, 28); // ajustar 
+        this.npc.body.setOffset(6, 4); // ajustar
 
         // ── Teclas ────────────────────────────────────
         this.keyE = this.input.keyboard.addKey('E');
@@ -95,14 +95,14 @@ class World extends Phaser.Scene {
             repeat: -1
         });
 
-        // ── Animação idle do boss ─────────────────────
-        this.anims.create({
-            key: 'idle-boss',
-            frames: this.anims.generateFrameNumbers('boss', { start: 0, end: 3 }),
-            frameRate: 3,
-            repeat: -1
-        });
-        this.npc.anims.play('idle-boss');
+        // ── Animação idle do boss ───────────────────── MUDAR PARA ANIMACOES DA SECRETARIA
+        //this.anims.create({
+            //key: 'idle-boss',
+            //frames: this.anims.generateFrameNumbers('boss', { start: 0, end: 3 }),
+            //frameRate: 3,
+            //repeat: -1
+        //});
+        //this.npc.anims.play('idle-boss');
 
         // ── Colisões ──────────────────────────────────
         wallLayer.setCollisionByExclusion([-1]);
@@ -152,14 +152,14 @@ class World extends Phaser.Scene {
         if (this.keyObjects.W.isDown) this.player.setVelocityY(-speed);
         if (this.keyObjects.S.isDown) this.player.setVelocityY(speed);
 
-        // ── Interação com o boss ──────────────────────
+        // ── Interação com a secretaria ──────────────────────
         const distancia = Phaser.Math.Distance.Between(
             this.player.x, this.player.y,
             this.npc.x,    this.npc.y
         );
 
         if (distancia < 80 && Phaser.Input.Keyboard.JustDown(this.keyE)) {
-            this._abrirDialogo(this.bossFalas);
+            this._abrirDialogo(this.secretariaFalas);
         }
 
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
