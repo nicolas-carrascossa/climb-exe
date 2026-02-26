@@ -105,7 +105,7 @@ class World extends Phaser.Scene {
             door.body.setSize(64, 64);
             door.setScale(1.8, 2.2);
             door.y -= 4; // Ajusta a posição para centralizar o sprite
-            door.setDepth(100);
+            door.setDepth(60);
             door.opened = false;
             door.block = door.getData('block');
             const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 62);
