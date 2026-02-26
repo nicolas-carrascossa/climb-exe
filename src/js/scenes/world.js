@@ -226,7 +226,7 @@ class World extends Phaser.Scene {
 
   update() {
     // Velocidade padrão
-    const speed = 150;
+    const speed = 900;
 
     // Interação com o Chefe
     let distanceBoss = Phaser.Math.Distance.Between(
@@ -304,19 +304,43 @@ class World extends Phaser.Scene {
   openTextBox() {
     this.isDialogueActive = true;
     this.player.setVelocity(0);
+    this.playAnim("idle"); // Força o boneco a ficar parado
 
-    // Dados de teste para o seu puzzle funcionar
-    const dadosDeTeste = {
+    const puzzleData = {
+      situacao: "Um candidato envia um currículo com informações incompletas.",
       opcoes: [
-        { id: "errado", label: "CABO A" },
-        { id: "correto", label: "CABO B" },
+        {
+          id: 1,
+          label: "Solicitar informações",
+          tipo: "CORRETO",
+          feedback: "Boa decisão. O sistema tenta obter mais dados...",
+        },
+        {
+          id: 2,
+          label: "Rejeitar automaticamente",
+          tipo: "RIGIDO",
+          feedback: "Essa decisão funciona, mas pode eliminar bons...",
+        },
+        {
+          id: 3,
+          label: "Aprovar mesmo assim",
+          tipo: "ERRO",
+          feedback: "O sistema tomou uma decisão sem informações...",
+        },
       ],
-      respostaCorreta: "correto",
     };
 
-    // Pausa o mapa e abre o seu puzzle por cima
+    // Pausa o mapa e lança o puzzle
     this.scene.pause("World");
-    this.scene.launch("Puzzle1Scene", dadosDeTeste);
+    this.scene.launch("Puzzle1Scene", puzzleData);
+
+    // USAR .once garante que o evento rode uma vez e se apague
+    this.scene.get("Puzzle1Scene").events.once("PUZZLE_RESOLVIDO", () => {
+      this.isDialogueActive = false; // LIBERA O UPDATE DO PLAYER
+      this.scene.resume("World");
+      this.input.keyboard.enabled = true;
+      console.log("Player destravado!");
+    });
   }
 
   closeDialogue() {

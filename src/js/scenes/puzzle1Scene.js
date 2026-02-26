@@ -4,7 +4,7 @@ class Puzzle1Scene extends Phaser.Scene {
   }
 
   init(data) {
-    // Recebe os dados do World.js ou do sistema de diálogo
+    // Recebe os dados do World.js
     this.dados = data;
     this.respostaCorreta = data.respostaCorreta;
     this.opcoes = data.opcoes;
@@ -21,6 +21,7 @@ class Puzzle1Scene extends Phaser.Scene {
     this.criarAlvo();
 
     // 3. Criar as Peças (Opções de Arrastar)
+    this.pecasParaReset = [];
     this.criarPecas();
 
     // 4. Configurar os Eventos Globais de Input (Drag and Drop)
@@ -29,13 +30,13 @@ class Puzzle1Scene extends Phaser.Scene {
 
   criarAlvo() {
     // Criamos uma zona de drop centralizada no topo
-    this.slot = this.add.rectangle(450, 150, 150, 80, 0xffffff, 0.2);
+    this.slot = this.add.rectangle(450, 150, 250, 80, 0xffffff, 0.2);
     this.slot.setStrokeStyle(2, 0xffffff);
 
     // Texto indicativo no slot
     this.add
       .text(450, 150, "SOLTE AQUI", { fontSize: "14px", color: "#ffffff" })
-      .setOrigin(0.5);
+      .setOrigin(0.5);  
 
     // Ativa a interatividade como Drop Zone
     this.slot.setInteractive();
@@ -45,23 +46,38 @@ class Puzzle1Scene extends Phaser.Scene {
   criarPecas() {
     // grupo para organizar as peças
     this.opcoes.forEach((opcao, index) => {
-      const xPos = 300 + index * 300; // Distribui horizontalmente
+      const xPos = 200 + index * 225; // Distribui horizontalmente
       const yPos = 400;
 
       // Criamos um Container para que o texto e o fundo se movam juntos
       const containerPeca = this.add.container(xPos, yPos);
+      containerPeca.setData("startX", xPos);
+      containerPeca.setData("startY", yPos);
 
-      // Fundo da peça (o que será clicável)
+      // Fundo da peça ( que será clicável)o
       const fundo = this.add
-        .rectangle(0, 0, 140, 60, 0x6666ff)
+        .rectangle(0, 0, 200, 65, 0x6666ff)
         .setStrokeStyle(2, 0xffffff)
-        .setInteractive({ draggable: true });
+        .setInteractive({ draggable: true, useHandCursor: true }); // muda mouse para "Mãozinha"
+
+      fundo.on("pointerover", () => {
+        // hover para mudar cor
+        fundo.setFillStyle(0x4444ff, 1);
+        fundo.setScale(1.05);
+      });
+
+      fundo.on("pointerout", () => {
+        fundo.setFillStyle(0x6666ff, 1);
+        fundo.setScale(1);
+      });
 
       // Texto da peça
       const label = this.add
         .text(0, 0, opcao.label, {
           fontSize: "18px",
           color: "#ffffff",
+          align: "center",
+          wordWrap: { width: 120 },
         })
         .setOrigin(0.5);
 
@@ -69,6 +85,8 @@ class Puzzle1Scene extends Phaser.Scene {
 
       // Guardamos o ID da opção no container para validação posterior
       containerPeca.setData("id", opcao.id);
+      // Adiciona o container ao array da classe
+      this.pecasParaReset.push(containerPeca);
     });
   }
 
@@ -80,7 +98,7 @@ class Puzzle1Scene extends Phaser.Scene {
       container.startX = container.x;
       container.startY = container.y;
 
-      // offset entre o mouse e o container
+      // fix offset entre o mouse e o container
       container.dragOffsetX = pointer.x - container.x;
       container.dragOffsetY = pointer.y - container.y;
     });
@@ -93,70 +111,145 @@ class Puzzle1Scene extends Phaser.Scene {
       container.y = pointer.y - container.dragOffsetY;
     });
 
-    // Evento disparado quando o objeto entra na zona de drop (feedback visual)
+    // Evento disparado quando o objeto entra na zona de drop
     this.input.on("dragenter", (pointer, gameObject, dropZone) => {
       dropZone.setFillStyle(0x00ff00, 0.3); // Fica verde
+      console.log("Esta em cima do drop zone");
     });
 
-    // Evento disparado quando o objeto sai da zona de drop sem soltar
+    // Evento disparado quando o objeto sai da zona
     this.input.on("dragleave", (pointer, gameObject, dropZone) => {
       dropZone.setFillStyle(0xffffff, 0.2); // Volta ao normal
     });
 
-    // Evento de Drop (Soltar) - Onde a mágica acontece
+    // Evento de Drop
     this.input.on("drop", (pointer, gameObject, dropZone) => {
       const container = gameObject.parentContainer;
       const idEscolhido = container.getData("id");
+      console.log("")
 
-      if (idEscolhido === this.respostaCorreta) {
-        // CASO ACERTOU
-        container.x = dropZone.x;
-        container.y = dropZone.y;
-        gameObject.disableInteractive(); // Impede de arrastar de novo
-        this.finalizarPuzzle(true);
-      } else {
-        // CASO ERROU
-        this.retornarPeca(gameObject);
-        dropZone.setFillStyle(0xff0000, 0.3); // Feedback vermelho rápido
-      }
+      // Procura qual foi o objeto escolhido
+      const escolhaFeita = this.opcoes.find((opt) => opt.id === idEscolhido);
+
+      // Posiciona a peça no slot
+      container.x = dropZone.x;
+      container.y = dropZone.y;
+
+      // Chama a função de feedback
+      this.mostrarJanelaFeedback(escolhaFeita);
     });
 
     // Se soltar fora de qualquer zona, retorna à posição original
     this.input.on("dragend", (pointer, gameObject, dropped) => {
       if (!dropped) {
-        this.retornarPeca(gameObject);
+        this.retornarPecas(gameObject);
       }
     });
   }
 
-  retornarPeca(gameObject) {
-    const container = gameObject.parentContainer;
+  retornarPecas() {
+    console.log("Retornando peças para a posição salva...");
 
-    this.tweens.add({
-      targets: container,
-      x: container.startX,
-      y: container.startY,
-      duration: 300,
-      ease: "Power2",
+    this.pecasParaReset.forEach((containerPai) => {
+      // Buscamos os valores que guardamos no setData
+      const xOriginal = containerPai.getData("startX");
+      const yOriginal = containerPai.getData("startY");
+
+      this.tweens.add({
+        targets: containerPai,
+        x: xOriginal,
+        y: yOriginal,
+        duration: 600,
+        ease: "Cubic.easeOut",
+        onComplete: () => {
+          // Reativa a interatividade do fundo que está dentro do container
+          const fundo = containerPai.list.find((obj) => obj.input);
+          if (fundo) fundo.setInteractive();
+        },
+      });
     });
   }
 
-  finalizarPuzzle(ganhou) {
-    if (ganhou) {
-      this.add
-        .text(450, 250, "SISTEMA RESTAURADO", {
-          fontSize: "32px",
-          backgroundColor: "#00ff00",
-          padding: { x: 10, y: 5 },
-        })
-        .setOrigin(0.5);
+  mostrarJanelaFeedback(escolha) {
+    console.log("Iniciando janela de feedback para:", escolha.label);
 
-      // Espera 1.5 segundos e fecha a cena
-      this.time.delayedCall(1500, () => {
-        this.events.emit("PUZZLE_RESOLVIDO"); // Avisa o World.js
-        this.scene.stop();
-        this.scene.resume("World");
+    // 1. Bloqueia interações
+    // Usamos um check de segurança para não travar se o array estiver vazio
+    if (this.containerPeca && this.containerPeca.length > 0) {
+      this.containerPeca.forEach((container) => {
+        // Buscamos o objeto interativo dentro do container (o retângulo)
+        const interativo = container.list.find((obj) => obj.input);
+        if (interativo) interativo.disableInteractive();
       });
+    }
+
+    // 2. Criar o Container da Janela
+    const janela = this.add.container(450, 250).setDepth(1000);
+
+    // 3. Definir cor baseada no tipo
+    let corBorda = 0xffffff;
+    if (escolha.tipo === "CORRETO") corBorda = 0x00ff00;
+    if (escolha.tipo === "RIGIDO") corBorda = 0xffff00;
+    if (escolha.tipo === "ERRO") corBorda = 0xff0000;
+
+    // 4. Desenhar o fundo da janela
+    const fundo = this.add
+      .rectangle(0, 0, 400, 250, 0x222222)
+      .setStrokeStyle(4, corBorda);
+
+    // 5. Texto do Feedback
+    const txtFeedback = this.add
+      .text(0, -20, escolha.feedback, {
+        fontSize: "18px",
+        wordWrap: { width: 350 },
+        align: "center",
+      })
+      .setOrigin(0.5);
+
+    // 6. Botão para prosseguir ou tentar de novo
+    const labelBotao =
+      escolha.tipo === "ERRO" ? "TENTAR NOVAMENTE" : "CONTINUAR";
+    const btnPos = this.add
+      .rectangle(0, 80, 200, 40, 0x444444)
+      .setInteractive({ useHandCursor: true });
+    const btnTxt = this.add.text(0, 80, labelBotao).setOrigin(0.5);
+
+    janela.add([fundo, txtFeedback, btnPos, btnTxt]);
+
+    // Botao para resetar pecas
+    btnPos.on("pointerdown", () => {
+      console.log("CLIQUEI NO BOTÃO");
+
+      janela.destroy();
+      this.input.enabled = true;
+
+      if (escolha.tipo === "ERRO") {
+        console.log("Chamando retornarPecas");
+        this.retornarPecas();
+      } else {
+        this.finalizarPuzzle(true);
+      }
+    });
+
+    // Efeito visual: Janela surge com um "Pop"
+    janela.setScale(0);
+    this.tweens.add({
+      targets: janela,
+      scale: 1,
+      duration: 300,
+      ease: "Back.easeOut",
+    });
+  }
+
+  finalizarPuzzle(sucesso) {
+    if (sucesso) {
+      console.log("Puzzle finalizado com sucesso!");
+
+      // 1. Avisa o WorldScene que o puzzle acabou
+      // O WorldScene deve estar ouvindo esse evento para destravar o player
+      this.events.emit("PUZZLE_RESOLVIDO");
+      this.scene.resume("World");
+      this.scene.stop();
     }
   }
 }
