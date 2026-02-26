@@ -248,7 +248,7 @@ class Puzzle1Scene extends Phaser.Scene {
       // 1. Avisa o WorldScene que o puzzle acabou
       // O WorldScene deve estar ouvindo esse evento para destravar o player
       this.events.emit("PUZZLE_RESOLVIDO");
-      this.scene.resume("World");
+      this.onEnd();
       this.scene.stop();
     }
   }

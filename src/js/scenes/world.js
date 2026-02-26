@@ -267,6 +267,7 @@ class World extends Phaser.Scene {
             dialog: falas,
             onEnd: () => {
                 this.scene.resume();
+                this.unlockDoor('computers_room'); // Destrava a porta após o diálogo
             },
             puzzleData: {
                 situacao: "Um candidato envia um currículo com informações incompletas.",
@@ -296,10 +297,21 @@ class World extends Phaser.Scene {
 
     unlockDoor(door) {
         this.doors.forEach(d => {
-            if (d.getData('name') === door) {
+            if (d.name === door) {
                 d.block = false;
             }
         });
+
+        let warning = this.add.text(this.player.x - 100, this.player.y - 50, 'Nova porta destrancada!', {
+            fontSize: '14px',
+            color: '#00ff00',
+            backgroundColor: '#00000046',
+            padding: { x: 10, y: 5 },
+        }).setDepth(1000);
+
+        setTimeout(() => {
+            warning.destroy();
+        }, 10000);
     }
 }
 

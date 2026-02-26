@@ -222,7 +222,6 @@ class DialogScene extends Phaser.Scene {
       this.domInput.parentNode.removeChild(this.domInput);
     }
     this.scene.stop();
-    if (this.onEnd) this.onEnd();
   }
 
   update() {
