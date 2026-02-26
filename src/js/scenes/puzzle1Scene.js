@@ -5,9 +5,9 @@ class Puzzle1Scene extends Phaser.Scene {
 
   init(data) {
     // Recebe os dados do World.js
-    this.dados = data;
-    this.respostaCorreta = data.respostaCorreta;
-    this.opcoes = data.opcoes;
+    this.dados = data.puzzleData;
+    this.opcoes = data.puzzleData.opcoes;
+    this.onEnd = data.onEnd || null; // Função para chamar quando o puzzle for resolvido
   }
 
   create() {

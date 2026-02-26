@@ -267,6 +267,29 @@ class World extends Phaser.Scene {
             dialog: falas,
             onEnd: () => {
                 this.scene.resume();
+            },
+            puzzleData: {
+                situacao: "Um candidato envia um currículo com informações incompletas.",
+                opcoes: [
+                    {
+                    id: 1,
+                    label: "Solicitar informações",
+                    tipo: "CORRETO",
+                    feedback: "Boa decisão. O sistema tenta obter mais dados...",
+                    },
+                    {
+                    id: 2,
+                    label: "Rejeitar automaticamente",
+                    tipo: "RIGIDO",
+                    feedback: "Essa decisão funciona, mas pode eliminar bons...",
+                    },
+                    {
+                    id: 3,
+                    label: "Aprovar mesmo assim",
+                    tipo: "ERRO",
+                    feedback: "O sistema tomou uma decisão sem informações...",
+                    },
+                ],
             }
         });
     }

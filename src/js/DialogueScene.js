@@ -22,6 +22,7 @@ class DialogScene extends Phaser.Scene {
     this.typeTimer       = null;
     this.inputMode       = false;
     this.currentFullText = '';
+    this.puzzleData       = data.puzzleData; // Dados do puzzle para passar adiante
   }
 
   create() {
@@ -40,6 +41,10 @@ class DialogScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-ENTER', () => {
       if (this.inputMode) { this._confirmName(); return; }
       if (this.isTyping)  { this._skipType(); return; }
+      if (this.dialogIndex == this.DIALOG.length-1) {
+        this.scene.stop();
+        this.scene.launch('Puzzle1Scene', { puzzleData: this.puzzleData, onEnd: this.onEnd }); // Passa os dados do puzzle para a próxima cena
+      }
       this._nextDialog();
     });
     this.input.keyboard.on('keydown-SPACE', () => {
