@@ -62,9 +62,9 @@ class World extends Phaser.Scene {
         const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
 
 
-        // ── Diálogos do boss ──────────────────────────
+        // ── Diálogos da secretária ──────────────────────────
         this.secretariaFalas = [
-            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bom dia!\n Você deve ser a nova estagiária, certo? Seja bem-vinda à Climb.exe!' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bom dia!\n Você deve ser a nova estagiária, certo? Seja bem-vinda à Nexus Corp!' },
             { speaker: 'PLAYER',  type: 'player', text: 'Sim, sou eu!' },
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Qual é o seu nome?' },
             { speaker: 'PLAYER',  type: 'input',  text: '' },
