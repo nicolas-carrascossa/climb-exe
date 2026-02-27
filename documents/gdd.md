@@ -36,7 +36,7 @@ Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leone
 
 ### 1.1.1. Contexto da indústria (sprint 2)
 
-*Posicione aqui o texto que explica o contexto da indústria/mercado do qual o parceiro de projeto faz parte. Contextualize o segmento de atuação do parceiro (pode ser indústria, comércio ou serviço). Caracterize as atividades executadas pelo negócio do parceiro e a abrangência de suas atividades (âmbito internacional, nacional ou regional).*
+*Configuram-se como principais players da indústria EdTech a IBM SkillsBuild, Coursera, Udemy, LinkedIn Learning, Alura, entre outros, que competem pela oferta de cursos, certificações e trilhas de capacitação profissional. Os principais modelos de negócio incluem plataformas gratuitas financiadas por grandes empresas de tecnologia, modelos de assinatura ou venda direta ao consumidor e soluções corporativas de treinamento. Observa-se como tendências centrais o crescimento da formação em inteligência artificial, o foco em habilidades práticas voltadas ao mercado de trabalho, a expansão das certificações digitais e a integração entre educação e empregabilidade. Nesse contexto, o mercado apresenta elevada competitividade, com diferenciação baseada na qualidade do conteúdo, reconhecimento institucional e parcerias estratégicas, sendo que o IBM SkillsBuild se destaca por seu caráter gratuito, foco social e alinhamento direto com as demandas tecnológicas contemporâneas.*
 
 #### 1.1.1.1. Modelo de 5 Forças de Porter (sprint 2)
 
