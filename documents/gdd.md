@@ -351,7 +351,11 @@ Figura 16: tileset para construção de escritório
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
 
-*Posicione aqui seu "storyboard de programação" - o diagrama de cenas do jogo. Indique, por exemplo, como o jogo começa, quais opções o jogador tem, como ele avança nas fases, quais as condições de 'game over', como o jogo reinicia. Seu diagrama deve representar as classes, atributos e métodos usados no jogo.*
+O diagrama de cenas é uma representação visual que mapeia a arquitetura de navegação do jogo, demonstrando como o usuário transita entre os diferentes estados da aplicação. Ele é fundamental para o desenvolvimento pois define o fluxo e a estrutura das cenas, bem como o acontecimento de cada uma delas de forma temporal, sequencial e lógica.
+
+<br><img src="../assets/diagrama_de_cenas.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio do site Lucid Chart</sup>
+</div>
 
 ## 3.6. Regras do jogo (sprint 3)
 
