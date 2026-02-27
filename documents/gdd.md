@@ -1,4 +1,4 @@
-<img src="../assets/logointeli.png">
+<img src="../assets/inteli.png">
 
 
 # GDD - Game Design Document - Módulo 1 - Inteli
@@ -116,23 +116,29 @@ Como o objetivo narrativo do Climb.exe é a ascensão profissional ética, o jog
 
 ## 2.2. Características do Jogo (sprint 2)
 
+Esta seção define a identidade técnica e estrutural do **Climb.exe**. Estabelecer o gênero, a plataforma e as referências é fundamental para delimitar o escopo do projeto e garantir que as escolhas de design estejam alinhadas à experiência de usuário desejada e às limitações tecnológicas do ambiente de execução.
+
 ### 2.2.1. Gênero do Jogo (sprint 2)
 
-*simulação, RPG, corrida, estratégia, esportes, ação, aventura etc.*  
+O Climb.exe classifica-se como um RPG (Role-Playing Game) de perspectiva top-down focado em Educação (Serious Game). O jogo utiliza elementos de simulação corporativa e aventura para guiar o jogador através de uma narrativa de ascensão profissional, onde o progresso é determinado pelo domínio de conceitos técnicos em puzzles de estratégia e lógica.
 
 ### 2.2.2. Plataforma do Jogo (sprint 2)
 
-*quanto ao dispositivo: desktop, smartphones, tablets, TV etc.*
+#### Dispositivo 
+Deve ser acessado pelo desktop (Computadores e Laptops), priorizando a interação via teclado e mouse para os puzzles de Drag and Drop.
 
-*quanto ao sistema: navegadores compatíveis*
+#### Sistema/Navegadores
+Web (Navegadores compatíveis com HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge), utilizando o motor de jogo Phaser 3 para garantir portabilidade sem necessidade de instalação.
 
 ### 2.2.3. Número de jogadores (sprint 2)
 
-*1 jogador, 2 jogadores versus, 2 jogadores cooperação, multiplayer etc.*
+O jogo é estritamente **Single Player** (1 jogador). 
+O foco está na jornada individual de aprendizado e na imersão do usuário com os dilemas éticos e técnicos apresentados pela Nexus Corp.
 
 ### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
 
-*Liste e descreva títulos semelhantes e jogos que inspiram e são usados como referência do projeto*
+- Stardew Valley / Pokémon (GBA): Inspirações visuais para a estética pixel art e a mecânica de movimentação e colisão em mapas feitos no Tiled.
+- Habbo Hotel: Inspiração para o design de ambientes corporativos e escritórios em perspectiva isométrica/top-down.
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
@@ -585,11 +591,7 @@ O que poderia melhorar no jogo? | A responsividade do personagem aos controles, 
 
 LUCID Software. **Requisitos do projeto e expectativas das partes interessadas**. Lucidchart, [s.d.]. Disponível em: <https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas>. Acesso em: 27 fev. 2026.
 
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
-
-INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
+INTELI. **Protótipos entregues**. Disponível em: https://www.inteli.edu.br/prototipos-entregues/. Acesso em: 20 fev. 2026 <br>
 
 PIXEL-ART SPRITE SHEETS. Pinterest.com, [s.d.]. Disponível em: <https://www.pinterest.com/vernonfrancis/pixel-art-sprite-sheets/>. Acesso em: 23 fev. 2026.
 
