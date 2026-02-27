@@ -44,7 +44,7 @@ Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leone
 
 ### 1.1.2. Análise SWOT (sprint 2)
 
-*Posicione aqui a análise SWOT relacionada ao parceiro de projeto. Utilize a análise SWOT para fazer uma análise ambiental do parceiro no âmbito estratégico. Leve em consideração o contexto da indústria, concorrência e as características do ambiente interno (forças e fraquezas) e externo (oportunidades e ameaças) do parceiro.*
+*Aplicando a análise SWOT, no ambiente interno, destacaram-se como pontos fortes a marca consolidada da IBM somada a sua credibilidade para com o cliente, a relevância dos conceitos relacionados à IA ensinados, e a jogabilidade imersiva relacionada aos puzzles do jogo. Como fraquezas, as limitações da plataforma Phaser, o orçamento restrito a recursos gratuitos e a pouca experiência da equipe em design gráfico. Por outro lado, no ambiente externo, observaram-se oportunidades relacionadas à crescente demanda por educação imersiva, ao aprendizado em inteligência artificial e à inovação pedagógica. Por fim, as ameaças incluem a alta competitividade do mercado e a baixa fidelização dos usuários.*
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 Missão:
