@@ -47,8 +47,14 @@ Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leone
 *Posicione aqui a análise SWOT relacionada ao parceiro de projeto. Utilize a análise SWOT para fazer uma análise ambiental do parceiro no âmbito estratégico. Leve em consideração o contexto da indústria, concorrência e as características do ambiente interno (forças e fraquezas) e externo (oportunidades e ameaças) do parceiro.*
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
+Missão:
+Transformar a experiência do usuário, aumentando o nível de engajamento e de interatividade para com os alunos de cursos online.
 
-*Posicione aqui a Missão, Visão e Valores do seu projeto.*
+Visão:
+Erradicar a desmotivação nos cursos online, construindo um futuro onde o aprendizado remoto seja sinônimo de dinamismo e integração.
+
+Valores:
+Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamização do ensino e integração do usuário.
 
 ### 1.1.4. Proposta de Valor (sprint 4)
 
