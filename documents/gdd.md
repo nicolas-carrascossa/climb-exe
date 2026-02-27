@@ -36,7 +36,7 @@ Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leone
 
 ### 1.1.1. Contexto da indústria (sprint 2)
 
-*Posicione aqui o texto que explica o contexto da indústria/mercado do qual o parceiro de projeto faz parte. Contextualize o segmento de atuação do parceiro (pode ser indústria, comércio ou serviço). Caracterize as atividades executadas pelo negócio do parceiro e a abrangência de suas atividades (âmbito internacional, nacional ou regional).*
+*Configuram-se como principais players da indústria EdTech a IBM SkillsBuild, Coursera, Udemy, LinkedIn Learning, Alura, entre outros, que competem pela oferta de cursos, certificações e trilhas de capacitação profissional. Os principais modelos de negócio incluem plataformas gratuitas financiadas por grandes empresas de tecnologia, modelos de assinatura ou venda direta ao consumidor e soluções corporativas de treinamento. Observa-se como tendências centrais o crescimento da formação em inteligência artificial, o foco em habilidades práticas voltadas ao mercado de trabalho, a expansão das certificações digitais e a integração entre educação e empregabilidade. Nesse contexto, o mercado apresenta elevada competitividade, com diferenciação baseada na qualidade do conteúdo, reconhecimento institucional e parcerias estratégicas, sendo que o IBM SkillsBuild se destaca por seu caráter gratuito, foco social e alinhamento direto com as demandas tecnológicas contemporâneas.*
 
 #### 1.1.1.1. Modelo de 5 Forças de Porter (sprint 2)
 
@@ -44,7 +44,7 @@ Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leone
 
 ### 1.1.2. Análise SWOT (sprint 2)
 
-*Posicione aqui a análise SWOT relacionada ao parceiro de projeto. Utilize a análise SWOT para fazer uma análise ambiental do parceiro no âmbito estratégico. Leve em consideração o contexto da indústria, concorrência e as características do ambiente interno (forças e fraquezas) e externo (oportunidades e ameaças) do parceiro.*
+*Aplicando a análise SWOT, no ambiente interno, destacaram-se como pontos fortes a marca consolidada da IBM somada a sua credibilidade para com o cliente, a relevância dos conceitos relacionados à IA ensinados, e a jogabilidade imersiva relacionada aos puzzles do jogo. Como fraquezas, as limitações da plataforma Phaser, o orçamento restrito a recursos gratuitos e a pouca experiência da equipe em design gráfico. Por outro lado, no ambiente externo, observaram-se oportunidades relacionadas à crescente demanda por educação imersiva, ao aprendizado em inteligência artificial e à inovação pedagógica. Por fim, as ameaças incluem a alta competitividade do mercado e a baixa fidelização dos usuários.*
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 Missão:
@@ -74,6 +74,8 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ## 1.2. Requisitos do Projeto (sprints 1 e 2)
 
+Os requisitos do projeto constituem a base técnica e estratégica do projeto, servindo para alinhar as funcionalidades do jogo às expectativas da IBM. Eles definem as obrigações que o sistema deve cumprir e os critérios de qualidade e performance esperados. Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo, a fim de garantir sua eficiência.
+
 \# | Requisito  
 --- | ---
 1 | A narrativa do jogo deve apresentar uma abordagem que não humanize a IA;
@@ -85,19 +87,32 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 7 | O jogo deve integrar conceitos técnicos dos cursos apresentados pelo IBM SkillsBuild dentro de mecânicas de puzzle, de modo que a resolução do desafio depende da compreensão do conteúdo - proposta de revisão;
 8 | A narrativa do jogo conterá dilemas éticos relacionados ao uso indevido da Inteligência Artificial (IA) pela empresa na qual o protagonista trabalha;
 9 | O controle do personagem será realizado usando as teclas WASD para navegação pelas fases;
-10 | O jogo deve apresentar, no mínimo, 3 fases, as quais representam os níveis de hierarquia do protagonista dentro do mundo corporativo, sendo elas: Estagiário, Gestor e Diretor;
+10 | O jogo deve apresentar, no mínimo, 3 fases, as quais representam os níveis de hierarquia do protagonista dentro do mundo corporativo, sendo elas: Estagiário, Efetivado e Diretor;
 11 | O jogador só poderá avançar para a próxima fase após a resolução correta de todos os puzzles técnicos da fase atual;
-12 | O jogo deve utilizar estética pixel art 16-bit como parte da identidade visual.
+12 | O jogo deve utilizar estética pixel art 16-bit como parte da identidade visual;
+13 | Cada fase do jogo apresentará mais de um puzzle a ser realizado pelo jogador;
+14 | Qualquer informação a ser dada sobre o enredo para o usuário será feita por meio de uma interação com NPC, com o objetivo de tornar o jogo mais interativo.
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
-*Posicione aqui uma descrição justificada do público-alvo do jogo, em termos demográficos e de preferências/gostos pessoais.*
+O jogo tem como público principal jovens, com idade aproximada entre 17 e 23 anos, que estejam em fase de transição para a universidade ou nos primeiros períodos da formação acadêmica. Trata-se de um público que já possui contato frequente com tecnologia e jogos digitais, especialmente aqueles que utilizam jogos como forma de entretenimento e aprendizado. Focado em pessoas que têm interesse em inteligência artificial  por meio dos cursos da SkillsBuild. 
+
+Em relação ao perfil educacional, o projeto se direciona a estudantes do ensino médio técnico, graduação ou cursos profissionalizantes. A escolha desse público está diretamente relacionada ao tema do jogo, que aborda o uso de inteligência artificial em ambientes corporativos e situações comuns ao mercado de trabalho, como processos seletivos, tomada de decisão e progressão de carreira.
+
+Dessa forma, o público-alvo definido é coerente com os objetivos do projeto, alinhando entretenimento, aprendizado e reflexão crítica sobre o papel da inteligência artificial no contexto profissional. 
 
 # <a name="c2"></a>2. Visão Geral do Jogo (sprint 2)
 
 ## 2.1. Objetivos do Jogo (sprint 2)
 
-*Descreva o que o jogador deve cumprir para avançar ou concluir o jogo*
+Como o objetivo narrativo do Climb.exe é a ascensão profissional ética, o jogador deve equilibrar o aprendizado técnico sobre Inteligência Artificial com a investigação das práticas inadequadas da empresa do jogo. Para isso e para progredir de fases, o usuário deve cumprir as seguintes ações:
+
+- Interação com NPCs-chave: localizar e dialogar com personagens (Secretária, Supervisor, Colega de Trabalho, por exemplo) para desbloquear tarefas e obter informações narrativas;
+- Resolução de puzzles técnicos: superar os desafios com base nos conteúdos dos cursos da IBM SkillsBuild. O acerto é obrigatório para liberar o acesso a novos espaços no mapa e às próximas fases; 
+- Acúmulo de “pontos de prestígio”: enquanto o jogador realiza os puzzles técnicos, a cada acerto, o personagem acumula “pontos de prestígio” para que seja possível a promoção de cargos dentro da empresa;
+- Exploração do mapa: encontrar objetos interativos, como o computador de trabalho na Fase 1, que revelam a “fraqueza ética” da empresa e contextualizam o conflito narrativo.
+- Alcance do nível Diretor: chegar à última sala do mapa, onde ocorrerá o confronto final com o CEO; 
+- Reformulação da empresa: implementar os novos valores éticos na (NOME DA EMPRESA), substituindo o lucro desenfreado pelo uso responsável da IA, por meio de um documento que oficialize a obrigatoriedade do uso ético da Inteligência Artificial.
 
 ## 2.2. Características do Jogo (sprint 2)
 
@@ -129,21 +144,91 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ## 3.1. Enredo do Jogo (sprints 2 e 3)
 
-*Descreva o enredo/história do jogo, criando contexto para os personagens (seção 3.2) e o mundo do jogo (seção 3.3). Uma boa história costuma ter um arco narrativo de contexto, conflito e resolução. Utilize etapas sequenciais para descrever esta história.* 
+O enredo, ou narrativa, é o conjunto de eventos e contextos que guiam a experiência do usuário, transformando as ações do jogo numa jornada com propósito. Esta seção apresenta o arco narrativo de Climb.exe, as fases que compõem a subida de cargo do protagonista e os conflitos éticos que interligam a ficção ao conteúdo técnico da IBM.
 
-*Caso seu jogo não possua enredo/história (ex. jogo Tetris), mencione os motivos de não existir e como o jogador pode se contextualizar com o ambiente do jogo.*
+### 3.1.1 Arco narrativo de contexto 
+
+O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como estagiária em uma grande e renomada empresa de tecnologia (SERIA INTERESSANTE DECIDIR O NOME DA EMPRESA), famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa. 
+
+### 3.1.2 Fases do Climb.exe
+
+#### Fase 1: O Estagiário 
+
+A história da personagem inicia no lobby de Nexus Corp. Para a empresa, conhecimento é o único crachá válido para a entrada e, por isso, para ser validada, a personagem deve resolver um puzzle sobre as diferenças entre os tipos de IA, com o objetivo de revisar o conteúdo do curso “Exploring Artificial Intelligence”, que faz parte do AI Literacy da IBM SkillsBuild. O jogador enfrenta o seu primeiro desafio antes mesmo de sentar em sua mesa: uma entrevista técnica com a Secretária. 
+
+Após a validação na entrada do estágio, a personagem deve se dirigir ao seu supervisor para iniciar as suas primeiras tarefas como estagiária. No entanto, a personagem percebe algo errado: o sistema da empresa utiliza fotos da câmera de segurança de um shopping parceiro, usando o rosto das pessoas para treinar a IA de marketing. Mesmo desconfiada e relutante, a personagem inicia seu trabalho por meio do segundo puzzle do jogo: treinamento do modelo de reconhecimento facial, o qual testará o conteúdo “determine the steps AI follows to learn and improve” transmitido pelo curso “Exploring Artificial Intelligence”. 
+
+Assim, encerra-se o período da personagem como estagiária e ela é, finalmente, efetivada na empresa, dando início à fase 2 do jogo, a qual desbloqueia um novo espaço do mapa. 
+
+#### Fase 2: O Efetivado
+
+Agora com acesso a novas áreas, a personagem interage com uma nova colega de trabalho, que, por um pequeno “deslize”, revela que a empresa está vendendo perfis comportamentais, baseados em dados de clientes da própria empresa, para outras companhias de crédito. Nesta fase, os puzzles focam nos conteúdos “Apply machine learning principles by using classical models, identifying learning types, and considering their impact on AI accuracy and outputs” do curso “AI Fundamentals: Foundations for Understanding AI” da IBM SkillsBuild, enquanto começa a coletar evidências nos terminais do computador sobre o viés do algoritmo do sistema da empresa. 
+
+Assim, encerra-se o período de efetivada e há um salto temporal na narrativa. Na fase 3, a personagem já será diretora, desbloqueando novas áreas no mapa. 
+
+O desenvolvimento mais detalhado desta fase será desenvolvido e apresentado nas próximas sprints. 
+
+#### Fase 3: O Diretor 
+
+Ao atingir o alto escalão, a personagem finalmente chega à sala da diretoria, desbloqueando novas habilidades de conhecimento sobre Inteligência Artificial. Nesta fase, o objetivo final é o confronto com um dos diretores, o qual é responsável por todo o dilema ético dentro da empresa. Dessa forma, é exigido do jogador que ele identifique as tecnologias que possibilitam a aplicação da IA para expor a verdade ao Diretor. 
+
+A “batalha final” não é física, mas uma prova de domínio técnico e ético sobre IA. Utilizando os “pontos de prestígio” acumulados ao longo das fases e o conhecimento de revisão dos conteúdos dos cursos da IBM SkillsBuild, a fase será composta por diversos puzzles seguidos que fará a personagem vencer o confronto contra o Diretor. 
+
+Assim, encerra-se o jogo e uma mensagem aparecerá na tela para o usuário, certificando que ele revisou todos os conteúdos dos cursos. 
+
+O desenvolvimento mais detalhado desta fase será desenvolvido e apresentado nas próximas sprints. 
+
+### 3.1.3 Conflito
+
+O conflito central está voltado à oposição entre a ética humana e a lógica do lucro com relação ao uso da Inteligência Artificial pela sociedade. Enquanto a protagonista estuda para entender melhor o funcionamento verdadeiro da IA por meio dos conteúdos dos cursos da IBM SkillsBuild, ela é forçada a trabalhar em sistemas que violem a privacidade de usuários. O clímax da narrativa do jogo é atingido quando ela percebe que, para mudar este grave cenário antiético, ela precisa intensificar os seus conhecimentos para ser promovida dentro da empresa, subir de cargos e, finalmente, chegar ao alto escalão como “infiltrada”. 
+
+### 3.1.4 Resolução 
+
+A narrativa de Climb.exe se encerra quando a personagem, agora Diretora, utiliza os seus “pontos de prestígio” acumulados ao longo do jogo e as provas colhidas para realizar uma confronto intelectual direto com o Diretor antiético. Caso o usuário acerte todos os puzzles da última fase, o jogo termina com a queda da antiga gestão e a implementação de um documento que oficialize a obrigatoriedade do uso ético da Inteligência Artificial. O jogador vence ao provar que a IA é uma ferramenta poderosa que só funciona plenamente quando guiada por valores humanos corretos.
 
 ## 3.2. Personagens (sprints 2 e 3)
 
 ### 3.2.1. Controláveis
 
-*Descreva os personagens controláveis pelo jogador. Mencione nome, objetivos, características, habilidades, diferenciais etc. Utilize figuras (character art, sprite sheets etc.) para ilustrá-los. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes.* 
+#### ESTAGIÁRIA
 
-*Caso não existam personagens (ex. jogo Tetris), mencione os motivos de não existirem e como o jogador pode interpretar tal fato.*
+O jogo apresenta uma estudante, uma jovem talentosa que está iniciando sua trajetória no mercado de trabalho como estagiária. A personagem encontra-se em fase de aprendizagem sobre Inteligência Artificial, funcionando como uma representação direta do estudante universitário que deseja compreender os fundamentos, aplicações e, principalmente, os impactos éticos do uso dessa tecnologia.
+Ela é uma personagem controlável pelo jogador, permitindo uma experiência direta e imersiva. Sua movimentação ocorre por meio das teclas W, A, S e D, enquanto a tecla E é utilizada para interagir com outros personagens e com elementos do cenário ao longo de toda a progressão do jogo. Essas interações são fundamentais para o avanço narrativo e para o desenvolvimento do aprendizado proposto.
+Quanto à sua personalidade, é uma mulher determinada, resiliente e inspiradora. Ela demonstra constante interesse em aprender com cada experiência vivenciada, sempre guiada por princípios éticos e pelo uso responsável da tecnologia. Seu objetivo central é mudar o sistema da empresa onde trabalha que possibilita o uso ético da IA. A cada promoção conquistada, a personagem  ascende profissionalmente para, então, enfrentar o Diretor na fase final do jogo. Esse antagonista utiliza a Inteligência Artificial de maneira irresponsável e antiética, servindo como contraponto narrativo e pedagógico à postura da protagonista.
+Visualmente, a estudante possui pele parda e cabelos roxos com dreads, características que reforçam sua identidade, diversidade e autenticidade dentro do universo do jogo, além de contribuir para a construção de uma personagem marcante e reconhecível. 
+
+<br><img src="../assets/estagiariaSpriteSheet.png" width="100%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+<br><img src="../assets/estagiaria.png" width="100%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
 
 ### 3.2.2. Non-Playable Characters (NPC)
 
-*\<opcional\> Se existirem coadjuvantes ou vilões, aqui é o local para descrevê-los e ilustrá-los. Utilize listas ou tabelas para organizar esta seção. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes. Caso não existam NPCs, remova esta seção.*
+#### DIRETOR
+
+Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias corporativas mascara suas verdadeiras intenções. Embora projete uma imagem pública de profissionalismo e estrito alinhamento às diretrizes da empresa, ele opera, secretamente, um esquema de uso antiético e irresponsável de Inteligência Artificial para consolidar seu poder , obter vantagens pessoais ilícitas e alcançar o lucro máximo. Sua autoridade é exercida de forma impositiva, delegando ordens constantemente para ocultar seus rastros e manter o controle sobre a organização. No contexto do jogo, ele simboliza o risco sistêmico da tecnologia quando desprovida de supervisão ética, atuando como o obstáculo final que Maya deve desmascarar para restaurar a integridade da instituição.
+
+<br><img src="../assets/diretorSpriteSheet.png" width="100%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+<br><img src="../assets/diretor.png" width="100%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+#### SECRETARIA 
+Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
+
+<br><img src="../assets/secretariaSpritSheet.png" width="100%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
+</div>
+
+<br><img src="../assets/secretaria.png" width="100%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
+</div>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 
@@ -370,7 +455,7 @@ O que poderia melhorar no jogo? | A responsividade do personagem aos controles, 
 
 # <a name="c7"></a>7. Referências (sprint 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
+LUCID Software. **Requisitos do projeto e expectativas das partes interessadas**. Lucidchart, [s.d.]. Disponível em: <https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas>. Acesso em: 27 fev. 2026.
 
 LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
 SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
