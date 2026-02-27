@@ -97,7 +97,14 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ## 2.1. Objetivos do Jogo (sprint 2)
 
-*Descreva o que o jogador deve cumprir para avançar ou concluir o jogo*
+Como o objetivo narrativo do Climb.exe é a ascensão profissional ética, o jogador deve equilibrar o aprendizado técnico sobre Inteligência Artificial com a investigação das práticas inadequadas da empresa do jogo. Para isso e para progredir de fases, o usuário deve cumprir as seguintes ações:
+
+- Interação com NPCs-chave: localizar e dialogar com personagens (Secretária, Supervisor, Colega de Trabalho, por exemplo) para desbloquear tarefas e obter informações narrativas;
+- Resolução de puzzles técnicos: superar os desafios com base nos conteúdos dos cursos da IBM SkillsBuild. O acerto é obrigatório para liberar o acesso a novos espaços no mapa e às próximas fases; 
+- Acúmulo de “pontos de prestígio”: enquanto o jogador realiza os puzzles técnicos, a cada acerto, o personagem acumula “pontos de prestígio” para que seja possível a promoção de cargos dentro da empresa;
+- Exploração do mapa: encontrar objetos interativos, como o computador de trabalho na Fase 1, que revelam a “fraqueza ética” da empresa e contextualizam o conflito narrativo.
+- Alcance do nível Diretor: chegar à última sala do mapa, onde ocorrerá o confronto final com o CEO; 
+- Reformulação da empresa: implementar os novos valores éticos na (NOME DA EMPRESA), substituindo o lucro desenfreado pelo uso responsável da IA, por meio de um documento que oficialize a obrigatoriedade do uso ético da Inteligência Artificial.
 
 ## 2.2. Características do Jogo (sprint 2)
 
