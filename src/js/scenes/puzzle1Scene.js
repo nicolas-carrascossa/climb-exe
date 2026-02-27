@@ -26,6 +26,38 @@ class Puzzle1Scene extends Phaser.Scene {
 
     // 4. Configurar os Eventos Globais de Input (Drag and Drop)
     this.configurarInput();
+
+    // 1. Título do Desafio (Em destaque)
+    this.add
+      .text(450, 25, "DECISÃO DE CONTRATAÇÃO", {
+        fontSize: "24px",
+        fontWeight: "bold",
+        color: "#ffffff",
+        backgroundColor: "#575757",
+        padding: { x: 10, y: 5 },
+      })
+      .setOrigin(0.5)
+      .setAlpha(0.7);
+
+    // 2. A Situação/Problema (O contexto que passei antes)
+    // Usamos wordWrap aqui também para o texto não vazar da tela
+    this.add
+      .text(450, 75, "Situação: " + this.dados.situacao, {
+        fontSize: "18px",
+        color: "#ffff00", // Amarelo para destacar o problema
+        align: "center",
+        wordWrap: { width: 600 },
+      })
+      .setOrigin(0.5);
+
+    // 3. Instrução direta (Acima do Slot)
+    this.add
+      .text(450, 220, "Arraste a melhor conduta para o espaço abaixo:", {
+        fontSize: "14px",
+        color: "#cccccc",
+        fontStyle: "italic",
+      })
+      .setOrigin(0.5);
   }
 
   criarAlvo() {
@@ -36,7 +68,7 @@ class Puzzle1Scene extends Phaser.Scene {
     // Texto indicativo no slot
     this.add
       .text(450, 150, "SOLTE AQUI", { fontSize: "14px", color: "#ffffff" })
-      .setOrigin(0.5);  
+      .setOrigin(0.5);
 
     // Ativa a interatividade como Drop Zone
     this.slot.setInteractive();
@@ -126,7 +158,7 @@ class Puzzle1Scene extends Phaser.Scene {
     this.input.on("drop", (pointer, gameObject, dropZone) => {
       const container = gameObject.parentContainer;
       const idEscolhido = container.getData("id");
-      console.log("")
+      console.log("");
 
       // Procura qual foi o objeto escolhido
       const escolhaFeita = this.opcoes.find((opt) => opt.id === idEscolhido);

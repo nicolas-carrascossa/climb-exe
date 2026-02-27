@@ -14,7 +14,7 @@ class World extends Phaser.Scene {
         this.secretariaFalas = [];
         this.doors = [];
         this.interactionMensage = null;
-        this.speed = 150;
+        this.speed = 900;
     }
 
     preload() {
@@ -276,19 +276,19 @@ class World extends Phaser.Scene {
                     id: 1,
                     label: "Solicitar informações",
                     tipo: "CORRETO",
-                    feedback: "Boa decisão. O sistema tenta obter mais dados...",
+                    feedback: "Boa decisão. O sistema tenta obter mais dados",
                     },
                     {
                     id: 2,
                     label: "Rejeitar automaticamente",
                     tipo: "RIGIDO",
-                    feedback: "Essa decisão funciona, mas pode eliminar bons...",
+                    feedback: "Essa decisão funciona, mas pode eliminar bons candidatos",
                     },
                     {
                     id: 3,
                     label: "Aprovar mesmo assim",
                     tipo: "ERRO",
-                    feedback: "O sistema tomou uma decisão sem informações...",
+                    feedback: "O sistema toma uma decisão sem informações suficientes",
                     },
                 ],
             }
