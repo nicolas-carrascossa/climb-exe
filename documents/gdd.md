@@ -95,7 +95,11 @@ Os requisitos do projeto constituem a base técnica e estratégica do projeto, s
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
-*Posicione aqui uma descrição justificada do público-alvo do jogo, em termos demográficos e de preferências/gostos pessoais.*
+O jogo tem como público principal jovens, com idade aproximada entre 17 e 23 anos, que estejam em fase de transição para a universidade ou nos primeiros períodos da formação acadêmica. Trata-se de um público que já possui contato frequente com tecnologia e jogos digitais, especialmente aqueles que utilizam jogos como forma de entretenimento e aprendizado. Focado em pessoas que têm interesse em inteligência artificial  por meio dos cursos da SkillsBuild. 
+
+Em relação ao perfil educacional, o projeto se direciona a estudantes do ensino médio técnico, graduação ou cursos profissionalizantes. A escolha desse público está diretamente relacionada ao tema do jogo, que aborda o uso de inteligência artificial em ambientes corporativos e situações comuns ao mercado de trabalho, como processos seletivos, tomada de decisão e progressão de carreira.
+
+Dessa forma, o público-alvo definido é coerente com os objetivos do projeto, alinhando entretenimento, aprendizado e reflexão crítica sobre o papel da inteligência artificial no contexto profissional. 
 
 # <a name="c2"></a>2. Visão Geral do Jogo (sprint 2)
 
