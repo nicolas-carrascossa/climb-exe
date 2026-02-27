@@ -534,14 +534,23 @@ Por fim, a estruturação da mecânica de puzzle, validação de cards foi difí
 
 ## 5.1. Casos de Teste (sprints 2 a 4)
 
-*Descreva nesta seção os casos de teste comuns que podem ser executados a qualquer momento para testar o funcionamento e integração das partes do jogo. Utilize tabelas para facilitar a organização.*
+Os casos de teste são procedimentos sistemáticos utilizados para verificar se as funcionalidades do sistema operam conforme o esperado e se os requisitos técnicos foram atendidos. Eles servem para identificar falhas de integração, erros de lógica e problemas de usabilidade, garantindo a fluidez na experiência do usuário.
 
-*Exemplo de tabela*
 \# | pré-condição | descrição do teste | pós-condição 
 --- | --- | --- | --- 
-1 | posicionar o jogo na tela de abertura | iniciar o jogo desde seu início | o jogo deve iniciar da fase 1
-2 | posicionar o personagem em local seguro de inimigos | aguardar o tempo passar até o final da contagem | o personagem deve perder uma vida e reiniciar a fase
-3 | ...
+1 | O jogo deve estar na tela de abertura | Clicar no botão "Start" | A cena `Start` deve ser encerrada e o mapa deve carregar corretamente
+2 | O personagem deve estar no mapa próximo à secretária (NPC) | Aproximar o personagem da secretária até um distância inferior a 120 pixels | A mensagem "Pressione E para interagir" deve tornar-se visível na tela
+3 | A mensagem de interação (com um NPC) deve estar ativa | Pressionar a tecla "E" do teclado | A movimentação do personagem deve pausar e a `DialogScene` (diálogo) deve sobrepor o mapa
+4 | O diálogo deve atingir o momento de inserção do nome do usuário (nickname) | Inserir um nome no campo de texto e pressionar "Enter" | O atributo `playerName` deve ser atualizado e o nome deve aparecer dinamicamente nas falas seguintes
+5 | O jogador deve estar em frente a uma porta bloqueada | Tentar atravessar a porta antes de completar a interação necessária (com a secretária) | A porta deve atuar como um obstáculo físico, impedindo a passagem
+6 | O diálogo com a Secretária deve ser finalizado | Pressionar "Enter" ou "Espaço" na última fala do roteiro | A `DialogScene` deve fechar e a cena do `Puzzle1Scene` (primeiro puzzle) deve ser iniciada automaticamente
+7 | O jogo deve estar na `Puzzle1Scene` com as peças azuis visíveis | Clicar e arrastar uma das peças (conteiners) de opção | O objeto deve seguir o movimento do cursor, mantendo o offset correto entre o clique e o centro da peça
+8 | Uma peça deve ser arrastada para a drop zone (slot - retângulo branco no centro) | Posicionar a peça dentro dos limites do retângulo de "SOLTE AQUI" | O quadrado branco (slot) tem que ficar verde, avisando que você pode soltar ali
+9 | O jogador está arrastando uma peça | Solta a peça em qualquer lugar vazio do mapa, fora do quadrado central | A peça deve "voar" sozinha de volta para o lugar de onde ela saiu originalmente
+10 | Uma peça do tipo "ERRO" deve ser solta no slot | Arrastar a opção incorreta para o alvo e soltar | Uma janela de feedback com borda vermelha deve surgir e o botão deve exibir "TENTAR NOVAMENTE"
+11 | A janela de erro está aberta na tela | Clicar no botão "TENTAR NOVAMENTE" | A janela de aviso some e a peça volta para o lugar que estava para o jogador tentar de novo
+12 | O jogador arrastou a opção certa (ou meio certa) para o retângulo central | Soltar a peça correta (ou meio certa) dentro do retângulo | Uma janela com borda verde (ou amarela) deve abrir com um elogio e a explicação
+13 | A janela de acerto está aberta na tela | Ler a explicação e clicar no botão "CONTINUAR" | O puzzle fecha, o jogo volta para o mapa e a personagem pode se mexer novamente
 
 ## 5.2. Testes de jogabilidade (playtests) (sprint 5)
 
