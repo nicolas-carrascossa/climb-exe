@@ -204,7 +204,7 @@ class World extends Phaser.Scene {
             this.npc.x,    this.npc.y
         );
 
-        if (distancia < 80) {
+        if (distancia < 120) {
             this.interactionMensage.setVisible(true).setText('Pressione E para interagir');
             if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
                 this._abrirDialogo(this.secretariaFalas);
