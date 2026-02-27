@@ -399,7 +399,120 @@ Para os próximos passos, planejamos criar o roteiro detalhado, desenvolver a me
 
 ## 4.2. Desenvolvimento básico do jogo (sprint 2)
 
-*Descreva e ilustre aqui o desenvolvimento da versão básica do jogo, explicando brevemente o que foi entregue em termos de código e jogo. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e próximos passos.*
+O desenvolvimento nesta segunda sprint teve como objetivo transformar o enredo do jogo em um protótipo mais interativo focando na Fase 1: o estagiário. 
+
+As implementações a seguir detalham como a lógica de programação foi utilizada para criar um sistema de diálogo personalizado, integração do mapa com novos elementos, as mecânicas de ambiente que respondem às ações do usuário e do primeiro puzzle a ser feito pelo usuário.
+
+### 4.2.1. Desenvolvimento narrativo: entrevista com a secretária
+
+Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alteração de alguns elementos de design do nosso mapa como as cores, objetos, etc, além de adicionar um novo espaço que faz parte do nosso enredo: a secretaria.
+
+<img src="../assets/secretaria_mapa.png" width="35%" ><br>
+<sup>Fonte: domínio gratuito e alterado pelos autores do grupo no Tiled </sup>
+</div>
+
+Para realizar a entrevista da secretária com a personagem, implementamos uma mecânica de proximidade, onde verificamos a distância entre as duas e exibimos na tela o comando para iniciar a interação (conversa). 
+
+```
+const distancia = Phaser.Math.Distance.Between(
+            this.player.x, this.player.y,
+            this.npc.x,    this.npc.y
+        );
+
+
+        if (distancia < 80) {
+            this.interactionMensage.setVisible(true).setText('Pressione E para interagir');
+            if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
+                this._abrirDialogo(this.secretariaFalas);
+            }
+        } else {
+            this.interactionMensage.setVisible(false);
+```
+
+Essa comunicação serve como “gatilho” para o puzzle sobre IA (descrito no tópico 4.2.4 desta seção), estabelecido no enredo, onde a secretária valida se o estagiário possui os conhecimentos básicos necessários para estar na empresa em atividade.
+
+#### 4.2.2. Interface e customização do sistema de textbox
+
+Nesta parte, focamos na personalização da narrativa e no design da interação através de uma cena independente chamada de ‘DialogScene’.
+
+Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
+
+<img src="../assets/Textbox_secretaria.png" width="35%" ><br>
+<sup>Fonte: feito pelos autores do grupo no Tiled </sup>
+</div>
+
+<img src="../assets/textbox_puzzle.png" width="35%" ><br>
+<sup> TextBox pós conclusão do puzzle </sup>
+</div>
+
+```
+_showDialog(index) {
+    if (index >= this.DIALOG.length) { this._endDialog(); return; }
+
+
+    const entry   = this.DIALOG[index];
+    const speaker = entry.speaker.replace('{NAME}', this.playerName);
+    const text    = entry.text.replace('{NAME}', this.playerName);
+    const color   = entry.type === 'player' ? '#ffff00' : '#ffffff';
+
+
+    this.speakerText.setText(speaker).setColor(color);
+
+
+    if (entry.type === 'input') this._showInputMode();
+    else this._typeText(text);
+  }
+```
+
+Além disso, a DialogScene implementa um efeito de "máquina de escrever" (typewriter), onde o texto é revelado gradualmente (um caractere a cada 48ms), melhorando o ritmo da leitura e tornando mais dinâmico.
+
+#### 4.2.3. Dinâmica de ambiente: Portas interativas
+
+Desenvolvemos também um sistema de portas automáticas que reagem à proximidade do jogador. Tecnicamente, utilizamos uma lógica de callback de colisão que verifica o estado da porta. Se o jogador colidir com a porta e ela não estiver bloqueada, a animação open_door (de abrir a porta) é acionada.
+Além disso, caso o jogador não tenha completado a entrevista (conversa/interação com a NPC secretária) ele não consegue atravessar uma porta e avançar para as próximas partes do mapa
+
+<img src="../assets/porta_aberta.png" width="35%" ><br>
+<sup> Porta aberta </sup>
+</div>
+
+<img src="../assets/porta_fechada.png" width="35%" ><br>
+<sup> Porta fechada </sup>
+</div>
+
+```
+this.physics.add.collider(this.player, door, null,
+                (obj1, obj2) => {
+                    if (!door.opened && !door.block) {
+                        door.anims.play('open_door', true);
+                        door.once('animationcomplete', () => door.opened = true;})} return !door.opened;
+```
+
+#### 4.2.4. Implementação da mecânica do primeiro puzzle
+
+O primeiro desafio técnico foi criado como um puzzle no estilo "Drag and Drop" (arrastar e soltar). A mecânica consiste em cards que representam conceitos básicos de IA (extraídos do conteúdo AI Literacy da IBM), que devem ser alocados em suas categorias correspondentes. 
+
+Implementamos uma lógica de verificação em tempo real que fornece feedback visual ao jogador, indicando se a associação está correta ou incorreta.
+
+<img src="../assets/puzzle1.png" width="35%" ><br>
+<sup> Primeiro puzzle </sup>
+</div>
+
+#### 4.2.5. Dificuldades encontradas
+
+Tivemos dificuldades para criar o sistema de interação do personagem com o NPC, com transição de falas e interrupção da movimentação do personagem para a abertura do ‘DialogScene’ (diálogo da entrevista). 
+
+Além disso, a criação da nova textbox personalizada demandou a manipulação de elementos do DOM (HTML) para permitir a inserção do nome do usuário.
+
+Por fim, a estruturação da mecânica de puzzle, validação de cards foi difícil, além da criação  de uma lógica de mini-game que converte o conteúdo da IBM em algo mais interativo e que fornecesse feedback em tempo real para o jogador.
+
+#### 4.2.6. Próximos passos
+
+- Implementação total do conteúdo técnico sobre IA nos cards do puzzle;
+- Elaboração lógica do sistema de "Pontos de Prestígio" para a progressão de cargo da protagonista;
+- Criação de uma tela de tutorial que orienta o jogador sobre a movimentação com as teclas WASD
+- Elaboração do roteiro da segunda fase do jogo, bem como a interação com o diretor (personagem NPC)
+- Desenvolver um sistema de seleção de skins, permitindo ao jogador escolher diferentes personagens (feminino/masculino)
+- Implementação de avisos ao usuário se aproximar de portas fechadas como: “suba para a próxima fase para desbloquear outras partes do mapa”
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
