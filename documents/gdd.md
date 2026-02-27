@@ -441,6 +441,10 @@ Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com
 <sup>Fonte: feito pelos autores do grupo no Tiled </sup>
 </div>
 
+<img src="../assets/nome_usuario.png" width="35%" ><br>
+<sup> Ferramenta para o usuário inserir um nickname </sup>
+</div>
+
 <img src="../assets/textbox_puzzle.png" width="35%" ><br>
 <sup> TextBox pós conclusão do puzzle </sup>
 </div>
