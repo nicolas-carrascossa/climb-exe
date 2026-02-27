@@ -70,7 +70,7 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
 
-*Definição de metas SMART (específicas, mensuráveis, alcançáveis, relevantes e temporais) para seu projeto, com indicadores claros para mensuração*
+Os requisitos do projeto constituem a base técnica e estratégica do projeto, servindo para alinhar as funcionalidades do jogo às expectativas da IBM. Eles definem as obrigações que o sistema deve cumprir e os critérios de qualidade e performance esperados. Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo, a fim de garantir sua eficiência.
 
 ## 1.2. Requisitos do Projeto (sprints 1 e 2)
 
@@ -85,9 +85,11 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 7 | O jogo deve integrar conceitos técnicos dos cursos apresentados pelo IBM SkillsBuild dentro de mecânicas de puzzle, de modo que a resolução do desafio depende da compreensão do conteúdo - proposta de revisão;
 8 | A narrativa do jogo conterá dilemas éticos relacionados ao uso indevido da Inteligência Artificial (IA) pela empresa na qual o protagonista trabalha;
 9 | O controle do personagem será realizado usando as teclas WASD para navegação pelas fases;
-10 | O jogo deve apresentar, no mínimo, 3 fases, as quais representam os níveis de hierarquia do protagonista dentro do mundo corporativo, sendo elas: Estagiário, Gestor e Diretor;
+10 | O jogo deve apresentar, no mínimo, 3 fases, as quais representam os níveis de hierarquia do protagonista dentro do mundo corporativo, sendo elas: Estagiário, Efetivado e Diretor;
 11 | O jogador só poderá avançar para a próxima fase após a resolução correta de todos os puzzles técnicos da fase atual;
-12 | O jogo deve utilizar estética pixel art 16-bit como parte da identidade visual.
+12 | O jogo deve utilizar estética pixel art 16-bit como parte da identidade visual;
+13 | Cada fase do jogo apresentará mais de um puzzle a ser realizado pelo jogador;
+14 | Qualquer informação a ser dada sobre o enredo para o usuário será feita por meio de uma interação com NPC, com o objetivo de tornar o jogo mais interativo.
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
@@ -367,7 +369,7 @@ O que poderia melhorar no jogo? | A responsividade do personagem aos controles, 
 
 # <a name="c7"></a>7. Referências (sprint 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
+LUCID Software. **Requisitos do projeto e expectativas das partes interessadas**. Lucidchart, [s.d.]. Disponível em: <https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas>. Acesso em: 27 fev. 2026.
 
 LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
 SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
