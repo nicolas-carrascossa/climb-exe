@@ -197,11 +197,11 @@ Ela é uma personagem controlável pelo jogador, permitindo uma experiência dir
 Quanto à sua personalidade, é uma mulher determinada, resiliente e inspiradora. Ela demonstra constante interesse em aprender com cada experiência vivenciada, sempre guiada por princípios éticos e pelo uso responsável da tecnologia. Seu objetivo central é mudar o sistema da empresa onde trabalha que possibilita o uso ético da IA. A cada promoção conquistada, a personagem  ascende profissionalmente para, então, enfrentar o Diretor na fase final do jogo. Esse antagonista utiliza a Inteligência Artificial de maneira irresponsável e antiética, servindo como contraponto narrativo e pedagógico à postura da protagonista.
 Visualmente, a estudante possui pele parda e cabelos roxos com dreads, características que reforçam sua identidade, diversidade e autenticidade dentro do universo do jogo, além de contribuir para a construção de uma personagem marcante e reconhecível. 
 
-<br><img src="../assets/estagiariaSpriteSheet.png" width="100%"><br>
+<br><img src="../assets/estagiariaSpriteSheet.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-<br><img src="../assets/estagiaria.png" width="100%"><br>
+<br><img src="../assets/estagiaria.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
@@ -211,28 +211,30 @@ Visualmente, a estudante possui pele parda e cabelos roxos com dreads, caracter�
 
 Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias corporativas mascara suas verdadeiras intenções. Embora projete uma imagem pública de profissionalismo e estrito alinhamento às diretrizes da empresa, ele opera, secretamente, um esquema de uso antiético e irresponsável de Inteligência Artificial para consolidar seu poder , obter vantagens pessoais ilícitas e alcançar o lucro máximo. Sua autoridade é exercida de forma impositiva, delegando ordens constantemente para ocultar seus rastros e manter o controle sobre a organização. No contexto do jogo, ele simboliza o risco sistêmico da tecnologia quando desprovida de supervisão ética, atuando como o obstáculo final que Maya deve desmascarar para restaurar a integridade da instituição.
 
-<br><img src="../assets/diretorSpriteSheet.png" width="100%"><br>
+<br><img src="../assets/diretorSpriteSheet.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-<br><img src="../assets/diretor.png" width="100%"><br>
+<br><img src="../assets/diretor.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
 #### SECRETARIA 
 Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
 
-<br><img src="../assets/secretariaSpritSheet.png" width="100%"><br>
+<br><img src="../assets/secretariaSpritSheet.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
-<br><img src="../assets/secretaria.png" width="100%"><br>
+<br><img src="../assets/secretaria.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 
-Considerando as personagens do game, analise se estas estão alinhadas ao público-alvo do jogo (seção 1.3), e compare-as dentro da realidade da sociedade brasileira. Por fim, discorra sobre qual é o impacto esperado da escolha dessas personagens.
+A personagem principal foi desenvolvida em consonância com o público-alvo descrito na seção 1.3, formado por jovens em formação acadêmica e início da vida profissional. Sua trajetória como estagiária representa a realidade de muitos estudantes que ingressam no mercado de trabalho e passam a lidar com a Inteligência Artificial em ambientes corporativos.
+A construção da personagem é inspirada em valores promovidos pela IBM, especialmente no que diz respeito à diversidade, inclusão e ao uso ético da tecnologia. A escolha de uma mulher parda com dreads como protagonista reforça a representatividade racial e cultural nos jogos digitais de temática tecnológica, refletindo a diversidade da sociedade brasileira.
+Além disso, a presença feminina em um contexto corporativo e tecnológico contribui para fortalecer o protagonismo das mulheres em áreas historicamente masculinas, promovendo identificação com o público e estimulando reflexões sobre ética, diversidade e responsabilidade no uso da Inteligência Artificial.
 
 ## 3.3. Mundo do jogo (sprints 2 e 3)
 
