@@ -463,6 +463,12 @@ SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publ
 INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
 SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
 
+PIXEL-ART SPRITE SHEETS. Pinterest.com, [s.d.]. Disponível em: <https://www.pinterest.com/vernonfrancis/pixel-art-sprite-sheets/>. Acesso em: 23 fev. 2026.
+
+GAME DESIGN CHARACTER WRITING TUTORIAL. GameDevAcademy.org, [s.d.]. Disponível em: <https://gamedevacademy.org/game-design-character-writing-tutorial/>. Acesso em: 23 fev. 2026.
+
+INTRODUCTION TO CHARACTER DESIGN: BASIC CONCEPTS AND PRINCIPLES OF GAME DESIGN. PSU.com News, 19 mai. 2023. Disponível em: <https://www.psu.com/news/introduction-to-character-design-basic-concepts-and-principles-of-game-design/?utm_source=chatgpt.com>. Acesso em: 24 fev. 2026.
+
 # <a name="c8"></a>Anexos
 
 *Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
