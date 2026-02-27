@@ -14,7 +14,7 @@ class World extends Phaser.Scene {
         this.secretariaFalas = [];
         this.doors = [];
         this.interactionMensage = null;
-        this.speed = 900;
+        this.speed = 150;
     }
 
     preload() {
