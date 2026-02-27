@@ -153,25 +153,73 @@ Considerando as personagens do game, analise se estas estão alinhadas ao públi
 
 ### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
 
-*Descreva o ambiente do jogo, em que locais ele ocorre. Ilustre com imagens. Se houverem mapas, posicione-os aqui, descrevendo as áreas em acordo com o enredo. Se houverem fases, descreva-as também em acordo com o enredo (pode ser um jogo de uma fase só). Utilize listas ou tabelas para organizar esta seção. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes.*
+*A ambientação do jogo ocorre em um único mapa: o prédio da empresa onde a protagonista inicia sua jornada profissional. O espaço foi projetado para permitir livre movimentação, incentivando a exploração como elemento central da experiência. Ao percorrer o ambiente, o jogador deve localizar NPCs distribuídos estrategicamente pelo mapa, que fornecem informações relevantes para o desenvolvimento da narrativa ou ativam desafios e puzzles essenciais para a progressão da história.*
+*A progressão do jogo está diretamente ligada ao avanço de cargo/nível da protagonista. Conforme o jogador evolui, novas áreas do prédio são desbloqueadas por meio de portas automáticas localizadas nas entradas de cada setor. Essas portas permanecem trancadas nos níveis iniciais e são liberadas automaticamente quando o jogador atinge determinados marcos de progressão, reforçando a sensação de crescimento profissional e expansão de responsabilidades dentro da empresa.*
+*No primeiro nível, estão acessíveis apenas o salão de entrada, o hall principal e a secretaria. O salão de entrada e o hall principal funcionam como espaços introdutórios, sem interações narrativas significativas. Seu objetivo é ambientar o jogador, apresentar a estética e o clima corporativo do jogo e permitir que ele se familiarize com os controles, movimentação e mecânicas básicas.*
+*A secretaria, por outro lado, desempenha papel fundamental na estrutura inicial do jogo. É nesse espaço que se encontra o NPC da secretária, responsável por introduzir o primeiro puzzle, fornecer explicações iniciais sobre o funcionamento do ambiente corporativo e orientar o jogador quanto aos seus primeiros objetivos. Esse momento estabelece o tom narrativo e a dinâmica de desafios que se repetirão ao longo da experiência.*
+*Além dessas áreas, o mapa já conta com outros ambientes planejados, como a sala de computadores, a sala de reunião e a sala do chefe. Embora esses espaços ainda estejam com suas interações em desenvolvimento, eles foram concebidos para expandir tanto a narrativa quanto a complexidade dos desafios, oferecendo novas mecânicas, diálogos e situações à medida que o jogador progride.*
+*Dessa forma, o prédio não é apenas um cenário, mas um elemento ativo da narrativa, refletindo a evolução da protagonista dentro da empresa e estruturando a progressão do jogo por meio da exploração, interação e desbloqueio gradual de áreas.*
 
 ### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
 
-*Descreva como os personagens se movem no mundo criado e as relações entre as locações – como as áreas/fases são acessadas ou desbloqueadas, o que é necessário para serem acessadas etc. Utilize listas ou tabelas para organizar esta seção.*
+*Os personagens são apresentados em terceira pessoa, com a câmera posicionada em perspectiva superior ortográfica (top-down), proporcionando ao jogador uma visão ampla e estratégica do ambiente. Esse enquadramento favorece a exploração do mapa, a identificação de NPCs e a leitura espacial dos diferentes setores do prédio.*
+*O mapa é aberto e permite livre movimentação em oito direções, cima, baixo, esquerda, direita e suas combinações diagonais, garantindo fluidez nos deslocamentos e maior sensação de controle. Essa liberdade reforça a proposta exploratória do jogo, incentivando o jogador a circular pelos ambientes em busca de interações, pistas e desafios.*
+*Apesar da liberdade de movimentação, a progressão narrativa é estruturada por meio de áreas específicas do mapa que correspondem a novos níveis (ou cargos) da protagonista. Cada uma dessas áreas permanece inicialmente bloqueada por uma porta automática. O desbloqueio ocorre somente após o cumprimento dos objetivos e desafios dados pelos NPCs (funcionários da empresa) do nível anterior, garantindo uma progressão organizada e coerente com a evolução da personagem dentro da empresa.*
+*Uma vez que os requisitos são atendidos, a porta é liberada e se abre automaticamente quando o jogador se aproxima, criando uma transição fluida entre as fases e simbolizando o avanço profissional da protagonista.*
 
 ### 3.3.3. Condições climáticas e temporais (sprints 2 e 3)
 
-*\<opcional\> Descreva diferentes condições de clima que podem afetar o mundo e as fases, se aplicável*
-
-*Caso seja relevante, descreva como o tempo passa, se ele é um fator limitante ao jogo (ex. contagem de tempo para terminar uma fase)*
+*O jogo não tem condições climáticas ou temporais, pois não possui céu e nem temporizadores em seu mapa e desafios.*
 
 ### 3.3.4. Concept Art (sprint 2)
 
-*Inclua imagens de Concept Art do jogo que ainda não foram demonstradas em outras seções deste documento. Para cada imagem, coloque legendas, como no exemplo abaixo.*
+<img src="../assets/img/tutorial.png"><br>
+Figura 1: mapa completo do jogo feito no Tiled
 
-<img src="../assets/concept1.jpg">
+<img src="../assets/sprites/door.png"><br>
+Figura 2: spritesheet das portas automáticas que separam as área/fases
 
-Figura 1: detalhe da cena da partida do herói para a missão, usando sua nave
+<img src="../assets/sprites/female_character.png"><br>
+Figura 3: spritesheet da personagem principal
+
+<img src="../assets/sprites/secretaria.png"><br>
+Figura 4: spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo)
+
+<img src="../assets/mapas/tutorial/!modern-edits-doors.png"><br>
+Figura 5: tileset de portas modernas
+
+<img src="../assets/mapas/tutorial/INTERIOR MODERNO A2.png"><br>
+Figura 6: tileset para construção de interior moderno
+
+<img src="../assets/mapas/tutorial/INTERIOR MODERNO A4.png"><br>
+Figura 7: tileset para construção de interior moderno
+
+<img src="../assets/mapas/tutorial/INTERIOR MODERNO A5.png"><br>
+Figura 8: tileset para construção de interior moderno
+
+<img src="../assets/mapas/tutorial/INTERIOR MODERNO B.png"><br>
+Figura 9: tileset para construção de interior moderno
+
+<img src="../assets/mapas/tutorial/INTERIOR MODERNO C.png"><br>
+Figura 10: tileset para construção de interior moderno
+
+<img src="../assets/mapas/tutorial/Interiors_free_32x32.png"><br>
+Figura 11: tileset para construção de interior
+
+<img src="../assets/mapas/tutorial/modern-edits-a2.png"><br>
+Figura 12: tileset para construção de interior
+
+<img src="../assets/mapas/tutorial/modern-edits-a4.png"><br>
+Figura 13: tileset para construção de interior
+
+<img src="../assets/mapas/tutorial/modern-edits-a5.png"><br>
+Figura 14: tileset para construção de interior
+
+<img src="../assets/mapas/tutorial/modern-edits-b.png"><br>
+Figura 15: tileset para construção de interior
+
+<img src="../assets/mapas/tutorial/officetiles.png"><br>
+Figura 16: tileset para construção de escritório
 
 ### 3.3.5. Trilha sonora (sprint 4)
 
