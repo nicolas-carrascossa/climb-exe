@@ -70,9 +70,11 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
 
-Os requisitos do projeto constituem a base técnica e estratégica do projeto, servindo para alinhar as funcionalidades do jogo às expectativas da IBM. Eles definem as obrigações que o sistema deve cumprir e os critérios de qualidade e performance esperados. Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo, a fim de garantir sua eficiência.
+*Definição de metas SMART (específicas, mensuráveis, alcançáveis, relevantes e temporais) para seu projeto, com indicadores claros para mensuração*
 
 ## 1.2. Requisitos do Projeto (sprints 1 e 2)
+
+Os requisitos do projeto constituem a base técnica e estratégica do projeto, servindo para alinhar as funcionalidades do jogo às expectativas da IBM. Eles definem as obrigações que o sistema deve cumprir e os critérios de qualidade e performance esperados. Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo, a fim de garantir sua eficiência.
 
 \# | Requisito  
 --- | ---
