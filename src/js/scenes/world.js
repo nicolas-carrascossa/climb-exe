@@ -97,37 +97,17 @@ class World extends Phaser.Scene {
             frameRate: 10,
             repeat: 0
         });
+        this.anims.create({
+            key: 'close_door',
+            frames: this.anims.generateFrameNumbers('glass_door', { start: 6, end: 0 }),
+            frameRate: 10,
+            repeat: 0
+        });
 
         const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
         this.doors = doorObjects; // Armazena as portas para referência futura
-        doorObjects.forEach(door => { // Propriedade personalizada para bloquear a porta
-            this.physics.add.existing(door, true);
-            door.body.setSize(64, 64);
-            door.setScale(1.8, 2.2);
-            door.y -= 4; // Ajusta a posição para centralizar o sprite
-            door.setDepth(60);
-            door.opened = false;
-            door.block = door.getData('block');
-            const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 62);
-            this.physics.add.existing(batenteEsquerdo, true);
-            this.physics.add.collider(this.player, batenteEsquerdo);
-            
-            // Cria zona para o batente DIREITO
-            const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 62);
-            this.physics.add.existing(batenteDireito, true);
-            this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
-            this.physics.add.collider(this.player, door, null, 
-                // Esta callback verifica pixel por pixel
-                (obj1, obj2) => {
-                    if (!door.opened && !door.block) {
-                        door.anims.play('open_door', true);
-                        door.once('animationcomplete', () => {
-                            door.opened = true;
-                        })
-                    }
-                    return !door.opened; // Se a porta estiver aberta, permite passagem
-                }
-            );
+        doorObjects.forEach(door_obj => {
+            this.configureDoor(door_obj);
         })
 
         // ── Secretaria NPC ──────────────────────────────────
@@ -293,6 +273,60 @@ class World extends Phaser.Scene {
                 ],
             }
         });
+    }
+
+    configureDoor(door) {
+        this.physics.add.existing(door, true);
+        door.body.setSize(64, 64);
+        door.setScale(1.8, 2.2);
+        door.y -= 4; // Ajusta a posição para centralizar o sprite
+        door.setDepth(60);
+        door.opened = false;
+        door.block = door.getData('block');
+        door.nearZone = false;
+
+        const nearZone = this.add.zone(door.x, door.y, 100, 140);
+        const nearZone2 = this.add.zone(door.x, door.y, 120, 160);
+        this.physics.add.existing(nearZone, true);
+        this.physics.add.existing(nearZone2, true);
+        this.physics.add.overlap(this.player, nearZone, () => {
+            door.nearZone = true;
+            if (!door.block && !door.opened) {
+                this.speed = 50;
+                door.anims.play('open_door', true);
+                door.once('animationcomplete', () => {
+                    this.speed = 150;
+                    door.opened = true;
+                    door.body.checkCollision.none = true; // Permite passagem após abrir
+                })
+            }
+        })
+        this.physics.add.overlap(this.player, nearZone2, () => {
+            if (door.opened && !door.nearZone) {
+                door.anims.stop();
+                door.anims.play('close_door', true);
+                door.once('animationcomplete', () => {
+                    door.setFrame(0);
+                    door.opened = false;
+                    door.body.checkCollision.none = false;
+                }) // Restaura colisão ao sair da zona
+            }
+            if (door.nearZone) {
+                door.nearZone = false; // Reseta a flag ao sair da zona
+            }
+        });
+
+        // Cria zona para o batente ESQUERDO
+        const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 62);
+        this.physics.add.existing(batenteEsquerdo, true);
+        this.physics.add.collider(this.player, batenteEsquerdo);
+        
+        // Cria zona para o batente DIREITO
+        const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 62);
+        this.physics.add.existing(batenteDireito, true);
+        this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
+        this.physics.add.collider(this.player, door,
+        );
     }
 
     unlockDoor(door) {
