@@ -1,4 +1,4 @@
-<img src="../assets/logointeli.png">
+<img src="../assets/inteli.png">
 
 
 # GDD - Game Design Document - Módulo 1 - Inteli
@@ -40,20 +40,75 @@ Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leone
 
 #### 1.1.1.1. Modelo de 5 Forças de Porter (sprint 2)
 
-*Posicione aqui o modelo de 5 Forças de Porter para sustentar o contexto da indústria.*
+##### Análise da Ameaça de Produtos ou Serviços Substitutos
+
+No contexto do jogo educativo em desenvolvimento para a IBM SkillsBuild, os produtos ou serviços substitutos não são outros jogos corporativos, mas sim os métodos alternativos que o aluno pode adotar para adquirir o mesmo conhecimento, ou as plataformas para onde ele pode desviar sua atenção caso não queira investir tempo na nossa solução.
+
+Com base nisso, os principais substitutos identificados foram os cursos tradicionais em vídeo e EAD, como a Udemy, o Coursera e a Khan Academy; materiais de leitura, como livros e e-books; inteligências artificiais generativas, como o Gemini, Claude, ChatGPT e DeepSeek; além das plataformas de lazer, como as redes sociais, que competem com o nosso projeto em relação à atenção despendida pelo usuário.
+
+Entre os possíveis substitutos, o YouTube e as inteligências artificiais se destacam por se tratarem de ferramentas gratuitas e de fácil acesso, que oferecem uma vasta gama de conteúdos sobre os mais diversos assuntos, apresentados de maneira organizada e bem estruturada. Porém, as redes sociais acabam sendo muito mais atrativas do que a realização de um curso para a maioria dos usuários, estando relacionadas aos estímulos de prazer liberados ao participar de uma atividade estimulante (Forbes Brasil).
+
+Portanto, a ameaça em relação aos produtos substitutos é alta. Praticamente todos os substitutos analisados apresentam vantagens substanciais por serem gratuitos (ou de custo muito baixo) e, principalmente, por oferecerem caminhos de menor resistência mental. O ensino tradicional, o YouTube e o ChatGPT são muito mais fáceis de consumir. Como o nosso jogo exige que o usuário atue de forma ativa e estratégica, interpretando cenários corporativos, enfrentando as consequências de uma IA maliciosa e resolvendo puzzles para ascender na empresa, o esforço cognitivo inicial é maior.
+
+##### Análise da Ameaça de Novos Entrantes
+
+No cenário de tecnologias educacionais voltadas para a capacitação profissional, a ameaça de novos entrantes refere-se à facilidade com que novas empresas ou startups podem desenvolver jogos ou simulações similares e disputar o mesmo espaço — neste caso, a plataforma da IBM SkillsBuild.
+
+As principais barreiras enfrentadas por novas empresas que desejam ingressar nesse mercado seriam, principalmente, o investimento inicial e a necessidade de tecnologia para desenvolver uma proposta que fuja dos quizzes tradicionais e modelos de ensino comuns, adotando uma abordagem mais interativa e gamificada. Somam-se a isso o conhecimento técnico especializado em inteligência artificial, além da credibilidade e da força de marca exigidas para se impor no mercado.
+
+A entrada de novas empresas traria alterações significativas, como o acirramento da competição e, consequentemente, uma queda nos preços das plataformas pagas. Por outro lado, mudanças positivas também poderiam ser observadas, como o aumento da inovação e a melhoria contínua dos sistemas tecnológicos.
+
+Portanto, a ameaça de novos entrantes é considerada de média a baixa. Embora o setor de EdTech (tecnologia educacional) esteja em expansão, o subnicho de simulações corporativas interativas com foco em ética em inteligência artificial é altamente complexo. O alto custo de desenvolvimento de software, a necessidade de conhecimento técnico aprofundado e a exigência de extrema credibilidade institucional formam um escudo protetor forte para projetos que já estão estabelecidos ou que nascem em parceria com gigantes da tecnologia.
+
+##### Análise do Poder de Barganha dos Clientes
+
+Ao avaliar o comportamento dos usuários do curso, percebe-se que eles possuem uma infinidade de opções à sua disposição. Como mapeado na análise de produtos substitutos, o mercado oferece desde plataformas tradicionais (Udemy, Coursera) até o YouTube e inteligências artificiais de acesso aberto. Devido a essa abundância de alternativas, a facilidade para trocar de plataforma é imensa. O custo de mudança para o usuário (switching cost) é praticamente nulo: se o jogo não o cativar nos primeiros minutos, basta fechar a aba do navegador e iniciar um vídeo concorrente.
+
+Além de terem muitas opções, esses clientes são extremamente sensíveis a preço. O público que busca capacitação em plataformas como a IBM SkillsBuild geralmente procura alternativas gratuitas, subsidiadas ou de baixo custo. Exatamente por terem acesso a um oceano de conteúdos gratuitos na internet, o nível de exigência por qualidade técnica e de conteúdo se torna altíssimo. Para que o aluno decida investir seu tempo resolvendo puzzles e acompanhando a jornada do estagiário contra uma IA maliciosa, a experiência deve ser impecável. Qualquer falha técnica na mecânica de arrastar e soltar imagens, ou qualquer tédio na narrativa, será motivo para o abandono imediato.
+
+Por esses fatores, o poder de barganha dos clientes é considerado alto. Quando o cliente tem muitas opções, seu poder dita as regras do jogo. A facilidade extrema de migração para outras plataformas, combinada com a alta sensibilidade a preço e a forte exigência por uma experiência de usuário de altíssima qualidade, coloca o aluno em uma posição de grande controle. Para reter esse cliente e diminuir a evasão, o nosso projeto não pode ser apenas "educativo"; ele é obrigado a entregar um nível de entretenimento, fluidez e interatividade que justifique a escolha do usuário em permanecer na nossa simulação corporativa em vez de buscar o caminho mais fácil nos métodos de ensino tradicionais.
+
+##### Análise do Poder de Barganha dos Fornecedores
+
+Neste cenário tecnológico, os fornecedores são os provedores de infraestrutura digital, as ferramentas de criação e, principalmente, os conhecimentos, habilidades, experiências e criatividade para tirar a simulação corporativa do papel com a máxima qualidade.
+
+Os principais fornecedores deste projeto dividem-se em duas categorias. A primeira abrange a infraestrutura e as ferramentas de software, como motores gráficos para a criação do jogo, plataformas de hospedagem em nuvem e sistemas de banco de dados. A segunda categoria, que se mostra muito mais crítica, envolve os talentos altamente qualificados, como desenvolvedores de software capazes de programar as mecânicas interativas de arrastar imagens e caixas de texto de forma fluida; designers de UI/UX focados em gamificação; e especialistas em inteligência artificial e ética corporativa, que são fundamentais para a construção de um enredo verossímil sobre o uso da IA de má-fé e a ascensão do estagiário.
+
+Por outro lado, quando analisamos o capital humano, o cenário se inverte. Profissionais de tecnologia que unem profundo conhecimento em programação de jogos, design de interfaces e narrativa corporativa são raros e extremamente especializados. Como consequência direta dessa alta especialização, eles cobram valores elevados por seus serviços. Além disso, a facilidade de troca é muito baixa: substituir a equipe principal de desenvolvedores ou o especialista em IA no meio da criação do projeto gera um custo de transição altíssimo, acarretando atrasos no cronograma, retrabalho e possível perda da identidade do jogo.
+
+Tendo isso em mente, o poder de barganha dos fornecedores é considerado médio/alto. Embora a tecnologia de base seja abundante, o sucesso do nosso projeto para diminuir a evasão depende visceralmente da qualidade da execução técnica e narrativa humana. A escassez de profissionais que dominam essas áreas específicas de forma simultânea confere a esses especialistas um alto poder de negociação e dita os custos e prazos de desenvolvimento da nossa solução.
+
+##### Análise da Rivalidade entre Concorrentes Existentes
+
+Ao analisar as rivalidades entre concorrentes existentes no mercado de EdTech, destacam-se como concorrentes diretos do IBM SkillsBuild: Coursera (e Coursera for Business), LinkedIn Learning, Udemy (e Udemy Business), Skillsoft (Percipio) e Pluralsight. Essas plataformas competem com a IBM tanto no atendimento a clientes individuais quanto no desenvolvimento profissional e acadêmico, oferecendo cursos online, trilhas de carreira, certificações e programas de desenvolvimento profissional. 
+
+Haja vista a presença de múltiplas plataformas globais com grande escala de usuários, extensos catálogos de cursos e a forte atuação na indústria, intensifica-se a disputa pelo mercado, configurando um ambiente altamente competitivo, no qual as empresas disputam concomitantemente usuários individuais, parcerias institucionais e organizações. Nesse contexto, as plataformas adotam diferentes estratégias para lidar com essa competitividade, como assinaturas mensais e anuais, venda individual de cursos, planos corporativos negociados por volume e modelos com acesso parcial gratuito. 
+
+Com isso, a sensibilidade dos consumidores é ampliada ao custo-benefício e o poder de precificação de cada empresa é reduzido, resultando em margens mais estreitas e na necessidade de grande escala operacional para a sustentabilidade financeira, assim, é evidenciada uma grande guerra de preços.
+
+A diferenciação do setor, configura-se como moderada, já que, os principais fatores de disparidade incluem: amplitude de catálogo (Udemy e LinkedIn Learning), parcerias acadêmicas e certificações reconhecidas (Coursera), portfólio corporativo robusto (Skillsoft), e foco técnico com avaliações de habilidades e personalização tecnológica (Pluralsight). entretanto, tais estratégias tendem a ser rapidamente replicadas, reduzindo as vantagens competitivas no longo prazo . 
+
+Ademais, o setor de EdTech apresenta movimentos claros de consolidação, com aquisições e fusões que visam ampliar escala, portfólio e presença no mercado. Um exemplo recente é o anúncio da aquisição da Udemy pela Coursera, com o objetivo de fortalecer a atuação em capacitação digital e treinamento em áreas como inteligência artificial. Esses movimentos indicam a busca por vantagem competitiva sustentável em um mercado já altamente concorrido, caracterizando-o como bem consolidado.
+
+Por fim, com base na análise apresentada, a rivalidade entre concorrentes existentes no setor de plataformas digitais de aprendizagem é classificada como alta devido a presença de diversas empresas/organizações globais, no setor em pauta, na pressão por inovação tecnológica contínua, na guerra de preços e no baixo custo de troca para os usuários.
 
 ### 1.1.2. Análise SWOT (sprint 2)
 
-*Aplicando a análise SWOT, no ambiente interno, destacaram-se como pontos fortes a marca consolidada da IBM somada a sua credibilidade para com o cliente, a relevância dos conceitos relacionados à IA ensinados, e a jogabilidade imersiva relacionada aos puzzles do jogo. Como fraquezas, as limitações da plataforma Phaser, o orçamento restrito a recursos gratuitos e a pouca experiência da equipe em design gráfico. Por outro lado, no ambiente externo, observaram-se oportunidades relacionadas à crescente demanda por educação imersiva, ao aprendizado em inteligência artificial e à inovação pedagógica. Por fim, as ameaças incluem a alta competitividade do mercado e a baixa fidelização dos usuários.*
+Aplicando a análise SWOT, no ambiente interno, destacaram-se como pontos fortes a marca consolidada da IBM somada a sua credibilidade para com o cliente, a relevância dos conceitos relacionados à IA ensinados, e a jogabilidade imersiva relacionada aos puzzles do jogo. Como fraquezas, as limitações da plataforma Phaser, o orçamento restrito a recursos gratuitos e a pouca experiência da equipe em design gráfico. Por outro lado, no ambiente externo, observaram-se oportunidades relacionadas à crescente demanda por educação imersiva, ao aprendizado em inteligência artificial e à inovação pedagógica. Por fim, as ameaças incluem a alta competitividade do mercado e a baixa fidelização dos usuários.*
+
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
-Missão:
+
+#### Missão:
+
 Transformar a experiência do usuário, aumentando o nível de engajamento e de interatividade para com os alunos de cursos online.
 
-Visão:
+#### Visão:
+
 Erradicar a desmotivação nos cursos online, construindo um futuro onde o aprendizado remoto seja sinônimo de dinamismo e integração.
 
-Valores:
+#### Valores:
+
 Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamização do ensino e integração do usuário.
 
 ### 1.1.4. Proposta de Valor (sprint 4)
@@ -116,23 +171,29 @@ Como o objetivo narrativo do Climb.exe é a ascensão profissional ética, o jog
 
 ## 2.2. Características do Jogo (sprint 2)
 
+Esta seção define a identidade técnica e estrutural do **Climb.exe**. Estabelecer o gênero, a plataforma e as referências é fundamental para delimitar o escopo do projeto e garantir que as escolhas de design estejam alinhadas à experiência de usuário desejada e às limitações tecnológicas do ambiente de execução.
+
 ### 2.2.1. Gênero do Jogo (sprint 2)
 
-*simulação, RPG, corrida, estratégia, esportes, ação, aventura etc.*  
+O Climb.exe classifica-se como um RPG (Role-Playing Game) de perspectiva top-down focado em Educação (Serious Game). O jogo utiliza elementos de simulação corporativa e aventura para guiar o jogador através de uma narrativa de ascensão profissional, onde o progresso é determinado pelo domínio de conceitos técnicos em puzzles de estratégia e lógica.
 
 ### 2.2.2. Plataforma do Jogo (sprint 2)
 
-*quanto ao dispositivo: desktop, smartphones, tablets, TV etc.*
+#### Dispositivo 
+Deve ser acessado pelo desktop (Computadores e Laptops), priorizando a interação via teclado e mouse para os puzzles de Drag and Drop.
 
-*quanto ao sistema: navegadores compatíveis*
+#### Sistema/Navegadores
+Web (Navegadores compatíveis com HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge), utilizando o motor de jogo Phaser 3 para garantir portabilidade sem necessidade de instalação.
 
 ### 2.2.3. Número de jogadores (sprint 2)
 
-*1 jogador, 2 jogadores versus, 2 jogadores cooperação, multiplayer etc.*
+O jogo é estritamente **Single Player** (1 jogador). 
+O foco está na jornada individual de aprendizado e na imersão do usuário com os dilemas éticos e técnicos apresentados pela Nexus Corp.
 
 ### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
 
-*Liste e descreva títulos semelhantes e jogos que inspiram e são usados como referência do projeto*
+- Stardew Valley / Pokémon (GBA): Inspirações visuais para a estética pixel art e a mecânica de movimentação e colisão em mapas feitos no Tiled.
+- Habbo Hotel: Inspiração para o design de ambientes corporativos e escritórios em perspectiva isométrica/top-down.
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
@@ -148,7 +209,7 @@ O enredo, ou narrativa, é o conjunto de eventos e contextos que guiam a experi�
 
 ### 3.1.1 Arco narrativo de contexto 
 
-O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como estagiária em uma grande e renomada empresa de tecnologia (SERIA INTERESSANTE DECIDIR O NOME DA EMPRESA), famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa. 
+O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como estagiária em uma grande e renomada empresa de tecnologia chamada Nexus Corp, famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa. 
 
 ### 3.1.2 Fases do Climb.exe
 
@@ -197,11 +258,11 @@ Ela é uma personagem controlável pelo jogador, permitindo uma experiência dir
 Quanto à sua personalidade, é uma mulher determinada, resiliente e inspiradora. Ela demonstra constante interesse em aprender com cada experiência vivenciada, sempre guiada por princípios éticos e pelo uso responsável da tecnologia. Seu objetivo central é mudar o sistema da empresa onde trabalha que possibilita o uso ético da IA. A cada promoção conquistada, a personagem  ascende profissionalmente para, então, enfrentar o Diretor na fase final do jogo. Esse antagonista utiliza a Inteligência Artificial de maneira irresponsável e antiética, servindo como contraponto narrativo e pedagógico à postura da protagonista.
 Visualmente, a estudante possui pele parda e cabelos roxos com dreads, características que reforçam sua identidade, diversidade e autenticidade dentro do universo do jogo, além de contribuir para a construção de uma personagem marcante e reconhecível. 
 
-<br><img src="../assets/estagiariaSpriteSheet.png" width="100%"><br>
+<br><img src="../assets/estagiariaSpriteSheet.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-<br><img src="../assets/estagiaria.png" width="100%"><br>
+<br><img src="../assets/estagiaria.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
@@ -211,28 +272,32 @@ Visualmente, a estudante possui pele parda e cabelos roxos com dreads, caracter�
 
 Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias corporativas mascara suas verdadeiras intenções. Embora projete uma imagem pública de profissionalismo e estrito alinhamento às diretrizes da empresa, ele opera, secretamente, um esquema de uso antiético e irresponsável de Inteligência Artificial para consolidar seu poder , obter vantagens pessoais ilícitas e alcançar o lucro máximo. Sua autoridade é exercida de forma impositiva, delegando ordens constantemente para ocultar seus rastros e manter o controle sobre a organização. No contexto do jogo, ele simboliza o risco sistêmico da tecnologia quando desprovida de supervisão ética, atuando como o obstáculo final que Maya deve desmascarar para restaurar a integridade da instituição.
 
-<br><img src="../assets/diretorSpriteSheet.png" width="100%"><br>
+<br><img src="../assets/diretorSpriteSheet.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-<br><img src="../assets/diretor.png" width="100%"><br>
+<br><img src="../assets/diretor.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
 #### SECRETARIA 
 Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
 
-<br><img src="../assets/secretariaSpritSheet.png" width="100%"><br>
+<br><img src="../assets/secretariaSpritSheet.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
-<br><img src="../assets/secretaria.png" width="100%"><br>
+<br><img src="../assets/secretaria.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 
-Considerando as personagens do game, analise se estas estão alinhadas ao público-alvo do jogo (seção 1.3), e compare-as dentro da realidade da sociedade brasileira. Por fim, discorra sobre qual é o impacto esperado da escolha dessas personagens.
+A personagem principal foi desenvolvida em consonância com o público-alvo descrito na seção 1.3, formado por jovens em formação acadêmica e início da vida profissional. Sua trajetória como estagiária representa a realidade de muitos estudantes que ingressam no mercado de trabalho e passam a lidar com a Inteligência Artificial em ambientes corporativos.
+
+A construção da personagem é inspirada em valores promovidos pela IBM, especialmente no que diz respeito à diversidade, inclusão e ao uso ético da tecnologia. A escolha de uma mulher parda com dreads como protagonista reforça a representatividade racial e cultural nos jogos digitais de temática tecnológica, refletindo a diversidade da sociedade brasileira.
+
+Além disso, a presença feminina em um contexto corporativo e tecnológico contribui para fortalecer o protagonismo das mulheres em áreas historicamente masculinas, promovendo identificação com o público e estimulando reflexões sobre ética, diversidade e responsabilidade no uso da Inteligência Artificial.
 
 ## 3.3. Mundo do jogo (sprints 2 e 3)
 
@@ -343,7 +408,13 @@ Figura 16: tileset para construção de escritório
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
 
-*Posicione aqui seu "storyboard de programação" - o diagrama de cenas do jogo. Indique, por exemplo, como o jogo começa, quais opções o jogador tem, como ele avança nas fases, quais as condições de 'game over', como o jogo reinicia. Seu diagrama deve representar as classes, atributos e métodos usados no jogo.*
+O diagrama de cenas é uma representação visual que mapeia a arquitetura de navegação do jogo, demonstrando como o usuário transita entre os diferentes estados da aplicação. Ele é fundamental para o desenvolvimento pois define o fluxo e a estrutura das cenas, bem como o acontecimento de cada uma delas de forma temporal, sequencial e lógica.
+
+<br><img src="../assets/diagrama_de_cenas.png" width="90%"><br>
+  <sup>Fonte: Feito pelos autores por meio do site Lucid Chart</sup>
+</div>
+
+Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](https://lucid.app/lucidchart/fa7a28e9-6650-437e-968d-43eb06f10aa8/edit?viewport_loc=-1912%2C-966%2C6644%2C2869%2C0_0&invitationId=inv_065fb443-9617-42fd-a201-3c9ce942e7a4).
 
 ## 3.6. Regras do jogo (sprint 3)
 
@@ -397,7 +468,124 @@ Para os próximos passos, planejamos criar o roteiro detalhado, desenvolver a me
 
 ## 4.2. Desenvolvimento básico do jogo (sprint 2)
 
-*Descreva e ilustre aqui o desenvolvimento da versão básica do jogo, explicando brevemente o que foi entregue em termos de código e jogo. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e próximos passos.*
+O desenvolvimento nesta segunda sprint teve como objetivo transformar o enredo do jogo em um protótipo mais interativo focando na Fase 1: o estagiário. 
+
+As implementações a seguir detalham como a lógica de programação foi utilizada para criar um sistema de diálogo personalizado, integração do mapa com novos elementos, as mecânicas de ambiente que respondem às ações do usuário e do primeiro puzzle a ser feito pelo usuário.
+
+### 4.2.1. Desenvolvimento narrativo: entrevista com a secretária
+
+Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alteração de alguns elementos de design do nosso mapa como as cores, objetos, etc, além de adicionar um novo espaço que faz parte do nosso enredo: a secretaria.
+
+<img src="../assets/secretaria_mapa.png" width="35%" ><br>
+<sup>Fonte: domínio gratuito e alterado pelos autores do grupo no Tiled </sup>
+</div>
+
+Para realizar a entrevista da secretária com a personagem, implementamos uma mecânica de proximidade, onde verificamos a distância entre as duas e exibimos na tela o comando para iniciar a interação (conversa). 
+
+```
+const distancia = Phaser.Math.Distance.Between(
+            this.player.x, this.player.y,
+            this.npc.x,    this.npc.y
+        );
+
+
+        if (distancia < 80) {
+            this.interactionMensage.setVisible(true).setText('Pressione E para interagir');
+            if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
+                this._abrirDialogo(this.secretariaFalas);
+            }
+        } else {
+            this.interactionMensage.setVisible(false);
+```
+
+Essa comunicação serve como “gatilho” para o puzzle sobre IA (descrito no tópico 4.2.4 desta seção), estabelecido no enredo, onde a secretária valida se o estagiário possui os conhecimentos básicos necessários para estar na empresa em atividade.
+
+#### 4.2.2. Interface e customização do sistema de textbox
+
+Nesta parte, focamos na personalização da narrativa e no design da interação através de uma cena independente chamada de ‘DialogScene’.
+
+Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
+
+<img src="../assets/Textbox_secretaria.png" width="35%" ><br>
+<sup>Fonte: feito pelos autores do grupo no Tiled </sup>
+</div>
+
+<img src="../assets/nome_usuario.png" width="35%" ><br>
+<sup> Ferramenta para o usuário inserir um nickname </sup>
+</div>
+
+<img src="../assets/textbox_puzzle.png" width="35%" ><br>
+<sup> TextBox pós conclusão do puzzle </sup>
+</div>
+
+```
+_showDialog(index) {
+    if (index >= this.DIALOG.length) { this._endDialog(); return; }
+
+
+    const entry   = this.DIALOG[index];
+    const speaker = entry.speaker.replace('{NAME}', this.playerName);
+    const text    = entry.text.replace('{NAME}', this.playerName);
+    const color   = entry.type === 'player' ? '#ffff00' : '#ffffff';
+
+
+    this.speakerText.setText(speaker).setColor(color);
+
+
+    if (entry.type === 'input') this._showInputMode();
+    else this._typeText(text);
+  }
+```
+
+Além disso, a DialogScene implementa um efeito de "máquina de escrever" (typewriter), onde o texto é revelado gradualmente (um caractere a cada 48ms), melhorando o ritmo da leitura e tornando mais dinâmico.
+
+#### 4.2.3. Dinâmica de ambiente: Portas interativas
+
+Desenvolvemos também um sistema de portas automáticas que reagem à proximidade do jogador. Tecnicamente, utilizamos uma lógica de callback de colisão que verifica o estado da porta. Se o jogador colidir com a porta e ela não estiver bloqueada, a animação open_door (de abrir a porta) é acionada.
+Além disso, caso o jogador não tenha completado a entrevista (conversa/interação com a NPC secretária) ele não consegue atravessar uma porta e avançar para as próximas partes do mapa
+
+<img src="../assets/porta_aberta.png" width="35%" ><br>
+<sup> Porta aberta </sup>
+</div>
+
+<img src="../assets/porta_fechada.png" width="35%" ><br>
+<sup> Porta fechada </sup>
+</div>
+
+```
+this.physics.add.collider(this.player, door, null,
+                (obj1, obj2) => {
+                    if (!door.opened && !door.block) {
+                        door.anims.play('open_door', true);
+                        door.once('animationcomplete', () => door.opened = true;})} return !door.opened;
+```
+
+#### 4.2.4. Implementação da mecânica do primeiro puzzle
+
+O primeiro desafio técnico foi criado como um puzzle no estilo "Drag and Drop" (arrastar e soltar). A mecânica consiste em cards que representam conceitos básicos de IA (extraídos do conteúdo AI Literacy da IBM), que devem ser alocados em suas categorias correspondentes. 
+
+Implementamos uma lógica de verificação em tempo real que fornece feedback visual ao jogador, indicando se a associação está correta ou incorreta.
+
+<img src="../assets/puzzle1.png" width="35%" ><br>
+<sup> Primeiro puzzle </sup>
+</div>
+
+#### 4.2.5. Dificuldades encontradas
+
+Tivemos dificuldades para criar o sistema de interação do personagem com o NPC, com transição de falas e interrupção da movimentação do personagem para a abertura do ‘DialogScene’ (diálogo da entrevista). 
+
+Além disso, a criação da nova textbox personalizada demandou a manipulação de elementos do DOM (HTML) para permitir a inserção do nome do usuário.
+
+Por fim, a estruturação da mecânica de puzzle, validação de cards foi difícil, além da criação  de uma lógica de mini-game que converte o conteúdo da IBM em algo mais interativo e que fornecesse feedback em tempo real para o jogador.
+
+#### 4.2.6. Próximos passos
+
+- Implementação total do conteúdo técnico sobre IA nos cards do puzzle;
+- Elaboração lógica do sistema de "Pontos de Prestígio" para a progressão de cargo da protagonista;
+- Criação de uma tela de tutorial que orienta o jogador sobre a movimentação com as teclas WASD
+- Elaboração do roteiro da segunda fase do jogo, bem como a interação com o diretor (personagem NPC)
+- Desenvolver um sistema de seleção de skins, permitindo ao jogador escolher diferentes personagens (feminino/masculino)
+- Implementação de avisos ao usuário se aproximar de portas fechadas como: “suba para a próxima fase para desbloquear outras partes do mapa”
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
@@ -415,14 +603,23 @@ Para os próximos passos, planejamos criar o roteiro detalhado, desenvolver a me
 
 ## 5.1. Casos de Teste (sprints 2 a 4)
 
-*Descreva nesta seção os casos de teste comuns que podem ser executados a qualquer momento para testar o funcionamento e integração das partes do jogo. Utilize tabelas para facilitar a organização.*
+Os casos de teste são procedimentos sistemáticos utilizados para verificar se as funcionalidades do sistema operam conforme o esperado e se os requisitos técnicos foram atendidos. Eles servem para identificar falhas de integração, erros de lógica e problemas de usabilidade, garantindo a fluidez na experiência do usuário.
 
-*Exemplo de tabela*
 \# | pré-condição | descrição do teste | pós-condição 
 --- | --- | --- | --- 
-1 | posicionar o jogo na tela de abertura | iniciar o jogo desde seu início | o jogo deve iniciar da fase 1
-2 | posicionar o personagem em local seguro de inimigos | aguardar o tempo passar até o final da contagem | o personagem deve perder uma vida e reiniciar a fase
-3 | ...
+1 | O jogo deve estar na tela de abertura | Clicar no botão "Start" | A cena `Start` deve ser encerrada e o mapa deve carregar corretamente
+2 | O personagem deve estar no mapa próximo à secretária (NPC) | Aproximar o personagem da secretária até um distância inferior a 120 pixels | A mensagem "Pressione E para interagir" deve tornar-se visível na tela
+3 | A mensagem de interação (com um NPC) deve estar ativa | Pressionar a tecla "E" do teclado | A movimentação do personagem deve pausar e a `DialogScene` (diálogo) deve sobrepor o mapa
+4 | O diálogo deve atingir o momento de inserção do nome do usuário (nickname) | Inserir um nome no campo de texto e pressionar "Enter" | O atributo `playerName` deve ser atualizado e o nome deve aparecer dinamicamente nas falas seguintes
+5 | O jogador deve estar em frente a uma porta bloqueada | Tentar atravessar a porta antes de completar a interação necessária (com a secretária) | A porta deve atuar como um obstáculo físico, impedindo a passagem
+6 | O diálogo com a Secretária deve ser finalizado | Pressionar "Enter" ou "Espaço" na última fala do roteiro | A `DialogScene` deve fechar e a cena do `Puzzle1Scene` (primeiro puzzle) deve ser iniciada automaticamente
+7 | O jogo deve estar na `Puzzle1Scene` com as peças azuis visíveis | Clicar e arrastar uma das peças (conteiners) de opção | O objeto deve seguir o movimento do cursor, mantendo o offset correto entre o clique e o centro da peça
+8 | Uma peça deve ser arrastada para a drop zone (slot - retângulo branco no centro) | Posicionar a peça dentro dos limites do retângulo de "SOLTE AQUI" | O quadrado branco (slot) tem que ficar verde, avisando que você pode soltar ali
+9 | O jogador está arrastando uma peça | Solta a peça em qualquer lugar vazio do mapa, fora do quadrado central | A peça deve "voar" sozinha de volta para o lugar de onde ela saiu originalmente
+10 | Uma peça do tipo "ERRO" deve ser solta no slot | Arrastar a opção incorreta para o alvo e soltar | Uma janela de feedback com borda vermelha deve surgir e o botão deve exibir "TENTAR NOVAMENTE"
+11 | A janela de erro está aberta na tela | Clicar no botão "TENTAR NOVAMENTE" | A janela de aviso some e a peça volta para o lugar que estava para o jogador tentar de novo
+12 | O jogador arrastou a opção certa (ou meio certa) para o retângulo central | Soltar a peça correta (ou meio certa) dentro do retângulo | Uma janela com borda verde (ou amarela) deve abrir com um elogio e a explicação
+13 | A janela de acerto está aberta na tela | Ler a explicação e clicar no botão "CONTINUAR" | O puzzle fecha, o jogo volta para o mapa e a personagem pode se mexer novamente
 
 ## 5.2. Testes de jogabilidade (playtests) (sprint 5)
 
@@ -457,11 +654,29 @@ O que poderia melhorar no jogo? | A responsividade do personagem aos controles, 
 
 LUCID Software. **Requisitos do projeto e expectativas das partes interessadas**. Lucidchart, [s.d.]. Disponível em: <https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas>. Acesso em: 27 fev. 2026.
 
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
+INTELI. **Protótipos entregues**. Disponível em: https://www.inteli.edu.br/prototipos-entregues/. Acesso em: 20 fev. 2026 <br>
 
-INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
+PIXEL-ART SPRITE SHEETS. Pinterest.com, [s.d.]. Disponível em: <https://www.pinterest.com/vernonfrancis/pixel-art-sprite-sheets/>. Acesso em: 23 fev. 2026.
+
+GAME DESIGN CHARACTER WRITING TUTORIAL. GameDevAcademy.org, [s.d.]. Disponível em: <https://gamedevacademy.org/game-design-character-writing-tutorial/>. Acesso em: 23 fev. 2026.
+
+INTRODUCTION TO CHARACTER DESIGN: BASIC CONCEPTS AND PRINCIPLES OF GAME DESIGN. PSU.com News, 19 mai. 2023. Disponível em: <https://www.psu.com/news/introduction-to-character-design-basic-concepts-and-principles-of-game-design/?utm_source=chatgpt.com>. Acesso em: 24 fev. 2026.
+
+COURSERA. **Coursera for Business**. Disponível em: <https://www.coursera.org/business>. Acesso em: 24 fev. 2026.
+
+COURSERA. **Coursera Reports Fourth Quarter and Full Year 2024 Financial Results**. 2025. Disponível em: <https://investor.coursera.com/news/news-details/2025/Coursera-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx>. Acesso em: 24 fev. 2026.
+
+FORBES. **Estudo aponta que a IA está reduzindo a capacidade cognitiva das pessoas**. Forbes Tech, 2025. Disponível em: <https://forbes.com.br/forbes-tech/2025/01/estudo-aponta-que-a-ia-esta-reduzindo-a-capacidade-cognitiva-das-pessoas/>. Acesso em: 24 fev. 2026.
+
+LINKEDIN. **LinkedIn Learning Content Library**. Disponível em: <https://learning.linkedin.com/content-library>. Acesso em: 24 fev. 2026.
+
+PLURALSIGHT. **Pluralsight – Technology Skills Platform**. Disponível em: <https://www.pluralsight.com/>. Acesso em: 24 fev. 2026.
+
+REUTERS. **Coursera to buy Udemy, creating $2.5 billion firm to target AI training**. 17 dez. 2025. Disponível em: <https://www.reuters.com/business/coursera-udemy-merge-deal-valuing-combined-firm-25-billion-2025-12-17/>. Acesso em: 24 fev. 2026.
+
+SKILLSOFT. **Form 10-K Annual Report – Fiscal Year 2025**. Disponível em: <https://www.sec.gov/Archives/edgar/data/1774675/000143774925011912/skil20250131_10k.htm>. Acesso em: 24 fev. 2026.
+
+UDEMY. **Udemy – Online Courses Platform**. Disponível em: <https://www.udemy.com/>. Acesso em: 24 fev. 2026.
 
 # <a name="c8"></a>Anexos
 
