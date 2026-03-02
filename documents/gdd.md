@@ -209,7 +209,7 @@ O enredo, ou narrativa, é o conjunto de eventos e contextos que guiam a experi�
 
 ### 3.1.1 Arco narrativo de contexto 
 
-O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como estagiária em uma grande e renomada empresa de tecnologia (SERIA INTERESSANTE DECIDIR O NOME DA EMPRESA), famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa. 
+O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como estagiária em uma grande e renomada empresa de tecnologia chamada Nexus Corp, famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa. 
 
 ### 3.1.2 Fases do Climb.exe
 
