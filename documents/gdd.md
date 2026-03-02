@@ -101,11 +101,11 @@ Aplicando a análise SWOT, no ambiente interno, destacaram-se como pontos fortes
 
 #### Missão:
 
-Transformar a experiência do usuário, aumentando o nível de engajamento e de interatividade para com os alunos de cursos online.
+Tornar o processo de aprendizado sobre IA mais efetivo e imersivo, assim melhorando a experiência dos usuários.
 
 #### Visão:
 
-Erradicar a desmotivação nos cursos online, construindo um futuro onde o aprendizado remoto seja sinônimo de dinamismo e integração.
+Erradicar a desmotivação nos cursos online, construindo um futuro onde o aprendizado remoto seja sinônimo de dinamismo e integração. Aumentando o número de concluintes de cursos online de 25% para 40% em 1 ano.
 
 #### Valores:
 
