@@ -15,6 +15,9 @@ class World extends Phaser.Scene {
         this.doors = [];
         this.interactionMensage = null;
         this.speed = 150;
+        this.scorePainel = null;
+        this.roles = ['Candidato', 'Estagiário', 'Analista', 'Gerente', 'Diretor'];
+        this.roles_score_thresholds = [0, 1, 3, 6, 10]; // Pontuação necessária para cada cargo
     }
 
     preload() {
@@ -60,6 +63,26 @@ class World extends Phaser.Scene {
         const decoObjLayer  = map.createLayer('deco_objects', tilesets, 0, 0);
         const topWallLayer  = map.createLayer('topwall', tilesets, 0, 0);
         const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
+
+        //Placar
+        this.registry.set('role_index', 0); // Inicializa o nome do jogador no registro global
+        this.registry.set('score', 0); // Inicializa o nome do jogador no registro global
+        this.scorePainel = this.add.text(16, 16, `Cargo: ${this.roles[this.registry.get('role_index')]}\nPontos de intelecto: ${this.registry.get('score')}`, {
+            fontSize: '16px',
+            fill: '#ffffff',
+            backgroundColor: '#00000088',
+            padding: { x: 10, y: 5 },
+        }).setScrollFactor(0).setDepth(100);
+        this.registry.events.on('changedata-score', (parent, value) => {
+            this.scorePainel.setText(`Nível: ${this.roles[this.registry.get('role_index')]}\nPontos de intelecto: ${value}`);
+            if (value >= this.roles_score_thresholds[this.registry.get('role_index') + 1]) { 
+                this.registry.set('role_index', this.registry.get('role_index') + 1); // Sobe para o próximo cargo
+            }
+        });
+        this.registry.events.on('changedata-role_index', (parent, value) => {
+            this.scorePainel.setText(`Nível: ${this.roles[value]}\nPontos de intelecto: ${this.registry.get('score')}`);
+            this.unlockDoor(value); // Destrava a porta do próximo puzzle ao subir de nível
+        });
 
 
         // ── Diálogos da secretária ──────────────────────────
@@ -247,8 +270,6 @@ class World extends Phaser.Scene {
             dialog: falas,
             onEnd: (sucess) => {
                 this.scene.resume();
-                if (!sucess) return; // Se o diálogo não foi concluído com sucesso, não destrava a porta
-                this.unlockDoor('computers_room'); // Destrava a porta após o diálogo
             },
             puzzleName: 'Puzzle1Scene' // Passa o nome da cena do puzzle para o diálogo
         });
@@ -263,6 +284,7 @@ class World extends Phaser.Scene {
         door.opened = false;
         door.block = door.getData('block');
         door.nearZone = false;
+        door.level = door.getData('level'); // Associa a porta a um nível específico
 
         const nearZone = this.add.zone(door.x, door.y, 100, 140);
         const nearZone2 = this.add.zone(door.x, door.y, 120, 160);
@@ -308,9 +330,12 @@ class World extends Phaser.Scene {
         );
     }
 
-    unlockDoor(door) {
+    unlockDoor(level_index) {
+        console.log(`Tentando destravar porta do nível ${level_index}...`);
         this.doors.forEach(d => {
-            if (d.name === door) {
+            console.log(`Porta do nível ${d.level} - bloqueada: ${d.block}`);
+            if (d.level === level_index) {
+                console.log(`Destrancando porta do nível ${level_index}`);
                 d.block = false;
             }
         });
