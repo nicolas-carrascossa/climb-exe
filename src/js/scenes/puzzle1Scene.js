@@ -242,9 +242,15 @@ class Puzzle1Scene extends Phaser.Scene {
 
     // 3. Definir cor baseada no tipo
     let corBorda = 0xffffff;
-    if (escolha.tipo === "CORRETO") corBorda = 0x00ff00;
-    if (escolha.tipo === "RIGIDO") corBorda = 0xffff00;
-    if (escolha.tipo === "ERRO") corBorda = 0xff0000;
+    if (escolha.tipo === "CORRETO") {
+      corBorda = 0x00ff00;
+      this.registry.set('score', this.registry.get('score') + 2); // Atualiza o nível no registro global para indicar que o puzzle foi resolvido
+    } else if (escolha.tipo === "RIGIDO") {
+      corBorda = 0xffff00;
+      this.registry.set('score', this.registry.get('score') + 1);
+    } else if (escolha.tipo === "ERRO"){
+      corBorda = 0xff0000;
+    }
 
     // 4. Desenhar o fundo da janela
     const fundo = this.add
