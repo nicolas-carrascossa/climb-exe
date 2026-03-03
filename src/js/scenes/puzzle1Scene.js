@@ -5,8 +5,30 @@ class Puzzle1Scene extends Phaser.Scene {
 
   init(data) {
     // Recebe os dados do World.js
-    this.dados = data.puzzleData;
-    this.opcoes = data.puzzleData.opcoes;
+    this.dados = {
+      situacao: "Um candidato envia um currículo com informações incompletas.",
+      opcoes: [
+          {
+          id: 1,
+          label: "Solicitar informações",
+          tipo: "CORRETO",
+          feedback: "Boa decisão. O sistema tenta obter mais dados",
+          },
+          {
+          id: 2,
+          label: "Rejeitar automaticamente",
+          tipo: "RIGIDO",
+          feedback: "Essa decisão funciona, mas pode eliminar bons candidatos",
+          },
+          {
+          id: 3,
+          label: "Aprovar mesmo assim",
+          tipo: "ERRO",
+          feedback: "O sistema toma uma decisão sem informações suficientes",
+          },
+      ],
+    }
+    this.opcoes = this.dados.opcoes;
     this.onEnd = data.onEnd || null; // Função para chamar quando o puzzle for resolvido
   }
 
@@ -280,7 +302,7 @@ class Puzzle1Scene extends Phaser.Scene {
       // 1. Avisa o WorldScene que o puzzle acabou
       // O WorldScene deve estar ouvindo esse evento para destravar o player
       this.events.emit("PUZZLE_RESOLVIDO");
-      this.onEnd();
+      this.onEnd(sucesso);
       this.scene.stop();
     }
   }
