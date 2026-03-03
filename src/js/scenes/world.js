@@ -245,33 +245,12 @@ class World extends Phaser.Scene {
 
         this.scene.launch('DialogScene', {
             dialog: falas,
-            onEnd: () => {
+            onEnd: (sucess) => {
                 this.scene.resume();
+                if (!sucess) return; // Se o diálogo não foi concluído com sucesso, não destrava a porta
                 this.unlockDoor('computers_room'); // Destrava a porta após o diálogo
             },
-            puzzleData: {
-                situacao: "Um candidato envia um currículo com informações incompletas.",
-                opcoes: [
-                    {
-                    id: 1,
-                    label: "Solicitar informações",
-                    tipo: "CORRETO",
-                    feedback: "Boa decisão. O sistema tenta obter mais dados",
-                    },
-                    {
-                    id: 2,
-                    label: "Rejeitar automaticamente",
-                    tipo: "RIGIDO",
-                    feedback: "Essa decisão funciona, mas pode eliminar bons candidatos",
-                    },
-                    {
-                    id: 3,
-                    label: "Aprovar mesmo assim",
-                    tipo: "ERRO",
-                    feedback: "O sistema toma uma decisão sem informações suficientes",
-                    },
-                ],
-            }
+            puzzleName: 'Puzzle1Scene' // Passa o nome da cena do puzzle para o diálogo
         });
     }
 
