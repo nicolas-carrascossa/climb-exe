@@ -295,6 +295,11 @@
                          "name":"block",
                          "type":"bool",
                          "value":true
+                        }, 
+                        {
+                         "name":"level",
+                         "type":"int",
+                         "value":1
                         }],
                  "rotation":0,
                  "type":"glass",
@@ -312,6 +317,11 @@
                          "name":"block",
                          "type":"bool",
                          "value":true
+                        }, 
+                        {
+                         "name":"level",
+                         "type":"int",
+                         "value":2
                         }],
                  "rotation":0,
                  "type":"glass",
@@ -329,6 +339,11 @@
                          "name":"block",
                          "type":"bool",
                          "value":true
+                        }, 
+                        {
+                         "name":"level",
+                         "type":"int",
+                         "value":3
                         }],
                  "rotation":0,
                  "type":"glass",
@@ -336,6 +351,34 @@
                  "width":64,
                  "x":992,
                  "y":832
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":15,
+         "name":"npcs",
+         "objects":[
+                {
+                 "height":48,
+                 "id":21,
+                 "name":"secretary",
+                 "properties":[
+                        {
+                         "name":"level",
+                         "type":"int",
+                         "value":0
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":1344,
+                 "y":1390.5
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -616,8 +659,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":15,
- "nextobjectid":21,
+ "nextlayerid":16,
+ "nextobjectid":22,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
