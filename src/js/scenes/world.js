@@ -41,6 +41,7 @@ class World extends Phaser.Scene {
         this.load.image('tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj', 'assets/mapas/tutorial/tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj.png');
         this.load.image('Interiors_free_32x32', 'assets/mapas/tutorial/Interiors_free_32x32.png');
         this.load.image('Room_Builder_free_32x32', 'assets/mapas/tutorial/Room_Builder_free_32x32.png');
+        this.load.image('bulb', 'assets/sprites/Bulb.png');
         this.load.spritesheet('glass_door', 'assets/sprites/door.png', {
             frameWidth: 64,
             frameHeight: 64
@@ -79,24 +80,62 @@ class World extends Phaser.Scene {
             }
         });
 
-        //Placar
-        this.registry.set('role_index', 0); // Inicializa o nome do jogador no registro global
-        this.registry.set('score', 0); // Inicializa o nome do jogador no registro global
-        this.scorePainel = this.add.text(16, 16, `Cargo: ${this.roles[this.registry.get('role_index')]}\nPontos de intelecto: ${this.registry.get('score')}`, {
-            fontSize: '16px',
+        // Placar
+        this.registry.set('role_index', 0);
+        this.registry.set('score', 0);
+
+        const fs = 32;
+        const pad = { x: 14, y: 8 };
+        const style = {
+            fontSize: `${20}px`,
+            fontFamily: '"Rajdhani", sans-serif',
+            fontStyle: 'bold',
             fill: '#ffffff',
-            backgroundColor: '#00000088',
-            padding: { x: 10, y: 5 },
+            stroke: '#1a0033',
+            strokeThickness: 5,
+            backgroundColor: '#34343400',
+            padding: pad,
+            shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
+        };
+
+        // Linha 1 — Cargo
+        this.textCargo = this.add.text(5, 5,
+            `Cargo : ${this.roles[this.registry.get('role_index')]}`, style)
+            .setScrollFactor(0).setDepth(100);
+
+        // Linha 2 — "Intelecto "
+        const y2 = 5 + this.textCargo.height;
+        this.textIntelecto = this.add.text(5, y2, `Intelecto`, {
+            ...style, backgroundColor: '#00000000', padding: { x: pad.x, y: 0 }
         }).setScrollFactor(0).setDepth(100);
+
+        // Imagem da lâmpada
+        this.bulbIcon = this.add.image(
+            5 + this.textIntelecto.width,
+            y2 + fs / 2.5,
+            'bulb'
+        ).setDisplaySize(fs, fs).setOrigin(0.3, 0.6)
+        .setScrollFactor(0).setDepth(100);
+
+        // Score
+        this.textScore = this.add.text(
+            -8 + this.textIntelecto.width + fs + 4, y2,
+            `: ${this.registry.get('score')}`, {
+            ...style, backgroundColor: '#00000000', padding: { x: 0, y: 0 }
+        }).setScrollFactor(0).setDepth(100);
+
+        // Eventos de atualização
         this.registry.events.on('changedata-score', (parent, value) => {
-            this.scorePainel.setText(`Nível: ${this.roles[this.registry.get('role_index')]}\nPontos de intelecto: ${value}`);
-            if (value >= this.roles_score_thresholds[this.registry.get('role_index') + 1]) { 
-                this.registry.set('role_index', this.registry.get('role_index') + 1); // Sobe para o próximo cargo
+            this.textScore.setText(`: ${value}`);
+            this.textCargo.setText(`Cargo: ${this.roles[this.registry.get('role_index')]}`);
+            if (value >= this.roles_score_thresholds[this.registry.get('role_index') + 1]) {
+                this.registry.set('role_index', this.registry.get('role_index') + 1);
             }
         });
         this.registry.events.on('changedata-role_index', (parent, value) => {
-            this.scorePainel.setText(`Nível: ${this.roles[value]}\nPontos de intelecto: ${this.registry.get('score')}`);
-            this.unlockDoor(value); // Destrava a porta do próximo puzzle ao subir de nível
+            this.textCargo.setText(`Cargo: ${this.roles[value]}`);
+            this.textScore.setText(`: ${this.registry.get('score')}`);
+            this.unlockDoor(value);
         });
 
 
