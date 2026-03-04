@@ -244,10 +244,10 @@ class Puzzle1Scene extends Phaser.Scene {
     let corBorda = 0xffffff;
     if (escolha.tipo === "CORRETO") {
       corBorda = 0x00ff00;
-      this.registry.set('score', this.registry.get('score') + 2); // Atualiza o nível no registro global para indicar que o puzzle foi resolvido
+      this.registry.set('score', this.registry.get('score') + 10); // Atualiza o nível no registro global para indicar que o puzzle foi resolvido
     } else if (escolha.tipo === "RIGIDO") {
       corBorda = 0xffff00;
-      this.registry.set('score', this.registry.get('score') + 1);
+      this.registry.set('score', this.registry.get('score') + 5);
     } else if (escolha.tipo === "ERRO"){
       corBorda = 0xff0000;
     }
