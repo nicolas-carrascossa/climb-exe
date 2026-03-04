@@ -6,7 +6,6 @@ class Start extends Phaser.Scene {
         });
     }
 
-
     preload() {
         this.load.image('start', 'assets/img/start_button.png');
         this.load.image('background', 'assets/img/start_screen.jpeg');
@@ -17,9 +16,21 @@ class Start extends Phaser.Scene {
         const startButton = this.add.image(450, 400, 'start').setInteractive();
         startButton.setScale(0.5);
         startButton.on('pointerdown', () => {
-            this.scene.start('World');
+            const cam = this.cameras.main;
+            const blur = cam.postFX.addBlur(0, 2, 2, 1);
+            blur.strength = 0;
+
+            this.tweens.add({
+                targets: blur,
+                strength: 1,
+                duration: 900,
+                ease: 'Power2',
+                onComplete: () => {
+                    this.scene.start('World');
+                }
+            });
         });
     }
-}
+} // ← estava faltando isso
 
 export default Start;

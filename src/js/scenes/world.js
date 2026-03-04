@@ -63,6 +63,21 @@ class World extends Phaser.Scene {
         const decoObjLayer  = map.createLayer('deco_objects', tilesets, 0, 0);
         const topWallLayer  = map.createLayer('topwall', tilesets, 0, 0);
         const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
+        const cam = this.cameras.main;
+
+        // ── Transição de entrada 
+       const blur = cam.postFX.addBlur(0, 2, 2, 1);
+        blur.strength = 1;
+
+        this.tweens.add({
+            targets: blur,
+            strength: 0,
+            duration: 900,
+            ease: 'Power2',
+            onComplete: () => {
+                cam.postFX.clear(); // remove todos os efeitos da câmera
+            }
+        });
 
         //Placar
         this.registry.set('role_index', 0); // Inicializa o nome do jogador no registro global
