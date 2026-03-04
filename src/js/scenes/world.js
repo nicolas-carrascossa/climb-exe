@@ -100,7 +100,7 @@ class World extends Phaser.Scene {
 
         // Linha 1 — Cargo
         this.textCargo = this.add.text(5, 5,
-            `Cargo : ${this.roles[this.registry.get('role_index')]}`, style)
+            `Cargo :  ${this.roles[this.registry.get('role_index')]}`, style)
             .setScrollFactor(0).setDepth(100);
 
         // Linha 2 — "Intelecto "
@@ -114,13 +114,13 @@ class World extends Phaser.Scene {
             5 + this.textIntelecto.width,
             y2 + fs / 2.5,
             'bulb'
-        ).setDisplaySize(fs, fs).setOrigin(0.3, 0.6)
+        ).setDisplaySize(fs, fs).setOrigin(0.35, 0.6)
         .setScrollFactor(0).setDepth(100);
 
         // Score
         this.textScore = this.add.text(
             -8 + this.textIntelecto.width + fs + 4, y2,
-            `: ${this.registry.get('score')}`, {
+            `:  ${this.registry.get('score')}`, {
             ...style, backgroundColor: '#00000000', padding: { x: 0, y: 0 }
         }).setScrollFactor(0).setDepth(100);
 
