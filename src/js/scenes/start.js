@@ -9,10 +9,17 @@ class Start extends Phaser.Scene {
     preload() {
         this.load.image('start', 'assets/img/start_button.png');
         this.load.image('background', 'assets/img/start_screen.jpeg');
+        this.load.image('title', 'assets/img/start_title.png');
     }
 
+   
+
     create() {
-        this.add.image(450, 250, 'background').setScale(0.5);
+
+        const bg = this.add.image(450, 250, 'background').setScale(0.5);
+        bg.postFX.addBlur(0, 2, 2, 1);
+        const title = this.add.image(450, 100, 'title').setScale(1);
+
         const startButton = this.add.image(450, 400, 'start').setInteractive();
         startButton.setScale(0.5);
         startButton.on('pointerdown', () => {
@@ -31,6 +38,6 @@ class Start extends Phaser.Scene {
             });
         });
     }
-} // ← estava faltando isso
+} // 
 
 export default Start;
