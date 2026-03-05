@@ -1,4 +1,4 @@
-<img src="../assets/inteli.png">
+<img src="../assets/img/inteli.png">
 
 
 # GDD - Game Design Document - Módulo 1 - Inteli
@@ -258,11 +258,11 @@ Ela é uma personagem controlável pelo jogador, permitindo uma experiência dir
 Quanto à sua personalidade, é uma mulher determinada, resiliente e inspiradora. Ela demonstra constante interesse em aprender com cada experiência vivenciada, sempre guiada por princípios éticos e pelo uso responsável da tecnologia. Seu objetivo central é mudar o sistema da empresa onde trabalha que possibilita o uso ético da IA. A cada promoção conquistada, a personagem  ascende profissionalmente para, então, enfrentar o Diretor na fase final do jogo. Esse antagonista utiliza a Inteligência Artificial de maneira irresponsável e antiética, servindo como contraponto narrativo e pedagógico à postura da protagonista.
 Visualmente, a estudante possui pele parda e cabelos roxos com dreads, características que reforçam sua identidade, diversidade e autenticidade dentro do universo do jogo, além de contribuir para a construção de uma personagem marcante e reconhecível. 
 
-<br><img src="../assets/estagiariaSpriteSheet.png" width="35%"><br>
+<br><img src="../assets/img/estagiariaSpriteSheet.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-<br><img src="../assets/estagiaria.png" width="35%"><br>
+<br><img src="../assets/img/estagiaria.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
@@ -272,22 +272,22 @@ Visualmente, a estudante possui pele parda e cabelos roxos com dreads, caracter�
 
 Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias corporativas mascara suas verdadeiras intenções. Embora projete uma imagem pública de profissionalismo e estrito alinhamento às diretrizes da empresa, ele opera, secretamente, um esquema de uso antiético e irresponsável de Inteligência Artificial para consolidar seu poder , obter vantagens pessoais ilícitas e alcançar o lucro máximo. Sua autoridade é exercida de forma impositiva, delegando ordens constantemente para ocultar seus rastros e manter o controle sobre a organização. No contexto do jogo, ele simboliza o risco sistêmico da tecnologia quando desprovida de supervisão ética, atuando como o obstáculo final que Maya deve desmascarar para restaurar a integridade da instituição.
 
-<br><img src="../assets/diretorSpriteSheet.png" width="35%"><br>
+<br><img src="../assets/img/diretorSpriteSheet.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-<br><img src="../assets/diretor.png" width="35%"><br>
+<br><img src="../assets/img/diretor.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
 #### SECRETARIA 
 Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
 
-<br><img src="../assets/secretariaSpritSheet.png" width="35%"><br>
+<br><img src="../assets/img/secretariaSpritSheet.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
-<br><img src="../assets/secretaria.png" width="35%"><br>
+<br><img src="../assets/img/secretaria.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
