@@ -1,0 +1,54 @@
+{
+    "secretary": [
+        {
+            "speech": [ 
+                { 
+                "speaker": "SECRETÁRIA",    
+                "type": "secretaria",   
+                "text": "Bom dia!\n Você deve ser a nova estagiária, certo? Seja bem-vinda à Nexus Corp!" 
+                },
+                { 
+                    "speaker": "PLAYER",  
+                    "type": "player", 
+                    "text": "Sim, sou eu!" 
+                },
+                { 
+                    "speaker": "SECRETÁRIA",    
+                    "type": "secretaria",   
+                    "text": "Qual é o seu nome?" 
+                },
+                { 
+                    "speaker": "PLAYER",  
+                    "type": "input",  
+                    "text": "" 
+                },
+                { 
+                    "speaker": "SECRETÁRIA",    
+                    "type": "secretaria",   
+                    "text": "Certo, {NAME}.\nEspero que esteja pronta para trabalhar." 
+                },
+                { 
+                    "speaker": "{NAME}",  
+                    "type": "player", 
+                    "text": "Estou pronta!" 
+                },
+                { 
+                    "speaker": "SECRETÁRIA",    
+                    "type": "secretaria",   
+                    "text": "Ótimo! Antes de liberar sua entrada no sistema de alocação, nosso sistema precisa validar alguns conhecimentos básicos." 
+                },
+                { 
+                    "speaker": "SECRETÁRIA",    
+                    "type": "secretaria",   
+                    "text": "É um procedimento padrão." 
+                },
+                { 
+                    "speaker": "SECRETÁRIA",    
+                    "type": "secretaria",   
+                    "text": "Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparada?" 
+                }
+            ],
+            "puzzle": "Puzzle1Scene"
+        }
+    ]
+}
