@@ -364,14 +364,24 @@
          "name":"npcs",
          "objects":[
                 {
-                 "height":48,
+                 "height":32,
                  "id":21,
                  "name":"secretary",
                  "properties":[
                         {
+                         "name":"direction",
+                         "type":"string",
+                         "value":"left"
+                        }, 
+                        {
                          "name":"level",
                          "type":"int",
                          "value":0
+                        }, 
+                        {
+                         "name":"puzzle",
+                         "type":"string",
+                         "value":"1"
                         }],
                  "rotation":0,
                  "type":"",
