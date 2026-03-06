@@ -41,7 +41,8 @@ class Options extends Phaser.Scene {
         musicOn.setTexture(this.musicOff ? 'soundOff' : 'soundOn');
 
         backButton.on('pointerdown', () => {
-            this.scene.start('Start');
+            this.scene.stop();
+            this.scene.wake('Start');
         });
 
         soundOn.on('pointerdown', () => {

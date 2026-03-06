@@ -31,7 +31,9 @@ class Start extends Phaser.Scene {
         optionsButton.setScale(0.45);
         optionsButton.setBody
         optionsButton.on('pointerdown', () => {
-            this.scene.start('Options');
+            this.scene.sleep();
+            this.scene.run('Options');
+            this.scene.bringToTop('Options');
         });
 
         const startButton = this.add.image(450, 250, 'start').setInteractive();
