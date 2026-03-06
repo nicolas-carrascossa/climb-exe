@@ -33,6 +33,8 @@ const config = {
 
 const game = new Phaser.Game(config);
 
+game.registry.set('started', false);
+
 
 
 

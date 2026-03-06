@@ -208,7 +208,7 @@ class World extends Phaser.Scene {
 
         // ── Teclas ────────────────────────────────────
         this.keyE = this.input.keyboard.addKey('E');
-        this.keyObjects = this.input.keyboard.addKeys({ W: 'W', A: 'A', S: 'S', D: 'D' });
+        this.keyObjects = this.input.keyboard.addKeys({ W: 'W', A: 'A', S: 'S', D: 'D', back: 'ESC' });
 
         // ── Animações do player ───────────────────────
         this.anims.create({
@@ -266,6 +266,12 @@ class World extends Phaser.Scene {
     update() {
         this.movePlayer();
         this.animPlayer();
+
+        if(Phaser.Input.Keyboard.JustDown(this.keyObjects.back)) {
+            console.log('Voltando para o menu...');
+            this.scene.pause();
+            this.scene.wake('Start');
+        }
 
         // ── Interação com a secretaria ──────────────────────
         // const distancia = Phaser.Math.Distance.Between(
@@ -397,7 +403,6 @@ class World extends Phaser.Scene {
     }
 
     configureNpc(npc) {
-        console.log(npc)
         const name = npc.name;
         const direction = npc.getData('direction');
         npc.setTexture(name);
