@@ -168,7 +168,8 @@ class World extends Phaser.Scene {
             ).setVisible(false).setScrollFactor(0).setDepth(100);
 
         // ── Player ────────────────────────────────────
-        this.player = this.physics.add.sprite(768, 1900, 'player');
+        this.player = this.physics.add.sprite(782, 1900, 'player');
+        this.player.setFrame(1);
         this.player.body.setSize(19, 32);
         this.player.body.setOffset(6, 16);
         this.player.setCollideWorldBounds(true);
