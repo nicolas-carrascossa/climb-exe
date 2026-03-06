@@ -419,8 +419,8 @@ class World extends Phaser.Scene {
             case 'right': npc.setFrame(7); break;
             default: npc.setFrame(1); break;
         }
-        const npcZone = this.add.zone(npc.x, npc.y+8, 100, 100);
-        const npcZone2 = this.add.zone(npc.x, npc.y+8, 120, 120);
+        const npcZone = this.add.zone(npc.x, npc.y+8, 160, 100);
+        const npcZone2 = this.add.zone(npc.x, npc.y+8, 180, 120);
         this.physics.add.existing(npcZone, true);
         this.physics.add.existing(npcZone2, true);
         this.physics.add.overlap(this.player, npcZone, () => {
