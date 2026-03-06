@@ -25,7 +25,7 @@ class Start extends Phaser.Scene {
 
         const title = this.add.image(450, 100, 'title').setScale(1);
 
-        const wasd = this.add.image(850, 450, 'wasd').setScale(0.1);
+        const wasd = this.add.image(100, 460, 'wasd').setScale(0.08);
 
         const optionsButton = this.add.image(450, 330, 'options').setInteractive();
         optionsButton.setScale(0.45);
@@ -35,6 +35,8 @@ class Start extends Phaser.Scene {
             this.scene.run('Options');
             this.scene.bringToTop('Options');
         });
+
+       
 
         const startButton = this.add.image(450, 250, 'start').setInteractive();
         console.log(this.registry.get('started') ? 'resume' : 'start');
@@ -60,6 +62,22 @@ class Start extends Phaser.Scene {
                 }
             });
         });
+
+        const style = {
+            fontSize: '15px',
+            fontFamily: '"Rajdhani", sans-serif',
+            fontStyle: 'bold',
+            fill: '#ffffff',
+            stroke: '#1a0033',
+            strokeThickness: 5,
+            backgroundColor: '#34343400',
+            padding: { x: 14, y: 8 }, // ✅ direto aqui
+            shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
+};
+
+        this.add.text(20, 375, 'Interagir : "E"', style);
+        this.add.text(20 , 425, 'Andar : ', style);
+        this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);
     }
 } // 
 
