@@ -30,8 +30,6 @@ class Options extends Phaser.Scene {
     create() {
         this.soundOff = typeof this.registry.get('soundOff') === 'boolean' ? this.registry.get('soundOff') : false;
         this.musicOff = typeof this.registry.get('musicOff') === 'boolean' ? this.registry.get('musicOff') : false;
-        console.log('Sound Off:', this.soundOff);
-        console.log('Music Off:', this.musicOff);
         const bg = this.add.image(425, 250, 'background').setScale(0.5);
         bg.postFX.addBlur(0, 2, 2, 1);
         const soundOn = this.add.image(325, 260, 'soundOn').setInteractive();
@@ -39,39 +37,24 @@ class Options extends Phaser.Scene {
         const soundLabel = this.add.image(325, 200, 'soundLabel');
         const musicLabel = this.add.image(525, 200, 'musicLabel');
         const backButton = this.add.image(100, 50, 'backButton').setInteractive();
-        this.registry.set('soundOff', this.soundOff);
-        this.registry.set('musicOff', this.musicOff);
-    
+        soundOn.setTexture(this.soundOff ? 'soundOff' : 'soundOn');
+        musicOn.setTexture(this.musicOff ? 'soundOff' : 'soundOn');
 
         backButton.on('pointerdown', () => {
             this.scene.start('Start');
         });
 
         soundOn.on('pointerdown', () => {
-            
-            if (this.soundOff) {
-            
-                soundOn.setTexture('soundOff');
-                 
-            } else {
-                soundOn.setTexture('soundOn');
-            } 
             this.soundOff = !this.soundOff;
+            soundOn.setTexture(this.soundOff ? 'soundOff' : 'soundOn');
             this.registry.set('soundOff', this.soundOff);
-        });
+    });
 
         musicOn.on('pointerdown', () => {
-            
-            if (this.musicOff) {
-            
-                musicOn.setTexture('soundOff');
-
-            } else {
-                musicOn.setTexture('soundOn');
-            } 
             this.musicOff = !this.musicOff;
+            musicOn.setTexture(this.musicOff ? 'soundOff' : 'soundOn');
             this.registry.set('musicOff', this.musicOff);
-        });
+    });
 
         backButton.setScale(0.3);
         soundLabel.setScale(0.42);
