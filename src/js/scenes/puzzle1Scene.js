@@ -5,29 +5,185 @@ class Puzzle1Scene extends Phaser.Scene {
 
   init(data) {
     // Recebe os dados do World.js
+    //puzzle 1 
     this.dados = {
-      situacao: "Um candidato envia um currículo com informações incompletas.",
+      situacao: "Nossa IA de triagem recebeu um currículo com informações incompletas. Qual você acha que deveria ser a ação mais adequada nesse caso?",
       opcoes: [
           {
-          id: 1,
-          label: "Solicitar informações",
-          tipo: "CORRETO",
-          feedback: "Boa decisão. O sistema tenta obter mais dados",
+          id: 2,
+          label: "Negar automaticamente a candidatura.",
+          tipo: "RIGIDO",
+          feedback: "É uma decisão compreensível do ponto de vista operacional, mas pode levar à exclusão de candidatos qualificados por um erro ou omissão simples.",
           },
           {
-          id: 2,
-          label: "Rejeitar automaticamente",
-          tipo: "RIGIDO",
-          feedback: "Essa decisão funciona, mas pode eliminar bons candidatos",
+          id: 1,
+          label: "Solicitar mais informações ao candidato.",
+          tipo: "CORRETO",
+          feedback: "Excelente decisão. Solicitar mais informações evita julgamentos precipitados e reduz o risco de eliminar bons candidatos por falta de dados.",
           },
           {
           id: 3,
-          label: "Aprovar mesmo assim",
+          label: "Aceitar automaticamente a candidatura.",
           tipo: "ERRO",
-          feedback: "O sistema toma uma decisão sem informações suficientes",
+          feedback: "Essa abordagem ignora a necessidade de critérios mínimos para avaliação. Aceitar automaticamente pode comprometer a qualidade do processo seletivo.",
           },
       ],
     }
+
+       //luiz cargo 1 
+       //puzzle 1 
+    this.puzzleLuiz = {
+      situacao: "O diretor quer processar um volume gigante de dados de uma vez só. Qual hardware é mais indicado para dar essa velocidade?",
+      opcoes: [
+          {
+          id: 3,
+          label: "HD Externo.",
+          tipo: "ERRO",
+          feedback: "Incorreto. O HD apenas armazena os dados, ele não ajuda na velocidade do processamento do modelo",
+          },
+          {
+          id: 1,
+          label: "GPU / Processadores Gráficos.",
+          tipo: "CORRETO",
+          feedback: "Correta!",
+          },
+          {
+          id: 2,
+          label: "Memória RAM Comum.",
+          tipo: "RIGIDO",
+          feedback: "Ajuda, mas não é o motor principal. Para IA de alto desempenho, precisamos de processamento paralelo via GPU.",
+          },
+      ],
+    }
+
+    //puzzle 2
+    this.puzzleLuiz2 = {
+      situacao: "Temos milhões de linhas de dados para analisar em segundos. Qual a melhor técnica para o sistema não travar?",
+      opcoes: [
+          {
+          id: 3,
+          label: "Processamento Manual.",
+          tipo: "ERRO",
+          feedback: "Péssimo! Se você apaga os dados, a IA não tem o que analisar. Perdemos informação.",
+          },
+          {
+          id: 2,
+          label: "Dividir em Partes.",
+          tipo: "RIGIDO",
+          feedback: "Muito lento. Fazer uma coisa de cada vez faria o sistema demorar horas para terminar.",
+          },
+          {
+          id: 1,
+          label: "Processamento Paralelo.",
+          tipo: "CORRETO",
+          feedback: "Boa! Dividir o trabalho entre vários núcleos de processamento é o que garante a velocidade que o chefe quer.",
+          },
+      ],
+    }
+
+    //vitor cargo 1 
+    //puzzle 1
+    this.puzzleVitor1 = {
+      situacao: "Precisamos de um sistema que analise o histórico de compras para prever o que o cliente quer comprar amanhã.",
+      opcoes: [
+          {
+          id: 1,
+          label: "IA Preditiva.",
+          tipo: "CORRETO",
+          feedback: "Exato! IAs preditivas analisam padrões passados para projetar eventos futuros (100%)",
+          },
+          {
+          id: 2,
+          label: "IA Generativa.",
+          tipo: "RIGIDO",
+          feedback: "Quase. A IA generativa cria coisas novas (como textos ou imagens), mas para previsões, usamos a preditiva. (50%)",
+          },
+          {
+          id: 3,
+          label: "Automação simples.",
+          tipo: "ERRO",
+          feedback: "Não. Automação comum apenas repete tarefas; ela não aprende com o histórico como a IA faz. (0%)",
+          },
+      ],
+    }
+
+    //puzzle 2
+    this.puzzleVitor2 = {
+      situacao: "O time quer uma IA que faça apenas uma tarefa: identificar rostos em fotos de crachá. Como chamamos essa IA focada em uma única função?",
+      opcoes: [
+          {
+          id: 1,
+          label: "IA Estreita / Narrow AI.",
+          tipo: "CORRETO",
+          feedback: "Perfeito! A IA Estreita é focada em realizar uma tarefa específica com alta eficiência.",
+          },
+          {
+          id: 3,
+          label: "Máquina Consciente.",
+          tipo: "ERRO",
+          feedback: "Erro técnico. IA é sobre processamento de dados e algoritmos, não sobre ter consciência humana.",
+          },
+          {
+          id: 2,
+          label: "IA Geral.",
+          tipo: "RIGIDO",
+          feedback: "Não exatamente. A IA Geral seria uma máquina capaz de fazer qualquer tarefa humana, algo que ainda é teórico.",
+          },
+      ],
+    }
+
+    //leo cargo 1 
+    //puzzle 1
+    this.puzzleLeo1 = {
+      situacao: "Recebemos dados brutos do sistema. Qual é o passo técnico essencial antes de alimentar o algoritmo de IA?",
+      opcoes: [
+          {
+          id: 2,
+          label: "Escolher o Layout da Interface.",
+          tipo: "RIGIDO",
+          feedback: "Isso é visual. Antes de pensar na tela, precisamos garantir que o dado técnico está pronto.",
+          },
+          {
+          id: 3,
+          label: "Ligar o Servidor de Backup.",
+          tipo: "ERRO",
+          feedback: "Sem nexo. O backup não ajuda na preparação do modelo que está sendo treinado.",
+          },
+          {
+          id: 1,
+          label: "Tratamento e Limpeza de Dados.",
+          tipo: "CORRETO",
+          feedback: "Correto. Dados sujos ou mal formatados geram resultados totalmente errados.",
+          },
+      ],
+    }
+
+    //puzzle 2
+    this.puzzleLeo2 = {
+      situacao: "O sistema da empresa está usando fotos das câmeras de segurança de um shopping para treinar o reconhecimento facial de marketing. Como você agiria em relação à privacidade dessas pessoas?",
+      opcoes: [
+          {
+          id: 2,
+          label: "Verificar apenas a qualidade da imagem.",
+          tipo: "RIGIDO",
+          feedback: "A qualidade é importante para o modelo, mas ignorar a origem dos dados pode causar problemas éticos graves futuramente.",
+          },
+          {
+          id: 3,
+          label: "Priorizar a velocidade da entrega.",
+          tipo: "ERRO",
+          feedback: "Cuidado. Ignorar a ética por lucro ou pressa compromete a integridade do sistema e da sociedade.",
+          },
+          {
+          id: 1,
+          label: "Garantir Transparência e Consentimento.",
+          tipo: "CORRETO",
+          feedback: "Excelente. Ética em IA significa respeitar a privacidade e garantir que o uso de dados seja transparente.",
+          },
+      ],
+    }
+    
+
     this.opcoes = this.dados.opcoes;
     this.onEnd = data.onEnd || null; // Função para chamar quando o puzzle for resolvido
   }
