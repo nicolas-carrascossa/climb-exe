@@ -4,14 +4,9 @@ class Options extends Phaser.Scene {
             key: 'Options',
             backgroundColor: '#000000'
         });
-
         this.soundOff = false
         this.musicOff = false
-
-        
-
     }
-
     preload() {
         this.load.image('start', 'assets/img/start_button.png');
         this.load.image('background', 'assets/img/start_screen.jpeg');
@@ -22,11 +17,7 @@ class Options extends Phaser.Scene {
         this.load.image('soundLabel', 'assets/img/soundLabel.png');
         this.load.image('musicLabel', 'assets/img/musicLabel.png');
         this.load.image('backButton', 'assets/img/backButton.png');
-       
     }
-
-   
-
     create() {
         this.soundOff = typeof this.registry.get('soundOff') === 'boolean' ? this.registry.get('soundOff') : false;
         this.musicOff = typeof this.registry.get('musicOff') === 'boolean' ? this.registry.get('musicOff') : false;
@@ -39,32 +30,33 @@ class Options extends Phaser.Scene {
         const backButton = this.add.image(100, 50, 'backButton').setInteractive();
         soundOn.setTexture(this.soundOff ? 'soundOff' : 'soundOn');
         musicOn.setTexture(this.musicOff ? 'soundOff' : 'soundOn');
-
         backButton.on('pointerdown', () => {
             this.scene.stop();
             this.scene.wake('Start');
         });
-
         soundOn.on('pointerdown', () => {
             this.soundOff = !this.soundOff;
             soundOn.setTexture(this.soundOff ? 'soundOff' : 'soundOn');
             this.registry.set('soundOff', this.soundOff);
-    });
-
+        });
         musicOn.on('pointerdown', () => {
             this.musicOff = !this.musicOff;
             musicOn.setTexture(this.musicOff ? 'soundOff' : 'soundOn');
             this.registry.set('musicOff', this.musicOff);
-    });
 
+            const music = this.sound.sounds.find(s => s.key === 'bgMusic'); // ← changed
+            if (!music) return;
+            if (this.musicOff) {
+                music.pause();
+            } else {
+                music.resume();
+            }
+        });
         backButton.setScale(0.3);
         soundLabel.setScale(0.42);
         musicLabel.setScale(0.4);
         soundOn.setScale(0.3);
         musicOn.setScale(0.3);
-      
- 
-} // 
+    }
 }
-
 export default Options;
