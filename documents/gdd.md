@@ -266,6 +266,20 @@ Visualmente, a estudante possui pele parda e cabelos roxos com dreads, caracter�
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
+#### Estagiária 2
+
+Essa personagem mantém as mesmas funcionalidades e essência narrativa da da protagonista anterior, funcionando então como uma skin alternativa. O objetivo é expandir a representatividade do jogo e oferecer ao jogador uma nova forma de identificação.
+
+Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
+
+<br><img src="../assets/sprites/female_skin_character.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/female_skin.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
 ### 3.2.2. Non-Playable Characters (NPC)
 
 #### DIRETOR
@@ -280,16 +294,62 @@ Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias cor
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-#### SECRETARIA 
+#### SECRETÁRIA 
 Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
 
 <br><img src="../assets/img/secretariaSpritSheet.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
-<br><img src="../assets/img/secretaria.png" width="35%"><br>
+<br><img src="../assets/secretaria.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
+
+#### COLEGA DE TRABALHO 1: MENTOR
+
+<br><img src="../assets/sprites/mentor.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/mentor_character.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+Leonardo, o mentor, é um empregado da Nexus Corp e um desenvolvedor sênior muito experiente. Ele acredita que a IA (Inteligência artificial) só atinge sua máxima eficiência quando usada e construída sobre bases éticas sólidas. No entanto, esse pensamento tende a incomodar o chefe/supervisior, que pensa de forma contrária e cria atritos com Leonardo.
+
+Na dinâmica do jogo, esse desenvolver atua como mentor do(a) estagiário(a) sendo responsável por contar sobre os princípios éticos e passas desafios técnicos para ele(a).
+
+Narrativamente, ele é fundamental para validar ao jogador que é perfeitamente possível ser um profissional de ponta sem cruzar linhas morais, servindo como o principal aliado e suporte intelectual da protagonista até o final da história.
+
+#### COLEGA DE TRABALHO 2: Vitor
+
+<br><img src="../assets/sprites/vitor.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/vitor_character.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+Vitor é um colega de equipe bem-intencionado que sabe perfeitamente que as ordens do chefe são erradas, mas escolhe o silêncio por ter medo de perder seu emprego.
+
+Na mecânica do jogo, Vitor também entrega puzzles ao(a) estagiário(a) envolvendo temas sobre IA, deixando transparecer sua angústia pessoal.
+
+Ele tem o papel crucial de humanizar a história, mostrando que as práticas abusivas de uma empresa muitas vezes se sustentam na vulnerabilidade de funcionários comuns. Porém, a situação desse personagem serve como motivador narrativo para a protagonista mudar o sistema.
+
+#### COLEGA DE TRABALHO 3: Luiz
+
+<br><img src="../assets/sprites/luiz.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/luiz_character.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+Luiz é um colega de trabalho que tem plena ciência das práticas antiéticas do Chefe e, pior do que isso, as apoia e justifica abertamente. Assim como seu superior, ele enxerga a ética como um obstáculo para o sucesso da empresa e gosta de espalhar fofocas pelo setor.
+
+Durante o jogo, esse personagem também aplica puzzles sobre IA para a protagonista, pedindo que os realize de forma antiética, mas cabe ao usuário tomar as dicas de seu mentor para realizá-los da forma correta a fim de pontuar no jogo.
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 
@@ -298,6 +358,8 @@ A personagem principal foi desenvolvida em consonância com o público-alvo desc
 A construção da personagem é inspirada em valores promovidos pela IBM, especialmente no que diz respeito à diversidade, inclusão e ao uso ético da tecnologia. A escolha de uma mulher parda com dreads como protagonista reforça a representatividade racial e cultural nos jogos digitais de temática tecnológica, refletindo a diversidade da sociedade brasileira.
 
 Além disso, a presença feminina em um contexto corporativo e tecnológico contribui para fortalecer o protagonismo das mulheres em áreas historicamente masculinas, promovendo identificação com o público e estimulando reflexões sobre ética, diversidade e responsabilidade no uso da Inteligência Artificial.
+
+Complementando essa estratégia, o jogo oferece um sistema de skins para o protagonista, permitindo que o jogador escolha a representação com a qual mais se identifica. Estão disponíveis opções de personagens femininos e masculinos, abrangendo diferentes características físicas, como cor de pele, cabelo e roupa. Essa diversidade de avatares mantém a coerência narrativa e os valores de inclusão do projeto, reforçando o compromisso em espelhar um pouco da diversidade de estudantes dentro do game.
 
 ## 3.3. Mundo do jogo (sprints 2 e 3)
 

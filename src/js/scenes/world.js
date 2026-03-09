@@ -168,7 +168,8 @@ class World extends Phaser.Scene {
             ).setVisible(false).setScrollFactor(0).setDepth(100);
 
         // ── Player ────────────────────────────────────
-        this.player = this.physics.add.sprite(768, 1900, 'player');
+        this.player = this.physics.add.sprite(782, 1900, 'player');
+        this.player.setFrame(1);
         this.player.body.setSize(19, 32);
         this.player.body.setOffset(6, 16);
         this.player.setCollideWorldBounds(true);
@@ -208,7 +209,7 @@ class World extends Phaser.Scene {
 
         // ── Teclas ────────────────────────────────────
         this.keyE = this.input.keyboard.addKey('E');
-        this.keyObjects = this.input.keyboard.addKeys({ W: 'W', A: 'A', S: 'S', D: 'D' });
+        this.keyObjects = this.input.keyboard.addKeys({ W: 'W', A: 'A', S: 'S', D: 'D', back: 'ESC' });
 
         // ── Animações do player ───────────────────────
         this.anims.create({
@@ -266,6 +267,12 @@ class World extends Phaser.Scene {
     update() {
         this.movePlayer();
         this.animPlayer();
+
+        if(Phaser.Input.Keyboard.JustDown(this.keyObjects.back)) {
+            console.log('Voltando para o menu...');
+            this.scene.pause();
+            this.scene.wake('Start');
+        }
 
         // ── Interação com a secretaria ──────────────────────
         // const distancia = Phaser.Math.Distance.Between(
@@ -397,7 +404,6 @@ class World extends Phaser.Scene {
     }
 
     configureNpc(npc) {
-        console.log(npc)
         const name = npc.name;
         const direction = npc.getData('direction');
         npc.setTexture(name);
@@ -413,8 +419,8 @@ class World extends Phaser.Scene {
             case 'right': npc.setFrame(7); break;
             default: npc.setFrame(1); break;
         }
-        const npcZone = this.add.zone(npc.x, npc.y+8, 100, 100);
-        const npcZone2 = this.add.zone(npc.x, npc.y+8, 120, 120);
+        const npcZone = this.add.zone(npc.x, npc.y+8, 160, 100);
+        const npcZone2 = this.add.zone(npc.x, npc.y+8, 180, 120);
         this.physics.add.existing(npcZone, true);
         this.physics.add.existing(npcZone2, true);
         this.physics.add.overlap(this.player, npcZone, () => {

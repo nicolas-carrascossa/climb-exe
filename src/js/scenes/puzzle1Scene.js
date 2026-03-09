@@ -185,284 +185,239 @@ class Puzzle1Scene extends Phaser.Scene {
     
 
     this.opcoes = this.dados.opcoes;
-    this.onEnd = data.onEnd || null; // Função para chamar quando o puzzle for resolvido
+    this.onEnd  = data.onEnd || null;
+    this.CX     = 450; // ← 900 / 2
+    this.CY     = 250;
+
+    this.HUD = {
+      fontSize: '20px',
+      fontFamily: '"Rajdhani", sans-serif',
+      fontStyle: 'bold',
+      fill: '#ffffff',
+      stroke: '#1a0033',
+      strokeThickness: 5,
+      shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
+    };
+    this.HUD_SM = { ...this.HUD, fontSize: '15px' };
+    this.HUD_LG = { ...this.HUD, fontSize: '26px' };
   }
 
   create() {
-    // 1. Fundo da cena (escurece o mapa ao fundo)
-    this.add
-      .rectangle(0, 0, 900, 500, 0x000000, 0.7)
-      .setOrigin(0)
-      .setScrollFactor(0);
+    const CX = this.CX;
+    const CY = this.CY;
 
-    // 2. Criar o Slot (Alvo/Drop Zone)
-    this.criarAlvo();
+    // ── Overlay ───────────────────────────────────
+    this.add.rectangle(0, 0, 900, 500, 0x000000, 0.88).setOrigin(0).setScrollFactor(0); // ← 900
 
-    // 3. Criar as Peças (Opções de Arrastar)
-    this.pecasParaReset = [];
-    this.criarPecas();
+    // ── Title ─────────────────────────────────────
+    this.add.text(CX, CY - 210, "DECISÃO DE CONTRATAÇÃO", {
+      ...this.HUD_LG
+    }).setOrigin(0.5).setScrollFactor(0);
 
-    // 4. Configurar os Eventos Globais de Input (Drag and Drop)
-    this.configurarInput();
+    // divider
+    const div = this.add.graphics().setScrollFactor(0);
+    div.fillStyle(0x6e6bc6, 0.4);
+    div.fillRect(CX - 200, CY - 190, 400, 1);
 
-    // 1. Título do Desafio (Em destaque)
-    this.add
-      .text(450, 25, "DECISÃO DE CONTRATAÇÃO", {
-        fontSize: "24px",
-        fontWeight: "bold",
-        color: "#ffffff",
-        backgroundColor: "#575757",
-        padding: { x: 10, y: 5 },
-      })
-      .setOrigin(0.5)
-      .setAlpha(0.7);
+    // ── Situation ─────────────────────────────────
+    this.add.text(CX, CY - 175, "Situação :", {
+      ...this.HUD_SM, fill: '#aaaaaa'
+    }).setOrigin(0.5).setScrollFactor(0);
 
-    // 2. A Situação/Problema (O contexto que passei antes)
-    // Usamos wordWrap aqui também para o texto não vazar da tela
-    this.add
-      .text(450, 75, "Situação: " + this.dados.situacao, {
-        fontSize: "18px",
-        color: "#ffff00", // Amarelo para destacar o problema
-        align: "center",
-        wordWrap: { width: 600 },
-      })
-      .setOrigin(0.5);
+    this.add.text(CX, CY - 148, this.dados.situacao, {
+      ...this.HUD, fill: '#ffff00', align: 'center',
+      wordWrap: { width: 580 }
+    }).setOrigin(0.5).setScrollFactor(0);
 
-    // 3. Instrução direta (Acima do Slot)
-    this.add
-      .text(450, 220, "Arraste a melhor conduta para o espaço abaixo:", {
-        fontSize: "14px",
-        color: "#cccccc",
-        fontStyle: "italic",
-      })
-      .setOrigin(0.5);
-  }
+    // ── Instruction ───────────────────────────────
+    this.add.text(CX, CY - 80, "arraste a melhor conduta", {
+      ...this.HUD_SM, fill: '#666666'
+    }).setOrigin(0.5).setScrollFactor(0);
 
-  criarAlvo() {
-    // Criamos uma zona de drop centralizada no topo
-    this.slot = this.add.rectangle(450, 150, 250, 80, 0xffffff, 0.2);
-    this.slot.setStrokeStyle(2, 0xffffff);
+    // ── Drop slot ─────────────────────────────────
+    const SLOT_Y = CY - 40;
+    this.slotGfx = this.add.graphics().setScrollFactor(0);
+    this.SLOT_Y = SLOT_Y;
+    this._drawSlot(false);
 
-    // Texto indicativo no slot
-    this.add
-      .text(450, 150, "SOLTE AQUI", { fontSize: "14px", color: "#ffffff" })
-      .setOrigin(0.5);
+    this.slotLabel = this.add.text(CX, SLOT_Y, "◆", {
+      ...this.HUD, fill: '#333333'
+    }).setOrigin(0.5).setScrollFactor(0);
 
-    // Ativa a interatividade como Drop Zone
+    this.slot = this.add.rectangle(CX, SLOT_Y, 240, 60, 0x000000, 0);
     this.slot.setInteractive();
     this.slot.input.dropZone = true;
+    this.slot.setScrollFactor(0);
+
+    // ── Pieces ────────────────────────────────────
+    this.pecasParaReset = [];
+    this.criarPecas();
+    this.configurarInput();
+  }
+
+  _drawSlot(active) {
+    const CX = this.CX;
+    const Y  = this.SLOT_Y;
+    this.slotGfx.clear();
+    const color = active ? 0x6e6bc6 : 0x333355;
+    this.slotGfx.fillStyle(color, active ? 0.8 : 0.4);
+    this.slotGfx.fillRect(CX - 120, Y - 30, 240, 2);
+    this.slotGfx.fillRect(CX - 120, Y + 28, 240, 2);
+    this.slotGfx.fillRect(CX - 120, Y - 30, 2,   60);
+    this.slotGfx.fillRect(CX + 118,  Y - 30, 2,   60);
   }
 
   criarPecas() {
-    // grupo para organizar as peças
+    const CX      = this.CX;
+    const PIECE_Y = this.CY + 95;
+    const gap     = 220;
+    const total   = this.opcoes.length;
+    const startX  = CX - gap * (total - 1) / 2;
+
     this.opcoes.forEach((opcao, index) => {
-      const xPos = 200 + index * 225; // Distribui horizontalmente
-      const yPos = 400;
+      const xPos = startX + index * gap;
 
-      // Criamos um Container para que o texto e o fundo se movam juntos
-      const containerPeca = this.add.container(xPos, yPos);
-      containerPeca.setData("startX", xPos);
-      containerPeca.setData("startY", yPos);
+      const container = this.add.container(xPos, PIECE_Y);
+      container.setScrollFactor(0);
+      container.setData("startX", xPos);
+      container.setData("startY", PIECE_Y);
 
-      // Fundo da peça ( que será clicável)o
-      const fundo = this.add
-        .rectangle(0, 0, 200, 65, 0x6666ff)
-        .setStrokeStyle(2, 0xffffff)
-        .setInteractive({ draggable: true, useHandCursor: true }); // muda mouse para "Mãozinha"
+      const gfx = this.add.graphics();
+      this._drawPieceUnderline(gfx, false);
 
-      fundo.on("pointerover", () => {
-        // hover para mudar cor
-        fundo.setFillStyle(0x4444ff, 1);
-        fundo.setScale(1.05);
+      const hitArea = this.add.rectangle(0, 0, 190, 70, 0x000000, 0)
+        .setInteractive({ draggable: true, useHandCursor: true });
+
+      const label = this.add.text(0, -6, opcao.label, {
+        ...this.HUD, align: 'center', wordWrap: { width: 170 }
+      }).setOrigin(0.5);
+
+      hitArea.on("pointerover", () => {
+        this._drawPieceUnderline(gfx, true);
+        label.setColor('#ffff00');
+        container.setScale(1.05);
+      });
+      hitArea.on("pointerout", () => {
+        this._drawPieceUnderline(gfx, false);
+        label.setColor('#ffffff');
+        container.setScale(1);
       });
 
-      fundo.on("pointerout", () => {
-        fundo.setFillStyle(0x6666ff, 1);
-        fundo.setScale(1);
-      });
-
-      // Texto da peça
-      const label = this.add
-        .text(0, 0, opcao.label, {
-          fontSize: "18px",
-          color: "#ffffff",
-          align: "center",
-          wordWrap: { width: 120 },
-        })
-        .setOrigin(0.5);
-
-      containerPeca.add([fundo, label]);
-
-      // Guardamos o ID da opção no container para validação posterior
-      containerPeca.setData("id", opcao.id);
-      // Adiciona o container ao array da classe
-      this.pecasParaReset.push(containerPeca);
+      container.add([gfx, hitArea, label]);
+      container.setData("id", opcao.id);
+      this.pecasParaReset.push(container);
     });
   }
 
+  _drawPieceUnderline(gfx, hover) {
+    gfx.clear();
+    gfx.fillStyle(hover ? 0xffff00 : 0x6e6bc6, hover ? 0.9 : 0.5);
+    gfx.fillRect(-85, 28, 170, 2);
+  }
+
   configurarInput() {
-    // Salva a posição inicial no dragStart
     this.input.on("dragstart", (pointer, gameObject) => {
-      const container = gameObject.parentContainer;
-
-      container.startX = container.x;
-      container.startY = container.y;
-
-      // fix offset entre o mouse e o container
-      container.dragOffsetX = pointer.x - container.x;
-      container.dragOffsetY = pointer.y - container.y;
+      const c = gameObject.parentContainer;
+      c.dragOffsetX = pointer.x - c.x;
+      c.dragOffsetY = pointer.y - c.y;
+      c.setDepth(10);
     });
 
-    // Evento disparado enquanto o objeto é arrastado
     this.input.on("drag", (pointer, gameObject) => {
-      const container = gameObject.parentContainer;
-
-      container.x = pointer.x - container.dragOffsetX;
-      container.y = pointer.y - container.dragOffsetY;
+      const c = gameObject.parentContainer;
+      c.x = pointer.x - c.dragOffsetX;
+      c.y = pointer.y - c.dragOffsetY;
     });
 
-    // Evento disparado quando o objeto entra na zona de drop
-    this.input.on("dragenter", (pointer, gameObject, dropZone) => {
-      dropZone.setFillStyle(0x00ff00, 0.3); // Fica verde
-      console.log("Esta em cima do drop zone");
+    this.input.on("dragenter", () => {
+      this._drawSlot(true);
+      this.slotLabel.setColor('#6e6bc6');
     });
 
-    // Evento disparado quando o objeto sai da zona
-    this.input.on("dragleave", (pointer, gameObject, dropZone) => {
-      dropZone.setFillStyle(0xffffff, 0.2); // Volta ao normal
+    this.input.on("dragleave", () => {
+      this._drawSlot(false);
+      this.slotLabel.setColor('#333333');
     });
 
-    // Evento de Drop
     this.input.on("drop", (pointer, gameObject, dropZone) => {
       const container = gameObject.parentContainer;
-      const idEscolhido = container.getData("id");
-      console.log("");
-
-      // Procura qual foi o objeto escolhido
-      const escolhaFeita = this.opcoes.find((opt) => opt.id === idEscolhido);
-
-      // Posiciona a peça no slot
+      const escolha = this.opcoes.find(o => o.id === container.getData("id"));
       container.x = dropZone.x;
       container.y = dropZone.y;
-
-      // Chama a função de feedback
-      this.mostrarJanelaFeedback(escolhaFeita);
+      container.setDepth(0);
+      this._drawSlot(false);
+      this.slotLabel.setColor('#333333');
+      this.mostrarFeedback(escolha);
     });
 
-    // Se soltar fora de qualquer zona, retorna à posição original
     this.input.on("dragend", (pointer, gameObject, dropped) => {
       if (!dropped) {
-        this.retornarPecas(gameObject);
+        gameObject.parentContainer.setDepth(0);
+        this.retornarPecas();
       }
     });
   }
 
   retornarPecas() {
-    console.log("Retornando peças para a posição salva...");
-
-    this.pecasParaReset.forEach((containerPai) => {
-      // Buscamos os valores que guardamos no setData
-      const xOriginal = containerPai.getData("startX");
-      const yOriginal = containerPai.getData("startY");
-
+    this.pecasParaReset.forEach(c => {
       this.tweens.add({
-        targets: containerPai,
-        x: xOriginal,
-        y: yOriginal,
-        duration: 600,
-        ease: "Cubic.easeOut",
-        onComplete: () => {
-          // Reativa a interatividade do fundo que está dentro do container
-          const fundo = containerPai.list.find((obj) => obj.input);
-          if (fundo) fundo.setInteractive();
-        },
+        targets: c,
+        x: c.getData("startX"),
+        y: c.getData("startY"),
+        duration: 500, ease: "Cubic.easeOut"
       });
     });
   }
 
-  mostrarJanelaFeedback(escolha) {
-    console.log("Iniciando janela de feedback para:", escolha.label);
+  mostrarFeedback(escolha) {
+    if (escolha.tipo === "CORRETO")     this.registry.set('score', this.registry.get('score') + 10);
+    else if (escolha.tipo === "RIGIDO") this.registry.set('score', this.registry.get('score') + 5);
 
-    // 1. Bloqueia interações
-    // Usamos um check de segurança para não travar se o array estiver vazio
-    if (this.containerPeca && this.containerPeca.length > 0) {
-      this.containerPeca.forEach((container) => {
-        // Buscamos o objeto interativo dentro do container (o retângulo)
-        const interativo = container.list.find((obj) => obj.input);
-        if (interativo) interativo.disableInteractive();
-      });
-    }
+    const corTxt = escolha.tipo === "CORRETO" ? "#00ff88"
+                 : escolha.tipo === "RIGIDO"  ? "#ffff00"
+                 : "#ff4444";
 
-    // 2. Criar o Container da Janela
-    const janela = this.add.container(450, 250).setDepth(1000);
+    const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0); // ← 450, 250
 
-    // 3. Definir cor baseada no tipo
-    let corBorda = 0xffffff;
-    if (escolha.tipo === "CORRETO") {
-      corBorda = 0x00ff00;
-      this.registry.set('score', this.registry.get('score') + 10); // Atualiza o nível no registro global para indicar que o puzzle foi resolvido
-    } else if (escolha.tipo === "RIGIDO") {
-      corBorda = 0xffff00;
-      this.registry.set('score', this.registry.get('score') + 5);
-    } else if (escolha.tipo === "ERRO"){
-      corBorda = 0xff0000;
-    }
+    const bg = this.add.rectangle(0, 0, 420, 200, 0x000000, 0.92);
+    janela.add(bg);
 
-    // 4. Desenhar o fundo da janela
-    const fundo = this.add
-      .rectangle(0, 0, 400, 250, 0x222222)
-      .setStrokeStyle(4, corBorda);
+    const topGfx = this.add.graphics();
+    topGfx.fillStyle(parseInt(corTxt.replace('#', '0x')), 0.8);
+    topGfx.fillRect(-210, -100, 420, 2);
+    janela.add(topGfx);
 
-    // 5. Texto do Feedback
-    const txtFeedback = this.add
-      .text(0, -20, escolha.feedback, {
-        fontSize: "18px",
-        wordWrap: { width: 350 },
-        align: "center",
-      })
-      .setOrigin(0.5);
+    janela.add(this.add.text(0, -78, escolha.tipo, {
+      ...this.HUD_SM, fill: corTxt
+    }).setOrigin(0.5));
 
-    // 6. Botão para prosseguir ou tentar de novo
-    const labelBotao =
-      escolha.tipo === "ERRO" ? "TENTAR NOVAMENTE" : "CONTINUAR";
-    const btnPos = this.add
-      .rectangle(0, 80, 200, 40, 0x444444)
-      .setInteractive({ useHandCursor: true });
-    const btnTxt = this.add.text(0, 80, labelBotao).setOrigin(0.5);
+    janela.add(this.add.text(0, -18, escolha.feedback, {
+      ...this.HUD, fill: '#ffffff', align: 'center',
+      wordWrap: { width: 370 }
+    }).setOrigin(0.5));
 
-    janela.add([fundo, txtFeedback, btnPos, btnTxt]);
+    const labelBotao = escolha.tipo === "ERRO" ? "Tentar Novamente" : "Continuar";
+    const btnTxt = this.add.text(0, 68, labelBotao, {
+      ...this.HUD_SM, fill: '#666666'
+    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
-    // Botao para resetar pecas
-    btnPos.on("pointerdown", () => {
-      console.log("CLIQUEI NO BOTÃO");
-
+    btnTxt.on("pointerover", () => btnTxt.setColor(corTxt));
+    btnTxt.on("pointerout",  () => btnTxt.setColor('#666666'));
+    btnTxt.on("pointerdown", () => {
       janela.destroy();
       this.input.enabled = true;
-
-      if (escolha.tipo === "ERRO") {
-        console.log("Chamando retornarPecas");
-        this.retornarPecas();
-      } else {
-        this.finalizarPuzzle(true);
-      }
+      if (escolha.tipo === "ERRO") this.retornarPecas();
+      else this.finalizarPuzzle(true);
     });
 
-    // Efeito visual: Janela surge com um "Pop"
+    janela.add(btnTxt);
+
     janela.setScale(0);
-    this.tweens.add({
-      targets: janela,
-      scale: 1,
-      duration: 300,
-      ease: "Back.easeOut",
-    });
+    this.tweens.add({ targets: janela, scale: 1, duration: 250, ease: "Back.easeOut" });
   }
 
   finalizarPuzzle(sucesso) {
     if (sucesso) {
-      console.log("Puzzle finalizado com sucesso!");
-
-      // 1. Avisa o WorldScene que o puzzle acabou
-      // O WorldScene deve estar ouvindo esse evento para destravar o player
       this.events.emit("PUZZLE_RESOLVIDO");
       this.onEnd(sucesso);
       this.scene.stop();
