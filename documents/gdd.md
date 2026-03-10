@@ -268,7 +268,7 @@ Visualmente, a estudante possui pele parda e cabelos roxos com dreads, caracter�
 
 #### Estagiária 2
 
-Essa personagem mantém as mesmas funcionalidades e essência narrativa da da protagonista anterior, funcionando então como uma skin alternativa. O objetivo é expandir a representatividade do jogo e oferecer ao jogador uma nova forma de identificação.
+Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa. O objetivo é expandir a representatividade do jogo e oferecer ao jogador uma nova forma de identificação.
 
 Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 
@@ -277,6 +277,22 @@ Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 </div>
 
 <br><img src="../assets/sprites/female_skin.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+#### ESTAGIÁRIO
+
+Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina.
+
+<br><img src="../assets/sprites/male_skin_character1.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+#### ESTAGIÁRIO 2
+
+Essa personagem também mantém as mesmas características da protagonista apresentada anteriormente. Também é uma skin masculina alternativa com cor de pele e cabelo diferentes.
+
+<br><img src="../assets/sprites/male_skin_character2.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
