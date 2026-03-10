@@ -17,7 +17,7 @@ class World extends Phaser.Scene {
         this.speed = 150;
         this.scorePainel = null;
         this.roles = ['Candidato', 'Estagiário', 'Analista', 'Gerente', 'Diretor'];
-        this.roles_score_thresholds = [0, 5, 10, 15, 20]; // Pontuação necessária para cada cargo
+        this.roles_score_thresholds = [0, 5, 35, 60, 85]; // Pontuação necessária para cada cargo
         this.npcs = null;
         this.speechs = null;
     }
