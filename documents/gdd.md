@@ -183,7 +183,7 @@ O Climb.exe classifica-se como um RPG (Role-Playing Game) de perspectiva top-dow
 Pode ser acessado pelo computador (desktop ou laptop), priorizando a interação via teclado e mouse para os puzzles.
 
 #### Sistema/Navegadores
-Web (Navegadores compatíveis com HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge), utilizando o motor de jogo Phaser 3 para garantir portabilidade sem necessidade de instalação.
+Web (Navegadores compatíveis com HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge).
 
 ### 2.2.3. Número de jogadores (sprint 2)
 
