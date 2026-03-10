@@ -282,7 +282,11 @@ Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 
 #### ESTAGIÁRIO
 
-Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina.
+Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina. 
+
+<br><img src="../assets/sprites/man_skin_character.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
 
 <br><img src="../assets/sprites/male_skin_character1.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
@@ -291,6 +295,10 @@ Essa personagem mantém as mesmas funcionalidades e essência narrativa da prota
 #### ESTAGIÁRIO 2
 
 Essa personagem também mantém as mesmas características da protagonista apresentada anteriormente. Também é uma skin masculina alternativa com cor de pele e cabelo diferentes.
+
+<br><img src="../assets/sprites/man2_skin_character.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
 
 <br><img src="../assets/sprites/male_skin_character2.png" width="35%"><br>
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
