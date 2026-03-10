@@ -50,5 +50,59 @@
             ],
             "puzzle": "Puzzle1Scene"
         }
+    ],
+    "Luiz": [
+        {},
+        {
+            "speech": [
+                { 
+                    "speaker": "LUIZ",    
+                    "type": "luiz",   
+                    "text": "Oi, você é a estagiária nova?\n Prazer, Luiz. Deixa eu te dar uma dica: o Diretor aqui é um gênio, ele sabe extrair valor de tudo. Siga as ordens dele e você vai longe..." 
+                },
+                {
+                    "speaker": "LUIZ",    
+                    "type": "luiz",   
+                    "text": "Aproveitando que você não está fazendo nada, resolve isso aqui. O chefe quer velocidade e eu não tenho tempo a perder"
+                }
+            ],
+            "puzzle": "Puzzle2Scene"
+        }
+    ],
+    "Vitor": [
+        {},
+        {
+            "speech": [
+                {
+                    "speaker": "VITOR",    
+                    "type": "vitor",   
+                    "text": "E aí! Seja bem-vinda ao time! Sou o Vitor. Ficamos felizes com reforço por aqui. A Nexus Corp é acelerada, mas o segredo é não pular etapas nos estudos."
+                },
+                {
+                    "speaker": "VITOR",    
+                    "type": "vitor",   
+                    "text": "Já que você está por aqui, me ajuda com uma classificação rápida? O pessoal do marketing está confuso com esses termos."
+                }
+            ],
+            "puzzle": "Puzzle3Scene"
+        }
+    ],
+    "Leo": [
+        {},
+        {
+            "speech": [
+                {
+                    "speaker": "LEO",    
+                    "type": "leo",   
+                    "text": "Olá. Sou o Leonardo. Vi seus resultados no lobby, você tem uma lógica limpa. Mantenha essa clareza; no desenvolvimento, a estrutura é o que sustenta o sistema."
+                },
+                {
+                    "speaker": "LEO",    
+                    "type": "leo",   
+                    "text": "Antes de você seguir para o próximo nível, preciso garantir que você entendeu o fluxo básico de como os dados viram informação."
+                }
+            ],
+            "puzzle": "Puzzle4Scene"
+        }
     ]
 }
