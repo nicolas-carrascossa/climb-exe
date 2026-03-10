@@ -55,6 +55,10 @@ class World extends Phaser.Scene {
             frameWidth: 32,
             frameHeight: 48
         });
+        this.load.spritesheet('general', 'assets/sprites/npcs/general.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
     }
 
     create() {
@@ -406,7 +410,11 @@ class World extends Phaser.Scene {
     configureNpc(npc) {
         const name = npc.name;
         const direction = npc.getData('direction');
-        npc.setTexture(name);
+        if(this.textures.exists(name)) {
+            npc.setTexture(name)
+        } else {
+            npc.setTexture('general');
+        }
         npc.setDepth(55);
         npc.nearZone = false;
         npc.messageHappened = false;
