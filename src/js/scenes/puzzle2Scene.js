@@ -57,6 +57,7 @@ class Puzzle2Scene extends Phaser.Scene {
     this.CX     = 450; // ← 900 / 2
     this.CY     = 250;
     this.level = 0;
+    this.situationText = null;
 
     this.HUD = {
       fontSize: '20px',
@@ -93,7 +94,7 @@ class Puzzle2Scene extends Phaser.Scene {
       ...this.HUD_SM, fill: '#aaaaaa'
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.add.text(CX, CY - 148, this.dados[this.level].situacao, {
+    this.situationText = this.add.text(CX, CY - 148, this.dados[this.level].situacao, {
       ...this.HUD, fill: '#ffff00', align: 'center',
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
@@ -281,6 +282,7 @@ class Puzzle2Scene extends Phaser.Scene {
         this.level++;
         this.pecasParaReset.forEach(c => c.destroy());
         this.pecasParaReset = [];
+        this.refreshSituation();
         this.criarPecas(this.level);
       } else {
         this.finalizarPuzzle(true);
@@ -300,6 +302,12 @@ class Puzzle2Scene extends Phaser.Scene {
       this.scene.stop();
     }
   }
+
+  refreshSituation() {
+        if (this.situationText) {
+            this.situationText.setText(this.dados[this.level].situacao);
+        }
+    }
 }
 
 export default Puzzle2Scene;
