@@ -105,7 +105,7 @@ Tornar o processo de aprendizado sobre IA mais efetivo e imersivo, assim melhora
 
 #### Visão:
 
-Erradicar a desmotivação nos cursos online, construindo um futuro onde o aprendizado remoto seja sinônimo de dinamismo e integração. Aumentando o número de concluintes de cursos online de 25% para 40% em 1 ano.
+Erradicar a desmotivação nos cursos online, construindo um futuro onde o aprendizado remoto seja sinônimo de dinamismo e integração. Aumentando o número de concluintes de cursos online de 10-15% para 20-25% em 1 ano.
 
 #### Valores:
 
