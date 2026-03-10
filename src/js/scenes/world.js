@@ -302,6 +302,23 @@ class World extends Phaser.Scene {
     movePlayer() {
         this.player.setVelocity(0);
 
+        if (this.keyObjects.A.isDown && this.keyObjects.W.isDown) {
+            this.player.setVelocityX(-this.speed * 0.7071067812);
+            this.player.setVelocityY(-this.speed * 0.7071067812);
+            return;
+        } else if (this.keyObjects.A.isDown && this.keyObjects.S.isDown) {
+            this.player.setVelocityX(-this.speed * 0.7071067812);
+            this.player.setVelocityY(this.speed * 0.7071067812);
+            return;
+        } else if (this.keyObjects.D.isDown && this.keyObjects.W.isDown) {
+            this.player.setVelocityX(this.speed * 0.7071067812);
+            this.player.setVelocityY(-this.speed * 0.7071067812);
+            return;
+        } else if (this.keyObjects.D.isDown && this.keyObjects.S.isDown) {
+            this.player.setVelocityX(this.speed * 0.7071067812);
+            this.player.setVelocityY(this.speed * 0.7071067812);
+            return;
+        }
         if (this.keyObjects.A.isDown) this.player.setVelocityX(-this.speed);
         if (this.keyObjects.D.isDown) this.player.setVelocityX(this.speed);
         if (this.keyObjects.W.isDown) this.player.setVelocityY(-this.speed);
