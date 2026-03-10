@@ -258,8 +258,8 @@ class World extends Phaser.Scene {
         topWallLayer.setDepth(65);
 
         // ── Mundo e câmera ────────────────────────────
-        this.physics.world.setBounds(0, 0, 1536, 2560);
-        this.cameras.main.setBounds(0, 0, 1536, 2560);
+        this.physics.world.setBounds(0, 0, 2560, 2560);
+        this.cameras.main.setBounds(0, 0, 2560, 2560);
         this.cameras.main.startFollow(this.player);
         this.cameras.main.setZoom(1);
     }
