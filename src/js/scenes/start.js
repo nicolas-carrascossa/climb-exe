@@ -53,7 +53,9 @@ class Start extends Phaser.Scene {
                 ease: 'Power2',
                 onComplete: () => {
                     this.scene.sleep();
-                    this.scene.resume('World');
+                    //this.scene.resume('Context');
+                    this.scene.launch('Context');
+                    this.scene.bringToTop('Context');
                     this.events.on('wake', () => {
                         cam.postFX.clear();
                         startButton.setTexture('resume');

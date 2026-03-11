@@ -129,7 +129,11 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ## 1.2. Requisitos do Projeto (sprints 1 e 2)
 
-Os requisitos do projeto constituem a base técnica e estratégica do projeto, servindo para alinhar as funcionalidades do jogo às expectativas da IBM. Eles definem as obrigações que o sistema deve cumprir e os critérios de qualidade e performance esperados. Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo, a fim de garantir sua eficiência.
+Segundo Sommerville (2011), requisitos podem ser definidos como as descrições do que um sistema deve fazer, os serviços específicos que ele oferece e as restrições ao seu funcionamento. 
+
+Para o desenvolvimento do Climb.exe, documentar esses requisitos é indispensável para alinhar a execução técnica às expectativas da IBM. É essa base que garante que o jogo cumpra seu propósito pedagógico integrando os conceitos do IBM SkillsBuild, respeite as limitações de plataforma web e evite retrabalhos ao longo das sprints.
+
+Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo, a fim de garantir sua eficiência.
 
 \# | Requisito  
 --- | ---
@@ -146,7 +150,8 @@ Os requisitos do projeto constituem a base técnica e estratégica do projeto, s
 11 | O jogador só poderá avançar para a próxima fase após a resolução correta de todos os puzzles técnicos da fase atual;
 12 | O jogo deve utilizar estética pixel art 16-bit como parte da identidade visual;
 13 | Cada fase do jogo apresentará mais de um puzzle a ser realizado pelo jogador;
-14 | Qualquer informação a ser dada sobre o enredo para o usuário será feita por meio de uma interação com NPC, com o objetivo de tornar o jogo mais interativo.
+14 | Qualquer informação a ser dada sobre o enredo para o usuário será feita por meio de uma interação com NPC, com o objetivo de tornar o jogo mais interativo;
+15 | O acesso aos puzzles e minijogos com os conteúdos do IBM SkillsBuild deve ser acionado através do diálogo com os NPCs, atuando como o gatilho para a transição de cenas.
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
@@ -773,6 +778,8 @@ REUTERS. **Coursera to buy Udemy, creating $2.5 billion firm to target AI traini
 SKILLSOFT. **Form 10-K Annual Report – Fiscal Year 2025**. Disponível em: <https://www.sec.gov/Archives/edgar/data/1774675/000143774925011912/skil20250131_10k.htm>. Acesso em: 24 fev. 2026.
 
 UDEMY. **Udemy – Online Courses Platform**. Disponível em: <https://www.udemy.com/>. Acesso em: 24 fev. 2026.
+
+SOMMERVILLE, Ian. **Engenharia de software**. 9.ed. São Paulo: Pearson Prentice Hall, 2011.
 
 WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: https://www.weforum.org/publications/the-future-of-jobs-report-2023/
 . Acesso em: 10 mar. 2026.
