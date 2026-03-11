@@ -53,6 +53,7 @@ class Context extends Phaser.Scene {
             "Cada acerto rende Pontos de Prestígio e aproxima você do próximo nível na empresa.",
             "Mas fique de olhos e ouvidos abertos!",
             "Nem tudo na Nexus Corp funciona como deveria, e os corredores estão cheios de segredos corporativos. O seu conhecimento técnico será a sua maior arma para descobrir a verdade e mudar o futuro da empresa.",
+            "Ao chegar no escritório, vá até a secretaria e faça seu primeiro teste!",
             "O seu primeiro dia começa agora! Boa sorte!"
         ];
 
