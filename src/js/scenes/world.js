@@ -17,7 +17,7 @@ class World extends Phaser.Scene {
         this.speed = 150;
         this.scorePainel = null;
         this.roles = ['Candidato', 'Estagiário', 'Analista', 'Gerente', 'Diretor'];
-        this.roles_score_thresholds = [0, 5, 35, 60, 85]; // Pontuação necessária para cada cargo
+        this.roles_score_thresholds = [0, 5, 60, 110, 160]; // Pontuação necessária para cada cargo
         this.npcs = null;
         this.speechs = null;
     }
@@ -354,7 +354,7 @@ class World extends Phaser.Scene {
     }
   }
 
-    _abrirDialogo(falas, puzzle) {
+    _abrirDialogo(falas, puzzle, npc_obj) {
         if (this.scene.isActive('DialogScene')) return;
 
         this.player.setVelocity(0);
@@ -365,7 +365,8 @@ class World extends Phaser.Scene {
             onEnd: (sucess) => {
                 this.scene.resume();
             },
-            puzzleName: puzzle // Passa o nome da cena do puzzle para o diálogo
+            puzzleName: puzzle, // Passa o nome da cena do puzzle para o diálogo
+            npc: npc_obj // Passa o objeto NPC para o diálogo
         });
     }
 
@@ -435,6 +436,8 @@ class World extends Phaser.Scene {
         npc.setDepth(55);
         npc.nearZone = false;
         npc.messageHappened = false;
+        npc.won1 = npc.getData('won1');
+        npc.won2 = npc.getData('won2');
 
         // npc.setImmovable(true);
         switch (direction) {
@@ -454,7 +457,7 @@ class World extends Phaser.Scene {
             this.interactionMensage.setVisible(true).setText(`Pressione E para interagir com ${name}`);
             npc.messageHappened = true;
             if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
-                this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle);
+                this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
             }
         });
         this.physics.add.overlap(this.player, npcZone2, () => {
