@@ -205,7 +205,7 @@ O foco está na jornada individual de aprendizado e na imersão do usuário com 
 
 ## 3.1. Enredo do Jogo (sprints 2 e 3)
 
-O enredo, ou narrativa, é o conjunto de eventos e contextos que guiam a experiência do usuário, transformando as ações do jogo numa jornada com propósito. Esta seção apresenta o arco narrativo de Climb.exe, as fases que compõem a subida de cargo do protagonista e os conflitos éticos que interligam a ficção ao conteúdo técnico da IBM.
+A jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
 
 ### 3.1.1 Arco narrativo de contexto 
 
@@ -213,40 +213,50 @@ O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como est
 
 ### 3.1.2 Fases do Climb.exe
 
-#### Fase 1: O Estagiário 
+#### Fase 1: O Estagiário
 
-A história da personagem inicia no lobby de Nexus Corp. Para a empresa, conhecimento é o único crachá válido para a entrada e, por isso, para ser validada, a personagem deve resolver um puzzle sobre as diferenças entre os tipos de IA, com o objetivo de revisar o conteúdo do curso “Exploring Artificial Intelligence”, que faz parte do AI Literacy da IBM SkillsBuild. O jogador enfrenta o seu primeiro desafio antes mesmo de sentar em sua mesa: uma entrevista técnica com a Secretária. 
+Fundamentos: Introdução ao pipeline de IA, conceitos básicos (IA Preditiva vs Generativa) e hardware.
 
-Após a validação na entrada do estágio, a personagem deve se dirigir ao seu supervisor para iniciar as suas primeiras tarefas como estagiária. No entanto, a personagem percebe algo errado: o sistema da empresa utiliza fotos da câmera de segurança de um shopping parceiro, usando o rosto das pessoas para treinar a IA de marketing. Mesmo desconfiada e relutante, a personagem inicia seu trabalho por meio do segundo puzzle do jogo: treinamento do modelo de reconhecimento facial, o qual testará o conteúdo “determine the steps AI follows to learn and improve” transmitido pelo curso “Exploring Artificial Intelligence”. 
+Dinâmica: A personagem conhece o ambiente e prova seu valor técnico resolvendo dúvidas básicas da equipe (Vitor, Luiz e Leo).
 
-Assim, encerra-se o período da personagem como estagiária e ela é, finalmente, efetivada na empresa, dando início à fase 2 do jogo, a qual desbloqueia um novo espaço do mapa. 
+Conflito: O primeiro contato com a pressão de Luiz por velocidade versus o rigor técnico de Leo.
 
-#### Fase 2: O Efetivado
+#### Fase 2: O Analista de Dados Júnior
 
-Agora com acesso a novas áreas, a personagem interage com uma nova colega de trabalho, que, por um pequeno “deslize”, revela que a empresa está vendendo perfis comportamentais, baseados em dados de clientes da própria empresa, para outras companhias de crédito. Nesta fase, os puzzles focam nos conteúdos “Apply machine learning principles by using classical models, identifying learning types, and considering their impact on AI accuracy and outputs” do curso “AI Fundamentals: Foundations for Understanding AI” da IBM SkillsBuild, enquanto começa a coletar evidências nos terminais do computador sobre o viés do algoritmo do sistema da empresa. 
+Governança e Ética Prática: Tratamento de dados sensíveis (LGPD), limpeza de dados (pre-processing) e sabotagem ética.
 
-Assim, encerra-se o período de efetivada e há um salto temporal na narrativa. Na fase 3, a personagem já será diretora, desbloqueando novas áreas no mapa. 
+Dinâmica: A personagem agora manipula dados reais do projeto do Shopping. A mecânica muda para o "Drag and Drop" de categorias (Sensível vs Comum).
 
-O desenvolvimento mais detalhado desta fase será desenvolvido e apresentado nas próximas sprints. 
+Conflito: Luiz exige o processamento de dados privados sem filtros. A personagem deve aplicar a ética escondida sugerida por Leo: entregar o resultado rápido, mas com os dados protegidos nos logs.
 
-#### Fase 3: O Diretor 
+#### Fase 3: Especialista em IA 
 
-Ao atingir o alto escalão, a personagem finalmente chega à sala da diretoria, desbloqueando novas habilidades de conhecimento sobre Inteligência Artificial. Nesta fase, o objetivo final é o confronto com um dos diretores, o qual é responsável por todo o dilema ético dentro da empresa. Dessa forma, é exigido do jogador que ele identifique as tecnologias que possibilitam a aplicação da IA para expor a verdade ao Diretor. 
+Modelagem e Otimização: Ajuste de hiperparâmetros, viés (bias) em algoritmos e seleção de modelos para problemas reais.
 
-A “batalha final” não é física, mas uma prova de domínio técnico e ético sobre IA. Utilizando os “pontos de prestígio” acumulados ao longo das fases e o conhecimento de revisão dos conteúdos dos cursos da IBM SkillsBuild, a fase será composta por diversos puzzles seguidos que fará a personagem vencer o confronto contra o Diretor. 
+#### Fase 4: Líder de Inovação em IA
 
-Assim, encerra-se o jogo e uma mensagem aparecerá na tela para o usuário, certificando que ele revisou todos os conteúdos dos cursos. 
+Governança Estratégica: Decisões de alto nível sobre impacto social, transparência de modelos (XAI) e liderança de equipe.
 
-O desenvolvimento mais detalhado desta fase será desenvolvido e apresentado nas próximas sprints. 
 
 ### 3.1.3 Conflito
 
-O conflito central está voltado à oposição entre a ética humana e a lógica do lucro com relação ao uso da Inteligência Artificial pela sociedade. Enquanto a protagonista estuda para entender melhor o funcionamento verdadeiro da IA por meio dos conteúdos dos cursos da IBM SkillsBuild, ela é forçada a trabalhar em sistemas que violem a privacidade de usuários. O clímax da narrativa do jogo é atingido quando ela percebe que, para mudar este grave cenário antiético, ela precisa intensificar os seus conhecimentos para ser promovida dentro da empresa, subir de cargos e, finalmente, chegar ao alto escalão como “infiltrada”. 
+O conflito central de Climb.exe reside na tensão entre a integridade técnica e a ambição corporativa predatória. Diferente de um confronto direto, a protagonista vive um embate silencioso: para transformar a Nexus Corp, ela precisa se tornar indispensável para aqueles cujas práticas ela despreza.
+
+O Dilema da Camuflagem: A protagonista enfrenta a pressão constante de Luiz e do Diretor, que exigem resultados rápidos através de "atalhos" antiéticos, como a negligência com a privacidade e o uso de dados brutos sem tratamento. O conflito surge da necessidade de fingir obediência enquanto utiliza seu conhecimento avançado para implementar proteções invisíveis nos sistemas.
+
+O Risco da Descoberta: Cada "sabotagem ética" realizada é um risco duplo. Se o modelo perder performance, ela será demitida; se for descoberta protegendo os usuários contra as ordens expressas da gerência, será vista como uma traidora dos interesses da empresa.
+
+A Escalada de Responsabilidade: Conforme sobe de cargo, o peso das escolhas aumenta. Se no início o conflito é sobre um simples log de rede, no topo ele se torna uma decisão sobre o impacto algorítmico na vida de milhares de pessoas. A protagonista luta para não perder sua essência enquanto joga o jogo político da Nexus Corp.
 
 ### 3.1.4 Resolução 
 
-A narrativa de Climb.exe se encerra quando a personagem, agora Diretora, utiliza os seus “pontos de prestígio” acumulados ao longo do jogo e as provas colhidas para realizar uma confronto intelectual direto com o Diretor antiético. Caso o usuário acerte todos os puzzles da última fase, o jogo termina com a queda da antiga gestão e a implementação de um documento que oficialize a obrigatoriedade do uso ético da Inteligência Artificial. O jogador vence ao provar que a IA é uma ferramenta poderosa que só funciona plenamente quando guiada por valores humanos corretos.
+A narrativa de Climb.exe atinge seu clímax quando a protagonista alcança o cargo de Diretora de Inovação. Neste estágio, ela possui acesso total aos servidores centrais e às provas da negligência sistêmica da gestão anterior.
 
+O Confronto Intelectual: O embate final é um confronto técnico e ético direto com o Diretor da empresa. A personagem utiliza seus "Pontos de Prestígio" — acumulados ao entregar resultados de alta performance ao longo das fases — para validar sua voz perante o conselho, enquanto o Diretor tenta desqualificar sua conduta.
+
+A Prova de Fogo (Logs Ocultos): A protagonista revela que a eficiência dos modelos que levaram a empresa ao topo não veio da falta de ética, mas sim das camadas de proteção e otimização que ela implementou secretamente. Ela apresenta os registros protegidos nos puzzles anteriores como evidência de que a IA ética é tecnicamente mais estável e sustentável.
+
+A Nova Nexus Corp: Caso o jogador vença os desafios finais, a antiga gestão é removida e a protagonista assume a liderança para implementar um novo estatuto de transparência. O jogo termina com a transformação da cultura da empresa, provando que a IA é uma ferramenta poderosa que só atinge seu potencial pleno quando guiada por valores humanos corretos.
 ## 3.2. Personagens (sprints 2 e 3)
 
 ### 3.2.1. Controláveis
