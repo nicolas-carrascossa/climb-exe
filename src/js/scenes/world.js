@@ -369,7 +369,7 @@ class World extends Phaser.Scene {
             onEnd: (sucess) => {
                 this.scene.resume();
             },
-            puzzleName: puzzle, // Passa o nome da cena do puzzle para o diálogo
+            puzzle: puzzle, // Passa o nome da cena do puzzle para o diálogo
             npc: npc_obj // Passa o objeto NPC para o diálogo
         });
     }
@@ -463,7 +463,6 @@ class World extends Phaser.Scene {
             npc.messageHappened = true;
             if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
                 this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
-                this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle);
                 this.exclamationIcon.setVisible(false);
                 this.dialogIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
             }

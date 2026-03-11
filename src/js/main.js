@@ -1,7 +1,5 @@
-import Puzzle1Scene from "./scenes/puzzle1Scene.js";
-import Puzzle2Scene from "./scenes/puzzle2Scene.js";
-import Puzzle3Scene from "./scenes/puzzle3Scene.js";
-import Puzzle4Scene from "./scenes/puzzle4Scene.js";
+import PuzzleLevel0Scene from "./scenes/puzzleLevel0Scene.js";
+import PuzzleLevel1Scene from "./scenes/puzzleLevel1Scene.js";
 import World from "./scenes/world.js";
 import Start from "./scenes/start.js";
 import DialogScene from "./DialogueScene.js";
@@ -25,13 +23,13 @@ const config = {
     backgroundColor: 0x000000,
     physics: {
         default: 'arcade',
-        arcade: { debug: true }
+        arcade: { debug: false }
     },
     parent: "game",
     dom: {
         createContainer: true
     },
-    scene: [Start, Options, World, DialogScene, Puzzle1Scene, Puzzle2Scene, Puzzle3Scene, Puzzle4Scene]
+    scene: [Start, Options, World, DialogScene, PuzzleLevel0Scene, PuzzleLevel1Scene]
 };
 
 const game = new Phaser.Game(config);

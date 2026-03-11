@@ -1,6 +1,6 @@
-class Puzzle1Scene extends Phaser.Scene {
+class PuzzleLevel0Scene extends Phaser.Scene {
   constructor() {
-    super({ key: "Puzzle1Scene" });
+    super({ key: "PuzzleLevel0Scene" });
   }
 
   init(data) {
@@ -253,4 +253,4 @@ class Puzzle1Scene extends Phaser.Scene {
   }
 }
 
-export default Puzzle1Scene;
+export default PuzzleLevel0Scene;

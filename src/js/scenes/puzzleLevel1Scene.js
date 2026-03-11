@@ -1,63 +1,64 @@
-class Puzzle2Scene extends Phaser.Scene {
+class PuzzleLevel1Scene extends Phaser.Scene {
   constructor() {
-    super({ key: "Puzzle2Scene" });
+    super({ key: "PuzzleLevel1Scene" });
   }
 
   init(data) {
-    this.dados = [
-        {
-            situacao: "O diretor quer processar um volume gigante de dados de uma vez só. Qual hardware é mais indicado para dar essa velocidade?",
-            opcoes: [
-                {
-                id: 3,
-                label: "HD Externo.",
-                tipo: "ERRO",
-                feedback: "Incorreto. O HD apenas armazena os dados, ele não ajuda na velocidade do processamento do modelo",
-                },
-                {
-                id: 1,
-                label: "GPU / Processadores Gráficos.",
-                tipo: "CORRETO",
-                feedback: "Correta!",
-                },
-                {
-                id: 2,
-                label: "Memória RAM Comum.",
-                tipo: "RIGIDO",
-                feedback: "Ajuda, mas não é o motor principal. Para IA de alto desempenho, precisamos de processamento paralelo via GPU.",
-                },
-            ],
-        },
-        {
-            situacao: "Temos milhões de linhas de dados para analisar em segundos. Qual a melhor técnica para o sistema não travar?",
-            opcoes: [
-                {
-                id: 3,
-                label: "Processamento Manual.",
-                tipo: "ERRO",
-                feedback: "Péssimo! Se você apaga os dados, a IA não tem o que analisar. Perdemos informação.",
-                },
-                {
-                id: 2,
-                label: "Dividir em Partes.",
-                tipo: "RIGIDO",
-                feedback: "Muito lento. Fazer uma coisa de cada vez faria o sistema demorar horas para terminar.",
-                },
-                {
-                id: 1,
-                label: "Processamento Paralelo.",
-                tipo: "CORRETO",
-                feedback: "Boa! Dividir o trabalho entre vários núcleos de processamento é o que garante a velocidade que o chefe quer.",
-                },
-            ],
-        }
-    ];
-    this.opcoes = this.dados.opcoes;
+    // this.dados = [
+    //     {
+    //         situacao: "O diretor quer processar um volume gigante de dados de uma vez só. Qual hardware é mais indicado para dar essa velocidade?",
+    //         opcoes: [
+    //             {
+    //             id: 3,
+    //             label: "HD Externo.",
+    //             tipo: "ERRO",
+    //             feedback: "Incorreto. O HD apenas armazena os dados, ele não ajuda na velocidade do processamento do modelo",
+    //             },
+    //             {
+    //             id: 1,
+    //             label: "GPU / Processadores Gráficos.",
+    //             tipo: "CORRETO",
+    //             feedback: "Correta!",
+    //             },
+    //             {
+    //             id: 2,
+    //             label: "Memória RAM Comum.",
+    //             tipo: "RIGIDO",
+    //             feedback: "Ajuda, mas não é o motor principal. Para IA de alto desempenho, precisamos de processamento paralelo via GPU.",
+    //             },
+    //         ],
+    //     },
+    //     {
+    //         situacao: "Temos milhões de linhas de dados para analisar em segundos. Qual a melhor técnica para o sistema não travar?",
+    //         opcoes: [
+    //             {
+    //             id: 3,
+    //             label: "Processamento Manual.",
+    //             tipo: "ERRO",
+    //             feedback: "Péssimo! Se você apaga os dados, a IA não tem o que analisar. Perdemos informação.",
+    //             },
+    //             {
+    //             id: 2,
+    //             label: "Dividir em Partes.",
+    //             tipo: "RIGIDO",
+    //             feedback: "Muito lento. Fazer uma coisa de cada vez faria o sistema demorar horas para terminar.",
+    //             },
+    //             {
+    //             id: 1,
+    //             label: "Processamento Paralelo.",
+    //             tipo: "CORRETO",
+    //             feedback: "Boa! Dividir o trabalho entre vários núcleos de processamento é o que garante a velocidade que o chefe quer.",
+    //             },
+    //         ],
+    //     }
+    // ];
     this.onEnd  = data.onEnd || null;
     this.CX     = 450; // ← 900 / 2
     this.CY     = 250;
     this.level = 0;
     this.situationText = null;
+    this.npc = data.npc || null;
+    this.dados = data.dados; // Dados do puzzle para passar adiante
 
     this.HUD = {
       fontSize: '20px',
@@ -73,6 +74,7 @@ class Puzzle2Scene extends Phaser.Scene {
   }
 
   create() {
+    console.log('PuzzleLevel1Scene criada com dados:', this.dados);
     const CX = this.CX;
     const CY = this.CY;
 
@@ -138,6 +140,7 @@ class Puzzle2Scene extends Phaser.Scene {
   }
 
   criarPecas(level) {
+    console.log(this.npc.won1, this.npc.won2);
     const CX      = this.CX;
     const PIECE_Y = this.CY + 95;
     const gap     = 220;
@@ -240,8 +243,38 @@ class Puzzle2Scene extends Phaser.Scene {
   }
 
   mostrarFeedback(escolha) {
-    if (escolha.tipo === "CORRETO")     this.registry.set('score', this.registry.get('score') + 10);
-    else if (escolha.tipo === "RIGIDO") this.registry.set('score', this.registry.get('score') + 5);
+    if (escolha.tipo === "CORRETO") {
+        if (this.level === 0) {
+          if (this.npc.won1 === 0) {
+            this.npc.won1 = 10; // Marca que o jogador venceu o primeiro puzzle com esse NPC
+            this.registry.set('score', this.registry.get('score') + 10);
+          } else if (this.npc.won1 === 5) {
+            this.npc.won1 += 5;
+            this.registry.set('score', this.registry.get('score') + 5);
+          }
+        } else if (this.level === 1) {
+            if (this.npc.won2 === 0) {
+              this.npc.won2 = 10; // Marca que o jogador venceu o segundo puzzle com esse NPC
+              this.registry.set('score', this.registry.get('score') + 10);
+            } else if (this.npc.won2 === 5) {
+              this.npc.won2 += 5;
+              this.registry.set('score', this.registry.get('score') + 5);
+            }
+        }
+    } else if (escolha.tipo === "RIGIDO") {
+        this.registry.set('score', this.registry.get('score') + 5);
+        if (this.level === 0) {
+          if (this.npc.won1 === 0) {
+            this.npc.won1 = 10; // Marca que o jogador venceu o primeiro puzzle com esse NPC
+            this.registry.set('score', this.registry.get('score') + 10);
+          } else if (this.npc.won1 === 5) {
+            this.npc.won1 += 5;
+            this.registry.set('score', this.registry.get('score') + 5);
+          }
+        } else if (this.level === 1) {
+            this.npc.won2 += this.npc.won2 === 0 ? 5 : 0; // Marca que o jogador venceu o segundo puzzle com esse NPC
+        }
+    }
 
     const corTxt = escolha.tipo === "CORRETO" ? "#00ff88"
                  : escolha.tipo === "RIGIDO"  ? "#ffff00"
@@ -310,4 +343,4 @@ class Puzzle2Scene extends Phaser.Scene {
     }
 }
 
-export default Puzzle2Scene;
+export default PuzzleLevel1Scene;
