@@ -1,8 +1,6 @@
 class Start extends Phaser.Scene {
     constructor() {
-        super({
-            key: 'Start'
-        });
+        super({ key: 'Start' });
     }
 
     preload() {
@@ -16,17 +14,12 @@ class Start extends Phaser.Scene {
     }
 
     create() {
-        this.scene.launch('World');
-        this.scene.get('World').events.once('create', () => {
-            this.scene.pause('World');
-            this.scene.bringToTop('Start');
-        });
+        
 
         this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
 
         const title = this.add.image(450, 100, 'title').setScale(1);
-
-        const wasd = this.add.image(100, 460, 'wasd').setScale(0.08);
+        const wasd  = this.add.image(100, 460, 'wasd').setScale(0.08);
 
         const optionsButton = this.add.image(450, 330, 'options').setInteractive();
         optionsButton.setScale(0.45);
@@ -51,15 +44,20 @@ class Start extends Phaser.Scene {
                 duration: 900,
                 ease: 'Power2',
                 onComplete: () => {
-                    // CÓDIGO CORRIGIDO AQUI: Se "started" for vazio ou falso, ele abre os personagens!
-                    if (!this.registry.get('started')) {
-                        this.registry.set('started', true);
-                        this.scene.run('CharacterScene');
-                        this.scene.bringToTop('CharacterScene');
-                    } else {
-                        this.scene.resume('World');
-                    }
+
                     
+                    if (!this.registry.get('started')) {
+                        // ✅ 1ª vez: abre CharacterScene
+                        // World só inicia dentro da CharacterScene após escolha do personagem
+                        this.scene.launch('CharacterScene');
+                        this.scene.bringToTop('CharacterScene');
+                        cam.postFX.clear();
+                    } else {
+                        // ✅ Já jogou: retoma World direto
+                        this.scene.resume('World');
+                        cam.postFX.clear();
+                    }
+
                     this.scene.sleep();
 
                     this.events.on('wake', () => {
@@ -84,8 +82,8 @@ class Start extends Phaser.Scene {
         };
 
         this.add.text(20, 375, 'Interagir : "E"', style);
-        this.add.text(20, 425, 'Andar : ', style);
         this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);
+        this.add.text(20, 425, 'Andar : ', style);
     }
 }
 

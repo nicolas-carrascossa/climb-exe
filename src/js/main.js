@@ -16,7 +16,7 @@ const config = {
     backgroundColor: 0x000000,
     physics: {
         default: 'arcade',
-        arcade: { debug: false }
+        arcade: { debug: true }
     },
     parent: "game",
     dom: {

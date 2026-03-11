@@ -17,9 +17,10 @@ class World extends Phaser.Scene {
         this.speed = 150;
         this.scorePainel = null;
         this.roles = ['Candidato', 'Estagiário', 'Analista', 'Gerente', 'Diretor'];
-        this.roles_score_thresholds = [0, 5, 10, 15, 20]; // Pontuação necessária para cada cargo
+        this.roles_score_thresholds = [0, 5, 10, 15, 20];
         this.npcs = null;
         this.speechs = null;
+        this.skin = null
     }
 
     preload() {
@@ -28,12 +29,25 @@ class World extends Phaser.Scene {
             console.log('Speechs carregados:', this.speechs);
         })
 
-        this.load.spritesheet('player', 'assets/sprites/female_character.png', {
+        this.load.spritesheet('FemaleA', 'assets/sprites/femaleASpriteSheet.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.spritesheet('FemaleB', 'assets/sprites/femaleBSpriteSheet.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.spritesheet('MaleA', 'assets/sprites/maleASpriteSheet.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.spritesheet('MaleB', 'assets/sprites/maleBSpriteSheet.png', {
             frameWidth: 32,
             frameHeight: 48
         });
 
-        this.load.spritesheet('boss', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', { //mudar e ajustar para sprite da secretaria
+        // ✅ FIX 1: key agora bate com o nome do tileset no Tiled
+        this.load.spritesheet('WorkerSheetBrownWhite', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', {
             frameWidth: 32,
             frameHeight: 32
         });
@@ -68,12 +82,14 @@ class World extends Phaser.Scene {
         const decoLayer     = map.createLayer('deco', tilesets, 0, 0);
         const decoObjLayer  = map.createLayer('deco_objects', tilesets, 0, 0);
         const topWallLayer  = map.createLayer('topwall', tilesets, 0, 0);
-        const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
-        const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
+        // ✅ FIX 2: removidas as linhas map.createLayer('door') e map.createLayer('npcs')
+        // pois são Object Layers no Tiled, não Tile Layers
+        // (já tratadas abaixo com map.createFromObjects)
+
         const cam = this.cameras.main;
 
         // ── Transição de entrada 
-       const blur = cam.postFX.addBlur(0, 2, 2, 1);
+        const blur = cam.postFX.addBlur(0, 2, 2, 1);
         blur.strength = 1;
 
         this.tweens.add({
@@ -82,7 +98,7 @@ class World extends Phaser.Scene {
             duration: 900,
             ease: 'Power2',
             onComplete: () => {
-                cam.postFX.clear(); // remove todos os efeitos da câmera
+                cam.postFX.clear();
             }
         });
 
@@ -104,18 +120,15 @@ class World extends Phaser.Scene {
             shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
         };
 
-        // Linha 1 — Cargo
         this.textCargo = this.add.text(5, 5,
             `Cargo :  ${this.roles[this.registry.get('role_index')]}`, style)
             .setScrollFactor(0).setDepth(100);
 
-        // Linha 2 — "Intelecto "
         const y2 = 5 + this.textCargo.height;
         this.textIntelecto = this.add.text(5, y2, `Intelecto`, {
             ...style, backgroundColor: '#00000000', padding: { x: pad.x, y: 0 }
         }).setScrollFactor(0).setDepth(100);
 
-        // Imagem da lâmpada
         this.bulbIcon = this.add.image(
             5 + this.textIntelecto.width,
             y2 + fs / 2.5,
@@ -123,14 +136,12 @@ class World extends Phaser.Scene {
         ).setDisplaySize(fs, fs).setOrigin(0.35, 0.6)
         .setScrollFactor(0).setDepth(100);
 
-        // Score
         this.textScore = this.add.text(
             -8 + this.textIntelecto.width + fs + 4, y2,
             `:  ${this.registry.get('score')}`, {
             ...style, backgroundColor: '#00000000', padding: { x: 0, y: 0 }
         }).setScrollFactor(0).setDepth(100);
 
-        // Eventos de atualização
         this.registry.events.on('changedata-score', (parent, value) => {
             this.textScore.setText(`: ${value}`);
             this.textCargo.setText(`Cargo: ${this.roles[this.registry.get('role_index')]}`);
@@ -143,7 +154,6 @@ class World extends Phaser.Scene {
             this.textScore.setText(`: ${this.registry.get('score')}`);
             this.unlockDoor(value);
         });
-
 
         // ── Diálogos da secretária ──────────────────────────
         this.secretariaFalas = [
@@ -168,13 +178,14 @@ class World extends Phaser.Scene {
             ).setVisible(false).setScrollFactor(0).setDepth(100);
 
         // ── Player ────────────────────────────────────
-        this.player = this.physics.add.sprite(782, 1900, 'player');
+        // ✅ FIX 3: registry agora guarda a string da key (ex: 'FemaleA'), não o objeto sprite
+        this.skin = this.registry.get('character'); // ex: 'FemaleA'
+        this.player = this.physics.add.sprite(782, 1900, this.skin);
         this.player.setFrame(1);
         this.player.body.setSize(19, 32);
         this.player.body.setOffset(6, 16);
         this.player.setCollideWorldBounds(true);
 
-        
         this.anims.create({
             key: 'open_door',
             frames: this.anims.generateFrameNumbers('glass_door', { start: 0, end: 6 }),
@@ -189,23 +200,16 @@ class World extends Phaser.Scene {
         });
 
         const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
-        this.doors = doorObjects; // Armazena as portas para referência futura
+        this.doors = doorObjects;
         doorObjects.forEach(door_obj => {
             this.configureDoor(door_obj);
         })
 
         const npcObjects = map.createFromObjects('npcs', { classType: Phaser.GameObjects.Sprite });
-        this.npcs = npcObjects; // Armazena os NPCs para referência futura
+        this.npcs = npcObjects;
         npcObjects.forEach(npc_obj => {
             this.configureNpc(npc_obj);
         });
-
-        // ── Secretaria NPC ──────────────────────────────────
-        // this.npc = this.physics.add.sprite(1386, 1415, 'secretaria', 4);
-        // this.npc.setImmovable(true);
-        // this.npc.body.allowGravity = false;
-        // this.npc.body.setSize(19, 32);
-        // this.npc.body.setOffset(6, 16);
 
         // ── Teclas ────────────────────────────────────
         this.keyE = this.input.keyboard.addKey('E');
@@ -214,38 +218,28 @@ class World extends Phaser.Scene {
         // ── Animações do player ───────────────────────
         this.anims.create({
             key: 'walk-lateral',
-            frames: this.anims.generateFrameNumbers('player', { frames: [6, 7, 8, 7] }),
+            frames: this.anims.generateFrameNumbers(this.skin, { frames: [6, 7, 8, 7] }),
             frameRate: 5,
             repeat: -1
         });
         this.anims.create({
             key: 'walk-up',
-            frames: this.anims.generateFrameNumbers('player', { frames: [9, 10, 11, 10] }),
+            frames: this.anims.generateFrameNumbers(this.skin, { frames: [9, 10, 11, 10] }),
             frameRate: 5,
             repeat: -1
         });
         this.anims.create({
             key: 'walk-down',
-            frames: this.anims.generateFrameNumbers('player', { frames: [0, 1, 2, 1] }),
+            frames: this.anims.generateFrameNumbers(this.skin, { frames: [0, 1, 2, 1] }),
             frameRate: 5,
             repeat: -1
         });
-
-        // ── Animação idle do boss ───────────────────── MUDAR PARA ANIMACOES DA SECRETARIA
-        //this.anims.create({
-            //key: 'idle-boss',
-            //frames: this.anims.generateFrameNumbers('boss', { start: 0, end: 3 }),
-            //frameRate: 3,
-            //repeat: -1
-        //});
-        //this.npc.anims.play('idle-boss');
 
         // ── Colisões ──────────────────────────────────
         wallLayer.setCollisionByExclusion([-1]);
         decoLayer.setCollisionByExclusion([-1]);
         this.physics.add.collider(this.player, wallLayer);
         this.physics.add.collider(this.player, decoLayer);
-        // this.physics.add.collider(this.player, this.npc);
 
         // ── Profundidade das camadas ──────────────────
         floorLayer.setDepth(0);
@@ -254,7 +248,6 @@ class World extends Phaser.Scene {
         decoLayer.setDepth(40);
         decoObjLayer.setDepth(50);
         this.player.setDepth(55);
-        // this.npc.setDepth(55);
         topWallLayer.setDepth(65);
 
         // ── Mundo e câmera ────────────────────────────
@@ -270,27 +263,13 @@ class World extends Phaser.Scene {
 
         if(Phaser.Input.Keyboard.JustDown(this.keyObjects.back)) {
             console.log('Voltando para o menu...');
+            const blur = this.cameras.main.postFX.addBlur(0, 2, 2, 1);
+            blur.strength = 1;
             this.scene.pause();
+            this.scene.bringToTop('Start');
             this.scene.wake('Start');
+            
         }
-
-        // ── Interação com a secretaria ──────────────────────
-        // const distancia = Phaser.Math.Distance.Between(
-        //     this.player.x, this.player.y,
-        //     this.npc.x,    this.npc.y
-        // );
-
-        // if (distancia < 120) {
-        //     this.interactionMensage.setVisible(true).setText('Pressione E para interagir');
-        //     if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
-        //         this._abrirDialogo(this.secretariaFalas);
-        //     }
-        // } else {
-        //     this.interactionMensage.setVisible(false);
-        // }
-        // if (distancia < 80 && Phaser.Input.Keyboard.JustDown(this.keyE)) {
-        //     this._abrirDialogo(this.secretariaFalas);
-        // }
 
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
     }
@@ -305,7 +284,6 @@ class World extends Phaser.Scene {
     }
 
     animPlayer() {
-        // ── Movimento e animação ──────────────────────
         if (this.keyObjects.A.isDown) {
             this.player.setFlip(true, false);
             this.playAnim('walk-lateral');
@@ -344,7 +322,7 @@ class World extends Phaser.Scene {
             onEnd: (sucess) => {
                 this.scene.resume();
             },
-            puzzleName: puzzle // Passa o nome da cena do puzzle para o diálogo
+            puzzleName: puzzle
         });
     }
 
@@ -352,12 +330,12 @@ class World extends Phaser.Scene {
         this.physics.add.existing(door, true);
         door.body.setSize(64, 64);
         door.setScale(1.8, 2.2);
-        door.y -= 4; // Ajusta a posição para centralizar o sprite
+        door.y -= 4;
         door.setDepth(60);
         door.opened = false;
         door.block = door.getData('block');
         door.nearZone = false;
-        door.level = door.getData('level'); // Associa a porta a um nível específico
+        door.level = door.getData('level');
 
         const nearZone = this.add.zone(door.x, door.y, 100, 140);
         const nearZone2 = this.add.zone(door.x, door.y, 120, 160);
@@ -371,7 +349,7 @@ class World extends Phaser.Scene {
                 door.once('animationcomplete', () => {
                     this.speed = 150;
                     door.opened = true;
-                    door.body.checkCollision.none = true; // Permite passagem após abrir
+                    door.body.checkCollision.none = true;
                 })
             }
         })
@@ -383,24 +361,21 @@ class World extends Phaser.Scene {
                     door.setFrame(0);
                     door.opened = false;
                     door.body.checkCollision.none = false;
-                }) // Restaura colisão ao sair da zona
+                })
             }
             if (door.nearZone) {
-                door.nearZone = false; // Reseta a flag ao sair da zona
+                door.nearZone = false;
             }
         });
 
-        // Cria zona para o batente ESQUERDO
         const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 62);
         this.physics.add.existing(batenteEsquerdo, true);
         this.physics.add.collider(this.player, batenteEsquerdo);
         
-        // Cria zona para o batente DIREITO
         const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 62);
         this.physics.add.existing(batenteDireito, true);
-        this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
-        this.physics.add.collider(this.player, door,
-        );
+        this.physics.add.collider(this.player, batenteDireito);
+        this.physics.add.collider(this.player, door);
     }
 
     configureNpc(npc) {
@@ -411,7 +386,6 @@ class World extends Phaser.Scene {
         npc.nearZone = false;
         npc.messageHappened = false;
 
-        // npc.setImmovable(true);
         switch (direction) {
             case 'down': npc.setFrame(1); break;
             case 'up': npc.setFrame(10); break;
@@ -437,7 +411,7 @@ class World extends Phaser.Scene {
                 this.interactionMensage.setVisible(false);
             }
             if (npc.nearZone) {
-                npc.nearZone = false; // Reseta a flag ao sair da zona
+                npc.nearZone = false;
             }
         });
     }

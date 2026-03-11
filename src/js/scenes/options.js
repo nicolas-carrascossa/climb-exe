@@ -21,8 +21,7 @@ class Options extends Phaser.Scene {
     create() {
         this.soundOff = typeof this.registry.get('soundOff') === 'boolean' ? this.registry.get('soundOff') : false;
         this.musicOff = typeof this.registry.get('musicOff') === 'boolean' ? this.registry.get('musicOff') : false;
-        const bg = this.add.image(425, 250, 'background').setScale(0.5);
-        bg.postFX.addBlur(0, 2, 2, 1);
+        
         const soundOn = this.add.image(325, 260, 'soundOn').setInteractive();
         const musicOn = this.add.image(525, 260, 'soundOn').setInteractive();
         const soundLabel = this.add.image(325, 200, 'soundLabel');
