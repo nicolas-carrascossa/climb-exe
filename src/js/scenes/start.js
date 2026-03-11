@@ -30,7 +30,6 @@ class Start extends Phaser.Scene {
 
         const optionsButton = this.add.image(450, 330, 'options').setInteractive();
         optionsButton.setScale(0.45);
-        optionsButton.setBody
         optionsButton.on('pointerdown', () => {
             this.scene.sleep();
             this.scene.run('Options');
@@ -40,7 +39,7 @@ class Start extends Phaser.Scene {
         const startButton = this.add.image(450, 250, 'start').setInteractive();
         startButton.setScale(0.5);
         startButton.on('pointerdown', () => {
-            if (!this.music.isPlaying && !this.music.isPaused) this.music.play(); // ← changed
+            if (!this.music.isPlaying && !this.music.isPaused) this.music.play();
 
             const cam = this.cameras.main;
             const blur = cam.postFX.addBlur(0, 2, 2, 1);
@@ -52,8 +51,17 @@ class Start extends Phaser.Scene {
                 duration: 900,
                 ease: 'Power2',
                 onComplete: () => {
+                    // CÓDIGO CORRIGIDO AQUI: Se "started" for vazio ou falso, ele abre os personagens!
+                    if (!this.registry.get('started')) {
+                        this.registry.set('started', true);
+                        this.scene.run('CharacterScene');
+                        this.scene.bringToTop('CharacterScene');
+                    } else {
+                        this.scene.resume('World');
+                    }
+                    
                     this.scene.sleep();
-                    this.scene.resume('World');
+
                     this.events.on('wake', () => {
                         cam.postFX.clear();
                         startButton.setTexture('resume');

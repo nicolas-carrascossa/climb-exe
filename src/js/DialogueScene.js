@@ -1,4 +1,4 @@
-const DIALOG_FONT = '"Courier New", monospace';
+;const DIALOG_FONT = '"Courier New", monospace';
 
 // Dimensões do jogo
 const GAME_W = 800;
