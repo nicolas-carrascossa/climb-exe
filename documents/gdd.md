@@ -197,8 +197,8 @@ O foco está na jornada individual de aprendizado e na imersão do usuário com 
 
 ### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
 
-- Stardew Valley / Pokémon (GBA): Inspirações visuais para a estética pixel art e a mecânica de movimentação e colisão em mapas feitos no Tiled.
-- Habbo Hotel: Inspiração para o design de ambientes corporativos e escritórios em perspectiva isométrica/top-down.
+- Pokémon Fire Red / Undertale: Inspirações visuais para a estética pixel art  e a mecânica de movimentação e colisão em mapas feitos no Tiled (POKÉMON..., 2026; UNDERTALE, 2026).
+- Habbo Hotel: Inspiração para o design de ambientes corporativos e escritórios em perspectiva isométrica/top-down (HABBO..., 2026).
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
@@ -781,8 +781,14 @@ UDEMY. **Udemy – Online Courses Platform**. Disponível em: <https://www.udemy
 
 SOMMERVILLE, Ian. **Engenharia de software**. 9.ed. São Paulo: Pearson Prentice Hall, 2011.
 
-WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: https://www.weforum.org/publications/the-future-of-jobs-report-2023/
+WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: <https://www.weforum.org/publications/the-future-of-jobs-report-2023/>
 . Acesso em: 10 mar. 2026.
+
+POKÉMON FireRed e LeafGreen. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Pok%C3%A9mon_FireRed_e_LeafGreen>. Acesso em: 11 mar. 2026.
+
+UNDERTALE. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Undertale>. Acesso em: 11 mar. 2026.
+
+HABBO. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Habbo>. Acesso em: 11 mar. 2026.
 
 # <a name="c8"></a>Anexos
 
