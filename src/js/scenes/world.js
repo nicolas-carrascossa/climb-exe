@@ -59,6 +59,8 @@ class World extends Phaser.Scene {
             frameWidth: 32,
             frameHeight: 48
         });
+        this.load.image('exclamation', 'assets/sprites/exclamation.png');
+        this.load.image('dialogIcon', 'assets/sprites/dialogIcon.png');
     }
 
     create() {
@@ -171,6 +173,8 @@ class World extends Phaser.Scene {
                 }
             ).setVisible(false).setScrollFactor(0).setDepth(100);
 
+        this.exclamationIcon = this.add.image(0, 0, 'exclamation').setScale(0.08).setVisible(false).setDepth(100);
+        this.dialogIcon = this.add.image(0, 0, 'dialogIcon').setScale(0.08).setVisible(false).setDepth(100);
         // ── Player ────────────────────────────────────
         this.player = this.physics.add.sprite(782, 1900, 'player');
         this.player.setFrame(1);
@@ -455,14 +459,20 @@ class World extends Phaser.Scene {
             npc.nearZone = true;
             if(typeof this.speechs[name][this.registry.get('role_index')] === 'undefined') return;
             this.interactionMensage.setVisible(true).setText(`Pressione E para interagir com ${name}`);
+            this.exclamationIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
             npc.messageHappened = true;
             if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
                 this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
+                this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle);
+                this.exclamationIcon.setVisible(false);
+                this.dialogIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
             }
         });
         this.physics.add.overlap(this.player, npcZone2, () => {
             if(npc.messageHappened && !npc.nearZone) {
                 this.interactionMensage.setVisible(false);
+                this.dialogIcon.setVisible(false);
+                this.exclamationIcon.setVisible(false);
             }
             if (npc.nearZone) {
                 npc.nearZone = false; // Reseta a flag ao sair da zona
