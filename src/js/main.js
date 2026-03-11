@@ -1,5 +1,7 @@
 import Puzzle1Scene from "./scenes/puzzle1Scene.js";
 import Puzzle2Scene from "./scenes/puzzle2Scene.js";
+import Puzzle3Scene from "./scenes/puzzle3Scene.js";
+import Puzzle4Scene from "./scenes/puzzle4Scene.js";
 import World from "./scenes/world.js";
 import Start from "./scenes/start.js";
 import DialogScene from "./DialogueScene.js";
@@ -29,7 +31,7 @@ const config = {
     dom: {
         createContainer: true
     },
-    scene: [Start, Options, World, DialogScene, Puzzle1Scene, Puzzle2Scene]
+    scene: [Start, Options, World, DialogScene, Puzzle1Scene, Puzzle2Scene, Puzzle3Scene, Puzzle4Scene]
 };
 
 const game = new Phaser.Game(config);
