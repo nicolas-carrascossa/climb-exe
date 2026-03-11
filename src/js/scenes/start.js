@@ -78,7 +78,8 @@ class Start extends Phaser.Scene {
         this.add.text(20, 375, 'Interagir : "E"', style);
         this.add.text(20, 425, 'Andar : ', style);
         this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);
-    }
+    
+}
 }
 
 export default Start;
