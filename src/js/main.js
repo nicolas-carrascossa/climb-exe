@@ -3,15 +3,9 @@ import World from "./scenes/world.js";
 import Start from "./scenes/start.js";
 import DialogScene from "./DialogueScene.js";
 import Options from "./scenes/options.js";      
+import CharacterScene from "./scenes/characterScene.js";
 
-// Configuração da tela de start
-// const startContainer = document.querySelector('#start-container');
-// const startButton = document.querySelector("#start-button");
 let play = true;
-// startButton.addEventListener('click', ()=>{
-//     startContainer.style.display = 'none';
-//     play = true;
-// })
 
 // Configuração e criação do cenário do Phaser
 const config = {
@@ -28,13 +22,10 @@ const config = {
     dom: {
         createContainer: true
     },
-    scene: [Start, Options, World, DialogScene, Puzzle1Scene]
+    
+    scene: [Start, CharacterScene, Options, World, DialogScene, Puzzle1Scene]
 };
 
 const game = new Phaser.Game(config);
 
 game.registry.set('started', false);
-
-
-
-
