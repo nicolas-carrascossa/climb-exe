@@ -589,7 +589,7 @@ Por fim, a estruturação da mecânica de puzzle, validação de cards foi difí
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
-*Descreva e ilustre aqui o desenvolvimento da versão intermediária do jogo, explicando brevemente o que foi entregue em termos de código e jogo. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e próximos passos.*
+O desenvolvimento do Climb.exe na terceira sprint teve como finalidade o aprofundamento da narrativa do jogo e a conclusão da primeira fase, em que o jogador será um estagiário da Nexus Corp. Além disso, adicionamos funcionalidades para trazer profundidade e complexidade ao nosso jogo, como música de fundo, tela de seleção de personagem e um menu de pause.
 
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
