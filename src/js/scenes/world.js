@@ -17,6 +17,7 @@ class World extends Phaser.Scene {
         this.speed = 150;
         this.scorePainel = null;
         this.roles = ['Candidato', 'Estagiário', 'Analista', 'Gerente', 'Diretor'];
+        this.rolesData = [];
         this.roles_score_thresholds = [0, 5, 60, 110, 160]; // Pontuação necessária para cada cargo
         this.npcs = null;
         this.speechs = null;
@@ -26,6 +27,9 @@ class World extends Phaser.Scene {
         this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json');
         this.loadSpeechs().then(() => {
             console.log('Speechs carregados:', this.speechs);
+        })
+        this.loadRoles().then(() => {
+            console.log('Roles carregados:', this.rolesData);
         })
 
         this.load.spritesheet('player', 'assets/sprites/female_character.png', {
@@ -149,6 +153,7 @@ class World extends Phaser.Scene {
             }
         });
         this.registry.events.on('changedata-role_index', (parent, value) => {
+            this.changeRoleAnim();
             this.textCargo.setText(`Cargo: ${this.roles[value]}`);
             this.textScore.setText(`: ${this.registry.get('score')}`);
             this.unlockDoor(value);
@@ -275,6 +280,49 @@ class World extends Phaser.Scene {
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
     }
 
+    changeRoleAnim() {
+        const role_index = this.registry.get('role_index');
+        const closeAnim = this.cameras.main.postFX.addPixelate(32);
+        const openAnim = this.cameras.main.postFX.addPixelate(1);
+
+        this.tweens.add({
+            targets: closeAnim,
+            amount: { from: 1, to: 32 },
+            duration: 1000,
+            ease: 'linear',
+            onComplete: () => {
+                closeAnim.amount = 32;
+                this.player.setPosition(782, 1900);
+                this.player.setVelocity(0);
+                this.player.body.reset(782, 1900);
+                this.player.setFrame(1);
+                
+                // Resetar estado dos NPCs e esconder mensagens
+                this.npcs.forEach(npc => {
+                    npc.nearZone = false;
+                    npc.messageHappened = false;
+                });
+                this.interactionMensage.setVisible(false);
+                this.exclamationIcon.setVisible(false);
+                this.dialogIcon.setVisible(false);
+                this._abrirDialogo(this.rolesData[role_index]);
+                
+                this.cameras.main.postFX.remove(closeAnim);
+                this.tweens.add({
+                    targets: openAnim,
+                    amount: { from: 32, to: 1 },
+                    duration: 1000,
+                    ease: 'linear',
+                    onComplete: () => {
+                        openAnim.amount = 4;
+                        this.cameras.main.postFX.remove(openAnim);
+                    }
+                })
+            }
+        })
+
+    }
+
     movePlayer() {
         this.player.setVelocity(0);
 
@@ -318,19 +366,19 @@ class World extends Phaser.Scene {
         }
     }
 
-  playAnim(key) {
-    if (this.currentAnim !== key) {
-      if (key === "idle") {
-        this.player.anims.stop();
+    playAnim(key) {
+        if (this.currentAnim !== key) {
+        if (key === "idle") {
+            this.player.anims.stop();
+            this.currentAnim = key;
+            return;
+        }
+        this.player.anims.play(key, true);
         this.currentAnim = key;
-        return;
-      }
-      this.player.anims.play(key, true);
-      this.currentAnim = key;
+        }
     }
-  }
 
-    _abrirDialogo(falas, puzzle, npc_obj) {
+    _abrirDialogo(falas, puzzle = false, npc_obj = false) {
         if (this.scene.isActive('DialogScene')) return;
 
         this.player.setVelocity(0);
@@ -475,6 +523,10 @@ class World extends Phaser.Scene {
 
     async loadSpeechs() {
         this.speechs = await fetch('src/data/speechs.json').then(res => res.json());
+    }
+
+    async loadRoles() {
+        this.rolesData = await fetch('src/data/roles.json').then(res => res.json());
     }
 
 }
