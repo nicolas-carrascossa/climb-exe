@@ -1,7 +1,7 @@
 # Inteli - Instituto de Tecnologia e Liderança 
 
 <p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
+<a href= "https://www.inteli.edu.br/"><img src="./assets/img/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
 </p>
 
 <br>
@@ -27,6 +27,7 @@ Climb.exe's
 - <a href="https://www.linkedin.com/in/natalia-k-37a62052/">Natalia Kloeckner</a> 
 - <a href="https://www.linkedin.com/in/luciano-galdino-26191b36/">Luciano Galdino</a> 
 - <a href="https://www.linkedin.com/in/heloisacandello/">Heloisa Candello</a>
+- <a href="https://www.linkedin.com/in/filipe-gon%C3%A7alves-08a55015b/">Filipe Gonçalves</a>
 
 ## 📜 Descrição
 

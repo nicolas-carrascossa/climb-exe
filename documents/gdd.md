@@ -36,7 +36,7 @@ Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leone
 
 ### 1.1.1. Contexto da indústria (sprint 2)
 
-*Configuram-se como principais players da indústria EdTech a IBM SkillsBuild, Coursera, Udemy, LinkedIn Learning, Alura, entre outros, que competem pela oferta de cursos, certificações e trilhas de capacitação profissional. Os principais modelos de negócio incluem plataformas gratuitas financiadas por grandes empresas de tecnologia, modelos de assinatura ou venda direta ao consumidor e soluções corporativas de treinamento. Observa-se como tendências centrais o crescimento da formação em inteligência artificial, o foco em habilidades práticas voltadas ao mercado de trabalho, a expansão das certificações digitais e a integração entre educação e empregabilidade. Nesse contexto, o mercado apresenta elevada competitividade, com diferenciação baseada na qualidade do conteúdo, reconhecimento institucional e parcerias estratégicas, sendo que o IBM SkillsBuild se destaca por seu caráter gratuito, foco social e alinhamento direto com as demandas tecnológicas contemporâneas.*
+Configuram-se como principais players da indústria EdTech a IBM (por meio do programa IBM SkillsBuild), Coursera, Udemy, LinkedIn (com a plataforma LinkedIn Learning) e Alura, que competem na oferta de cursos, certificações e trilhas de capacitação profissional. Os modelos de negócio incluem plataformas gratuitas financiadas por grandes empresas de tecnologia, assinaturas pagas, venda direta ao consumidor e soluções corporativas de treinamento. Além disso, o setor também apresenta iniciativas baseadas em jogos educacionais (serious games) como estratégia de aprendizagem. Segundo o relatório Future of Jobs do World Economic Forum (2023), observa-se crescimento na formação em inteligência artificial e em habilidades práticas voltadas ao mercado de trabalho, além da expansão de certificações digitais e da integração entre educação e empregabilidade.
 
 #### 1.1.1.1. Modelo de 5 Forças de Porter (sprint 2)
 
@@ -94,7 +94,7 @@ Por fim, com base na análise apresentada, a rivalidade entre concorrentes exist
 
 ### 1.1.2. Análise SWOT (sprint 2)
 
-Aplicando a análise SWOT, no ambiente interno, destacaram-se como pontos fortes a marca consolidada da IBM somada a sua credibilidade para com o cliente, a relevância dos conceitos relacionados à IA ensinados, e a jogabilidade imersiva relacionada aos puzzles do jogo. Como fraquezas, as limitações da plataforma Phaser, o orçamento restrito a recursos gratuitos e a pouca experiência da equipe em design gráfico. Por outro lado, no ambiente externo, observaram-se oportunidades relacionadas à crescente demanda por educação imersiva, ao aprendizado em inteligência artificial e à inovação pedagógica. Por fim, as ameaças incluem a alta competitividade do mercado e a baixa fidelização dos usuários.*
+Aplicando a análise SWOT, no ambiente interno destacam-se como pontos fortes a marca consolidada da IBM, somada à sua credibilidade institucional, a relevância dos conceitos relacionados à inteligência artificial ensinados no jogo e a jogabilidade imersiva baseada em puzzles educacionais. Como fraquezas, identificam-se as limitações técnicas da plataforma Phaser, o orçamento restrito a recursos gratuitos e a pouca experiência da equipe em design gráfico. No ambiente externo, observam-se oportunidades relacionadas à crescente demanda por educação imersiva, ao aprendizado em inteligência artificial e à inovação pedagógica, que podem favorecer a adoção de jogos educacionais como ferramenta de ensino. Essas tendências ampliam o potencial do jogo ao alinhar sua proposta de puzzles interativos de IA às novas formas de aprendizagem digital. Por fim, as ameaças incluem a alta competitividade do mercado de EdTech e a baixa fidelização de usuários em plataformas educacionais digitais.
 
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
@@ -105,7 +105,7 @@ Tornar o processo de aprendizado sobre IA mais efetivo e imersivo, assim melhora
 
 #### Visão:
 
-Erradicar a desmotivação nos cursos online, construindo um futuro onde o aprendizado remoto seja sinônimo de dinamismo e integração. Aumentando o número de concluintes de cursos online de 25% para 40% em 1 ano.
+Erradicar a desmotivação nos cursos online, construindo um futuro onde o aprendizado remoto seja sinônimo de dinamismo e integração. Aumentando o número de concluintes de cursos online de 10-15% para 20-25% em 1 ano.
 
 #### Valores:
 
@@ -129,7 +129,11 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ## 1.2. Requisitos do Projeto (sprints 1 e 2)
 
-Os requisitos do projeto constituem a base técnica e estratégica do projeto, servindo para alinhar as funcionalidades do jogo às expectativas da IBM. Eles definem as obrigações que o sistema deve cumprir e os critérios de qualidade e performance esperados. Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo, a fim de garantir sua eficiência.
+Segundo Sommerville (2011), requisitos podem ser definidos como as descrições do que um sistema deve fazer, os serviços específicos que ele oferece e as restrições ao seu funcionamento. 
+
+Para o desenvolvimento do Climb.exe, documentar esses requisitos é indispensável para alinhar a execução técnica às expectativas da IBM. É essa base que garante que o jogo cumpra seu propósito pedagógico integrando os conceitos do IBM SkillsBuild, respeite as limitações de plataforma web e evite retrabalhos ao longo das sprints.
+
+Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo, a fim de garantir sua eficiência.
 
 \# | Requisito  
 --- | ---
@@ -146,7 +150,8 @@ Os requisitos do projeto constituem a base técnica e estratégica do projeto, s
 11 | O jogador só poderá avançar para a próxima fase após a resolução correta de todos os puzzles técnicos da fase atual;
 12 | O jogo deve utilizar estética pixel art 16-bit como parte da identidade visual;
 13 | Cada fase do jogo apresentará mais de um puzzle a ser realizado pelo jogador;
-14 | Qualquer informação a ser dada sobre o enredo para o usuário será feita por meio de uma interação com NPC, com o objetivo de tornar o jogo mais interativo.
+14 | Qualquer informação a ser dada sobre o enredo para o usuário será feita por meio de uma interação com NPC, com o objetivo de tornar o jogo mais interativo;
+15 | O acesso aos puzzles e minijogos com os conteúdos do IBM SkillsBuild deve ser acionado através do diálogo com os NPCs, atuando como o gatilho para a transição de cenas.
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
@@ -180,10 +185,10 @@ O Climb.exe classifica-se como um RPG (Role-Playing Game) de perspectiva top-dow
 ### 2.2.2. Plataforma do Jogo (sprint 2)
 
 #### Dispositivo 
-Deve ser acessado pelo desktop (Computadores e Laptops), priorizando a interação via teclado e mouse para os puzzles de Drag and Drop.
+Pode ser acessado pelo computador (desktop ou laptop), priorizando a interação via teclado e mouse para os puzzles.
 
 #### Sistema/Navegadores
-Web (Navegadores compatíveis com HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge), utilizando o motor de jogo Phaser 3 para garantir portabilidade sem necessidade de instalação.
+Web (Navegadores compatíveis com HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge).
 
 ### 2.2.3. Número de jogadores (sprint 2)
 
@@ -192,8 +197,8 @@ O foco está na jornada individual de aprendizado e na imersão do usuário com 
 
 ### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
 
-- Stardew Valley / Pokémon (GBA): Inspirações visuais para a estética pixel art e a mecânica de movimentação e colisão em mapas feitos no Tiled.
-- Habbo Hotel: Inspiração para o design de ambientes corporativos e escritórios em perspectiva isométrica/top-down.
+- Pokémon Fire Red / Undertale: Inspirações visuais para a estética pixel art  e a mecânica de movimentação e colisão em mapas feitos no Tiled (POKÉMON..., 2026; UNDERTALE, 2026).
+- Habbo Hotel: Inspiração para o design de ambientes corporativos e escritórios em perspectiva isométrica/top-down (HABBO..., 2026).
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
@@ -205,7 +210,11 @@ O foco está na jornada individual de aprendizado e na imersão do usuário com 
 
 ## 3.1. Enredo do Jogo (sprints 2 e 3)
 
-O enredo, ou narrativa, é o conjunto de eventos e contextos que guiam a experiência do usuário, transformando as ações do jogo numa jornada com propósito. Esta seção apresenta o arco narrativo de Climb.exe, as fases que compõem a subida de cargo do protagonista e os conflitos éticos que interligam a ficção ao conteúdo técnico da IBM.
+A jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
+
+<a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
+<figcaption>Narrativa completa realizada na plataforma excalidraw.</figcaption>
+
 
 ### 3.1.1 Arco narrativo de contexto 
 
@@ -213,40 +222,50 @@ O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como est
 
 ### 3.1.2 Fases do Climb.exe
 
-#### Fase 1: O Estagiário 
+#### Fase 1: O Estagiário
 
-A história da personagem inicia no lobby de Nexus Corp. Para a empresa, conhecimento é o único crachá válido para a entrada e, por isso, para ser validada, a personagem deve resolver um puzzle sobre as diferenças entre os tipos de IA, com o objetivo de revisar o conteúdo do curso “Exploring Artificial Intelligence”, que faz parte do AI Literacy da IBM SkillsBuild. O jogador enfrenta o seu primeiro desafio antes mesmo de sentar em sua mesa: uma entrevista técnica com a Secretária. 
+Fundamentos: Introdução ao pipeline de IA, conceitos básicos (IA Preditiva vs Generativa) e hardware.
 
-Após a validação na entrada do estágio, a personagem deve se dirigir ao seu supervisor para iniciar as suas primeiras tarefas como estagiária. No entanto, a personagem percebe algo errado: o sistema da empresa utiliza fotos da câmera de segurança de um shopping parceiro, usando o rosto das pessoas para treinar a IA de marketing. Mesmo desconfiada e relutante, a personagem inicia seu trabalho por meio do segundo puzzle do jogo: treinamento do modelo de reconhecimento facial, o qual testará o conteúdo “determine the steps AI follows to learn and improve” transmitido pelo curso “Exploring Artificial Intelligence”. 
+Dinâmica: A personagem conhece o ambiente e prova seu valor técnico resolvendo dúvidas básicas da equipe (Vitor, Luiz e Leo).
 
-Assim, encerra-se o período da personagem como estagiária e ela é, finalmente, efetivada na empresa, dando início à fase 2 do jogo, a qual desbloqueia um novo espaço do mapa. 
+Conflito: O primeiro contato com a pressão de Luiz por velocidade versus o rigor técnico de Leo.
 
-#### Fase 2: O Efetivado
+#### Fase 2: O Analista de Dados Júnior
 
-Agora com acesso a novas áreas, a personagem interage com uma nova colega de trabalho, que, por um pequeno “deslize”, revela que a empresa está vendendo perfis comportamentais, baseados em dados de clientes da própria empresa, para outras companhias de crédito. Nesta fase, os puzzles focam nos conteúdos “Apply machine learning principles by using classical models, identifying learning types, and considering their impact on AI accuracy and outputs” do curso “AI Fundamentals: Foundations for Understanding AI” da IBM SkillsBuild, enquanto começa a coletar evidências nos terminais do computador sobre o viés do algoritmo do sistema da empresa. 
+Governança e Ética Prática: Tratamento de dados sensíveis (LGPD), limpeza de dados (pre-processing) e sabotagem ética.
 
-Assim, encerra-se o período de efetivada e há um salto temporal na narrativa. Na fase 3, a personagem já será diretora, desbloqueando novas áreas no mapa. 
+Dinâmica: A personagem agora manipula dados reais do projeto do Shopping. A mecânica muda para o "Drag and Drop" de categorias (Sensível vs Comum).
 
-O desenvolvimento mais detalhado desta fase será desenvolvido e apresentado nas próximas sprints. 
+Conflito: Luiz exige o processamento de dados privados sem filtros. A personagem deve aplicar a ética escondida sugerida por Leo: entregar o resultado rápido, mas com os dados protegidos nos logs.
 
-#### Fase 3: O Diretor 
+#### Fase 3: Especialista em IA 
 
-Ao atingir o alto escalão, a personagem finalmente chega à sala da diretoria, desbloqueando novas habilidades de conhecimento sobre Inteligência Artificial. Nesta fase, o objetivo final é o confronto com um dos diretores, o qual é responsável por todo o dilema ético dentro da empresa. Dessa forma, é exigido do jogador que ele identifique as tecnologias que possibilitam a aplicação da IA para expor a verdade ao Diretor. 
+Modelagem e Otimização: Ajuste de hiperparâmetros, viés (bias) em algoritmos e seleção de modelos para problemas reais.
 
-A “batalha final” não é física, mas uma prova de domínio técnico e ético sobre IA. Utilizando os “pontos de prestígio” acumulados ao longo das fases e o conhecimento de revisão dos conteúdos dos cursos da IBM SkillsBuild, a fase será composta por diversos puzzles seguidos que fará a personagem vencer o confronto contra o Diretor. 
+#### Fase 4: Líder de Inovação em IA
 
-Assim, encerra-se o jogo e uma mensagem aparecerá na tela para o usuário, certificando que ele revisou todos os conteúdos dos cursos. 
+Governança Estratégica: Decisões de alto nível sobre impacto social, transparência de modelos (XAI) e liderança de equipe.
 
-O desenvolvimento mais detalhado desta fase será desenvolvido e apresentado nas próximas sprints. 
 
 ### 3.1.3 Conflito
 
-O conflito central está voltado à oposição entre a ética humana e a lógica do lucro com relação ao uso da Inteligência Artificial pela sociedade. Enquanto a protagonista estuda para entender melhor o funcionamento verdadeiro da IA por meio dos conteúdos dos cursos da IBM SkillsBuild, ela é forçada a trabalhar em sistemas que violem a privacidade de usuários. O clímax da narrativa do jogo é atingido quando ela percebe que, para mudar este grave cenário antiético, ela precisa intensificar os seus conhecimentos para ser promovida dentro da empresa, subir de cargos e, finalmente, chegar ao alto escalão como “infiltrada”. 
+O conflito central de Climb.exe reside na tensão entre a integridade técnica e a ambição corporativa predatória. Diferente de um confronto direto, a protagonista vive um embate silencioso: para transformar a Nexus Corp, ela precisa se tornar indispensável para aqueles cujas práticas ela despreza.
+
+O Dilema da Camuflagem: A protagonista enfrenta a pressão constante de Luiz e do Diretor, que exigem resultados rápidos através de "atalhos" antiéticos, como a negligência com a privacidade e o uso de dados brutos sem tratamento. O conflito surge da necessidade de fingir obediência enquanto utiliza seu conhecimento avançado para implementar proteções invisíveis nos sistemas.
+
+O Risco da Descoberta: Cada "sabotagem ética" realizada é um risco duplo. Se o modelo perder performance, ela será demitida; se for descoberta protegendo os usuários contra as ordens expressas da gerência, será vista como uma traidora dos interesses da empresa.
+
+A Escalada de Responsabilidade: Conforme sobe de cargo, o peso das escolhas aumenta. Se no início o conflito é sobre um simples log de rede, no topo ele se torna uma decisão sobre o impacto algorítmico na vida de milhares de pessoas. A protagonista luta para não perder sua essência enquanto joga o jogo político da Nexus Corp.
 
 ### 3.1.4 Resolução 
 
-A narrativa de Climb.exe se encerra quando a personagem, agora Diretora, utiliza os seus “pontos de prestígio” acumulados ao longo do jogo e as provas colhidas para realizar uma confronto intelectual direto com o Diretor antiético. Caso o usuário acerte todos os puzzles da última fase, o jogo termina com a queda da antiga gestão e a implementação de um documento que oficialize a obrigatoriedade do uso ético da Inteligência Artificial. O jogador vence ao provar que a IA é uma ferramenta poderosa que só funciona plenamente quando guiada por valores humanos corretos.
+A narrativa de Climb.exe atinge seu clímax quando a protagonista alcança o cargo de Diretora de Inovação. Neste estágio, ela possui acesso total aos servidores centrais e às provas da negligência sistêmica da gestão anterior.
 
+O Confronto Intelectual: O embate final é um confronto técnico e ético direto com o Diretor da empresa. A personagem utiliza seus "Pontos de Prestígio" — acumulados ao entregar resultados de alta performance ao longo das fases — para validar sua voz perante o conselho, enquanto o Diretor tenta desqualificar sua conduta.
+
+A Prova de Fogo (Logs Ocultos): A protagonista revela que a eficiência dos modelos que levaram a empresa ao topo não veio da falta de ética, mas sim das camadas de proteção e otimização que ela implementou secretamente. Ela apresenta os registros protegidos nos puzzles anteriores como evidência de que a IA ética é tecnicamente mais estável e sustentável.
+
+A Nova Nexus Corp: Caso o jogador vença os desafios finais, a antiga gestão é removida e a protagonista assume a liderança para implementar um novo estatuto de transparência. O jogo termina com a transformação da cultura da empresa, provando que a IA é uma ferramenta poderosa que só atinge seu potencial pleno quando guiada por valores humanos corretos.
 ## 3.2. Personagens (sprints 2 e 3)
 
 ### 3.2.1. Controláveis
@@ -266,6 +285,44 @@ Visualmente, a estudante possui pele parda e cabelos roxos com dreads, caracter�
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
+#### Estagiária 2
+
+Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa. O objetivo é expandir a representatividade do jogo e oferecer ao jogador uma nova forma de identificação.
+
+Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
+
+<br><img src="../assets/sprites/female_skin_character.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/female_skin.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+#### ESTAGIÁRIO
+
+Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina. 
+
+<br><img src="../assets/sprites/man_skin_character.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/male_skin_character1.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+#### ESTAGIÁRIO 2
+
+Essa personagem também mantém as mesmas características da protagonista apresentada anteriormente. Também é uma skin masculina alternativa com cor de pele e cabelo diferentes.
+
+<br><img src="../assets/sprites/man2_skin_character.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/male_skin_character2.png" width="35%"><br>
+  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+</div>
+
 ### 3.2.2. Non-Playable Characters (NPC)
 
 #### DIRETOR
@@ -280,16 +337,62 @@ Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias cor
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-#### SECRETARIA 
+#### SECRETÁRIA 
 Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
 
 <br><img src="../assets/img/secretariaSpritSheet.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
-<br><img src="../assets/img/secretaria.png" width="35%"><br>
+<br><img src="../assets/secretaria.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
+
+#### COLEGA DE TRABALHO 1: MENTOR
+
+<br><img src="../assets/sprites/mentor.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/mentor_character.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+Leonardo, o mentor, é um empregado da Nexus Corp e um desenvolvedor sênior muito experiente. Ele acredita que a IA (Inteligência artificial) só atinge sua máxima eficiência quando usada e construída sobre bases éticas sólidas. No entanto, esse pensamento tende a incomodar o chefe/supervisior, que pensa de forma contrária e cria atritos com Leonardo.
+
+Na dinâmica do jogo, esse desenvolver atua como mentor do(a) estagiário(a) sendo responsável por contar sobre os princípios éticos e passas desafios técnicos para ele(a).
+
+Narrativamente, ele é fundamental para validar ao jogador que é perfeitamente possível ser um profissional de ponta sem cruzar linhas morais, servindo como o principal aliado e suporte intelectual da protagonista até o final da história.
+
+#### COLEGA DE TRABALHO 2: Vitor
+
+<br><img src="../assets/sprites/vitor.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/vitor_character.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+Vitor é um colega de equipe bem-intencionado que sabe perfeitamente que as ordens do chefe são erradas, mas escolhe o silêncio por ter medo de perder seu emprego.
+
+Na mecânica do jogo, Vitor também entrega puzzles ao(a) estagiário(a) envolvendo temas sobre IA, deixando transparecer sua angústia pessoal.
+
+Ele tem o papel crucial de humanizar a história, mostrando que as práticas abusivas de uma empresa muitas vezes se sustentam na vulnerabilidade de funcionários comuns. Porém, a situação desse personagem serve como motivador narrativo para a protagonista mudar o sistema.
+
+#### COLEGA DE TRABALHO 3: Luiz
+
+<br><img src="../assets/sprites/luiz.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+<br><img src="../assets/sprites/luiz_character.png" width="35%"><br>
+  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+</div>
+
+Luiz é um colega de trabalho que tem plena ciência das práticas antiéticas do Chefe e, pior do que isso, as apoia e justifica abertamente. Assim como seu superior, ele enxerga a ética como um obstáculo para o sucesso da empresa e gosta de espalhar fofocas pelo setor.
+
+Durante o jogo, esse personagem também aplica puzzles sobre IA para a protagonista, pedindo que os realize de forma antiética, mas cabe ao usuário tomar as dicas de seu mentor para realizá-los da forma correta a fim de pontuar no jogo.
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 
@@ -298,6 +401,8 @@ A personagem principal foi desenvolvida em consonância com o público-alvo desc
 A construção da personagem é inspirada em valores promovidos pela IBM, especialmente no que diz respeito à diversidade, inclusão e ao uso ético da tecnologia. A escolha de uma mulher parda com dreads como protagonista reforça a representatividade racial e cultural nos jogos digitais de temática tecnológica, refletindo a diversidade da sociedade brasileira.
 
 Além disso, a presença feminina em um contexto corporativo e tecnológico contribui para fortalecer o protagonismo das mulheres em áreas historicamente masculinas, promovendo identificação com o público e estimulando reflexões sobre ética, diversidade e responsabilidade no uso da Inteligência Artificial.
+
+Complementando essa estratégia, o jogo oferece um sistema de skins para o protagonista, permitindo que o jogador escolha a representação com a qual mais se identifica. Estão disponíveis opções de personagens femininos e masculinos, abrangendo diferentes características físicas, como cor de pele, cabelo e roupa. Essa diversidade de avatares mantém a coerência narrativa e os valores de inclusão do projeto, reforçando o compromisso em espelhar um pouco da diversidade de estudantes dentro do game.
 
 ## 3.3. Mundo do jogo (sprints 2 e 3)
 
@@ -677,6 +782,20 @@ REUTERS. **Coursera to buy Udemy, creating $2.5 billion firm to target AI traini
 SKILLSOFT. **Form 10-K Annual Report – Fiscal Year 2025**. Disponível em: <https://www.sec.gov/Archives/edgar/data/1774675/000143774925011912/skil20250131_10k.htm>. Acesso em: 24 fev. 2026.
 
 UDEMY. **Udemy – Online Courses Platform**. Disponível em: <https://www.udemy.com/>. Acesso em: 24 fev. 2026.
+
+WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: https://www.weforum.org/publications/the-future-of-jobs-report-2023/
+. Acesso em: 10 mar. 2026.
+
+SOMMERVILLE, Ian. **Engenharia de software**. 9.ed. São Paulo: Pearson Prentice Hall, 2011.
+
+WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: <https://www.weforum.org/publications/the-future-of-jobs-report-2023/>
+. Acesso em: 10 mar. 2026.
+
+POKÉMON FireRed e LeafGreen. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Pok%C3%A9mon_FireRed_e_LeafGreen>. Acesso em: 11 mar. 2026.
+
+UNDERTALE. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Undertale>. Acesso em: 11 mar. 2026.
+
+HABBO. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Habbo>. Acesso em: 11 mar. 2026.
 
 # <a name="c8"></a>Anexos
 
