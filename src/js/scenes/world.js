@@ -235,52 +235,15 @@ class World extends Phaser.Scene {
             this.configureNpc(npc_obj);
         });
 
-        // ── Secretaria NPC ──────────────────────────────────
-        // this.npc = this.physics.add.sprite(1386, 1415, 'secretaria', 4);
-        // this.npc.setImmovable(true);
-        // this.npc.body.allowGravity = false;
-        // this.npc.body.setSize(19, 32);
-        // this.npc.body.setOffset(6, 16);
-
         // ── Teclas ────────────────────────────────────
         this.keyE = this.input.keyboard.addKey('E');
         this.keyObjects = this.input.keyboard.addKeys({ W: 'W', A: 'A', S: 'S', D: 'D', back: 'ESC' });
-
-        // ── Animações do player ───────────────────────
-        // this.anims.create({
-        //     key: 'walk-lateral',
-        //     frames: this.anims.generateFrameNumbers('player', { frames: [6, 7, 8, 7] }),
-        //     frameRate: 5,
-        //     repeat: -1
-        // });
-        // this.anims.create({
-        //     key: 'walk-up',
-        //     frames: this.anims.generateFrameNumbers('player', { frames: [9, 10, 11, 10] }),
-        //     frameRate: 5,
-        //     repeat: -1
-        // });
-        // this.anims.create({
-        //     key: 'walk-down',
-        //     frames: this.anims.generateFrameNumbers('player', { frames: [0, 1, 2, 1] }),
-        //     frameRate: 5,
-        //     repeat: -1
-        // });
-
-        // ── Animação idle do boss ───────────────────── MUDAR PARA ANIMACOES DA SECRETARIA
-        //this.anims.create({
-            //key: 'idle-boss',
-            //frames: this.anims.generateFrameNumbers('boss', { start: 0, end: 3 }),
-            //frameRate: 3,
-            //repeat: -1
-        //});
-        //this.npc.anims.play('idle-boss');
 
         // ── Colisões ──────────────────────────────────
         wallLayer.setCollisionByExclusion([-1]);
         decoLayer.setCollisionByExclusion([-1]);
         this.physics.add.collider(this.player, wallLayer);
         this.physics.add.collider(this.player, decoLayer);
-        // this.physics.add.collider(this.player, this.npc);
 
         // ── Profundidade das camadas ──────────────────
         floorLayer.setDepth(0);
@@ -308,24 +271,6 @@ class World extends Phaser.Scene {
             this.scene.pause();
             this.scene.wake('Start');
         }
-
-        // ── Interação com a secretaria ──────────────────────
-        // const distancia = Phaser.Math.Distance.Between(
-        //     this.player.x, this.player.y,
-        //     this.npc.x,    this.npc.y
-        // );
-
-        // if (distancia < 120) {
-        //     this.interactionMensage.setVisible(true).setText('Pressione E para interagir');
-        //     if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
-        //         this._abrirDialogo(this.secretariaFalas);
-        //     }
-        // } else {
-        //     this.interactionMensage.setVisible(false);
-        // }
-        // if (distancia < 80 && Phaser.Input.Keyboard.JustDown(this.keyE)) {
-        //     this._abrirDialogo(this.secretariaFalas);
-        // }
 
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
     }
