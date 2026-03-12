@@ -1,0 +1,65 @@
+export default class CharacterScene extends Phaser.Scene {
+    constructor() {
+        super({ key: 'CharacterScene' });
+    }
+
+    preload() { 
+        this.load.spritesheet('FemaleA', 'assets/sprites/femaleASpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('FemaleB', 'assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleA',   'assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleB',   'assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+    }
+
+    create() {
+        const largura = 80;
+        const altura  = 140;
+
+        const { width, height } = this.scale;
+        const y = height / 2;
+
+        const keys  = ['FemaleA', 'MaleA', 'MaleB', 'FemaleB'];
+        
+
+        // Espaça os 4 botões igualmente pela largura da tela
+        const espacamento = width / (keys.length + 1);
+
+        const botoes = keys.map((key, i) => {
+            const x = espacamento * (i + 1);
+
+            const btn = this.add.sprite(x, y, key, 1)
+                .setDisplaySize(largura, altura)
+                .setInteractive();
+
+            return btn;
+        });
+
+        botoes.forEach((btn, i) => {
+            btn.on('pointerover', () => {
+                this.tweens.add({ targets: btn, displayWidth: largura * 1.2, displayHeight: altura * 1.2, duration: 150, ease: 'Power2' });
+            });
+            btn.on('pointerout', () => {
+                this.tweens.add({ targets: btn, displayWidth: largura, displayHeight: altura, duration: 150, ease: 'Power2' });
+            });
+            btn.on('pointerdown', () => {
+                this.scene.sleep();
+                this.scene.resume('World');
+                this.registry.set('character', keys[i]);
+                this.registry.set('started', true);
+                this.scene.pause("World");
+                this.scene.launch("Context");
+            });
+        });
+
+        this.add.text(width / 2, 60, 'Escolha seu Personagem', {
+            fontSize: '20px',
+            fontFamily: '"Rajdhani", sans-serif',
+            fontStyle: 'bold',
+            fill: '#ffffff',
+            stroke: '#1a0033',
+            strokeThickness: 5,
+            shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
+        }).setOrigin(0.5, 0).setDepth(100);
+    }
+
+    update() {}
+}

@@ -1,0 +1,534 @@
+class World extends Phaser.Scene {
+  constructor() {
+    super({
+      key: "World",
+      backgroundColor: "#000000",
+    });
+
+        this.player = null;
+        this.npc = null;
+        this.keyObjects = null;
+        this.currentAnim = '';
+        this.tileSize = 32;
+        this.keyE = null;
+        this.secretariaFalas = [];
+        this.doors = [];
+        this.interactionMensage = null;
+        this.speed = 150;
+        this.scorePainel = null;
+        this.roles = ['Candidato', 'Estagiário', 'Analista', 'Gerente', 'Diretor'];
+        this.rolesData = [];
+        this.roles_score_thresholds = [0, 5, 60, 110, 160]; // Pontuação necessária para cada cargo
+        this.npcs = null;
+        this.speechs = null;
+    }
+
+    preload() {
+        this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json');
+        this.loadSpeechs().then(() => {
+            console.log('Speechs carregados:', this.speechs);
+        })
+        this.loadRoles().then(() => {
+            console.log('Roles carregados:', this.rolesData);
+        })
+
+        this.load.spritesheet('player', 'assets/sprites/female_character.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+
+        this.load.spritesheet('boss', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', { //mudar e ajustar para sprite da secretaria
+            frameWidth: 32,
+            frameHeight: 32
+        });
+
+        this.load.image('modern-edits-a5', 'assets/mapas/tutorial/modern-edits-a5.png');
+        this.load.image('INTERIOR MODERNO B', 'assets/mapas/tutorial/INTERIOR MODERNO B.png');
+        this.load.image('modern-edits-b', 'assets/mapas/tutorial/modern-edits-b.png');
+        this.load.image('tilesets_modern___mack_by_milkian_dbz1aoz', 'assets/mapas/tutorial/tilesets_modern___mack_by_milkian_dbz1aoz.png');
+        this.load.image('INTERIOR MODERNO C', 'assets/mapas/tutorial/INTERIOR MODERNO C.png');
+        this.load.image('tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj', 'assets/mapas/tutorial/tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj.png');
+        this.load.image('Interiors_free_32x32', 'assets/mapas/tutorial/Interiors_free_32x32.png');
+        this.load.image('Room_Builder_free_32x32', 'assets/mapas/tutorial/Room_Builder_free_32x32.png');
+        this.load.image('bulb', 'assets/sprites/Bulb.png');
+        this.load.spritesheet('glass_door', 'assets/sprites/door.png', {
+            frameWidth: 64,
+            frameHeight: 64
+        });
+        this.load.spritesheet('secretary', 'assets/sprites/npcs/secretary.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.spritesheet('general', 'assets/sprites/npcs/general.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.image('exclamation', 'assets/sprites/exclamation.png');
+        this.load.image('dialogIcon', 'assets/sprites/dialogIcon.png');
+        this.load.spritesheet('FemaleA', 'assets/sprites/femaleASpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('FemaleB', 'assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleA',   'assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleB',   'assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+    }
+
+    create() {
+        // ── Mapa ─────────────────────────────────────
+        const map = this.make.tilemap({ key: 'tutorial', width: 1536, height: 2560 });
+        const tilesets = map.tilesets.map(ts => map.addTilesetImage(ts.name, ts.name));
+
+        const floorLayer    = map.createLayer('floor', tilesets, 0, 0);
+        const wallLayer     = map.createLayer('wall', tilesets, 0, 0);
+        const wallDecoLayer = map.createLayer('wall_deco', tilesets, 0, 0);
+        const decoLayer     = map.createLayer('deco', tilesets, 0, 0);
+        const decoObjLayer  = map.createLayer('deco_objects', tilesets, 0, 0);
+        const topWallLayer  = map.createLayer('topwall', tilesets, 0, 0);
+        const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
+        const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
+        const cam = this.cameras.main;
+
+        // ── Transição de entrada 
+       const blur = cam.postFX.addBlur(0, 2, 2, 1);
+        blur.strength = 1;
+
+        this.tweens.add({
+            targets: blur,
+            strength: 0,
+            duration: 900,
+            ease: 'Power2',
+            onComplete: () => {
+                cam.postFX.clear(); // remove todos os efeitos da câmera
+            }
+        });
+
+        // Placar
+        this.registry.set('role_index', 0);
+        this.registry.set('score', 0);
+
+        const fs = 32;
+        const pad = { x: 14, y: 8 };
+        const style = {
+            fontSize: `${20}px`,
+            fontFamily: '"Rajdhani", sans-serif',
+            fontStyle: 'bold',
+            fill: '#ffffff',
+            stroke: '#1a0033',
+            strokeThickness: 5,
+            backgroundColor: '#34343400',
+            padding: pad,
+            shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
+        };
+
+        // Linha 1 — Cargo
+        this.textCargo = this.add.text(5, 5,
+            `Cargo :  ${this.roles[this.registry.get('role_index')]}`, style)
+            .setScrollFactor(0).setDepth(100);
+
+        // Linha 2 — "Intelecto "
+        const y2 = 5 + this.textCargo.height;
+        this.textIntelecto = this.add.text(5, y2, `Intelecto`, {
+            ...style, backgroundColor: '#00000000', padding: { x: pad.x, y: 0 }
+        }).setScrollFactor(0).setDepth(100);
+
+        // Imagem da lâmpada
+        this.bulbIcon = this.add.image(
+            5 + this.textIntelecto.width,
+            y2 + fs / 2.5,
+            'bulb'
+        ).setDisplaySize(fs, fs).setOrigin(0.35, 0.6)
+        .setScrollFactor(0).setDepth(100);
+
+        // Score
+        this.textScore = this.add.text(
+            -8 + this.textIntelecto.width + fs + 4, y2,
+            `:  ${this.registry.get('score')}`, {
+            ...style, backgroundColor: '#00000000', padding: { x: 0, y: 0 }
+        }).setScrollFactor(0).setDepth(100);
+
+        // Eventos de atualização
+        this.registry.events.on('changedata-score', (parent, value) => {
+            this.textScore.setText(`: ${value}`);
+            this.textCargo.setText(`Cargo: ${this.roles[this.registry.get('role_index')]}`);
+            if (value >= this.roles_score_thresholds[this.registry.get('role_index') + 1]) {
+                this.registry.set('role_index', this.registry.get('role_index') + 1);
+            }
+        });
+        this.registry.events.on('changedata-role_index', (parent, value) => {
+            this.changeRoleAnim();
+            this.textCargo.setText(`Cargo: ${this.roles[value]}`);
+            this.textScore.setText(`: ${this.registry.get('score')}`);
+            this.unlockDoor(value);
+        });
+
+
+        // ── Diálogos da secretária ──────────────────────────
+        this.secretariaFalas = [
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bom dia!\n Você deve ser a nova estagiária, certo? Seja bem-vinda à Nexus Corp!' },
+            { speaker: 'PLAYER',  type: 'player', text: 'Sim, sou eu!' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Qual é o seu nome?' },
+            { speaker: 'PLAYER',  type: 'input',  text: '' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Certo, {NAME}.\nEspero que esteja pronta para trabalhar.' },
+            { speaker: '{NAME}',  type: 'player', text: 'Estou pronta!' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Ótimo! Antes de liberar sua entrada no sistema de alocação, nosso sistema precisa validar alguns conhecimentos básicos.' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'É um procedimento padrão.' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparada?' },
+        ];
+
+        this.interactionMensage = this.add.text(
+                350, 370, '', 
+                { 
+                    fontSize: '13px', 
+                    color: '#fff', 
+                    wordWrap: { width: 210 } 
+                }
+            ).setVisible(false).setScrollFactor(0).setDepth(100);
+
+        this.exclamationIcon = this.add.image(0, 0, 'exclamation').setScale(0.08).setVisible(false).setDepth(100);
+        this.dialogIcon = this.add.image(0, 0, 'dialogIcon').setScale(0.08).setVisible(false).setDepth(100);
+        // ── Player ────────────────────────────────────
+        this.player = this.physics.add.sprite(782, 1900, 'player');
+        this.player.setFrame(1);
+        this.player.body.setSize(19, 32);
+        this.player.body.setOffset(6, 16);
+        this.player.setCollideWorldBounds(true);
+        this.registry.set('character', 'player');
+        this.registry.events.on('changedata-character', (parent, value) => {
+            console.log('Personagem selecionado:', value);
+            this.player.setTexture(value);
+            this.anims.create({
+                key: 'walk-lateral',
+                frames: this.anims.generateFrameNumbers(value, { frames: [6, 7, 8, 7] }),
+                frameRate: 5,
+                repeat: -1
+            });
+            this.anims.create({
+                key: 'walk-up',
+                frames: this.anims.generateFrameNumbers(value, { frames: [9, 10, 11, 10] }),
+                frameRate: 5,
+                repeat: -1
+            });
+            this.anims.create({
+                key: 'walk-down',
+                frames: this.anims.generateFrameNumbers(value, { frames: [0, 1, 2, 1] }),
+                frameRate: 5,
+                repeat: -1
+            });
+        });
+
+        
+        this.anims.create({
+            key: 'open_door',
+            frames: this.anims.generateFrameNumbers('glass_door', { start: 0, end: 6 }),
+            frameRate: 10,
+            repeat: 0
+        });
+        this.anims.create({
+            key: 'close_door',
+            frames: this.anims.generateFrameNumbers('glass_door', { start: 6, end: 0 }),
+            frameRate: 10,
+            repeat: 0
+        });
+
+        const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
+        this.doors = doorObjects; // Armazena as portas para referência futura
+        doorObjects.forEach(door_obj => {
+            this.configureDoor(door_obj);
+        })
+
+        const npcObjects = map.createFromObjects('npcs', { classType: Phaser.GameObjects.Sprite });
+        this.npcs = npcObjects; // Armazena os NPCs para referência futura
+        npcObjects.forEach(npc_obj => {
+            this.configureNpc(npc_obj);
+        });
+
+        // ── Teclas ────────────────────────────────────
+        this.keyE = this.input.keyboard.addKey('E');
+        this.keyObjects = this.input.keyboard.addKeys({ W: 'W', A: 'A', S: 'S', D: 'D', back: 'ESC' });
+
+        // ── Colisões ──────────────────────────────────
+        wallLayer.setCollisionByExclusion([-1]);
+        decoLayer.setCollisionByExclusion([-1]);
+        this.physics.add.collider(this.player, wallLayer);
+        this.physics.add.collider(this.player, decoLayer);
+
+        // ── Profundidade das camadas ──────────────────
+        floorLayer.setDepth(0);
+        wallLayer.setDepth(10);
+        wallDecoLayer.setDepth(20);
+        decoLayer.setDepth(40);
+        decoObjLayer.setDepth(50);
+        this.player.setDepth(55);
+        // this.npc.setDepth(55);
+        topWallLayer.setDepth(65);
+
+        // ── Mundo e câmera ────────────────────────────
+        this.physics.world.setBounds(0, 0, 2560, 2560);
+        this.cameras.main.setBounds(0, 0, 2560, 2560);
+        this.cameras.main.startFollow(this.player);
+        this.cameras.main.setZoom(1);
+    }
+
+    update() {
+        this.movePlayer();
+        this.animPlayer();
+
+        if(Phaser.Input.Keyboard.JustDown(this.keyObjects.back)) {
+            console.log('Voltando para o menu...');
+            this.scene.pause();
+            this.scene.wake('Start');
+        }
+
+        document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
+    }
+
+    changeRoleAnim() {
+        const role_index = this.registry.get('role_index');
+        const closeAnim = this.cameras.main.postFX.addPixelate(32);
+        const openAnim = this.cameras.main.postFX.addPixelate(1);
+
+        this.tweens.add({
+            targets: closeAnim,
+            amount: { from: 1, to: 32 },
+            duration: 1000,
+            ease: 'linear',
+            onComplete: () => {
+                closeAnim.amount = 32;
+                this.player.setPosition(782, 1900);
+                this.player.setVelocity(0);
+                this.player.body.reset(782, 1900);
+                this.player.setFrame(1);
+                
+                // Resetar estado dos NPCs e esconder mensagens
+                this.npcs.forEach(npc => {
+                    npc.nearZone = false;
+                    npc.messageHappened = false;
+                });
+                this.interactionMensage.setVisible(false);
+                this.exclamationIcon.setVisible(false);
+                this.dialogIcon.setVisible(false);
+                this._abrirDialogo(this.rolesData[role_index]);
+                
+                this.cameras.main.postFX.remove(closeAnim);
+                this.tweens.add({
+                    targets: openAnim,
+                    amount: { from: 32, to: 1 },
+                    duration: 1000,
+                    ease: 'linear',
+                    onComplete: () => {
+                        openAnim.amount = 4;
+                        this.cameras.main.postFX.remove(openAnim);
+                    }
+                })
+            }
+        })
+
+    }
+
+    movePlayer() {
+        this.player.setVelocity(0);
+
+        if (this.keyObjects.A.isDown && this.keyObjects.W.isDown) {
+            this.player.setVelocityX(-this.speed * 0.7071067812);
+            this.player.setVelocityY(-this.speed * 0.7071067812);
+            return;
+        } else if (this.keyObjects.A.isDown && this.keyObjects.S.isDown) {
+            this.player.setVelocityX(-this.speed * 0.7071067812);
+            this.player.setVelocityY(this.speed * 0.7071067812);
+            return;
+        } else if (this.keyObjects.D.isDown && this.keyObjects.W.isDown) {
+            this.player.setVelocityX(this.speed * 0.7071067812);
+            this.player.setVelocityY(-this.speed * 0.7071067812);
+            return;
+        } else if (this.keyObjects.D.isDown && this.keyObjects.S.isDown) {
+            this.player.setVelocityX(this.speed * 0.7071067812);
+            this.player.setVelocityY(this.speed * 0.7071067812);
+            return;
+        }
+        if (this.keyObjects.A.isDown) this.player.setVelocityX(-this.speed);
+        if (this.keyObjects.D.isDown) this.player.setVelocityX(this.speed);
+        if (this.keyObjects.W.isDown) this.player.setVelocityY(-this.speed);
+        if (this.keyObjects.S.isDown) this.player.setVelocityY(this.speed);
+    }
+
+    animPlayer() {
+        // ── Movimento e animação ──────────────────────
+        if (this.keyObjects.A.isDown) {
+            this.player.setFlip(true, false);
+            this.playAnim('walk-lateral');
+        } else if (this.keyObjects.D.isDown) {
+            this.player.setFlip(false, false);
+            this.playAnim('walk-lateral');
+        } else if (this.keyObjects.W.isDown) {
+            this.playAnim('walk-up');
+        } else if (this.keyObjects.S.isDown) {
+            this.playAnim('walk-down');
+        } else {
+            this.playAnim('idle');
+        }
+    }
+
+    playAnim(key) {
+        if (this.currentAnim !== key) {
+        if (key === "idle") {
+            this.player.anims.stop();
+            this.currentAnim = key;
+            return;
+        }
+        this.player.anims.play(key, true);
+        this.currentAnim = key;
+        }
+    }
+
+    _abrirDialogo(falas, puzzle = false, npc_obj = false) {
+        if (this.scene.isActive('DialogScene')) return;
+
+        this.player.setVelocity(0);
+        this.scene.pause();
+
+        this.scene.launch('DialogScene', {
+            dialog: falas,
+            onEnd: (sucess) => {
+                this.scene.resume();
+            },
+            puzzle: puzzle, // Passa o nome da cena do puzzle para o diálogo
+            npc: npc_obj // Passa o objeto NPC para o diálogo
+        });
+    }
+
+    configureDoor(door) {
+        this.physics.add.existing(door, true);
+        door.body.setSize(64, 64);
+        door.setScale(1.8, 2.2);
+        door.y -= 4; // Ajusta a posição para centralizar o sprite
+        door.setDepth(60);
+        door.opened = false;
+        door.block = door.getData('block');
+        door.nearZone = false;
+        door.level = door.getData('level'); // Associa a porta a um nível específico
+
+        const nearZone = this.add.zone(door.x, door.y, 100, 140);
+        const nearZone2 = this.add.zone(door.x, door.y, 120, 160);
+        this.physics.add.existing(nearZone, true);
+        this.physics.add.existing(nearZone2, true);
+        this.physics.add.overlap(this.player, nearZone, () => {
+            door.nearZone = true;
+            if (!door.block && !door.opened) {
+                this.speed = 50;
+                door.anims.play('open_door', true);
+                door.once('animationcomplete', () => {
+                    this.speed = 150;
+                    door.opened = true;
+                    door.body.checkCollision.none = true; // Permite passagem após abrir
+                })
+            }
+        })
+        this.physics.add.overlap(this.player, nearZone2, () => {
+            if (door.opened && !door.nearZone) {
+                door.anims.stop();
+                door.anims.play('close_door', true);
+                door.once('animationcomplete', () => {
+                    door.setFrame(0);
+                    door.opened = false;
+                    door.body.checkCollision.none = false;
+                }) // Restaura colisão ao sair da zona
+            }
+            if (door.nearZone) {
+                door.nearZone = false; // Reseta a flag ao sair da zona
+            }
+        });
+
+        // Cria zona para o batente ESQUERDO
+        const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 62);
+        this.physics.add.existing(batenteEsquerdo, true);
+        this.physics.add.collider(this.player, batenteEsquerdo);
+        
+        // Cria zona para o batente DIREITO
+        const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 62);
+        this.physics.add.existing(batenteDireito, true);
+        this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
+        this.physics.add.collider(this.player, door,
+        );
+    }
+
+    configureNpc(npc) {
+        const name = npc.name;
+        const direction = npc.getData('direction');
+        if(this.textures.exists(name)) {
+            npc.setTexture(name)
+        } else {
+            npc.setTexture('general');
+        }
+        npc.setDepth(55);
+        npc.nearZone = false;
+        npc.messageHappened = false;
+        npc.won1 = npc.getData('won1');
+        npc.won2 = npc.getData('won2');
+
+        // npc.setImmovable(true);
+        switch (direction) {
+            case 'down': npc.setFrame(1); break;
+            case 'up': npc.setFrame(10); break;
+            case 'left': npc.setFrame(4); break;
+            case 'right': npc.setFrame(7); break;
+            default: npc.setFrame(1); break;
+        }
+        const npcZone = this.add.zone(npc.x, npc.y+8, 160, 100);
+        const npcZone2 = this.add.zone(npc.x, npc.y+8, 180, 120);
+        this.physics.add.existing(npcZone, true);
+        this.physics.add.existing(npcZone2, true);
+        this.physics.add.overlap(this.player, npcZone, () => {
+            npc.nearZone = true;
+            if(typeof this.speechs[name][this.registry.get('role_index')] === 'undefined') return;
+            this.interactionMensage.setVisible(true).setText(`Pressione E para interagir com ${name}`);
+            this.exclamationIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
+            npc.messageHappened = true;
+            if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
+                this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
+                this.exclamationIcon.setVisible(false);
+                this.dialogIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
+            }
+        });
+        this.physics.add.overlap(this.player, npcZone2, () => {
+            if(npc.messageHappened && !npc.nearZone) {
+                this.interactionMensage.setVisible(false);
+                this.dialogIcon.setVisible(false);
+                this.exclamationIcon.setVisible(false);
+            }
+            if (npc.nearZone) {
+                npc.nearZone = false; // Reseta a flag ao sair da zona
+            }
+        });
+    }
+
+    unlockDoor(level_index) {
+        console.log(`Tentando destravar porta do nível ${level_index}...`);
+        this.doors.forEach(d => {
+            console.log(`Porta do nível ${d.level} - bloqueada: ${d.block}`);
+            if (d.level === level_index) {
+                console.log(`Destrancando porta do nível ${level_index}`);
+                d.block = false;
+            }
+        });
+
+        let warning = this.add.text(this.player.x - 100, this.player.y - 50, 'Nova porta destrancada!', {
+            fontSize: '14px',
+            color: '#00ff00',
+            backgroundColor: '#00000046',
+            padding: { x: 10, y: 5 },
+        }).setDepth(1000);
+
+        setTimeout(() => {
+            warning.destroy();
+        }, 10000);
+    }
+
+    async loadSpeechs() {
+        this.speechs = await fetch('src/data/speechs.json').then(res => res.json());
+    }
+
+    async loadRoles() {
+        this.rolesData = await fetch('src/data/roles.json').then(res => res.json());
+    }
+
+}
+
+export default World;
