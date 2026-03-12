@@ -45,6 +45,8 @@ export default class CharacterScene extends Phaser.Scene {
                 this.scene.resume('World');
                 this.registry.set('character', keys[i]);
                 this.registry.set('started', true);
+                this.scene.pause("World");
+                this.scene.launch("Context");
             });
         });
 
