@@ -48,7 +48,224 @@
                     "text": "Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparada?" 
                 }
             ],
-            "puzzle": "Puzzle1Scene"
+            "puzzle": {
+                "situacao": "Um candidato envia um currículo com informações incompletas.",
+                "opcoes": [
+                    { 
+                        "id": 1,
+                        "label": "Solicitar\nInformações",
+                        "tipo": "CORRETO",
+                        "feedback": "Boa decisão. O sistema tenta obter mais dados."
+                    },
+                    {
+                        "id": 2,
+                        "label": "Rejeitar\nAutomaticamente",
+                        "tipo": "RIGIDO",
+                        "feedback": "Essa decisão funciona, mas pode eliminar bons candidatos."
+                    },
+                    {
+                        "id": 3,
+                        "label": "Aprovar\nMesmo Assim",
+                        "tipo": "ERRO",
+                        "feedback": "O sistema toma uma decisão sem informações suficientes."
+                    }
+                ]
+            }
+        }
+    ],
+    "Luiz": [
+        {},
+        {
+            "speech": [
+                { 
+                    "speaker": "LUIZ",    
+                    "type": "luiz",   
+                    "text": "Oi, você é a estagiária nova?\n Prazer, Luiz. Deixa eu te dar uma dica: o Diretor aqui é um gênio, ele sabe extrair valor de tudo. Siga as ordens dele e você vai longe..." 
+                },
+                {
+                    "speaker": "LUIZ",    
+                    "type": "luiz",   
+                    "text": "Aproveitando que você não está fazendo nada, resolve isso aqui. O chefe quer velocidade e eu não tenho tempo a perder"
+                }
+            ],
+            "puzzle": [
+                {
+                    "situacao": "O diretor quer processar um volume gigante de dados de uma vez só. Qual hardware é mais indicado para dar essa velocidade?",
+                    "opcoes": [
+                        {
+                            "id": 3,
+                            "label": "HD Externo.",
+                            "tipo": "ERRO",
+                            "feedback": "Incorreto. O HD apenas armazena os dados, ele não ajuda na velocidade do processamento do modelo"
+                        },
+                        {
+                            "id": 1,
+                            "label": "GPU / Processadores Gráficos.",
+                            "tipo": "CORRETO",
+                            "feedback": "Correta!"
+                        },
+                        {
+                            "id": 2,
+                            "label": "Memória RAM Comum.",
+                            "tipo": "RIGIDO",
+                            "feedback": "Ajuda, mas não é o motor principal. Para IA de alto desempenho, precisamos de processamento paralelo via GPU."
+                        }
+                    ]
+                },
+                {
+                    "situacao": "Temos milhões de linhas de dados para analisar em segundos. Qual a melhor técnica para o sistema não travar?",
+                    "opcoes": [
+                        {
+                            "id": 3,
+                            "label": "Processamento Manual.",
+                            "tipo": "ERRO",
+                            "feedback": "Péssimo! Se você apaga os dados, a IA não tem o que analisar. Perdemos informação."
+                        },
+                        {
+                            "id": 2,
+                            "label": "Dividir em Partes.",
+                            "tipo": "RIGIDO",
+                            "feedback": "Muito lento. Fazer uma coisa de cada vez faria o sistema demorar horas para terminar."
+                        },
+                        {
+                            "id": 1,
+                            "label": "Processamento Paralelo.",
+                            "tipo": "CORRETO",
+                            "feedback": "Boa! Dividir o trabalho entre vários núcleos de processamento é o que garante a velocidade que o chefe quer."
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "Vitor": [
+        {},
+        {
+            "speech": [
+                {
+                    "speaker": "VITOR",    
+                    "type": "vitor",   
+                    "text": "E aí! Seja bem-vinda ao time! Sou o Vitor. Ficamos felizes com reforço por aqui. A Nexus Corp é acelerada, mas o segredo é não pular etapas nos estudos."
+                },
+                {
+                    "speaker": "VITOR",    
+                    "type": "vitor",   
+                    "text": "Já que você está por aqui, me ajuda com uma classificação rápida? O pessoal do marketing está confuso com esses termos."
+                }
+            ],
+            "puzzle": [
+                {
+                    "situacao": "Precisamos de um sistema que analise o histórico de compras para prever o que o cliente quer comprar amanhã.",
+                    "opcoes": [
+                        {
+                        "id": 1,
+                        "label": "IA Preditiva.",
+                        "tipo": "CORRETO",
+                        "feedback": "Exato! IAs preditivas analisam padrões passados para projetar eventos futuros (100%)"
+                        },
+                        {
+                        "id": 2,
+                        "label": "IA Generativa.",
+                        "tipo": "RIGIDO",
+                        "feedback": "Quase. A IA generativa cria coisas novas (como textos ou imagens), mas para previsões, usamos a preditiva. (50%)"
+                        },
+                        {
+                        "id": 3,
+                        "label": "Automação simples.",
+                        "tipo": "ERRO",
+                        "feedback": "Não. Automação comum apenas repete tarefas; ela não aprende com o histórico como a IA faz. (0%)"
+                        }
+                    ]
+                },
+                {
+                    "situacao": "O time quer uma IA que faça apenas uma tarefa: identificar rostos em fotos de crachá. Como chamamos essa IA focada em uma única função?",
+                    "opcoes": [
+                        {
+                        "id": 1,
+                        "label": "IA Estreita / Narrow AI.",
+                        "tipo": "CORRETO",
+                        "feedback": "Perfeito! A IA Estreita é focada em realizar uma tarefa específica com alta eficiência."
+                        },
+                        {
+                        "id": 3,
+                        "label": "Máquina Consciente.",
+                        "tipo": "ERRO",
+                        "feedback" : "Erro técnico. IA é sobre processamento de dados e algoritmos, não sobre ter consciência humana."
+                        },
+                        {
+                        "id": 2,
+                        "label": "IA Geral.",
+                        "tipo": "RIGIDO",
+                        "feedback": "Não exatamente. A IA Geral seria uma máquina capaz de fazer qualquer tarefa humana, algo que ainda é teórico."
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "Leo": [
+        {},
+        {
+            "speech": [
+                {
+                    "speaker": "LEO",    
+                    "type": "leo",   
+                    "text": "Olá. Sou o Leonardo. Vi seus resultados no lobby, você tem uma lógica limpa. Mantenha essa clareza; no desenvolvimento, a estrutura é o que sustenta o sistema."
+                },
+                {
+                    "speaker": "LEO",    
+                    "type": "leo",   
+                    "text": "Antes de você seguir para o próximo nível, preciso garantir que você entendeu o fluxo básico de como os dados viram informação."
+                }
+            ],
+            "puzzle": [
+                {
+                    "situacao": "Recebemos dados brutos do sistema. Qual é o passo técnico essencial antes de alimentar o algoritmo de IA?",
+                    "opcoes": [
+                        {
+                        "id": 2,
+                        "label": "Escolher o Layout da Interface.",
+                        "tipo": "RIGIDO",
+                        "feedback": "Isso é visual. Antes de pensar na tela, precisamos garantir que o dado técnico está pronto."
+                        },
+                        {
+                        "id": 3,
+                        "label": "Ligar o Servidor de Backup.",
+                        "tipo": "ERRO",
+                        "feedback": "Sem nexo. O backup não ajuda na preparação do modelo que está sendo treinado."
+                        },
+                        {
+                        "id": 1,
+                        "label": "Tratamento e Limpeza de Dados.",
+                        "tipo": "CORRETO",
+                        "feedback": "Correto. Dados sujos ou mal formatados geram resultados totalmente errados."
+                        }
+                    ]
+                },
+                {
+                    "situacao": "O sistema da empresa está usando fotos das câmeras de segurança de um shopping para treinar o reconhecimento facial de marketing. Como você agiria em relação à privacidade dessas pessoas?",
+                    "opcoes": [
+                        {
+                        "id": 2,
+                        "label": "Verificar apenas a qualidade da imagem.",
+                        "tipo": "RIGIDO",
+                        "feedback": "A qualidade é importante para o modelo, mas ignorar a origem dos dados pode causar problemas éticos graves futuramente."
+                        },
+                        {
+                        "id": 3,
+                        "label": "Priorizar a velocidade da entrega.",
+                        "tipo": "ERRO",
+                        "feedback": "Cuidado. Ignorar a ética por lucro ou pressa compromete a integridade do sistema e da sociedade."
+                        },
+                        {
+                        "id": 1,
+                        "label": "Garantir Transparência e Consentimento.",
+                        "tipo": "CORRETO",
+                        "feedback": "Excelente. Ética em IA significa respeitar a privacidade e garantir que o uso de dados seja transparente."
+                        }
+                    ]
+                }
+            ]
         }
     ]
 }

@@ -3,6 +3,7 @@ class Start extends Phaser.Scene {
         super({
             key: 'Start'
         });
+        this.started = false;
     }
 
     preload() {
@@ -53,16 +54,21 @@ class Start extends Phaser.Scene {
                 ease: 'Power2',
                 onComplete: () => {
                     this.scene.sleep();
-                    //this.scene.resume('Context');
-                    this.scene.launch('Context');
-                    this.scene.bringToTop('Context');
-                    this.events.on('wake', () => {
-                        cam.postFX.clear();
-                        startButton.setTexture('resume');
-                        startButton.setScale(0.52);
-                    });
+                    if (!this.started) {
+                        this.scene.run('CharacterScene');
+                        this.scene.bringToTop('CharacterScene');
+                        this.started = true;
+                    } else {
+                        this.scene.resume('World');
+                    }
                 }
             });
+        });
+
+        this.events.on('wake', () => {
+            this.cameras.main.postFX.clear();
+            startButton.setTexture('resume');
+            startButton.setScale(0.52);
         });
 
         const style = {
@@ -80,7 +86,8 @@ class Start extends Phaser.Scene {
         this.add.text(20, 375, 'Interagir : "E"', style);
         this.add.text(20, 425, 'Andar : ', style);
         this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);
-    }
+    
+}
 }
 
 export default Start;

@@ -76,7 +76,9 @@ class Context extends Phaser.Scene {
                 this.currentIndexSpeech++;
 
                 if (this.currentIndexSpeech == this.speech.length) {
-                    this.scene.start('World');
+                    this.scene.stop();
+                    this.scene.resume('World');
+                    
                     return;
                 }
                 if (this.currentIndexSpeech == 4) {

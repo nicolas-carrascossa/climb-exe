@@ -783,6 +783,9 @@ SKILLSOFT. **Form 10-K Annual Report – Fiscal Year 2025**. Disponível em: <ht
 
 UDEMY. **Udemy – Online Courses Platform**. Disponível em: <https://www.udemy.com/>. Acesso em: 24 fev. 2026.
 
+WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: https://www.weforum.org/publications/the-future-of-jobs-report-2023/
+. Acesso em: 10 mar. 2026.
+
 SOMMERVILLE, Ian. **Engenharia de software**. 9.ed. São Paulo: Pearson Prentice Hall, 2011.
 
 WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: <https://www.weforum.org/publications/the-future-of-jobs-report-2023/>

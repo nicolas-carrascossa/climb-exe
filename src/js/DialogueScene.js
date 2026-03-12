@@ -22,10 +22,12 @@ class DialogScene extends Phaser.Scene {
     this.typeTimer       = null;
     this.inputMode       = false;
     this.currentFullText = '';
-    this.puzzleName       = data.puzzleName; // Dados do puzzle para passar adiante
+    this.puzzle       = data.puzzle; // Dados do puzzle para passar adiante
+    this.npc = data.npc || null; // Dados do NPC para passar adiante
   }
 
   create() {
+    this.playerName = this.registry.get('playerName', 'PLAYER');
     this.input.keyboard.disableGlobalCapture();
 
     this.domInput = document.createElement('input');
@@ -43,7 +45,15 @@ class DialogScene extends Phaser.Scene {
       if (this.isTyping)  { this._skipType(); return; }
       if (this.dialogIndex == this.DIALOG.length-1) {
         this.scene.stop();
-        this.scene.launch(this.puzzleName, {onEnd: this.onEnd }); // Passa os dados do puzzle para a próxima cena
+        if(!this.puzzle && !this.npc) {
+          this.scene.wake("World");
+        } else {
+          this.scene.launch(`PuzzleLevel${this.registry.get('role_index')}Scene`, {
+            onEnd: this.onEnd,
+            npc: this.npc,
+            dados: this.puzzle // Passa os dados do puzzle para a próxima cena
+          }); // Passa os dados do puzzle para a próxima cena
+        }
       }
       this._nextDialog();
     });
@@ -197,6 +207,7 @@ class DialogScene extends Phaser.Scene {
     const name = this.domInput.value.trim();
     if (!name) return;
 
+    this.registry.set('playerName', name.toUpperCase());
     this.playerName = name.toUpperCase();
     this.inputMode  = false;
     this.input.keyboard.enableGlobalCapture();
