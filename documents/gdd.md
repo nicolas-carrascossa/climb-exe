@@ -214,6 +214,8 @@ A jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artifi
 
 <a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
 <figcaption>Narrativa completa realizada na plataforma excalidraw.</figcaption>
+
+
 ### 3.1.1 Arco narrativo de contexto 
 
 O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como estagiária em uma grande e renomada empresa de tecnologia chamada Nexus Corp, famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa. 
