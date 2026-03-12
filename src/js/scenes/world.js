@@ -61,6 +61,10 @@ class World extends Phaser.Scene {
         });
         this.load.image('exclamation', 'assets/sprites/exclamation.png');
         this.load.image('dialogIcon', 'assets/sprites/dialogIcon.png');
+        this.load.spritesheet('FemaleA', 'assets/sprites/femaleASpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('FemaleB', 'assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleA',   'assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleB',   'assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
     }
 
     create() {
@@ -181,6 +185,29 @@ class World extends Phaser.Scene {
         this.player.body.setSize(19, 32);
         this.player.body.setOffset(6, 16);
         this.player.setCollideWorldBounds(true);
+        this.registry.set('character', 'player');
+        this.registry.events.on('changedata-character', (parent, value) => {
+            console.log('Personagem selecionado:', value);
+            this.player.setTexture(value);
+            this.anims.create({
+                key: 'walk-lateral',
+                frames: this.anims.generateFrameNumbers(value, { frames: [6, 7, 8, 7] }),
+                frameRate: 5,
+                repeat: -1
+            });
+            this.anims.create({
+                key: 'walk-up',
+                frames: this.anims.generateFrameNumbers(value, { frames: [9, 10, 11, 10] }),
+                frameRate: 5,
+                repeat: -1
+            });
+            this.anims.create({
+                key: 'walk-down',
+                frames: this.anims.generateFrameNumbers(value, { frames: [0, 1, 2, 1] }),
+                frameRate: 5,
+                repeat: -1
+            });
+        });
 
         
         this.anims.create({
@@ -220,24 +247,24 @@ class World extends Phaser.Scene {
         this.keyObjects = this.input.keyboard.addKeys({ W: 'W', A: 'A', S: 'S', D: 'D', back: 'ESC' });
 
         // ── Animações do player ───────────────────────
-        this.anims.create({
-            key: 'walk-lateral',
-            frames: this.anims.generateFrameNumbers('player', { frames: [6, 7, 8, 7] }),
-            frameRate: 5,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-up',
-            frames: this.anims.generateFrameNumbers('player', { frames: [9, 10, 11, 10] }),
-            frameRate: 5,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-down',
-            frames: this.anims.generateFrameNumbers('player', { frames: [0, 1, 2, 1] }),
-            frameRate: 5,
-            repeat: -1
-        });
+        // this.anims.create({
+        //     key: 'walk-lateral',
+        //     frames: this.anims.generateFrameNumbers('player', { frames: [6, 7, 8, 7] }),
+        //     frameRate: 5,
+        //     repeat: -1
+        // });
+        // this.anims.create({
+        //     key: 'walk-up',
+        //     frames: this.anims.generateFrameNumbers('player', { frames: [9, 10, 11, 10] }),
+        //     frameRate: 5,
+        //     repeat: -1
+        // });
+        // this.anims.create({
+        //     key: 'walk-down',
+        //     frames: this.anims.generateFrameNumbers('player', { frames: [0, 1, 2, 1] }),
+        //     frameRate: 5,
+        //     repeat: -1
+        // });
 
         // ── Animação idle do boss ───────────────────── MUDAR PARA ANIMACOES DA SECRETARIA
         //this.anims.create({
