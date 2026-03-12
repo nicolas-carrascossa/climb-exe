@@ -27,7 +27,7 @@ class DialogScene extends Phaser.Scene {
   }
 
   create() {
-    console.log('DialogScene criada com dados:', this.puzzle);
+    this.playerName = this.registry.get('playerName', 'PLAYER');
     this.input.keyboard.disableGlobalCapture();
 
     this.domInput = document.createElement('input');
@@ -203,6 +203,7 @@ class DialogScene extends Phaser.Scene {
     const name = this.domInput.value.trim();
     if (!name) return;
 
+    this.registry.set('playerName', name.toUpperCase());
     this.playerName = name.toUpperCase();
     this.inputMode  = false;
     this.input.keyboard.enableGlobalCapture();
