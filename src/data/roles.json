@@ -13,14 +13,14 @@
         {
             "speaker": "{NAME}",
             "type": "player",
-            "text": "Estou pronta! Passei nas entrevistas e agora vou colocar em prática tudo que aprendi. Vou dar o meu melhor para conquistar essa vaga de estágio."
+            "text": "Estou pronto(a)! Passei nas entrevistas e agora vou colocar em prática tudo que aprendi. Vou dar o meu melhor para conquistar essa vaga de estágio."
         }
     ],
     [
         {
             "speaker": "Narrador",
             "type": "narrador",
-            "text": "Parabéns! Você foi promovida a Estagiária. Você passou pela fase de candidatura e agora inicia sua jornada como estagiária na empresa. Continue trabalhando nos desafios para ascender ainda mais!"
+            "text": "Parabéns! Você foi promovido(a) a Estagiário(a). Você passou pela fase de candidatura e agora inicia sua jornada como estagiário(a) na empresa. Continue trabalhando nos desafios para ascender ainda mais!"
         },
         {
             "speaker": "Narrador",
@@ -30,14 +30,14 @@
         {
             "speaker": "{NAME}",
             "type": "player",
-            "text": "Mal posso esperar pelo dia de amanha! Estou animada para aprender e crescer como estagiária. Vou me dedicar ao máximo para aproveitar essa oportunidade e mostrar meu potencial na empresa."
+            "text": "Mal posso esperar pelo dia de amanha! Estou animada para aprender e crescer como estagiário(a). Vou me dedicar ao máximo para aproveitar essa oportunidade e mostrar meu potencial na empresa."
         }
     ],
     [
         {
             "speaker": "Narrador",
             "type": "narrador",
-            "text": "Excelente trabalho! Você foi promovida a Analista de Dados. Como analista, você agora participa de projetos mais estratégicos e complexos. Seu conhecimento é essencial para a empresa!"
+            "text": "Excelente trabalho! Você foi promovido(a) a Analista de Dados. Como analista, você agora participa de projetos mais estratégicos e complexos. Seu conhecimento é essencial para a empresa!"
         },
         {
             "speaker": "Narrador",
@@ -81,7 +81,7 @@
         {
             "speaker": "{NAME}",
             "type": "player",
-            "text": "Sou grata por essa jornada incrível! Como Diretora, vou usar minha visão e experiência para liderar a empresa rumo a um futuro onde a IA é desenvolvida com ética e responsabilidade. Juntos, vamos transformar o mundo!"
+            "text": "Sou grato(a) por essa jornada incrível! Como Diretor(a), vou usar minha visão e experiência para liderar a empresa rumo a um futuro onde a IA é desenvolvida com ética e responsabilidade. Juntos, vamos transformar o mundo!"
         }
     ]
 ]
