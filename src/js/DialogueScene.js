@@ -45,11 +45,15 @@ class DialogScene extends Phaser.Scene {
       if (this.isTyping)  { this._skipType(); return; }
       if (this.dialogIndex == this.DIALOG.length-1) {
         this.scene.stop();
-        this.scene.launch(`PuzzleLevel${this.registry.get('role_index')}Scene`, {
-          onEnd: this.onEnd,
-          npc: this.npc,
-          dados: this.puzzle // Passa os dados do puzzle para a próxima cena
-        }); // Passa os dados do puzzle para a próxima cena
+        if(!this.puzzle && !this.npc) {
+          this.scene.wake("World");
+        } else {
+          this.scene.launch(`PuzzleLevel${this.registry.get('role_index')}Scene`, {
+            onEnd: this.onEnd,
+            npc: this.npc,
+            dados: this.puzzle // Passa os dados do puzzle para a próxima cena
+          }); // Passa os dados do puzzle para a próxima cena
+        }
       }
       this._nextDialog();
     });
