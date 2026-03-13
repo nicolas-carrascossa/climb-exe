@@ -164,40 +164,51 @@ Dessa forma, o público-alvo definido é coerente com os objetivos do projeto, a
 
 ## 2.1. Objetivos do Jogo (sprint 2)
 
-Como o objetivo narrativo do Climb.exe é a ascensão profissional ética, o jogador deve equilibrar o aprendizado técnico sobre Inteligência Artificial com a investigação das práticas inadequadas da empresa do jogo. Para isso e para progredir de fases, o usuário deve cumprir as seguintes ações:
+O objetivo central do Climb.exe é a ascensão profissional ética dentro da Nexus Corp. Para alcançar a vitória, o jogador deve atingir o objetivo lusório do jogo: chegar ao topo da hierarquia corporativa respeitando as regras e mecânicas estabelecidas pelo sistema.
+Ao longo da jornada, o progresso do jogador depende do equilíbrio entre o aprendizado técnico sobre Inteligência Artificial e a investigação das práticas inadequadas da empresa. Dessa forma, a progressão não ocorre apenas pela exploração do mapa, mas pelo cumprimento das regras e desafios propostos pelo jogo.
+Para progredir e alcançar o estado de vitória, o jogador deve realizar as seguintes ações:
+- Interação com NPCs
+  O jogador deve localizar e dialogar com personagens-chave, como a Secretária, o Supervisor e colegas de trabalho. Essas interações permitem desbloquear tarefas, receber orientações e obter informações importantes para a progressão da história.
+- Resolução de Puzzles Técnicos
+  O núcleo da jogabilidade está na resolução de puzzles baseados nos conteúdos da IBM SkillsBuild. O acerto desses desafios é obrigatório para liberar novos espaços do mapa e avançar para as próximas fases do jogo.
+- Sistema de Pontos de Prestígio
+Ao resolver corretamente os puzzles técnicos, o personagem acumula “pontos de prestígio”. Esses pontos representam o desempenho profissional do jogador dentro da empresa e são utilizados como critério para a promoção de cargos.
+- Exploração do Mapa
+Durante a exploração dos ambientes do jogo, o jogador pode encontrar objetos interativos, como o computador de trabalho presente na Fase 1. Esses elementos revelam informações sobre as práticas éticas da empresa e ajudam a construir o conflito narrativo.
+- Alcance do Nível Diretor
+O objetivo final da progressão é alcançar o cargo de Diretor e chegar à última sala do mapa, onde ocorre o confronto com o CEO da empresa.
+- Reformulação da Empresa
+No estágio final do jogo, o jogador tem a oportunidade de implementar novos valores éticos dentro da Nexus Corp. A vitória é consolidada quando o personagem substitui práticas voltadas apenas ao lucro pelo uso responsável da Inteligência Artificial, oficializado por meio de um documento de diretrizes éticas conquistado durante a gameplay.
 
-- Interação com NPCs-chave: localizar e dialogar com personagens (Secretária, Supervisor, Colega de Trabalho, por exemplo) para desbloquear tarefas e obter informações narrativas;
-- Resolução de puzzles técnicos: superar os desafios com base nos conteúdos dos cursos da IBM SkillsBuild. O acerto é obrigatório para liberar o acesso a novos espaços no mapa e às próximas fases; 
-- Acúmulo de “pontos de prestígio”: enquanto o jogador realiza os puzzles técnicos, a cada acerto, o personagem acumula “pontos de prestígio” para que seja possível a promoção de cargos dentro da empresa;
-- Exploração do mapa: encontrar objetos interativos, como o computador de trabalho na Fase 1, que revelam a “fraqueza ética” da empresa e contextualizam o conflito narrativo.
-- Alcance do nível Diretor: chegar à última sala do mapa, onde ocorrerá o confronto final com o CEO; 
-- Reformulação da empresa: implementar os novos valores éticos na (NOME DA EMPRESA), substituindo o lucro desenfreado pelo uso responsável da IA, por meio de um documento que oficialize a obrigatoriedade do uso ético da Inteligência Artificial.
 
 ## 2.2. Características do Jogo (sprint 2)
 
-Esta seção define a identidade técnica e estrutural do **Climb.exe**. Estabelecer o gênero, a plataforma e as referências é fundamental para delimitar o escopo do projeto e garantir que as escolhas de design estejam alinhadas à experiência de usuário desejada e às limitações tecnológicas do ambiente de execução.
+Esta seção define a identidade técnica e estrutural do Climb.exe. A definição do gênero, da plataforma e das referências é importante para delimitar o escopo do projeto e garantir que as decisões de design estejam alinhadas à experiência de usuário desejada.
 
 ### 2.2.1. Gênero do Jogo (sprint 2)
 
-O Climb.exe classifica-se como um RPG (Role-Playing Game) de perspectiva top-down focado em Educação (Serious Game). O jogo utiliza elementos de simulação corporativa e aventura para guiar o jogador através de uma narrativa de ascensão profissional, onde o progresso é determinado pelo domínio de conceitos técnicos em puzzles de estratégia e lógica.
+O Climb.exe é classificado como um RPG (Role-Playing Game) em perspectiva top-down, com foco educacional, caracterizando-se como um Serious Game.
+O jogo utiliza elementos de simulação corporativa e aventura para conduzir o jogador por uma narrativa de ascensão profissional. A progressão ocorre por meio da resolução de puzzles de lógica e estratégia relacionados ao aprendizado de conceitos sobre Inteligência Artificial.
 
 ### 2.2.2. Plataforma do Jogo (sprint 2)
 
 #### Dispositivo 
-Pode ser acessado pelo computador (desktop ou laptop), priorizando a interação via teclado e mouse para os puzzles.
+O jogo pode ser acessado por computadores (desktop ou laptop), com interface otimizada para interação por meio de teclado e mouse.
 
 #### Sistema/Navegadores
-Web (Navegadores compatíveis com HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge).
+Plataforma Web, compatível com navegadores que suportam HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge.
 
 ### 2.2.3. Número de jogadores (sprint 2)
 
-O jogo é estritamente **Single Player** (1 jogador). 
-O foco está na jornada individual de aprendizado e na imersão do usuário com os dilemas éticos e técnicos apresentados pela Nexus Corp.
+O jogo é Single Player (1 jogador).
+A experiência foi projetada para focar na jornada individual de aprendizado, permitindo que o jogador explore no seu próprio ritmo os desafios técnicos e os dilemas éticos apresentados ao longo da narrativa.
 
 ### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
 
-- Pokémon Fire Red / Undertale: Inspirações visuais para a estética pixel art  e a mecânica de movimentação e colisão em mapas feitos no Tiled (POKÉMON..., 2026; UNDERTALE, 2026).
-- Habbo Hotel: Inspiração para o design de ambientes corporativos e escritórios em perspectiva isométrica/top-down (HABBO..., 2026).
+Pokémon Fire Red / Undertale
+Servem como referência para a estética pixel art e para as mecânicas de movimentação e exploração em mapas no estilo top-down, desenvolvidos na ferramenta Tiled.
+Habbo Hotel
+Inspirou o design dos ambientes corporativos, especialmente a organização de escritórios e salas de reunião em perspectiva isométrica/top-down, contribuindo para a ambientação do cenário empresarial do jogo.
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
