@@ -155,11 +155,10 @@ Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
-O jogo tem como público principal jovens, com idade aproximada entre 17 e 23 anos, que estejam em fase de transição para a universidade ou nos primeiros períodos da formação acadêmica. Trata-se de um público que já possui contato frequente com tecnologia e jogos digitais, especialmente aqueles que utilizam jogos como forma de entretenimento e aprendizado. Focado em pessoas que têm interesse em inteligência artificial  por meio dos cursos da SkillsBuild. 
-
+O jogo tem como público principal jovens, com idade aproximada entre 17 e 23 anos, que estejam em fase de transição para a universidade ou nos primeiros períodos da formação acadêmica. No Brasil, jovens entre 15 e 29 anos representam mais de 47 milhões de pessoas, correspondendo a cerca de 23% da população, segundo dados do Instituto Brasileiro de Geografia e Estatística (IBGE). Trata-se de um público que já possui contato frequente com tecnologia e jogos digitais, especialmente aqueles que utilizam jogos como forma de entretenimento e aprendizado. O jogo é voltado para pessoas que possuem interesse em inteligência artificial, especialmente por meio dos cursos da IBM SkillsBuild.
 Em relação ao perfil educacional, o projeto se direciona a estudantes do ensino médio técnico, graduação ou cursos profissionalizantes. A escolha desse público está diretamente relacionada ao tema do jogo, que aborda o uso de inteligência artificial em ambientes corporativos e situações comuns ao mercado de trabalho, como processos seletivos, tomada de decisão e progressão de carreira.
+Dessa forma, o público-alvo definido é coerente com os objetivos do projeto, alinhando entretenimento, aprendizado e reflexão crítica sobre o papel da inteligência artificial no contexto profissional.
 
-Dessa forma, o público-alvo definido é coerente com os objetivos do projeto, alinhando entretenimento, aprendizado e reflexão crítica sobre o papel da inteligência artificial no contexto profissional. 
 
 # <a name="c2"></a>2. Visão Geral do Jogo (sprint 2)
 
@@ -396,13 +395,8 @@ Durante o jogo, esse personagem também aplica puzzles sobre IA para a protagoni
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 
-A personagem principal foi desenvolvida em consonância com o público-alvo descrito na seção 1.3, formado por jovens em formação acadêmica e início da vida profissional. Sua trajetória como estagiária representa a realidade de muitos estudantes que ingressam no mercado de trabalho e passam a lidar com a Inteligência Artificial em ambientes corporativos.
-
-A construção da personagem é inspirada em valores promovidos pela IBM, especialmente no que diz respeito à diversidade, inclusão e ao uso ético da tecnologia. A escolha de uma mulher parda como protagonista reforça a representatividade nos jogos digitais de temática tecnológica empresarial, refletindo a diversidade e exlusão da sociedade brasileira.
-
-Nesse contexto, a presença feminina em um contexto corporativo e tecnológico contribui para fortalecer o protagonismo das mulheres em áreas historicamente dominadas pelo gênero masculino, promovendo identificação com o público e estimulando reflexões sobre ética, diversidade e responsabilidade no uso da Inteligência Artificial.
-
-Complementando essa estratégia, o jogo oferece um sistema de skins para o protagonista, permitindo que o jogador escolha a representação com a qual mais se identifica. Estão disponíveis opções de personagens femininos e masculinos, abrangendo diferentes características físicas, como cor de pele, cabelo e roupa. Essa diversidade de avatares mantém a coerência narrativa e os valores de inclusão do projeto, reforçando o compromisso em espelhar um pouco da diversidade de estudantes dentro do game, porém modifica alguns dialogos ao longo da narrativa.
+A ideia do elenco do jogo é representar de verdade a população brasileira, o que é fundamental para o nosso público-alvo se identificar e para o jogo passar uma mensagem de inclusão. O projeto começou com uma protagonista só, mas decidimos evoluir para quatro opções de personagens jogáveis. Isso foi uma escolha estratégica para que o jogador tenha mais opções de identificação e para a gente conseguir mostrar diferentes perfis dentro do universo do game. No visual, focamos em variar tons de pele, tipos de 
+cabelo (como os dreads, que trazem essa pegada cultural e étnica) e o estilo das roupas. Essa pluralidade não é por acaso: ela reflete o Brasil. Segundo o Censo 2022 do IBGE, 55,5% dos brasileiros são pretos ou pardos. Além disso, a Pesquisa Game Brasil (2024) mostra que esse grupo é a maioria entre quem joga no país, então faz todo sentido o jogo espelhar essa realidade. O que a gente espera com esses personagens é fortalecer o protagonismo de mulheres e grupos minorizados na tecnologia. Queremos que o jogador reflita sobre ética e responsabilidade no uso da IA ao ver que esses espaços também pertencem a essas pessoas, e durante as missões de treinamento de algoritmos, o jogador interage com NPCs de várias aparências e origens.
 
 ## 3.3. Mundo do jogo (sprints 2 e 3)
 
