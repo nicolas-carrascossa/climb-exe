@@ -210,7 +210,7 @@ O foco está na jornada individual de aprendizado e na imersão do usuário com 
 
 ## 3.1. Enredo do Jogo (sprints 2 e 3)
 
-A jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
+A/O jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela/e rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela/e aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
 
 <a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
 <figcaption>Narrativa completa realizada na plataforma excalidraw.</figcaption>
