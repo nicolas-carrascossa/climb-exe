@@ -865,19 +865,23 @@ Os casos de teste são procedimentos sistemáticos utilizados para verificar se 
 
 \# | pré-condição | descrição do teste | pós-condição 
 --- | --- | --- | --- 
-1 | O jogo deve estar na tela de abertura | Clicar no botão "Start" | A cena `Start` deve ser encerrada e o mapa deve carregar corretamente
-2 | O personagem deve estar no mapa próximo à secretária (NPC) | Aproximar o personagem da secretária até um distância inferior a 120 pixels | A mensagem "Pressione E para interagir" deve tornar-se visível na tela
-3 | A mensagem de interação (com um NPC) deve estar ativa | Pressionar a tecla "E" do teclado | A movimentação do personagem deve pausar e a `DialogScene` (diálogo) deve sobrepor o mapa
+1 | O jogo deve estar na tela de abertura | Clicar no botão "Start" | A cena `Start` deve ser encerrada e a cena `CharacterScene` deve ser inicializada
+2 | O personagem deve estar no mapa próximo à secretária (NPC) | Aproximar o personagem da secretária até um distância inferior a 120 pixels | A mensagem "Pressione E para interagir" deve tornar-se visível na tela, e o simbolo de exclamação deve aparecer sobre o NPC
+3 | A mensagem de interação (com um NPC) deve estar ativa | Pressionar a tecla "E" do teclado | A movimentação do personagem deve pausar e a `DialogScene` (diálogo) deve sobrepor o mapa, durante a interação o simbolo em cima do NPC deve mudar de "!" para "..."
 4 | O diálogo deve atingir o momento de inserção do nome do usuário (nickname) | Inserir um nome no campo de texto e pressionar "Enter" | O atributo `playerName` deve ser atualizado e o nome deve aparecer dinamicamente nas falas seguintes
 5 | O jogador deve estar em frente a uma porta bloqueada | Tentar atravessar a porta antes de completar a interação necessária (com a secretária) | A porta deve atuar como um obstáculo físico, impedindo a passagem
 6 | O diálogo com a Secretária deve ser finalizado | Pressionar "Enter" ou "Espaço" na última fala do roteiro | A `DialogScene` deve fechar e a cena do `Puzzle1Scene` (primeiro puzzle) deve ser iniciada automaticamente
 7 | O jogo deve estar na `Puzzle1Scene` com as peças azuis visíveis | Clicar e arrastar uma das peças (conteiners) de opção | O objeto deve seguir o movimento do cursor, mantendo o offset correto entre o clique e o centro da peça
 8 | Uma peça deve ser arrastada para a drop zone (slot - retângulo branco no centro) | Posicionar a peça dentro dos limites do retângulo de "SOLTE AQUI" | O quadrado branco (slot) tem que ficar verde, avisando que você pode soltar ali
 9 | O jogador está arrastando uma peça | Solta a peça em qualquer lugar vazio do mapa, fora do quadrado central | A peça deve "voar" sozinha de volta para o lugar de onde ela saiu originalmente
-10 | Uma peça do tipo "ERRO" deve ser solta no slot | Arrastar a opção incorreta para o alvo e soltar | Uma janela de feedback com borda vermelha deve surgir e o botão deve exibir "TENTAR NOVAMENTE"
+10 | Uma peça do tipo "ERRO" deve ser solta no slot | Arrastar a opção incorreta para o alvo e soltar | Uma janela de feedback com borda vermelha deve surgir e o botão deve exibir "TENTAR NOVAMENTE", 0 pontos devem sem somados aos pontos de intelecto
 11 | A janela de erro está aberta na tela | Clicar no botão "TENTAR NOVAMENTE" | A janela de aviso some e a peça volta para o lugar que estava para o jogador tentar de novo
-12 | O jogador arrastou a opção certa (ou meio certa) para o retângulo central | Soltar a peça correta (ou meio certa) dentro do retângulo | Uma janela com borda verde (ou amarela) deve abrir com um elogio e a explicação
-13 | A janela de acerto está aberta na tela | Ler a explicação e clicar no botão "CONTINUAR" | O puzzle fecha, o jogo volta para o mapa e a personagem pode se mexer novamente
+12 | O jogador arrastou a opção certa (ou meio certa) para o retângulo central | Soltar a peça correta (ou meio certa) dentro do retângulo | Uma janela com borda verde (ou amarela) deve abrir com um feedback, 10 pontos ou 5 pontos, respectivamente, devem ser somados aos pontos de intelecto
+13 | A janela de acerto está aberta na tela | Ler a explicação e clicar no botão "CONTINUAR" | O puzzle fecha, o cargo deve ser atualizado e o personagem deve voltar para o spawn com uma animação "pixeled"
+14 | Seleção de personagens aberta na tela | Clicar em um personagem  | A cena CharacterScene deve ser finalizada e a cena World deve inicair com o personagem selecinado | ========> repetir para todos personagens 
+15 | Cargo Estagiario atualizado | andar até a primeira porta | A primeira porta que antes estava bloqueada deve abrir 
+16 | Primeira porta Desbloqueada | andar até a range do NPC da primeira fase | Interagir com o NPC, dialogo deve abrir, após dialogo dois puzzles devem abrir e funcionar como os puzzles prévios
+17 | Dois puzzles da primeira fase completos de maneira correta e um de maneira parcialmente correta | somar 25 pontos na primeira fase com os pontos adquiridos na fase 0 | Animação "pixeled" deve rodar e o cargo deve ser atualizado para Analista
 
 ## 5.2. Testes de jogabilidade (playtests) (sprint 5)
 
