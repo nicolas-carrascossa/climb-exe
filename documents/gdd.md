@@ -723,14 +723,134 @@ Nessa tela também, faz-se presente um botão de options que abre o menu para at
 <img src="../assets/img/menu_pause.png"  ><br>
 <sup> Menu de pause</sup>
 
-### 4.3.4 Outras mudanças
+### 4.3.4 Tela de contextualização
+
+
+
+Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe
+
+    RoleAnim() {
+        const role_index = this.registry.get('role_index');
+        const closeAnim = this.cameras.main.postFX.addPixelate(32);
+        const openAnim = this.cameras.main.postFX.addPixelate(1);
+
+        this.tweens.add({
+            targets: closeAnim,
+            amount: { from: 1, to: 32 },
+            duration: 1000,
+            ease: 'linear',
+            onComplete: () => {
+                closeAnim.amount = 32;
+                this.player.setPosition(782, 1900);
+                this.player.setVelocity(0);
+                this.player.body.reset(782, 1900);
+                this.player.setFrame(1);
+                
+                // Resetar estado dos NPCs e esconder mensagens
+                this.npcs.forEach(npc => {
+                    npc.nearZone = false;
+                    npc.messageHappened = false;
+                });
+                this.interactionMensage.setVisible(false);
+                this.exclamationIcon.setVisible(false);
+                this.dialogIcon.setVisible(false);
+                this._abrirDialogo(this.rolesData[role_index]);
+                
+                this.cameras.main.postFX.remove(closeAnim);
+                this.tweens.add({
+                    targets: openAnim,
+                    amount: { from: 32, to: 1 },
+                    duration: 1000,
+                    ease: 'linear',
+                    onComplete: () => {
+                        openAnim.amount = 4;
+                        this.cameras.main.postFX.remove(openAnim);
+                    }
+                })
+            }
+        })
+
+    }
+
+<sup> Trecho de código responsável pela adição da animação da mudança de cargo e as caixas de texto de parabenização </sup>
+
+
+<img src="../assets/img/contexto1.png"  ><br>
+
+<sup> Primeira tela de contexto</sup>
+
+
+
+<img src="../assets/img/contexto2.png"  ><br>
+
+<sup> Segunda tela de contexto</sup>
+
+
+
+### 4.3.5 Mudanças de cargo
+
+
+Ao ser promovido, é acionado um Shader de Pixelização (diminuição da resolução aparente) junto de um pequeno diálogo parabenizando o jogador falado pelo narrador quando ele é promovido e avança o nível.
+
+### 4.3.6 Outras mudanças
 
 Nessa sprint foi adicionado o restante dos puzzles e a conclusão da fase 1. Houve a estruturação de toda a narrativa e a implementação dos NPCs e caixas de texto indicando um ponto de exclamação quando há interação disponível. Ajustamos as hitboxes dos puzzles de empurrar objetos para evitar que o jogador atravesse o cenário ou fique preso em cantos (soft-lock).
+
+    configureNpc(npc) {
+        const name = npc.name;
+        const direction = npc.getData('direction');
+        if(this.textures.exists(name)) {
+            npc.setTexture(name)
+        } else {
+            npc.setTexture('general');
+        }
+        npc.setDepth(55);
+        npc.nearZone = false;
+        npc.messageHappened = false;
+        npc.won1 = npc.getData('won1');
+        npc.won2 = npc.getData('won2');
+
+        // npc.setImmovable(true);
+        switch (direction) {
+            case 'down': npc.setFrame(1); break;
+            case 'up': npc.setFrame(10); break;
+            case 'left': npc.setFrame(4); break;
+            case 'right': npc.setFrame(7); break;
+            default: npc.setFrame(1); break;
+        }
+        const npcZone = this.add.zone(npc.x, npc.y+8, 160, 100);
+        const npcZone2 = this.add.zone(npc.x, npc.y+8, 180, 120);
+        this.physics.add.existing(npcZone, true);
+        this.physics.add.existing(npcZone2, true);
+        this.physics.add.overlap(this.player, npcZone, () => {
+            npc.nearZone = true;
+            if(typeof this.speechs[name][this.registry.get('role_index')] === 'undefined') return;
+            this.interactionMensage.setVisible(true).setText(`Pressione E para interagir com ${name}`);
+            this.exclamationIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
+            npc.messageHappened = true;
+            if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
+                this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
+                this.exclamationIcon.setVisible(false);
+                this.dialogIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
+            }
+        });
+        this.physics.add.overlap(this.player, npcZone2, () => {
+            if(npc.messageHappened && !npc.nearZone) {
+                this.interactionMensage.setVisible(false);
+                this.dialogIcon.setVisible(false);
+                this.exclamationIcon.setVisible(false);
+            }
+            if (npc.nearZone) {
+                npc.nearZone = false; // Reseta a flag ao sair da zona
+            }
+        });
+    }
+<sup> Trecho do código responsável pelo carregamento dos NPCs e seus respectivos diálogos e puzzles </sup>
 
 <img src="../assets/img/exclamacao.png"  ><br>
 <sup> Representação da indicação de interação disponível</sup>
 
-### 4.3.5 Desafios e Próximos Passos
+### 4.3.7 Desafios e Próximos Passos
 
 Durante esta sprint, o maior desafio técnico foi a implementação do Menu de Pause, especificamente garantir que todos os elementos da física e temporizadores fossem interrompidos corretamente sem gerar bugs no retorno à partida.
 
