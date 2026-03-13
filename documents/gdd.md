@@ -434,11 +434,11 @@ Figura 1: mapa completo do jogo feito no Tiled
 <img src="../assets/sprites/door.png"><br>
 Figura 2: spritesheet das portas automáticas que separam as área/fases
 
-<img src="../assets/img/estagiariaSpriteSheet.png"><br>
+<img src="../assets/img/estagiaria.png"><br>
 <img src="../assets/sprites/female_skin_character.png"><br>
 <img src="../assets/sprites/man_skin_character.png"><br>
 <img src="../assets/sprites/man2_skin_character.png"><br>
-Figura 3: spritesheet da personagem Feminina B, FemininaA, MasculinaA, MasculinaB
+Figura 3: personagem Feminina B, FemininaA, MasculinaA, MasculinaB
 
 <img src="../assets/img/secretariaSpritSheet.png"><br>
 <img src="../assets/img/diretorSpriteSheet.png"><br>
