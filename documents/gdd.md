@@ -696,6 +696,47 @@ Por fim, a estruturação da mecânica de puzzle, validação de cards foi difí
 
 O desenvolvimento do Climb.exe na terceira sprint teve como finalidade o aprofundamento da narrativa do jogo e a conclusão da primeira fase, em que o jogador será um estagiário da Nexus Corp. Além disso, adicionamos funcionalidades para trazer profundidade e complexidade ao nosso jogo, como música de fundo, tela de seleção de personagem e um menu de pause.
 
+### 4.3.1 Música de fundo
+
+<img src="../assets/img/menu_som.png" ><br>
+<sup> Menu para ligar e desligar som e música do jogo </sup>
+
+Adicionamos ao Climb.exe uma dinâmica de som, implementada através de gerenciadores de áudio que permitem o controle de volume e execução de trilhas.
+
+Essa funcionalidade, trouxe consigo um menu para dar a opção de escolha ao usuário de jogar com ou sem som e música em segundo plano do jogo.
+
+### 4.3.2 Tela de seleção de personagens
+
+Buscando aprofundamento na questão de representatividade ao usuário, criamos um menu de seleção de personagens contendo quatro esteriótipos principais de: Homem branco, homem negro, mulher branca e mulher negra. O sistema altera o sprite sheet global do jogador com base na escolha inicial, mantendo as mesmas propriedades de colisão e movimentação.
+
+Ainda pecamos nesse aspecto, por não abarcar outras representações como tons de peles mais abrangentes e personagens PCDs. Planejamos adicionar esses personagens futuramente no nosso projeto.
+
+<img src="../assets/img/tela_personagens.png" ><br>
+<sup> Menu para escolha do personagem </sup>
+
+### 4.3.3 Menu de pause
+
+Trouxemos um menu de pause que pode ser acionado clicando na tecla ESC. Essa tela possui a função de interromper o progresso atual através de um botão de 'Resume', que serve para o jogador pausar e voltar exatamente de onde parou futuramente, desta forma, ele não perde todo o progresso que fez em sua jogatina.
+
+Nessa tela também, faz-se presente um botão de options que abre o menu para ativar e desativar o som e a música. Além disso, essa tela conta com instruções dos botões úteis para os jogadores e a logo do jogo.
+
+<img src="../assets/img/menu_pause.png"  ><br>
+<sup> Menu de pause</sup>
+
+### 4.3.4 Outras mudanças
+
+Nessa sprint foi adicionado o restante dos puzzles e a conclusão da fase 1. Houve a estruturação de toda a narrativa e a implementação dos NPCs e caixas de texto indicando um ponto de exclamação quando há interação disponível. Ajustamos as hitboxes dos puzzles de empurrar objetos para evitar que o jogador atravesse o cenário ou fique preso em cantos (soft-lock).
+
+<img src="../assets/img/exclamacao.png"  ><br>
+<sup> Representação da indicação de interação disponível</sup>
+
+### 4.3.5 Desafios e Próximos Passos
+
+Durante esta sprint, o maior desafio técnico foi a implementação do Menu de Pause, especificamente garantir que todos os elementos da física e temporizadores fossem interrompidos corretamente sem gerar bugs no retorno à partida.
+
+Para o futuro, além da expansão da diversidade no elenco de personagens já mencionada, planejamos otimizar o sistema dos puzzles e iniciar o desenvolvimento da segunda fase, que trará novas mecânicas de "escalada" narrativa e técnica dentro da Nexus Corp e uma mecânica diferente de puzzles.
+
+
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
 *Descreva e ilustre aqui o desenvolvimento da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e planos futuros.*
