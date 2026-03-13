@@ -348,7 +348,7 @@ Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fu
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
-#### COLEGA DE TRABALHO 1: MENTOR
+#### COLEGA DE TRABALHO 1: LEO (MENTOR)
 
 <br><img src="../assets/sprites/mentor.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
@@ -434,11 +434,17 @@ Figura 1: mapa completo do jogo feito no Tiled
 <img src="../assets/sprites/door.png"><br>
 Figura 2: spritesheet das portas automáticas que separam as área/fases
 
-<img src="../assets/sprites/female_character.png"><br>
-Figura 3: spritesheet da personagem principal
+<img src="../assets/img/estagiaria.png"><br>
+<img src="../assets/sprites/female_skin_character.png"><br>
+<img src="../assets/sprites/man_skin_character.png"><br>
+<img src="../assets/sprites/man2_skin_character.png"><br>
+Figura 3: personagem Feminina B, FemininaA, MasculinaA, MasculinaB
 
-<img src="../assets/sprites/secretaria.png"><br>
-Figura 4: spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo)
+<img src="../assets/img/secretariaSpritSheet.png"><br>
+<img src="../assets/img/diretorSpriteSheet.png"><br>
+<img src="../assets/sprites/vitor.png"><br>
+<img src="../assets/sprites/luiz.png"><br>
+Figura 4: spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo), spritesheet do chefe/diretor(NPC boss do jogo), spritesheet do Vitor (NPC colega de trabalho), spritesheet do Luiz (NPC colega e trablho)
 
 <img src="../assets/mapas/tutorial/!modern-edits-doors.png"><br>
 Figura 5: tileset de portas modernas
@@ -502,14 +508,12 @@ Figura 16: tileset para construção de escritório
 
 ### 3.4.2. Bestiário
 
-*\<opcional\> Caso seu jogo tenha inimigos, descreva-os aqui, indicando nomes, imagens, momentos de aparição, funções e impactos no jogo. Utilize listas ou tabelas para organizar esta seção. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes.* 
+Supostamente o jogo terá apenas uma batalha, porém ainda não é uma certeza que essa batalha irá existir na versão final do jogo
 
-*Exemplo de tabela*
+
 \# | inimigo |  | ocorrências | função | impacto | efeito sonoro
 --- | --- | --- | --- | --- | --- | ---
-1 | robô terrestre | <img src="../assets/inimigo2.PNG"> |  a partir da fase 1 | ataca o personagem vindo pelo chão em sua direção, com velocidade constante, atirando parafusos | se encostar no inimigo ou no parafuso arremessado, o personagem perde 1 ponto de vida | sons de tiros e engrenagens girando
-2 | robô voador | <img src="../assets/inimigo1.PNG"> | a partir da fase 2 | ataca o personagem vindo pelo ar, fazendo movimento em 'V' quando se aproxima | se encostar, o personagem perde 3 pontos de vida | som de hélice
-3 | ... 
+1 | Chefe(nome a definir) | <img src="../assets/img/diretorSpriteSheet.png" width="10%"> |  ao final do quarto cargo | batalhar com o personagem ao final do jogo (final boss battle): perguntas e respostas cronometradas/ a definir | se errar uma resposta ou demorar muito para responder, o/a personagem principal perde 1 ponto de vida | musica dinâmica de fundo, sons de "certo" e "errado" 
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
 
@@ -523,19 +527,11 @@ Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](htt
 
 ## 3.6. Regras do jogo (sprint 3)
 
-*Descreva aqui as regras do seu jogo: objetivos/desafios, meios para se conseguir alcançar*
-
-*Ex. O jogador deve pilotar o carro e conseguir terminar a corrida dentro de um minuto sem bater em nenhum obstáculo.*
-
-*Ex. O jogador deve concluir a fase dentro do tempo, para obter uma estrela. Se além disso ele coletar todas as moedas, ganha mais uma estrela. E se além disso ele coletar os três medalhões espalhados, ganha mais uma estrela, totalizando três. Ao final do jogo, obtendo três estrelas em todas as fases, desbloqueia o mundo secreto.*  
+Antes de começar a jogar, o/a jogador/jogadora deve realizar os respectivos módulos dos cursos do IBM SKILLS BUILD sobre inteligencia artificial, o jogo deve ser jogado ao final de cada módulo, e quando o jogador/jogadora identificar um conteúdo nunca visto ele/a deve voltar para o curso e realizar o próximo módulo, o jogo é uma ferramenta de teste/fixação de aprendizados. Haja vista esses requisitos, Para completar o jogo, o/a jogador/jogadora deve avançar na narrativa resolvendo corretamente, sem consultar os estudos feitos antes de jogar, os puzzles relacionados a conceitos de Inteligência Artificial apresentados durante os cursos do IBM SKILLS BUILD, por meio de interações com NPCs. Cada puzzle completo de forma 100% correta tem como recompensa 10 pontos de intelecto, cada puzzle completo de forma parcialmente correta 5 pontos de intelecto, e os realizados de maneira errada 0 pontos de intelecto, estes podem ser refeitos, porém o player não receberá recompensas extras ao acertá-los.  Com isso, esses pontos de intelecto devem ser conquistados para desbloquear novas fases e conseguir evoluir de cargo na empresa. A cada 55 pontos, ele/a avança de cargo passando por estagiário/a , analista de dados júnior, especialista em IA aplicada e diretor/diretora de governança e ética. Ao se tornar diretor/diretora de governança e ética, o/a jogador/jogadora adquire autoridade para aplicar os conhecimentos acumulados, ao longo do jogo e antes do jogo, corrigindo práticas injustas, filtrando vieses nos processos e orientando o uso responsável da IA dentro da organização. Por fim, ele/a deve desbancar o chefe do setor de IA em uma “batalha final”( essa parte ainda não foi definida por completo, a "batalha final" talvez não exista na versão fina). Portanto, o/a player consegue cumprir seu principal objetivo, que é transformar a cultura desse setor promovendo um uso da inteligência artificial mais justo, responsável e estabelecendo a consciência social no ambiente.
 
 ## 3.7. Mecânicas do jogo (sprint 3)
 
-*Descreva aqui as formas de controle e interação que o jogador tem sobre o jogo: quais os comandos disponíveis, quais combinações de comandos, e quais as ações consequentes desses comandos. Utilize listas ou tabelas para organizar esta seção.*
-
-*Ex. Em um jogo de plataforma 2D para desktop, o jogador pode usar as teclas WASD para mecânicas de andar, mirar para cima, agachar, e as teclas JKL para atacar, correr, arremesar etc.*
-
-*Ex. Em um jogo de puzzle para celular, o jogador pode tocar e arrastar sobre uma peça para movê-la sobre o tabuleiro, ou fazer um toque simples para rotacioná-la*
+No jogo “CLIMB.EXE”, o/a jogador/jogadora pode selecionar as ações “START” e “OPTIONS” no menu utilizando o botão esquerdo do mouse (“MOUSE1”). Ao clicar em “OPTIONS”, ele/a pode silenciar a música e/ou o som clicando com o botão esquerdo do mouse (“MOUSE1”) sobre os botões “SOUND” e/ou “MUSIC”. Para voltar ao menu principal, ele/a pode clicar com o botão esquerdo do mouse (“MOUSE1”) no ícone de voltar. Ao clicar no botão “START”, o/a jogador/jogadora pode usar a tecla “ESC” para abrir o menu principal e clicar com o botão esquerdo do mouse ("MOUSE1") no botão "RESUME" para voltar ao jogo. Para se movimentar, ele/a pode utilizar as teclas “W” (para frente), “A” (para a esquerda), “S” (para trás) e “D” (para a direita). Além disso, ele/a pode interagir com NPCs usando a tecla “E”. Para pular ou avançar os diálogos com os NPCs, ele/a pode utilizar a tecla “ENTER” ou clicar com o botão esquerdo do mouse (“MOUSE1”) na tela. Ademais, ao iniciar os puzzles das fases 1 e 2, o/a jogador/jogadora pode clicar com o botão esquerdo do mouse (“MOUSE1”) e segurar sobre os cards para arrastá-los até a caixa de resposta. Nos puzzles da fase 3, a dinâmica é diferente: o jogador deve utilizar a tecla “Q” para mover os recursos que caem do topo da tela para a esquerda e a tecla “E” para mover os recursos para a direita. Já na fase 4, o jogador pode clicar com o botão esquerdo do mouse (“MOUSE1”) sobre as checkboxes para marcá-las e clicar no botão “ENVIAR” para enviar os relatórios. Sobre a última fase (TALVEZ NÃO EXISTA NA VERSÂO FINAL), correrá uma "batalha final" contra o chefe, o/a jogador/jogadora deve utilizar o botão esquerdo do mouse ("MOUSE1") para selecionar as ações que devem ser tomadas durante a batalha.
 
 ## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
 
@@ -723,14 +719,136 @@ Nessa tela também, faz-se presente um botão de options que abre o menu para at
 <img src="../assets/img/menu_pause.png"  ><br>
 <sup> Menu de pause</sup>
 
-### 4.3.4 Outras mudanças
+### 4.3.4 Tela de contextualização
+
+
+
+Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe
+
+
+<sup> Trecho de código responsável pela adição da animação da mudança de cargo e as caixas de texto de parabenização </sup>
+
+
+<img src="../assets/img/contexto1.png"  ><br>
+
+<sup> Primeira tela de contexto</sup>
+
+
+
+<img src="../assets/img/contexto2.png"  ><br>
+
+<sup> Segunda tela de contexto</sup>
+
+
+
+### 4.3.5 Mudanças de cargo
+
+
+Ao ser promovido, é acionado um Shader de Pixelização (diminuição da resolução aparente) junto de um pequeno diálogo parabenizando o jogador falado pelo narrador quando ele é promovido e avança o nível.
+
+    changeRoleAnim() {
+        const role_index = this.registry.get('role_index');
+        const closeAnim = this.cameras.main.postFX.addPixelate(32);
+        const openAnim = this.cameras.main.postFX.addPixelate(1);
+
+        this.tweens.add({
+            targets: closeAnim,
+            amount: { from: 1, to: 32 },
+            duration: 1000,
+            ease: 'linear',
+            onComplete: () => {
+                closeAnim.amount = 32;
+                this.player.setPosition(782, 1900);
+                this.player.setVelocity(0);
+                this.player.body.reset(782, 1900);
+                this.player.setFrame(1);
+                
+                // Resetar estado dos NPCs e esconder mensagens
+                this.npcs.forEach(npc => {
+                    npc.nearZone = false;
+                    npc.messageHappened = false;
+                });
+                this.interactionMensage.setVisible(false);
+                this.exclamationIcon.setVisible(false);
+                this.dialogIcon.setVisible(false);
+                this._abrirDialogo(this.rolesData[role_index]);
+                
+                this.cameras.main.postFX.remove(closeAnim);
+                this.tweens.add({
+                    targets: openAnim,
+                    amount: { from: 32, to: 1 },
+                    duration: 1000,
+                    ease: 'linear',
+                    onComplete: () => {
+                        openAnim.amount = 4;
+                        this.cameras.main.postFX.remove(openAnim);
+                    }
+                })
+            }
+        })
+
+    }
+
+
+### 4.3.6 Outras mudanças
 
 Nessa sprint foi adicionado o restante dos puzzles e a conclusão da fase 1. Houve a estruturação de toda a narrativa e a implementação dos NPCs e caixas de texto indicando um ponto de exclamação quando há interação disponível. Ajustamos as hitboxes dos puzzles de empurrar objetos para evitar que o jogador atravesse o cenário ou fique preso em cantos (soft-lock).
+
+    configureNpc(npc) {
+        const name = npc.name;
+        const direction = npc.getData('direction');
+        if(this.textures.exists(name)) {
+            npc.setTexture(name)
+        } else {
+            npc.setTexture('general');
+        }
+        npc.setDepth(55);
+        npc.nearZone = false;
+        npc.messageHappened = false;
+        npc.won1 = npc.getData('won1');
+        npc.won2 = npc.getData('won2');
+
+        // npc.setImmovable(true);
+        switch (direction) {
+            case 'down': npc.setFrame(1); break;
+            case 'up': npc.setFrame(10); break;
+            case 'left': npc.setFrame(4); break;
+            case 'right': npc.setFrame(7); break;
+            default: npc.setFrame(1); break;
+        }
+        const npcZone = this.add.zone(npc.x, npc.y+8, 160, 100);
+        const npcZone2 = this.add.zone(npc.x, npc.y+8, 180, 120);
+        this.physics.add.existing(npcZone, true);
+        this.physics.add.existing(npcZone2, true);
+        this.physics.add.overlap(this.player, npcZone, () => {
+            npc.nearZone = true;
+            if(typeof this.speechs[name][this.registry.get('role_index')] === 'undefined') return;
+            this.interactionMensage.setVisible(true).setText(`Pressione E para interagir com ${name}`);
+            this.exclamationIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
+            npc.messageHappened = true;
+            if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
+                this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
+                this.exclamationIcon.setVisible(false);
+                this.dialogIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
+            }
+        });
+        this.physics.add.overlap(this.player, npcZone2, () => {
+            if(npc.messageHappened && !npc.nearZone) {
+                this.interactionMensage.setVisible(false);
+                this.dialogIcon.setVisible(false);
+                this.exclamationIcon.setVisible(false);
+            }
+            if (npc.nearZone) {
+                npc.nearZone = false; // Reseta a flag ao sair da zona
+            }
+        });
+    }
+<sup> Trecho do código responsável pelo carregamento dos NPCs e seus respectivos diálogos e puzzles </sup>
 
 <img src="../assets/img/exclamacao.png"  ><br>
 <sup> Representação da indicação de interação disponível</sup>
 
-### 4.3.5 Desafios e Próximos Passos
+### 4.3.7 Desafios e Próximos Passos
 
 Durante esta sprint, o maior desafio técnico foi a implementação do Menu de Pause, especificamente garantir que todos os elementos da física e temporizadores fossem interrompidos corretamente sem gerar bugs no retorno à partida.
 
