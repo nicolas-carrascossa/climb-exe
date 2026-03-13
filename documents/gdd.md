@@ -719,7 +719,28 @@ Nessa tela também, faz-se presente um botão de options que abre o menu para at
 
 Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe
 
-    RoleAnim() {
+
+<sup> Trecho de código responsável pela adição da animação da mudança de cargo e as caixas de texto de parabenização </sup>
+
+
+<img src="../assets/img/contexto1.png"  ><br>
+
+<sup> Primeira tela de contexto</sup>
+
+
+
+<img src="../assets/img/contexto2.png"  ><br>
+
+<sup> Segunda tela de contexto</sup>
+
+
+
+### 4.3.5 Mudanças de cargo
+
+
+Ao ser promovido, é acionado um Shader de Pixelização (diminuição da resolução aparente) junto de um pequeno diálogo parabenizando o jogador falado pelo narrador quando ele é promovido e avança o nível.
+
+    changeRoleAnim() {
         const role_index = this.registry.get('role_index');
         const closeAnim = this.cameras.main.postFX.addPixelate(32);
         const openAnim = this.cameras.main.postFX.addPixelate(1);
@@ -762,25 +783,6 @@ Foi implantada também uma tela de contextualização ao usuário que aparece ao
 
     }
 
-<sup> Trecho de código responsável pela adição da animação da mudança de cargo e as caixas de texto de parabenização </sup>
-
-
-<img src="../assets/img/contexto1.png"  ><br>
-
-<sup> Primeira tela de contexto</sup>
-
-
-
-<img src="../assets/img/contexto2.png"  ><br>
-
-<sup> Segunda tela de contexto</sup>
-
-
-
-### 4.3.5 Mudanças de cargo
-
-
-Ao ser promovido, é acionado um Shader de Pixelização (diminuição da resolução aparente) junto de um pequeno diálogo parabenizando o jogador falado pelo narrador quando ele é promovido e avança o nível.
 
 ### 4.3.6 Outras mudanças
 
