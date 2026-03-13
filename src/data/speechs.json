@@ -1,11 +1,11 @@
 {
-    "secretary": [
+    "Secretaria": [
         {
             "speech": [ 
                 { 
                 "speaker": "SECRETÁRIA",    
                 "type": "secretaria",   
-                "text": "Bom dia!\n Você deve ser a nova estagiária, certo? Seja bem-vinda à Nexus Corp!" 
+                "text": "Bom dia!\n Você deve ser o(a) novo(a) estagiário(a), certo? Seja bem-vindo(a) à Nexus Corp!" 
                 },
                 { 
                     "speaker": "PLAYER",  
@@ -25,12 +25,12 @@
                 { 
                     "speaker": "SECRETÁRIA",    
                     "type": "secretaria",   
-                    "text": "Certo, {NAME}.\nEspero que esteja pronta para trabalhar." 
+                    "text": "Certo, {NAME}.\nEspero que esteja pronto(a) para trabalhar." 
                 },
                 { 
                     "speaker": "{NAME}",  
                     "type": "player", 
-                    "text": "Estou pronta!" 
+                    "text": "Estou pronto(a)!" 
                 },
                 { 
                     "speaker": "SECRETÁRIA",    
@@ -45,7 +45,7 @@
                 { 
                     "speaker": "SECRETÁRIA",    
                     "type": "secretaria",   
-                    "text": "Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparada?" 
+                    "text": "Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparado(a)?" 
                 }
             ],
             "puzzle": {
@@ -80,7 +80,7 @@
                 { 
                     "speaker": "LUIZ",    
                     "type": "luiz",   
-                    "text": "Oi, você é a estagiária nova?\n Prazer, Luiz. Deixa eu te dar uma dica: o Diretor aqui é um gênio, ele sabe extrair valor de tudo. Siga as ordens dele e você vai longe..." 
+                    "text": "Oi, você é o(a) estagiário(a) novo(a)?\n Prazer, Luiz. Deixa eu te dar uma dica: o Diretor aqui é um gênio, ele sabe extrair valor de tudo. Siga as ordens dele e você vai longe..." 
                 },
                 {
                     "speaker": "LUIZ",    
@@ -145,7 +145,7 @@
                 {
                     "speaker": "VITOR",    
                     "type": "vitor",   
-                    "text": "E aí! Seja bem-vinda ao time! Sou o Vitor. Ficamos felizes com reforço por aqui. A Nexus Corp é acelerada, mas o segredo é não pular etapas nos estudos."
+                    "text": "E aí! Seja bem-vindo(a) ao time! Sou o Vitor. Ficamos felizes com reforço por aqui. A Nexus Corp é acelerada, mas o segredo é não pular etapas nos estudos."
                 },
                 {
                     "speaker": "VITOR",    

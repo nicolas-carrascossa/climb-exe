@@ -210,7 +210,7 @@ O foco está na jornada individual de aprendizado e na imersão do usuário com 
 
 ## 3.1. Enredo do Jogo (sprints 2 e 3)
 
-A jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
+A/O jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela/e rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela/e aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
 
 <a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
 <figcaption>Narrativa completa realizada na plataforma excalidraw.</figcaption>
@@ -218,7 +218,7 @@ A jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artifi
 
 ### 3.1.1 Arco narrativo de contexto 
 
-O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como estagiária em uma grande e renomada empresa de tecnologia chamada Nexus Corp, famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa. 
+O enredo do Climb.exe segue a jornada de uma/um jovem talentosa/o contratada/o como estagiária/o em uma grande e renomada empresa de tecnologia chamada Nexus Corp, famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa. 
 
 ### 3.1.2 Fases do Climb.exe
 
@@ -226,7 +226,7 @@ O enredo do Climb.exe segue a jornada de uma jovem talentosa contratada como est
 
 Fundamentos: Introdução ao pipeline de IA, conceitos básicos (IA Preditiva vs Generativa) e hardware.
 
-Dinâmica: A personagem conhece o ambiente e prova seu valor técnico resolvendo dúvidas básicas da equipe (Vitor, Luiz e Leo).
+Dinâmica: A/O personagem conhece o ambiente e prova seu valor técnico resolvendo dúvidas básicas da equipe (Vitor, Luiz e Leo).
 
 Conflito: O primeiro contato com a pressão de Luiz por velocidade versus o rigor técnico de Leo.
 
@@ -236,7 +236,7 @@ Governança e Ética Prática: Tratamento de dados sensíveis (LGPD), limpeza de
 
 Dinâmica: A personagem agora manipula dados reais do projeto do Shopping. A mecânica muda para o "Drag and Drop" de categorias (Sensível vs Comum).
 
-Conflito: Luiz exige o processamento de dados privados sem filtros. A personagem deve aplicar a ética escondida sugerida por Leo: entregar o resultado rápido, mas com os dados protegidos nos logs.
+Conflito: Luiz exige o processamento de dados privados sem filtros. A/O personagem deve aplicar a ética escondida/o sugerida por Leo: entregar o resultado rápido, mas com os dados protegidos nos logs.
 
 #### Fase 3: Especialista em IA 
 
@@ -249,28 +249,28 @@ Governança Estratégica: Decisões de alto nível sobre impacto social, transpa
 
 ### 3.1.3 Conflito
 
-O conflito central de Climb.exe reside na tensão entre a integridade técnica e a ambição corporativa predatória. Diferente de um confronto direto, a protagonista vive um embate silencioso: para transformar a Nexus Corp, ela precisa se tornar indispensável para aqueles cujas práticas ela despreza.
+O conflito central de Climb.exe reside na tensão entre a integridade técnica e a ambição corporativa predatória. Diferente de um confronto direto, a/o protagonista vive um embate silencioso: para transformar a Nexus Corp, ela/e precisa se tornar indispensável para aqueles cujas práticas ela/e despreza.
 
-O Dilema da Camuflagem: A protagonista enfrenta a pressão constante de Luiz e do Diretor, que exigem resultados rápidos através de "atalhos" antiéticos, como a negligência com a privacidade e o uso de dados brutos sem tratamento. O conflito surge da necessidade de fingir obediência enquanto utiliza seu conhecimento avançado para implementar proteções invisíveis nos sistemas.
+O Dilema da Camuflagem: A/O protagonista enfrenta a pressão constante de Luiz e do Diretor, que exigem resultados rápidos através de "atalhos" antiéticos, como a negligência com a privacidade e o uso de dados brutos sem tratamento. O conflito surge da necessidade de fingir obediência enquanto utiliza seu conhecimento avançado para implementar proteções invisíveis nos sistemas.
 
-O Risco da Descoberta: Cada "sabotagem ética" realizada é um risco duplo. Se o modelo perder performance, ela será demitida; se for descoberta protegendo os usuários contra as ordens expressas da gerência, será vista como uma traidora dos interesses da empresa.
+O Risco da Descoberta: Cada "sabotagem ética" realizada é um risco duplo. Se o modelo perder performance, ela/e será demitida; se for descoberta/o protegendo os usuários contra as ordens expressas da gerência, será vista/o como uma traidora/traidor dos interesses da empresa.
 
-A Escalada de Responsabilidade: Conforme sobe de cargo, o peso das escolhas aumenta. Se no início o conflito é sobre um simples log de rede, no topo ele se torna uma decisão sobre o impacto algorítmico na vida de milhares de pessoas. A protagonista luta para não perder sua essência enquanto joga o jogo político da Nexus Corp.
+A Escalada de Responsabilidade: Conforme sobe de cargo, o peso das escolhas aumenta. Se no início o conflito é sobre um simples log de rede, no topo ele se torna uma decisão sobre o impacto algorítmico na vida de milhares de pessoas. A/O protagonista luta para não perder sua essência enquanto joga o jogo político da Nexus Corp.
 
 ### 3.1.4 Resolução 
 
-A narrativa de Climb.exe atinge seu clímax quando a protagonista alcança o cargo de Diretora de Inovação. Neste estágio, ela possui acesso total aos servidores centrais e às provas da negligência sistêmica da gestão anterior.
+A narrativa de Climb.exe atinge seu clímax quando a/o protagonista alcança o cargo de Diretora/Diretor de Inovação. Neste estágio, ela/e possui acesso total aos servidores centrais e às provas da negligência sistêmica da gestão anterior.
 
-O Confronto Intelectual: O embate final é um confronto técnico e ético direto com o Diretor da empresa. A personagem utiliza seus "Pontos de Prestígio" — acumulados ao entregar resultados de alta performance ao longo das fases — para validar sua voz perante o conselho, enquanto o Diretor tenta desqualificar sua conduta.
+O Confronto Intelectual: O embate final é um confronto técnico e ético direto com o Diretor da empresa. A/O personagem utiliza seus "Pontos de Intelecto" — acumulados ao entregar resultados de alta performance ao longo das fases — para validar sua voz perante o conselho, enquanto o Diretor tenta desqualificar sua conduta.
 
-A Prova de Fogo (Logs Ocultos): A protagonista revela que a eficiência dos modelos que levaram a empresa ao topo não veio da falta de ética, mas sim das camadas de proteção e otimização que ela implementou secretamente. Ela apresenta os registros protegidos nos puzzles anteriores como evidência de que a IA ética é tecnicamente mais estável e sustentável.
+A Prova de Fogo (Logs Ocultos): A/O protagonista revela que a eficiência dos modelos que levaram a empresa ao topo não veio da falta de ética, mas sim das camadas de proteção e otimização que ela/e implementou secretamente. Ela/e apresenta os registros protegidos nos puzzles anteriores como evidência de que a IA ética é tecnicamente mais estável e sustentável.
 
-A Nova Nexus Corp: Caso o jogador vença os desafios finais, a antiga gestão é removida e a protagonista assume a liderança para implementar um novo estatuto de transparência. O jogo termina com a transformação da cultura da empresa, provando que a IA é uma ferramenta poderosa que só atinge seu potencial pleno quando guiada por valores humanos corretos.
+A Nova Nexus Corp: Caso o/a jogador/jogadora vença os desafios finais, a antiga gestão é removida e a/o protagonista assume a liderança para implementar um novo estatuto de transparência. O jogo termina com a transformação da cultura da empresa, provando que a IA é uma ferramenta poderosa que só atinge seu potencial pleno quando guiada por valores humanos corretos.
 ## 3.2. Personagens (sprints 2 e 3)
 
 ### 3.2.1. Controláveis
 
-#### ESTAGIÁRIA
+#### ESTAGIÁRIA B
 
 O jogo apresenta uma estudante, uma jovem talentosa que está iniciando sua trajetória no mercado de trabalho como estagiária. A personagem encontra-se em fase de aprendizagem sobre Inteligência Artificial, funcionando como uma representação direta do estudante universitário que deseja compreender os fundamentos, aplicações e, principalmente, os impactos éticos do uso dessa tecnologia.
 Ela é uma personagem controlável pelo jogador, permitindo uma experiência direta e imersiva. Sua movimentação ocorre por meio das teclas W, A, S e D, enquanto a tecla E é utilizada para interagir com outros personagens e com elementos do cenário ao longo de toda a progressão do jogo. Essas interações são fundamentais para o avanço narrativo e para o desenvolvimento do aprendizado proposto.
@@ -285,7 +285,7 @@ Visualmente, a estudante possui pele parda e cabelos roxos com dreads, caracter�
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-#### Estagiária 2
+#### ESTAGIÁRIA A
 
 Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa. O objetivo é expandir a representatividade do jogo e oferecer ao jogador uma nova forma de identificação.
 
@@ -299,7 +299,7 @@ Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-#### ESTAGIÁRIO
+#### ESTAGIÁRIO A
 
 Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina. 
 
@@ -311,7 +311,7 @@ Essa personagem mantém as mesmas funcionalidades e essência narrativa da prota
   <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 </div>
 
-#### ESTAGIÁRIO 2
+#### ESTAGIÁRIO B
 
 Essa personagem também mantém as mesmas características da protagonista apresentada anteriormente. Também é uma skin masculina alternativa com cor de pele e cabelo diferentes.
 
@@ -398,11 +398,11 @@ Durante o jogo, esse personagem também aplica puzzles sobre IA para a protagoni
 
 A personagem principal foi desenvolvida em consonância com o público-alvo descrito na seção 1.3, formado por jovens em formação acadêmica e início da vida profissional. Sua trajetória como estagiária representa a realidade de muitos estudantes que ingressam no mercado de trabalho e passam a lidar com a Inteligência Artificial em ambientes corporativos.
 
-A construção da personagem é inspirada em valores promovidos pela IBM, especialmente no que diz respeito à diversidade, inclusão e ao uso ético da tecnologia. A escolha de uma mulher parda com dreads como protagonista reforça a representatividade racial e cultural nos jogos digitais de temática tecnológica, refletindo a diversidade da sociedade brasileira.
+A construção da personagem é inspirada em valores promovidos pela IBM, especialmente no que diz respeito à diversidade, inclusão e ao uso ético da tecnologia. A escolha de uma mulher parda como protagonista reforça a representatividade nos jogos digitais de temática tecnológica empresarial, refletindo a diversidade e exlusão da sociedade brasileira.
 
-Além disso, a presença feminina em um contexto corporativo e tecnológico contribui para fortalecer o protagonismo das mulheres em áreas historicamente masculinas, promovendo identificação com o público e estimulando reflexões sobre ética, diversidade e responsabilidade no uso da Inteligência Artificial.
+Nesse contexto, a presença feminina em um contexto corporativo e tecnológico contribui para fortalecer o protagonismo das mulheres em áreas historicamente dominadas pelo gênero masculino, promovendo identificação com o público e estimulando reflexões sobre ética, diversidade e responsabilidade no uso da Inteligência Artificial.
 
-Complementando essa estratégia, o jogo oferece um sistema de skins para o protagonista, permitindo que o jogador escolha a representação com a qual mais se identifica. Estão disponíveis opções de personagens femininos e masculinos, abrangendo diferentes características físicas, como cor de pele, cabelo e roupa. Essa diversidade de avatares mantém a coerência narrativa e os valores de inclusão do projeto, reforçando o compromisso em espelhar um pouco da diversidade de estudantes dentro do game.
+Complementando essa estratégia, o jogo oferece um sistema de skins para o protagonista, permitindo que o jogador escolha a representação com a qual mais se identifica. Estão disponíveis opções de personagens femininos e masculinos, abrangendo diferentes características físicas, como cor de pele, cabelo e roupa. Essa diversidade de avatares mantém a coerência narrativa e os valores de inclusão do projeto, reforçando o compromisso em espelhar um pouco da diversidade de estudantes dentro do game, porém modifica alguns dialogos ao longo da narrativa.
 
 ## 3.3. Mundo do jogo (sprints 2 e 3)
 
@@ -694,7 +694,48 @@ Por fim, a estruturação da mecânica de puzzle, validação de cards foi difí
 
 ## 4.3. Desenvolvimento intermediário do jogo (sprint 3)
 
-*Descreva e ilustre aqui o desenvolvimento da versão intermediária do jogo, explicando brevemente o que foi entregue em termos de código e jogo. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e próximos passos.*
+O desenvolvimento do Climb.exe na terceira sprint teve como finalidade o aprofundamento da narrativa do jogo e a conclusão da primeira fase, em que o jogador será um estagiário da Nexus Corp. Além disso, adicionamos funcionalidades para trazer profundidade e complexidade ao nosso jogo, como música de fundo, tela de seleção de personagem e um menu de pause.
+
+### 4.3.1 Música de fundo
+
+<img src="../assets/img/menu_som.png" ><br>
+<sup> Menu para ligar e desligar som e música do jogo </sup>
+
+Adicionamos ao Climb.exe uma dinâmica de som, implementada através de gerenciadores de áudio que permitem o controle de volume e execução de trilhas.
+
+Essa funcionalidade, trouxe consigo um menu para dar a opção de escolha ao usuário de jogar com ou sem som e música em segundo plano do jogo.
+
+### 4.3.2 Tela de seleção de personagens
+
+Buscando aprofundamento na questão de representatividade ao usuário, criamos um menu de seleção de personagens contendo quatro esteriótipos principais de: Homem branco, homem negro, mulher branca e mulher negra. O sistema altera o sprite sheet global do jogador com base na escolha inicial, mantendo as mesmas propriedades de colisão e movimentação.
+
+Ainda pecamos nesse aspecto, por não abarcar outras representações como tons de peles mais abrangentes e personagens PCDs. Planejamos adicionar esses personagens futuramente no nosso projeto.
+
+<img src="../assets/img/tela_personagens.png" ><br>
+<sup> Menu para escolha do personagem </sup>
+
+### 4.3.3 Menu de pause
+
+Trouxemos um menu de pause que pode ser acionado clicando na tecla ESC. Essa tela possui a função de interromper o progresso atual através de um botão de 'Resume', que serve para o jogador pausar e voltar exatamente de onde parou futuramente, desta forma, ele não perde todo o progresso que fez em sua jogatina.
+
+Nessa tela também, faz-se presente um botão de options que abre o menu para ativar e desativar o som e a música. Além disso, essa tela conta com instruções dos botões úteis para os jogadores e a logo do jogo.
+
+<img src="../assets/img/menu_pause.png"  ><br>
+<sup> Menu de pause</sup>
+
+### 4.3.4 Outras mudanças
+
+Nessa sprint foi adicionado o restante dos puzzles e a conclusão da fase 1. Houve a estruturação de toda a narrativa e a implementação dos NPCs e caixas de texto indicando um ponto de exclamação quando há interação disponível. Ajustamos as hitboxes dos puzzles de empurrar objetos para evitar que o jogador atravesse o cenário ou fique preso em cantos (soft-lock).
+
+<img src="../assets/img/exclamacao.png"  ><br>
+<sup> Representação da indicação de interação disponível</sup>
+
+### 4.3.5 Desafios e Próximos Passos
+
+Durante esta sprint, o maior desafio técnico foi a implementação do Menu de Pause, especificamente garantir que todos os elementos da física e temporizadores fossem interrompidos corretamente sem gerar bugs no retorno à partida.
+
+Para o futuro, além da expansão da diversidade no elenco de personagens já mencionada, planejamos otimizar o sistema dos puzzles e iniciar o desenvolvimento da segunda fase, que trará novas mecânicas de "escalada" narrativa e técnica dentro da Nexus Corp e uma mecânica diferente de puzzles.
+
 
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 

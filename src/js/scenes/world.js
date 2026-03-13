@@ -55,10 +55,23 @@ class World extends Phaser.Scene {
             frameWidth: 64,
             frameHeight: 64
         });
-        this.load.spritesheet('secretary', 'assets/sprites/npcs/secretary.png', {
+        this.load.spritesheet('Secretaria', 'assets/sprites/npcs/secretary.png', {
             frameWidth: 32,
             frameHeight: 48
         });
+        this.load.spritesheet('Luiz', 'assets/sprites/npcs/luiz.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.spritesheet('Vitor', 'assets/sprites/npcs/vitor.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.spritesheet('Leo', 'assets/sprites/npcs/mentor.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+
         this.load.spritesheet('general', 'assets/sprites/npcs/general.png', {
             frameWidth: 32,
             frameHeight: 48
@@ -162,15 +175,15 @@ class World extends Phaser.Scene {
 
         // ── Diálogos da secretária ──────────────────────────
         this.secretariaFalas = [
-            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bom dia!\n Você deve ser a nova estagiária, certo? Seja bem-vinda à Nexus Corp!' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bom dia!\n Você deve ser o(a) novo(a) estagiário(a), certo? Seja bem-vindo(a) à Nexus Corp!' },
             { speaker: 'PLAYER',  type: 'player', text: 'Sim, sou eu!' },
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Qual é o seu nome?' },
             { speaker: 'PLAYER',  type: 'input',  text: '' },
-            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Certo, {NAME}.\nEspero que esteja pronta para trabalhar.' },
-            { speaker: '{NAME}',  type: 'player', text: 'Estou pronta!' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Certo, {NAME}.\nEspero que esteja pronto(a) para trabalhar.' },
+            { speaker: '{NAME}',  type: 'player', text: 'Estou pronto(a)!' },
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Ótimo! Antes de liberar sua entrada no sistema de alocação, nosso sistema precisa validar alguns conhecimentos básicos.' },
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'É um procedimento padrão.' },
-            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparada?' },
+            { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparado(a)?' },
         ];
 
         this.interactionMensage = this.add.text(
