@@ -3,9 +3,7 @@ class Context extends Phaser.Scene {
         super({
             key: 'Context'
         })
-    }
 
-    init() {
         this.textMemory = "";
         this.currentIndexSpeech = 0;
         this.isTyping = false;
