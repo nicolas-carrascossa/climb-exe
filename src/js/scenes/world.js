@@ -255,7 +255,17 @@ class World extends Phaser.Scene {
 
         // ── Teclas ────────────────────────────────────
         this.keyE = this.input.keyboard.addKey('E');
-        this.keyObjects = this.input.keyboard.addKeys({ W: 'W', A: 'A', S: 'S', D: 'D', back: 'ESC' });
+        this.keyObjects = this.input.keyboard.addKeys({ 
+            W: 'W', 
+            A: 'A', 
+            S: 'S', 
+            D: 'D', 
+            back: 'ESC',
+            up: 'UP',
+            down: 'DOWN',
+            left: 'LEFT',
+            right: 'RIGHT'
+        });
 
         // ── Colisões ──────────────────────────────────
         wallLayer.setCollisionByExclusion([-1]);
@@ -339,40 +349,40 @@ class World extends Phaser.Scene {
     movePlayer() {
         this.player.setVelocity(0);
 
-        if (this.keyObjects.A.isDown && this.keyObjects.W.isDown) {
+        if ((this.keyObjects.A.isDown || this.keyObjects.left.isDown) && (this.keyObjects.W.isDown || this.keyObjects.up.isDown)) {
             this.player.setVelocityX(-this.speed * 0.7071067812);
             this.player.setVelocityY(-this.speed * 0.7071067812);
             return;
-        } else if (this.keyObjects.A.isDown && this.keyObjects.S.isDown) {
+        } else if ((this.keyObjects.A.isDown || this.keyObjects.left.isDown) && (this.keyObjects.S.isDown || this.keyObjects.down.isDown)) {
             this.player.setVelocityX(-this.speed * 0.7071067812);
             this.player.setVelocityY(this.speed * 0.7071067812);
             return;
-        } else if (this.keyObjects.D.isDown && this.keyObjects.W.isDown) {
+        } else if ((this.keyObjects.D.isDown || this.keyObjects.right.isDown) && (this.keyObjects.W.isDown || this.keyObjects.up.isDown)) {
             this.player.setVelocityX(this.speed * 0.7071067812);
             this.player.setVelocityY(-this.speed * 0.7071067812);
             return;
-        } else if (this.keyObjects.D.isDown && this.keyObjects.S.isDown) {
+        } else if ((this.keyObjects.D.isDown || this.keyObjects.right.isDown) && (this.keyObjects.S.isDown || this.keyObjects.down.isDown)) {
             this.player.setVelocityX(this.speed * 0.7071067812);
             this.player.setVelocityY(this.speed * 0.7071067812);
             return;
         }
-        if (this.keyObjects.A.isDown) this.player.setVelocityX(-this.speed);
-        if (this.keyObjects.D.isDown) this.player.setVelocityX(this.speed);
-        if (this.keyObjects.W.isDown) this.player.setVelocityY(-this.speed);
-        if (this.keyObjects.S.isDown) this.player.setVelocityY(this.speed);
+        if (this.keyObjects.A.isDown || this.keyObjects.left.isDown) this.player.setVelocityX(-this.speed);
+        if (this.keyObjects.D.isDown || this.keyObjects.right.isDown) this.player.setVelocityX(this.speed);
+        if (this.keyObjects.W.isDown || this.keyObjects.up.isDown) this.player.setVelocityY(-this.speed);
+        if (this.keyObjects.S.isDown || this.keyObjects.down.isDown) this.player.setVelocityY(this.speed);
     }
 
     animPlayer() {
         // ── Movimento e animação ──────────────────────
-        if (this.keyObjects.A.isDown) {
+        if (this.keyObjects.A.isDown || this.keyObjects.left.isDown) {
             this.player.setFlip(true, false);
             this.playAnim('walk-lateral');
-        } else if (this.keyObjects.D.isDown) {
+        } else if (this.keyObjects.D.isDown || this.keyObjects.right.isDown) {
             this.player.setFlip(false, false);
             this.playAnim('walk-lateral');
-        } else if (this.keyObjects.W.isDown) {
+        } else if (this.keyObjects.W.isDown || this.keyObjects.up.isDown) {
             this.playAnim('walk-up');
-        } else if (this.keyObjects.S.isDown) {
+        } else if (this.keyObjects.S.isDown || this.keyObjects.down.isDown) {
             this.playAnim('walk-down');
         } else {
             this.playAnim('idle');
