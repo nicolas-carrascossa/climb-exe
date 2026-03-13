@@ -348,7 +348,7 @@ Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fu
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 </div>
 
-#### COLEGA DE TRABALHO 1: MENTOR
+#### COLEGA DE TRABALHO 1: LEO (MENTOR)
 
 <br><img src="../assets/sprites/mentor.png" width="35%"><br>
   <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
@@ -434,11 +434,17 @@ Figura 1: mapa completo do jogo feito no Tiled
 <img src="../assets/sprites/door.png"><br>
 Figura 2: spritesheet das portas automáticas que separam as área/fases
 
-<img src="../assets/sprites/female_character.png"><br>
-Figura 3: spritesheet da personagem principal
+<img src="../assets/img/estagiariaSpriteSheet.png"><br>
+<img src="../assets/sprites/female_skin_character.png"><br>
+<img src="../assets/sprites/man_skin_character.png"><br>
+<img src="../assets/sprites/man2_skin_character.png"><br>
+Figura 3: spritesheet da personagem Feminina B, FemininaA, MasculinaA, MasculinaB
 
-<img src="../assets/sprites/secretaria.png"><br>
-Figura 4: spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo)
+<img src="../assets/img/secretariaSpritSheet.png"><br>
+<img src="../assets/img/diretorSpriteSheet.png"><br>
+<img src="../assets/sprites/vitor.png"><br>
+<img src="../assets/sprites/luiz.png"><br>
+Figura 4: spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo), spritesheet do chefe/diretor(NPC boss do jogo), spritesheet do Vitor (NPC colega de trabalho), spritesheet do Luiz (NPC colega e trablho)
 
 <img src="../assets/mapas/tutorial/!modern-edits-doors.png"><br>
 Figura 5: tileset de portas modernas
