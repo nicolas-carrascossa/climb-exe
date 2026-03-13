@@ -55,10 +55,23 @@ class World extends Phaser.Scene {
             frameWidth: 64,
             frameHeight: 64
         });
-        this.load.spritesheet('secretary', 'assets/sprites/npcs/secretary.png', {
+        this.load.spritesheet('Secretaria', 'assets/sprites/npcs/secretary.png', {
             frameWidth: 32,
             frameHeight: 48
         });
+        this.load.spritesheet('Luiz', 'assets/sprites/npcs/luiz.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.spritesheet('Vitor', 'assets/sprites/npcs/vitor.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.spritesheet('Leo', 'assets/sprites/npcs/mentor.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+
         this.load.spritesheet('general', 'assets/sprites/npcs/general.png', {
             frameWidth: 32,
             frameHeight: 48
