@@ -524,11 +524,11 @@ Supostamente o jogo terá apenas uma batalha, porém ainda não é uma certeza q
 
 O diagrama de cenas é uma representação visual que mapeia a arquitetura de navegação do jogo, demonstrando como o usuário transita entre os diferentes estados da aplicação. Ele é fundamental para o desenvolvimento pois define o fluxo e a estrutura das cenas, bem como o acontecimento de cada uma delas de forma temporal, sequencial e lógica.
 
-<br><img src="../assets/diagrama_de_cenas.png" width="90%"><br>
+<br><img src="../assets/img/diagrama_cenas.png" width="90%"><br>
   <sup>Fonte: Feito pelos autores por meio do site Lucid Chart</sup>
 </div>
 
-Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](https://lucid.app/lucidchart/fa7a28e9-6650-437e-968d-43eb06f10aa8/edit?viewport_loc=-1912%2C-966%2C6644%2C2869%2C0_0&invitationId=inv_065fb443-9617-42fd-a201-3c9ce942e7a4).
+Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](https://lucid.app/lucidchart/8d5deece-d7e1-4b22-a6fd-09ab7de8a375/edit?viewport_loc=-5481%2C-1335%2C8618%2C4652%2C0_0&invitationId=inv_7d986d7b-326e-45cd-a550-111bc236d059).
 
 ## 3.6. Regras do jogo (sprint 3)
 
