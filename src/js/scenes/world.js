@@ -99,19 +99,43 @@ class World extends Phaser.Scene {
         const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
         const cam = this.cameras.main;
 
-        // ── Transição de entrada 
-       const blur = cam.postFX.addBlur(0, 2, 2, 1);
-        blur.strength = 1;
+        // const role_index = this.registry.get('role_index');
+        // const closeAnim = this.cameras.main.postFX.addPixelate(32);
+        // const openAnim = this.cameras.main.postFX.addPixelate(1);
+
+        // this.tweens.add({
+        //     targets: closeAnim,
+        //     amount: { from: 1, to: 32 },
+        //     duration: 1000,
+        //     ease: 'linear',
+        //     onComplete: () => {
+        
+        const pauseEffect = this.cameras.main.postFX.addPixelate(16);
 
         this.tweens.add({
-            targets: blur,
-            strength: 0,
-            duration: 900,
+            targets: pauseEffect,
+            amount: { from: -1, to: 16 },
+            duration: 1000,
             ease: 'Power2',
-            onComplete: () => {
-                cam.postFX.clear(); // remove todos os efeitos da câmera
-            }
+            // onComplete: () => {
+            //     pauseEffect.amount = 32;
+            // }
         });
+        this.events.on('resume', () => {
+            this.cameras.main.postFX.clear();
+            const remsumeEffect = this.cameras.main.postFX.addPixelate(-1);
+
+            this.tweens.add({
+                targets: remsumeEffect,
+                amount: { from: 16, to: -1},
+                duration: 900,
+                ease: 'Power2',
+                onComplete: () => {
+                    this.cameras.main.postFX.clear(); // remove todos os efeitos da câmera
+                }
+            });
+        })
+        // ── Transição de entrada 
 
         // Placar
         this.registry.set('role_index', 0);
@@ -296,8 +320,17 @@ class World extends Phaser.Scene {
 
         if(Phaser.Input.Keyboard.JustDown(this.keyObjects.back)) {
             console.log('Voltando para o menu...');
-            this.scene.pause();
             this.scene.wake('Start');
+            const pauseEffect = this.cameras.main.postFX.addPixelate(16);
+            this.tweens.add({
+                targets: pauseEffect,
+                amount: { from: -1, to: 16 },
+                duration: 900,
+                ease: 'Power2',
+                onComplete: () => {
+                    this.scene.pause();
+                }
+            });
         }
 
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;

@@ -44,31 +44,42 @@ class Start extends Phaser.Scene {
             if (!this.music.isPlaying && !this.music.isPaused) this.music.play(); // ← changed
 
             const cam = this.cameras.main;
-            const blur = cam.postFX.addBlur(0, 2, 2, 1);
-            blur.strength = 0;
+            const pixel = cam.postFX.addPixelate(16);
+            pixel.strength = 0;
+
+            if (this.started) {
+                this.scene.resume('World');
+            }
 
             this.tweens.add({
-                targets: blur,
-                strength: 1,
-                duration: 900,
+                targets: pixel,
+                amount: { from: -1, to: 16 },
+                duration: 500,
                 ease: 'Power2',
                 onComplete: () => {
-                    this.scene.sleep();
                     if (!this.started) {
                         this.scene.run('CharacterScene');
-                        this.scene.bringToTop('CharacterScene');
+                        startButton.setTexture('resume');
+                        startButton.setScale(0.52);
                         this.started = true;
-                    } else {
-                        this.scene.resume('World');
                     }
+                    this.scene.sleep();
+                    this.scene.bringToTop('CharacterScene');
                 }
             });
         });
 
         this.events.on('wake', () => {
             this.cameras.main.postFX.clear();
-            startButton.setTexture('resume');
-            startButton.setScale(0.52);
+            const pixel = this.cameras.main.postFX.addPixelate(16);
+            pixel.strength = 16;
+
+            this.tweens.add({
+                targets: pixel,
+                amount: { from: 16, to: -1 },
+                duration: 1000,
+                ease: 'Power2'
+            });
         });
 
         const style = {

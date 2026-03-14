@@ -11,6 +11,18 @@ export default class CharacterScene extends Phaser.Scene {
     }
 
     create() {
+        this.cameras.main.postFX.clear();
+        const remsumeEffect = this.cameras.main.postFX.addPixelate(-1);
+
+        this.tweens.add({
+            targets: remsumeEffect,
+            amount: { from: 16, to: -1},
+            duration: 900,
+            ease: 'Power2'
+            // onComplete: () => {
+            //     this.cameras.main.postFX.clear(); // remove todos os efeitos da câmera
+            // }
+        });
         const largura = 80;
         const altura  = 140;
 
