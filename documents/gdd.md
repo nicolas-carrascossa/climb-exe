@@ -164,40 +164,51 @@ Dessa forma, o público-alvo definido é coerente com os objetivos do projeto, a
 
 ## 2.1. Objetivos do Jogo (sprint 2)
 
-Como o objetivo narrativo do Climb.exe é a ascensão profissional ética, o jogador deve equilibrar o aprendizado técnico sobre Inteligência Artificial com a investigação das práticas inadequadas da empresa do jogo. Para isso e para progredir de fases, o usuário deve cumprir as seguintes ações:
+O objetivo central do Climb.exe é a ascensão profissional ética dentro da Nexus Corp. Para alcançar a vitória, o jogador deve atingir o objetivo lusório do jogo: chegar ao topo da hierarquia corporativa respeitando as regras e mecânicas estabelecidas pelo sistema.
+Ao longo da jornada, o progresso do jogador depende do equilíbrio entre o aprendizado técnico sobre Inteligência Artificial e a investigação das práticas inadequadas da empresa. Dessa forma, a progressão não ocorre apenas pela exploração do mapa, mas pelo cumprimento das regras e desafios propostos pelo jogo.
+Para progredir e alcançar o estado de vitória, o jogador deve realizar as seguintes ações:
+- Interação com NPCs
+  O jogador deve localizar e dialogar com personagens-chave, como a Secretária, o Supervisor e colegas de trabalho. Essas interações permitem desbloquear tarefas, receber orientações e obter informações importantes para a progressão da história.
+- Resolução de Puzzles Técnicos
+  O núcleo da jogabilidade está na resolução de puzzles baseados nos conteúdos da IBM SkillsBuild. O acerto desses desafios é obrigatório para liberar novos espaços do mapa e avançar para as próximas fases do jogo.
+- Sistema de Pontos de Prestígio
+Ao resolver corretamente os puzzles técnicos, o personagem acumula “pontos de prestígio”. Esses pontos representam o desempenho profissional do jogador dentro da empresa e são utilizados como critério para a promoção de cargos.
+- Exploração do Mapa
+Durante a exploração dos ambientes do jogo, o jogador pode encontrar objetos interativos, como o computador de trabalho presente na Fase 1. Esses elementos revelam informações sobre as práticas éticas da empresa e ajudam a construir o conflito narrativo.
+- Alcance do Nível Diretor
+O objetivo final da progressão é alcançar o cargo de Diretor e chegar à última sala do mapa, onde ocorre o confronto com o CEO da empresa.
+- Reformulação da Empresa
+No estágio final do jogo, o jogador tem a oportunidade de implementar novos valores éticos dentro da Nexus Corp. A vitória é consolidada quando o personagem substitui práticas voltadas apenas ao lucro pelo uso responsável da Inteligência Artificial, oficializado por meio de um documento de diretrizes éticas conquistado durante a gameplay.
 
-- Interação com NPCs-chave: localizar e dialogar com personagens (Secretária, Supervisor, Colega de Trabalho, por exemplo) para desbloquear tarefas e obter informações narrativas;
-- Resolução de puzzles técnicos: superar os desafios com base nos conteúdos dos cursos da IBM SkillsBuild. O acerto é obrigatório para liberar o acesso a novos espaços no mapa e às próximas fases; 
-- Acúmulo de “pontos de prestígio”: enquanto o jogador realiza os puzzles técnicos, a cada acerto, o personagem acumula “pontos de prestígio” para que seja possível a promoção de cargos dentro da empresa;
-- Exploração do mapa: encontrar objetos interativos, como o computador de trabalho na Fase 1, que revelam a “fraqueza ética” da empresa e contextualizam o conflito narrativo.
-- Alcance do nível Diretor: chegar à última sala do mapa, onde ocorrerá o confronto final com o CEO; 
-- Reformulação da empresa: implementar os novos valores éticos na (NOME DA EMPRESA), substituindo o lucro desenfreado pelo uso responsável da IA, por meio de um documento que oficialize a obrigatoriedade do uso ético da Inteligência Artificial.
 
 ## 2.2. Características do Jogo (sprint 2)
 
-Esta seção define a identidade técnica e estrutural do **Climb.exe**. Estabelecer o gênero, a plataforma e as referências é fundamental para delimitar o escopo do projeto e garantir que as escolhas de design estejam alinhadas à experiência de usuário desejada e às limitações tecnológicas do ambiente de execução.
+Esta seção define a identidade técnica e estrutural do Climb.exe. A definição do gênero, da plataforma e das referências é importante para delimitar o escopo do projeto e garantir que as decisões de design estejam alinhadas à experiência de usuário desejada.
 
 ### 2.2.1. Gênero do Jogo (sprint 2)
 
-O Climb.exe classifica-se como um RPG (Role-Playing Game) de perspectiva top-down focado em Educação (Serious Game). O jogo utiliza elementos de simulação corporativa e aventura para guiar o jogador através de uma narrativa de ascensão profissional, onde o progresso é determinado pelo domínio de conceitos técnicos em puzzles de estratégia e lógica.
+O Climb.exe é classificado como um RPG (Role-Playing Game) em perspectiva top-down, com foco educacional, caracterizando-se como um Serious Game.
+O jogo utiliza elementos de simulação corporativa e aventura para conduzir o jogador por uma narrativa de ascensão profissional. A progressão ocorre por meio da resolução de puzzles de lógica e estratégia relacionados ao aprendizado de conceitos sobre Inteligência Artificial.
 
 ### 2.2.2. Plataforma do Jogo (sprint 2)
 
 #### Dispositivo 
-Pode ser acessado pelo computador (desktop ou laptop), priorizando a interação via teclado e mouse para os puzzles.
+O jogo pode ser acessado por computadores (desktop ou laptop), com interface otimizada para interação por meio de teclado e mouse.
 
 #### Sistema/Navegadores
-Web (Navegadores compatíveis com HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge).
+Plataforma Web, compatível com navegadores que suportam HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge.
 
 ### 2.2.3. Número de jogadores (sprint 2)
 
-O jogo é estritamente **Single Player** (1 jogador). 
-O foco está na jornada individual de aprendizado e na imersão do usuário com os dilemas éticos e técnicos apresentados pela Nexus Corp.
+O jogo é Single Player (1 jogador).
+A experiência foi projetada para focar na jornada individual de aprendizado, permitindo que o jogador explore no seu próprio ritmo os desafios técnicos e os dilemas éticos apresentados ao longo da narrativa.
 
 ### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
 
-- Pokémon Fire Red / Undertale: Inspirações visuais para a estética pixel art  e a mecânica de movimentação e colisão em mapas feitos no Tiled (POKÉMON..., 2026; UNDERTALE, 2026).
-- Habbo Hotel: Inspiração para o design de ambientes corporativos e escritórios em perspectiva isométrica/top-down (HABBO..., 2026).
+Pokémon Fire Red / Undertale
+Servem como referência para a estética pixel art e para as mecânicas de movimentação e exploração em mapas no estilo top-down, desenvolvidos na ferramenta Tiled.
+Habbo Hotel
+Inspirou o design dos ambientes corporativos, especialmente a organização de escritórios e salas de reunião em perspectiva isométrica/top-down, contribuindo para a ambientação do cenário empresarial do jogo.
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
@@ -513,11 +524,11 @@ Supostamente o jogo terá apenas uma batalha, porém ainda não é uma certeza q
 
 O diagrama de cenas é uma representação visual que mapeia a arquitetura de navegação do jogo, demonstrando como o usuário transita entre os diferentes estados da aplicação. Ele é fundamental para o desenvolvimento pois define o fluxo e a estrutura das cenas, bem como o acontecimento de cada uma delas de forma temporal, sequencial e lógica.
 
-<br><img src="../assets/diagrama_de_cenas.png" width="90%"><br>
+<br><img src="../assets/img/diagrama_cenas.png" width="90%"><br>
   <sup>Fonte: Feito pelos autores por meio do site Lucid Chart</sup>
 </div>
 
-Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](https://lucid.app/lucidchart/fa7a28e9-6650-437e-968d-43eb06f10aa8/edit?viewport_loc=-1912%2C-966%2C6644%2C2869%2C0_0&invitationId=inv_065fb443-9617-42fd-a201-3c9ce942e7a4).
+Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](https://lucid.app/lucidchart/8d5deece-d7e1-4b22-a6fd-09ab7de8a375/edit?viewport_loc=-5481%2C-1335%2C8618%2C4652%2C0_0&invitationId=inv_7d986d7b-326e-45cd-a550-111bc236d059).
 
 ## 3.6. Regras do jogo (sprint 3)
 
@@ -865,19 +876,29 @@ Os casos de teste são procedimentos sistemáticos utilizados para verificar se 
 
 \# | pré-condição | descrição do teste | pós-condição 
 --- | --- | --- | --- 
-1 | O jogo deve estar na tela de abertura | Clicar no botão "Start" | A cena `Start` deve ser encerrada e o mapa deve carregar corretamente
-2 | O personagem deve estar no mapa próximo à secretária (NPC) | Aproximar o personagem da secretária até um distância inferior a 120 pixels | A mensagem "Pressione E para interagir" deve tornar-se visível na tela
-3 | A mensagem de interação (com um NPC) deve estar ativa | Pressionar a tecla "E" do teclado | A movimentação do personagem deve pausar e a `DialogScene` (diálogo) deve sobrepor o mapa
+1 | O jogo deve estar na tela de abertura | Clicar no botão "Start" | A cena `Start` deve ser encerrada e a cena `CharacterScene` deve ser inicializada
+2 | O personagem deve estar no mapa próximo à secretária (NPC) | Aproximar o personagem da secretária até um distância inferior a 120 pixels | A mensagem "Pressione E para interagir" deve tornar-se visível na tela, e o simbolo de exclamação deve aparecer sobre o NPC
+3 | A mensagem de interação (com um NPC) deve estar ativa | Pressionar a tecla "E" do teclado | A movimentação do personagem deve pausar e a `DialogScene` (diálogo) deve sobrepor o mapa, durante a interação o simbolo em cima do NPC deve mudar de "!" para "..."
 4 | O diálogo deve atingir o momento de inserção do nome do usuário (nickname) | Inserir um nome no campo de texto e pressionar "Enter" | O atributo `playerName` deve ser atualizado e o nome deve aparecer dinamicamente nas falas seguintes
 5 | O jogador deve estar em frente a uma porta bloqueada | Tentar atravessar a porta antes de completar a interação necessária (com a secretária) | A porta deve atuar como um obstáculo físico, impedindo a passagem
-6 | O diálogo com a Secretária deve ser finalizado | Pressionar "Enter" ou "Espaço" na última fala do roteiro | A `DialogScene` deve fechar e a cena do `Puzzle1Scene` (primeiro puzzle) deve ser iniciada automaticamente
+6 | O diálogo com a Secretária deve ser finalizado | Pressionar "Enter" ou "Espaço" na última fala do roteiro | A `DialogScene` deve fechar e a cena do `PuzzleLevel0Scene` (primeiro puzzle) deve ser iniciada automaticamente
 7 | O jogo deve estar na `Puzzle1Scene` com as peças azuis visíveis | Clicar e arrastar uma das peças (conteiners) de opção | O objeto deve seguir o movimento do cursor, mantendo o offset correto entre o clique e o centro da peça
-8 | Uma peça deve ser arrastada para a drop zone (slot - retângulo branco no centro) | Posicionar a peça dentro dos limites do retângulo de "SOLTE AQUI" | O quadrado branco (slot) tem que ficar verde, avisando que você pode soltar ali
+8 | Uma peça deve ser arrastada para a drop zone (slot - retângulo branco no centro) | Posicionar a peça dentro dos limites do retângulo de "SOLTE AQUI" | O quadrado branco (slot) tem que ficar azul, avisando que você pode soltar ali
 9 | O jogador está arrastando uma peça | Solta a peça em qualquer lugar vazio do mapa, fora do quadrado central | A peça deve "voar" sozinha de volta para o lugar de onde ela saiu originalmente
-10 | Uma peça do tipo "ERRO" deve ser solta no slot | Arrastar a opção incorreta para o alvo e soltar | Uma janela de feedback com borda vermelha deve surgir e o botão deve exibir "TENTAR NOVAMENTE"
+10 | Uma peça do tipo "ERRO" deve ser solta no slot | Arrastar a opção incorreta para o alvo e soltar | Uma janela de feedback com borda vermelha deve surgir e o botão deve exibir "TENTAR NOVAMENTE", 0 pontos devem sem somados aos pontos de intelecto
 11 | A janela de erro está aberta na tela | Clicar no botão "TENTAR NOVAMENTE" | A janela de aviso some e a peça volta para o lugar que estava para o jogador tentar de novo
-12 | O jogador arrastou a opção certa (ou meio certa) para o retângulo central | Soltar a peça correta (ou meio certa) dentro do retângulo | Uma janela com borda verde (ou amarela) deve abrir com um elogio e a explicação
-13 | A janela de acerto está aberta na tela | Ler a explicação e clicar no botão "CONTINUAR" | O puzzle fecha, o jogo volta para o mapa e a personagem pode se mexer novamente
+12 | O jogador arrastou a opção certa (ou meio certa) para o retângulo central | Soltar a peça correta (ou meio certa) dentro do retângulo | Uma janela com borda verde (ou amarela) deve abrir com um feedback, 10 pontos ou 5 pontos, respectivamente, devem ser somados aos pontos de intelecto
+13 | A janela de acerto está aberta na tela | Ler a explicação e clicar no botão "CONTINUAR" | Se os pontos atingirem o limite necessário, a animação 'pixeled' deve rodar e o cargo deve ser atualizado. Caso contrário, apenas retorna ao mapa.
+14 | Seleção de personagens aberta na tela | Clicar em um personagem  | A cena CharacterScene deve fechar e a cena de introdução narrativa (Context) deve ser iniciada.
+15 | Cargo Estagiario atualizado | andar até a primeira porta | A primeira porta que antes estava bloqueada deve abrir 
+16 | Primeira porta Desbloqueada | andar até a range do NPC da primeira fase | Interagir com o NPC, dialogo deve abrir, após dialogo dois puzzles devem abrir e funcionar como os puzzles prévios
+17 | Dois puzzles da primeira fase completos de maneira correta e um de maneira parcialmente correta | somar 25 pontos na primeira fase com os pontos adquiridos na fase 0 | Animação "pixeled" deve rodar e o cargo deve ser atualizado para Analista
+18 | A tela narrativa (Context) deve estar aberta e digitando o texto | Pressionar a tecla "Enter" enquanto o texto ainda está aparecendo letra por letra | A digitação automática deve ser interrompida e o parágrafo inteiro deve aparecer instantaneamente na tela, exibindo [Pressione Enter]
+19 | A cena World (mapa) deve estar ativa e o jogador controlando a personagem | Pressionar a tecla "ESC" | A movimentação deve pausar, a cena atual deve ser suspensa e o Menu Inicial (Start) deve voltar para a tela (pausa do jogo)
+20 | O Menu Inicial (Start) deve estar ativo na tela | Clicar no botão da engrenagem (Options) | A cena de Start dorme e a cena Options (configurações) é sobreposta na tela
+21 | A cena Options está aberta e a música de fundo está tocando | Clicar no ícone de Áudio/Música (SoundOn) | O ícone deve mudar para "SoundOff", o registro interno deve ser atualizado e a música de fundo deve ser pausada
+22 | A personagem está em frente a uma porta já desbloqueada | Andar na direção da porta até invadir a zona de colisão | A animação open_door deve tocar e a porta deve perder a colisão física, permitindo a passagem
+23 | Jogador tenta refazer um puzzle já resolvido com o NPC | O jogador interage com o NPC, abre o PuzzleLevel1 e acerta as respostas novamente | Como os pontos já foram dados, a pontuação global (score) não deve aumentar, evitando farm infinito de pontos
 
 ## 5.2. Testes de jogabilidade (playtests) (sprint 5)
 
@@ -909,6 +930,10 @@ O que poderia melhorar no jogo? | A responsividade do personagem aos controles, 
 *Relacione também quaisquer ideias que o grupo tenha para melhorias futuras*
 
 # <a name="c7"></a>7. Referências (sprint 5)
+
+IBGE. Censo Demográfico 2022: Identificação étnico-racial da população, por sexo e idade. Rio de Janeiro: IBGE, 2023. Disponível em: https://agenciadenoticias.ibge.gov.br/. Acesso em: 10 mar. 2026.
+
+PGB. Pesquisa Game Brasil 2024. Go Gamers, SX Group e ESPM, 2024. Disponível em: https://www.pesquisagamebrasil.com.br/. Acesso em: 10 mar. 2026.
 
 LUCID Software. **Requisitos do projeto e expectativas das partes interessadas**. Lucidchart, [s.d.]. Disponível em: <https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas>. Acesso em: 27 fev. 2026.
 
