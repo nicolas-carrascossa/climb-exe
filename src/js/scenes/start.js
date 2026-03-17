@@ -17,6 +17,9 @@ class Start extends Phaser.Scene {
     }
 
     create() {
+
+        this.scene.start('PuzzleLevel3Scene', { npc: null, dados: {} });
+        
         this.scene.launch('World');
         this.scene.get('World').events.once('create', () => {
             this.scene.pause('World');
