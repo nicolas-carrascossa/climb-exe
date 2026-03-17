@@ -23,6 +23,12 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         };
         this.HUD_SM = { ...this.HUD, fontSize: '15px' };
         this.HUD_LG = { ...this.HUD, fontSize: '26px' };
+        this.acceleration = 100;
+        this.time = 0;
+        this.greenCrate = null;
+        this.startTime = 0;
+        this.start = false;
+        this.velocity = 0;
     }
 
     preload() {
@@ -91,16 +97,30 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 label.destroy();
                 puzzleTittle.destroy();
                 
-                const greenCrate = this.add.image(450, 40, 'greenCrate').setScale(0.5).setDepth(5);
+                this.greenCrate = this.add.image(450, 40, 'greenCrate');
+                this.greenCrate.setScale(0.5).setDepth(5);
                 const yellowCrate = this.add.image(450, 40, 'yellowCrate').setScale(0.5).setDepth(5);
                 const redCrate = this.add.image(450, 40, 'redCrate').setScale(0.5).setDepth(5);
-
+                this.startTime = this.game.loop.delta;
+                this.start = true;
             });
 
     }
 
     update() {
-        // Lógica de atualização do puzzle, se necessário
+        // s = s0 + vt + ½at²
+        if (!this.start) return;
+        this.time += this.game.loop.delta/1000;
+        const s = 40 + (this.velocity * this.time) + (0.5 * this.acceleration * (this.time * this.time));
+        console.log(s)
+        this.greenCrate.y = s;
+    }
+
+    renderPosition(box) {
+        this.time += this.game.loop.delta/1000;
+        const s = 40 + (box.velocity * this.time) + (0.5 * this.acceleration * (this.time * this.time));
+        console.log(s)
+        box.y = s;
     }
 }
 
