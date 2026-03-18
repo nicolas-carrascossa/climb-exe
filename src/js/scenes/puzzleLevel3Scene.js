@@ -103,6 +103,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 .setOrigin(0.5)
                 .setDepth(5); // must be above button
 
+            
+
             // Hover effects
             btn.on('pointerover',  () => btn.setFillStyle(0x7b2ff7));
             btn.on('pointerout',   () => btn.setFillStyle(0x4a00e0));
@@ -114,6 +116,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 btn.destroy();
                 label.destroy();
                 puzzleTittle.destroy();
+                this.add.text(350, 40,`${this.dados.objs[this.index].pergunta}`, this.HUD_LG).setDepth(50)
                 
                 // this.greenCrate = this.add.image(450, 40, 'greenCrate');
                 // this.greenCrate.setScale(0.5).setDepth(5);
