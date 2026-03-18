@@ -135,8 +135,135 @@
                         }
                     ]
                 }
+            ],
+            "puzzle2": [
+                {
+                    "situacao": "",
+                    "opcoes": [
+                        {
+                            "id": 1,
+                            "label": "",
+                            "tipo": "",
+                            "feedback": ""
+                        },
+                        {
+                            "id": 2,
+                            "label": "",
+                            "tipo": "",
+                            "feedback": ""
+                        },
+                        {
+                            "id": 3,
+                            "label": "",
+                            "tipo": "",
+                            "feedback": ""
+                        }  
+                    ]
+
+                }
             ]
+        },
+        {
+            "speech": [
+    {
+        "speaker": "LUIZ",
+        "type": "luiz",
+        "text": "A Nexus Corp quer lançar um assistente virtual para atendimento ao cliente. Fui designado pra liderar. E você vai me ajudar."
+    },
+    {
+        "speaker": "PLAYER",
+        "type": "player",
+        "text": "Que tipo de assistente?"
+    },
+    {
+        "speaker": "LUIZ",
+        "type": "luiz",
+        "text": "Um modelo de NLP — Processamento de Linguagem Natural. Ele lê texto, entende intenção, responde. Parece mágico. Mas tem limites sérios que a maioria ignora."
+    },
+    {
+        "speaker": "PLAYER",
+        "type": "player",
+        "text": "Que tipo de limites?"
+    },
+    {
+        "speaker": "LUIZ",
+        "type": "luiz",
+        "text": "Ironia. Contexto cultural. Ambiguidade. O modelo não 'entende' de verdade — ele apenas calcula probabilidades. E quando o time de produto me manda esses casos de uso, eu preciso saber quais o modelo consegue resolver bem e quais vão falhar."
+    },
+    {
+        "speaker": "PLAYER",
+        "type": "player",
+        "text": "E agora você quer que eu faça essa triagem."
+    },
+    {
+        "speaker": "LUIZ",
+        "type": "luiz",
+        "text": "Exatamente. Separa esses cenários: o que o nosso modelo de NLP consegue fazer bem, e o que está além das suas capacidades atuais."
+    }
+],
+            "puzzle": [
+    {
+        "situacao": "A Nexus Corp quer lançar um assistente virtual de atendimento. Luiz precisa que você faça a triagem dos casos de uso: separe o que o modelo de NLP consegue executar bem do que ainda está além das suas capacidades.",
+        "cards": [
+            {
+                "id": 1,
+                "label": "Cliente escreve 'Quero cancelar minha assinatura.' O modelo identifica a intenção de cancelamento.",
+                "tipo": "NLP_RESOLVE_BEM",
+                "feedback": {
+                    "acerto": "Correto. Identificar intenções diretas e explícitas em texto é uma das tarefas mais consolidadas do NLP. O modelo reconhece padrões de linguagem associados a ações como cancelamento com alta precisão.",
+                    "erro": "Atenção! Quando o usuário expressa uma intenção de forma clara e direta, o NLP lida muito bem com isso. O modelo foi treinado exatamente para reconhecer esse tipo de padrão linguístico."
+                }
+            },
+            {
+                "id": 2,
+                "label": "Cliente escreve 'Nossa, que atendimento incrível...' em tom sarcástico. O modelo interpreta como elogio.",
+                "tipo": "NLP_TEM_DIFICULDADE",
+                "feedback": {
+                    "acerto": "Exato. Sarcasmo e ironia são um dos maiores desafios do NLP. Sem tom de voz ou contexto emocional, o modelo analisa as palavras isoladamente e frequentemente interpreta ironia como elogio genuíno.",
+                    "erro": "Cuidado! O NLP não enxerga tom de voz — ele lê palavras e calcula probabilidades. 'Atendimento incrível' ativa padrões positivos no modelo, mesmo que a intenção real seja o oposto. Ironia é um ponto cego crítico."
+                }
+            },
+            {
+                "id": 3,
+                "label": "Modelo classifica avaliações de produto como positivas, negativas ou neutras com base nas palavras usadas.",
+                "tipo": "NLP_RESOLVE_BEM",
+                "feedback": {
+                    "acerto": "Perfeito. Análise de sentimentos é uma das aplicações mais maduras do NLP. Com dados de treino suficientes, o modelo classifica o tom de textos com alta precisão.",
+                    "erro": "Esse é um ponto forte do NLP! Classificar sentimentos em texto é exatamente o tipo de tarefa para o qual os modelos de linguagem foram amplamente treinados e testados."
+                }
+            },
+            {
+                "id": 4,
+                "label": "Cliente mistura português e gírias regionais: 'Tô lesado com esse trem aí.' O modelo precisa entender o contexto cultural.",
+                "tipo": "NLP_TEM_DIFICULDADE",
+                "feedback": {
+                    "acerto": "Isso. Modelos de NLP são tão bons quanto os dados com que foram treinados. Gírias regionais, dialetos e misturas informais de linguagem são pontos cegos frequentes — especialmente em português brasileiro.",
+                    "erro": "Atenção! 'Tô lesado com esse trem' pode significar coisas completamente diferentes dependendo da região. Se o modelo não foi treinado com dados regionais brasileiros, ele não vai compreender esse contexto cultural — e vai errar a interpretação."
+                }
+            },
+            {
+                "id": 5,
+                "label": "Modelo extrai automaticamente nomes, datas e valores de contratos em texto corrido.",
+                "tipo": "NLP_RESOLVE_BEM",
+                "feedback": {
+                    "acerto": "Correto. Extração de entidades — nomes, datas, valores — é uma das aplicações mais consolidadas e precisas do NLP, amplamente usada em automação de documentos jurídicos e financeiros.",
+                    "erro": "Essa é uma tarefa clássica de NLP chamada NER — Named Entity Recognition. O modelo identifica e extrai entidades específicas do texto com alta confiabilidade. É exatamente o tipo de problema que o NLP resolve bem."
+                }
+            },
+            {
+                "id": 6,
+                "label": "Cliente pergunta 'Pode me ajudar?' sem nenhum contexto anterior. O modelo precisa inferir o assunto.",
+                "tipo": "NLP_TEM_DIFICULDADE",
+                "feedback": {
+                    "acerto": "Exato. Sem contexto anterior, 'Pode me ajudar?' não diz nada sobre o assunto. O modelo não consegue inferir a intenção com uma frase tão vaga — e tende a dar respostas genéricas ou errar completamente.",
+                    "erro": "Cuidado! O NLP depende de contexto para funcionar bem. Uma frase isolada e ambígua como essa não oferece pistas linguísticas suficientes para o modelo identificar a intenção do usuário. Ambiguidade sem contexto é uma limitação real."
+                }
+            }
+        ]
+    }
+]
         }
+
     ],
     "Vitor": [
         {},
@@ -198,6 +325,96 @@
                         "tipo": "RIGIDO",
                         "feedback": "Não exatamente. A IA Geral seria uma máquina capaz de fazer qualquer tarefa humana, algo que ainda é teórico."
                         }
+                    ]
+                }
+            ]
+        },
+        {
+            "speech": [
+                {
+                    "speaker": "VITOR",    
+                    "type": "vitor",   
+                    "text": "E aí! Como está o primeiro dia oficial como Analista? O clima aqui em cima é bem mais tenso que no lobby, né?"
+                },
+                {
+                   "speaker": "PLAYER",  
+                    "type": "player", 
+                    "text": "Com certeza. O Luiz não dá um segundo de descanso, parece que tudo é urgente por aqui." 
+                },
+                {
+                    "speaker": "VITOR",    
+                    "type": "vitor",   
+                    "text": "Nem me fale. Ele foca tanto nos prazos que às vezes esquece que, se a gente alimentar a IA com lixo, o resultado vai ser lixo. É o famoso 'Garbage In, Garbage Out'."
+                },
+                {
+                   "speaker": "PLAYER",  
+                    "type": "player", 
+                    "text": "Faz sentido. Se o dado não estiver limpo, não tem milagre que o algoritmo faça." 
+                },
+                {
+                    "speaker": "VITOR",    
+                    "type": "vitor",   
+                    "text": "Exato! Inclusive, estou tentando otimizar o banco de dados para o próximo treinamento e tem muita 'sujeira' técnica misturada. Consegue me dar uma mão para separar o que está pronto para o modelo do que é apenas ruído?"
+                }
+            ],
+            "puzzle":  [
+                {
+                    "situacao": "Ajude o Vitor a realizar o pré-processamento dos dados. Você deve identificar quais registros estão padronizados (Dados Limpos) e quais apresentam falhas técnicas (Dados Ruidosos) para garantir que a IA aprenda corretamente.",
+                    "opcoes": [
+                    {
+                        "id": 1,
+                        "label": " Registros com data e hora padronizados (ISO 8601)",
+                        "tipo": "LIMPOS",
+                        "feedback": {
+                            "acerto": "Excelente. Datas padronizadas permitem que o modelo entenda a cronologia dos eventos sem erros.",
+                            "erro": "Atenção. Quando datas e horários seguem um padrão técnico como ISO 8601, os sistemas conseguem interpretar corretamente a ordem dos eventos. Isso caracteriza dados limpos."
+                        }
+                    },
+                    {
+                        "id": 2,
+                        "label": "Valores nulos (NULL) em campos obrigatórios",
+                        "tipo": "RUIDOSOS",
+                        "feedback": {
+                            "acerto": "Correto. Campos vazios podem travar o treinamento ou gerar cálculos matemáticos enviesados.",
+                            "erro": "Cuidado. Valores nulos em campos importantes indicam ausência de informação. Esses dados precisam ser tratados antes do treinamento, pois podem causar erros ou distorções no modelo."
+                        }
+                    },
+                    {
+                        "id": 3,
+                        "label": "Texto com caracteres especiais ilegíveis (Erro de Encoding)",
+                        "tipo": "RUIDOSOS",
+                        "feedback": {
+                            "acerto": "Isso. Erros de codificação impedem que o processamento de linguagem natural entenda o conteúdo.",
+                            "erro": "Incorreto. Quando o texto possui caracteres ilegíveis ou corrompidos por erro de encoding, os sistemas não conseguem interpretar corretamente a informação, tornando o dado ruidoso."
+                        }
+                    },
+                    {
+                        "id": 4,
+                        "label": "Entradas duplicadas do mesmo evento no sistema",
+                        "tipo": "RUIDOSOS",
+                        "feedback": {
+                            "acerto": "Boa. Dados duplicados dão um peso falso a certas informações, 'viciando' o aprendizado da máquina.",
+                            "erro": "Atenção. Registros duplicados fazem o modelo acreditar que certos eventos são mais frequentes do que realmente são, gerando viés no aprendizado."
+                        }
+                    },
+                    {
+                        "id": 5,
+                        "label": "Rótulos (Labels) de categoria consistentes e revisados",
+                        "tipo": "LIMPOS",
+                        "feedback": {
+                            "acerto": "Perfeito. Categorias bem definidas são fundamentais para que a IA classifique as informações corretamente.",
+                            "erro": "Cuidado. Labels consistentes ajudam o modelo a entender corretamente cada categoria. Quando os rótulos estão organizados e revisados, eles representam dados limpos."
+                        }
+                    },
+                    {
+                        "id": 6,
+                        "label": "Números dentro da escala técnica esperada (Outliers tratados)",
+                        "tipo": "LIMPOS",
+                        "feedback": {
+                            "acerto": "Certinho. Dados normalizados facilitam a convergência do algoritmo durante o processamento.",
+                            "erro": "Atenção. Valores muito fora da escala esperada podem distorcer o aprendizado do modelo. Quando os outliers são tratados e os números estão dentro da escala adequada, os dados são considerados limpos."
+                        }
+                    }
                     ]
                 }
             ]
@@ -263,6 +480,101 @@
                         "tipo": "CORRETO",
                         "feedback": "Excelente. Ética em IA significa respeitar a privacidade e garantir que o uso de dados seja transparente."
                         }
+                    ]
+                }
+            ]
+        },
+        {
+            "speech": [
+                {
+                    "speaker": "LEO",    
+                    "type": "leo",   
+                    "text": "Parabéns pela promoção. Como Analista, você vai sentir a pressão: o Diretor quer velocidade, não privacidade."
+                },
+                {
+                   "speaker": "PLAYER",  
+                    "type": "player", 
+                    "text": "Já percebi. Querem que eu processe dados brutos sem filtros para poupar tempo." 
+                },
+                {
+                    "speaker": "LEO",    
+                    "type": "leo",   
+                    "text": "Pois é. Mas aqui está o segredo: faça o certo. Separe os dados sensíveis por baixo dos panos."
+                },
+                {
+                    "speaker": "PLAYER",  
+                    "type": "player", 
+                    "text": "Eles não vão notar o 'atraso' dos filtros?"
+                },
+                {
+                    "speaker": "LEO",    
+                    "type": "leo",   
+                    "text": "Se o seu modelo for impecável, a eficiência será seu disfarce. Eles nunca abrem os logs quando o resultado final brilha."
+                },
+                {
+                    "speaker": "LEO",    
+                    "type": "leo",   
+                    "text": "Comece por estes logs de Wi-Fi do shopping. Nosso limite de criptografia é curto: você tem apenas 3 slots para dados sensíveis. Escolha com sabedoria."
+                }
+            ],
+            "puzzle": [
+                {
+                    "situacao": "O jogador deverá alocar as informações dadas em formato de 6  cards em duas caixas de 'Dados comuns' e 'Dados sensíveis'. A box de dados comuns não possue limites de cards, enquanto a box de dados sensíveis possue um limite de 3 cards no máximo.",
+                    "opcoes": [
+                    {
+                        "id": 1,
+                        "label": "Fotos nítidas das câmeras de segurança",
+                        "tipo": "SENSIVEIS",
+                        "feedback": {
+                            "acerto": "Correto. Imagens de rostos sem autorização são dados críticos de privacidade.",
+                            "erro": "Cuidado! Imagens de rostos são Dados Biométricos. Sem anonimização (blur), elas permitem a identificação direta de indivíduos, o que viola as leis de privacidade e os pilares de IA Confiável."
+                        }
+                    },
+                    {
+                        "id": 2,
+                        "label": "Histórico de rotas de GPS dos clientes",
+                        "tipo": "SENSIVEIS",
+                        "feedback": {
+                            "acerto": "Isso. O rastreamento de localização individual é um risco ético alto.",
+                            "erro": "Atenção! A geolocalização precisa pode revelar hábitos íntimos e endereços residenciais. Isso é considerado PII (Personally Identifiable Information) por inferência e deve ser tratado com segurança máxima."
+                        }
+                    },
+                    {
+                        "id": 3,
+                        "label": "Quantidade de pessoas que entraram no shopping",
+                        "tipo": "COMUNS",
+                        "feedback": {
+                            "acerto": "Certo. Contagens numéricas gerais não identificam ninguém.",
+                            "erro": "Desnecessário. Dados agregados (contagem numérica) não possuem ligação com a identidade de ninguém. Colocá-los na caixa sensível sobrecarrega o sistema de criptografia sem necessidade técnica."
+                        }
+                    },
+                    {
+                        "id": 4,
+                        "label": "Lista de nomes e e-mails cadastrados no Wi-Fi",
+                        "tipo": "SENSIVEIS",
+                        "feedback": {
+                            "acerto": "Perfeito. Informações de contato direto devem ser protegidas.",
+                            "erro": "Risco Crítico! Nomes e e-mails são portas de entrada para ataques de engenharia social. Deixar esses dados expostos no processamento comum é uma falha grave de Governança de Dados"
+                        }
+                    },
+                    {
+                        "id": 5,
+                        "label": "Temperatura média dos corredores do shopping",
+                        "tipo": "COMUNS",
+                        "feedback": {
+                            "acerto": "Correto. Dados ambientais são puramente técnicos e inofensivos.",
+                            "erro": "Equívoco Técnico. A temperatura do ambiente é um dado físico que não afeta a privacidade humana. Ocupar um dos seus 3 slots sensíveis com isso impede que você proteja dados que realmente importam."
+                        }
+                    },
+                    {
+                        "id": 6,
+                        "label": "Temperatura média dos corredores do shopping",
+                        "tipo": "COMUNS",
+                        "feedback": {
+                            "acerto": "Isso. Padrões de horário ajudam na logística sem expor o indivíduo.",
+                            "erro": "Não é necessário proteger este card. Padrões temporais de fluxo são Dados Estatísticos. Eles servem para otimizar o ar-condicionado ou a segurança, sem expor a rotina de um cliente específico."
+                        }
+                    }
                     ]
                 }
             ]
