@@ -35,19 +35,14 @@
     ],
     [
         {
-            "speaker": "Narrador",
+            "speaker": "Secretária",
             "type": "narrador",
-            "text": "Excelente trabalho! Você foi promovido(a) a Analista de Dados. Como analista, você agora participa de projetos mais estratégicos e complexos. Seu conhecimento é essencial para a empresa!"
+            "text": "Atenção, estagiária. Os relatórios de desempenho técnico acabam de ser atualizados no sistema central e sua pontuação atingiu o nível de proficiência exigido."
         },
         {
-            "speaker": "Narrador",
+            "speaker": "Secretária",
             "type": "narrador",
-            "text": "Informações do seu novo cargo:\nCargo de efetivado. Responsável por analisar dados, desenvolver modelos de IA e otimizar algoritmos para melhorar os produtos da empresa."
-        },
-        {
-            "speaker": "{NAME}",
-            "type": "player",
-            "text": "Obrigada pela confiança! Agora como Analista, vou aprofundar meu conhecimento em dados e algoritmos. Estou determinada a entregar resultados e contribuir significativamente para os projetos da empresa."
+            "text": "Sua fase de experiência foi concluída com sucesso. A partir de agora, você está oficialmente promovida ao cargo de Analista de Dados Júnior. Dirija-se ao setor de desenvolvimento. Sua nova credencial já foi liberada!"
         }
     ],
     [
