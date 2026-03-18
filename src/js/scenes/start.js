@@ -18,7 +18,29 @@ class Start extends Phaser.Scene {
 
     create() {
 
-        this.scene.start('PuzzleLevel3Scene', { npc: null, dados: {} });
+        this.scene.start('PuzzleLevel3Scene', { npc: null, dados: {
+            "classes": [
+                "Caixa 1",
+                "Caixa 2",
+                "Caixa 3"
+            ],
+            "objs": [
+                {
+                    "name": "caixa 1",
+                    "right_column": 0,
+                    "mid_column": 1,
+                    "wrong_column": 2,
+                    "texture": "greenCrate"
+                },
+                {
+                    "name": "caixa 2",
+                    "right_column": 2,
+                    "mid_column": 1,
+                    "wrong_column": 0,
+                    "texture": "redCrate"
+                }
+            ]
+        } });
         
         this.scene.launch('World');
         this.scene.get('World').events.once('create', () => {

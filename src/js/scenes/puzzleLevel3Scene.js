@@ -21,14 +21,31 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             strokeThickness: 5,
             shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
         };
+        this.BOX_NAME = {
+            fontSize: '15px',
+            fontFamily: '"Rajdhani", sans-serif',
+            fontStyle: 'bold',
+            fill: '#ffffff',
+            stroke: '#1a0033',
+            strokeThickness: 5,
+            shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
+        }
         this.HUD_SM = { ...this.HUD, fontSize: '15px' };
         this.HUD_LG = { ...this.HUD, fontSize: '26px' };
-        this.acceleration = 100;
+        this.acceleration = 2;
         this.time = 0;
         this.greenCrate = null;
         this.startTime = 0;
         this.start = false;
         this.velocity = 0;
+        this.objects = [];
+        this.columns = [
+            {x: 0, y: 500 },
+            {x: 379, y: 500 },
+            {x: 758, y: 500 }
+        ]
+        this.shuffleData = []
+        this.index = 0;
     }
 
     preload() {
@@ -54,9 +71,9 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         ];
 
         // Tile layers — bg underneath, path on top
-        const bgLayer   = map.createLayer('bgLayer',   tilesets, 0, 0).setDepth(0);
-        const pathLayer = map.createLayer('pathLayer', tilesets, 0, 0).setDepth(1);
-        const dropLayer = map.createLayer('dropLayer', tilesets, 0, 0).setDepth(2)
+        const bgLayer   = map.createLayer('bgLayer',   tilesets, 0, 0).setDepth(0).setScale(0.988);
+        const pathLayer = map.createLayer('pathLayer', tilesets, 0, 0).setDepth(1).setScale(0.988);
+        const dropLayer = map.createLayer('dropLayer', tilesets, 0, 0).setDepth(2).setScale(0.988)
 
         // 'monitors' is an object layer (objectgroup), not a tile layer
         const monitorsLayer = map.getObjectLayer('monitors');
@@ -69,7 +86,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         }
 
         // Camera bounded to full map size
-        this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+        // this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+        // this.cameras.main.setZoom(0.9);
 
         let puzzleTittle = this.add.text(this.CX, this.CY, 'Puzzle 3: Filtragem de Dados', this.HUD_LG)
             .setOrigin(0.5)
@@ -97,30 +115,107 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 label.destroy();
                 puzzleTittle.destroy();
                 
-                this.greenCrate = this.add.image(450, 40, 'greenCrate');
-                this.greenCrate.setScale(0.5).setDepth(5);
-                const yellowCrate = this.add.image(450, 40, 'yellowCrate').setScale(0.5).setDepth(5);
-                const redCrate = this.add.image(450, 40, 'redCrate').setScale(0.5).setDepth(5);
-                this.startTime = this.game.loop.delta;
+                // this.greenCrate = this.add.image(450, 40, 'greenCrate');
+                // this.greenCrate.setScale(0.5).setDepth(5);
+                // const yellowCrate = this.add.image(450, 40, 'yellowCrate').setScale(0.5).setDepth(5);
+                // const redCrate = this.add.image(450, 40, 'redCrate').setScale(0.5).setDepth(5);
+                // this.startTime = this.game.loop.delta;
                 this.start = true;
+                this.processData();
             });
-
     }
 
     update() {
-        // s = s0 + vt + ½at²
-        if (!this.start) return;
-        this.time += this.game.loop.delta/1000;
-        const s = 40 + (this.velocity * this.time) + (0.5 * this.acceleration * (this.time * this.time));
-        console.log(s)
-        this.greenCrate.y = s;
+        if (this.start) {
+            this.renderPosition(this.shuffleData[this.index])
+            this.processPosition(this.shuffleData[this.index])
+        }
+    }
+
+    processData(data) {
+        let box1Text = this.add.text(this.columns[0].x+64, 486, this.dados.classes[0], this.BOX_NAME).setOrigin(0.5).setDepth(5);
+        let box2Text = this.add.text(this.columns[1].x+64, 486, this.dados.classes[1], this.BOX_NAME).setOrigin(0.5).setDepth(5);
+        let box3Text = this.add.text(this.columns[2].x+64, 486, this.dados.classes[2], this.BOX_NAME).setOrigin(0.5).setDepth(5);
+
+        this.shuffleData = this.shuffleArray(this.dados.objs)
+
+        this.shuffleData[this.index].obj = this.createObject(this.shuffleData[this.index].name, this.getRandomInt(0, 2))
+    }
+
+    getRandomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    shuffleArray(array) {
+        const newArray = [...array]; // Cria cópia
+        for (let i = newArray.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+        }
+        return newArray;
+    }
+
+    createObject(texture = "greenCrate", initial_column, right_column) {
+        const obj = this.add.image(this.columns[initial_column].x + 64, 40, texture).setScale(0.5).setDepth(5);
+        this.objects.push(obj);
+        obj.right_column = right_column;
+        obj.time = this.game.loop.delta/1000;
+        obj.velocity = 0;
+        
+        return obj;
+    }
+
+    processPosition(obj) {
+        if (this.isInColumn(obj.right_column, obj)) {
+            console.log('Object in right column!');
+            obj.obj.destroy()
+            this.index += 1
+            this.createNextObject();
+        } else if (this.isInColumn(obj.mid_column, obj)) {
+            console.log('Objeto meio certo');
+            obj.obj.destroy()
+            this.index += 1
+            this.createNextObject();
+        } else if (this.isInColumn(obj.wrong_column, obj)) {
+            console.log('Objeto errado');
+            obj.obj.destroy()
+            this.index += 1
+            this.createNextObject();
+        }
+    }
+
+    createNextObject() {
+        console.log(this.shuffleData[this.index])
+        if (this.index < this.shuffleData.length) {
+            this.shuffleData[this.index].obj = this.createObject(
+                this.shuffleData[this.index].texture, 
+                this.getRandomInt(0, 2)
+            );
+        }
+    }
+
+    isInColumn(column, obj) {
+        
+        const result = obj.x < this.columns[column].x + 128 && obj.x > this.columns[column].x && obj.y  > this.columns[column].y
+        if (result) {
+            console.log("True")
+        }
+        return result
+    }
+
+    removeObject(obj) {
+        obj.destroy();
+        this.objects = this.objects.filter(o => o !== obj);
+
     }
 
     renderPosition(box) {
-        this.time += this.game.loop.delta/1000;
-        const s = 40 + (box.velocity * this.time) + (0.5 * this.acceleration * (this.time * this.time));
-        console.log(s)
-        box.y = s;
+        box.obj.time += this.game.loop.delta/1000;
+        // console.log(box.time + "|" +box.velocity)
+        const s = 40 + (box.obj.velocity * box.obj.time) + (0.5 * this.acceleration * (box.obj.time * box.obj.time));
+        box.obj.velocity = box.obj.velocity + this.acceleration * box.obj.time
+        // console.log(s)
+        box.obj.y = s;
     }
 }
 

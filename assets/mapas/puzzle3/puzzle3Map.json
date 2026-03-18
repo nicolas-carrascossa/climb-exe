@@ -104,7 +104,7 @@
         {
          "columns":9,
          "firstgid":1,
-         "image":"TILESFACTORY\/1 Tiles\/factoryTiles.png",
+         "image":"factoryTiles.png",
          "imageheight":288,
          "imagewidth":288,
          "margin":0,
@@ -117,13 +117,13 @@
         {
          "columns":3,
          "firstgid":82,
-         "image":"TILESFACTORY\/3 Objects\/Monitors\/monitorTiles.png",
+         "image":"monitorTiles.png",
          "imageheight":96,
          "imagewidth":96,
          "margin":0,
          "name":"monitorTiles",
          "spacing":0,
-         "tilecount":9,
+         "tilecount":81,
          "tileheight":32,
          "tilewidth":32
         }],
