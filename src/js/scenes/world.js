@@ -18,9 +18,15 @@ class World extends Phaser.Scene {
         this.scorePainel = null;
         this.roles = ['Candidato', 'Estagiário', 'Analista', 'Gerente', 'Diretor'];
         this.rolesData = [];
-        this.roles_score_thresholds = [0, 5, 60, 110, 160]; // Pontuação necessária para cada cargo
+        this.roles_score_thresholds = [0, 5, 60, 110, 160];
         this.npcs = null;
         this.speechs = null;
+
+        // ── Física manual da animação de entrada ──────
+        this.animating = true;   // true = animação rodando, bloqueia movimento do player
+        this.velocity = 0;       // velocidade vertical atual (px/s), começa em 0
+        this.acceleration = 800; // "gravidade" da queda (px/s²)
+        this.velocityX = 200
     }
 
     preload() {
@@ -37,7 +43,7 @@ class World extends Phaser.Scene {
             frameHeight: 48
         });
 
-        this.load.spritesheet('boss', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', { //mudar e ajustar para sprite da secretaria
+        this.load.spritesheet('WorkerSheetBrownWhite', 'assets/sprites/officesprites/WorkerSheetBrownWhite.png', {
             frameWidth: 32,
             frameHeight: 32
         });
@@ -71,7 +77,6 @@ class World extends Phaser.Scene {
             frameWidth: 32,
             frameHeight: 48
         });
-
         this.load.spritesheet('general', 'assets/sprites/npcs/general.png', {
             frameWidth: 32,
             frameHeight: 48
@@ -95,47 +100,30 @@ class World extends Phaser.Scene {
         const decoLayer     = map.createLayer('deco', tilesets, 0, 0);
         const decoObjLayer  = map.createLayer('deco_objects', tilesets, 0, 0);
         const topWallLayer  = map.createLayer('topwall', tilesets, 0, 0);
-        const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
-        const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
+        // door e npcs são Object Layers — tratados com createFromObjects abaixo
+
         const cam = this.cameras.main;
 
-        // const role_index = this.registry.get('role_index');
-        // const closeAnim = this.cameras.main.postFX.addPixelate(32);
-        // const openAnim = this.cameras.main.postFX.addPixelate(1);
-
-        // this.tweens.add({
-        //     targets: closeAnim,
-        //     amount: { from: 1, to: 32 },
-        //     duration: 1000,
-        //     ease: 'linear',
-        //     onComplete: () => {
-        
         const pauseEffect = this.cameras.main.postFX.addPixelate(16);
-
         this.tweens.add({
             targets: pauseEffect,
             amount: { from: -1, to: 16 },
             duration: 1000,
             ease: 'Power2',
-            // onComplete: () => {
-            //     pauseEffect.amount = 32;
-            // }
         });
         this.events.on('resume', () => {
             this.cameras.main.postFX.clear();
             const remsumeEffect = this.cameras.main.postFX.addPixelate(-1);
-
             this.tweens.add({
                 targets: remsumeEffect,
                 amount: { from: 16, to: -1},
                 duration: 900,
                 ease: 'Power2',
                 onComplete: () => {
-                    this.cameras.main.postFX.clear(); // remove todos os efeitos da câmera
+                    this.cameras.main.postFX.clear();
                 }
             });
         })
-        // ── Transição de entrada 
 
         // Placar
         this.registry.set('role_index', 0);
@@ -155,18 +143,15 @@ class World extends Phaser.Scene {
             shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
         };
 
-        // Linha 1 — Cargo
         this.textCargo = this.add.text(5, 5,
             `Cargo :  ${this.roles[this.registry.get('role_index')]}`, style)
             .setScrollFactor(0).setDepth(100);
 
-        // Linha 2 — "Intelecto "
         const y2 = 5 + this.textCargo.height;
         this.textIntelecto = this.add.text(5, y2, `Intelecto`, {
             ...style, backgroundColor: '#00000000', padding: { x: pad.x, y: 0 }
         }).setScrollFactor(0).setDepth(100);
 
-        // Imagem da lâmpada
         this.bulbIcon = this.add.image(
             5 + this.textIntelecto.width,
             y2 + fs / 2.5,
@@ -174,14 +159,12 @@ class World extends Phaser.Scene {
         ).setDisplaySize(fs, fs).setOrigin(0.35, 0.6)
         .setScrollFactor(0).setDepth(100);
 
-        // Score
         this.textScore = this.add.text(
             -8 + this.textIntelecto.width + fs + 4, y2,
             `:  ${this.registry.get('score')}`, {
             ...style, backgroundColor: '#00000000', padding: { x: 0, y: 0 }
         }).setScrollFactor(0).setDepth(100);
 
-        // Eventos de atualização
         this.registry.events.on('changedata-score', (parent, value) => {
             this.textScore.setText(`: ${value}`);
             this.textCargo.setText(`Cargo: ${this.roles[this.registry.get('role_index')]}`);
@@ -196,8 +179,6 @@ class World extends Phaser.Scene {
             this.unlockDoor(value);
         });
 
-
-        // ── Diálogos da secretária ──────────────────────────
         this.secretariaFalas = [
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bom dia!\n Você deve ser o(a) novo(a) estagiário(a), certo? Seja bem-vindo(a) à Nexus Corp!' },
             { speaker: 'PLAYER',  type: 'player', text: 'Sim, sou eu!' },
@@ -210,19 +191,18 @@ class World extends Phaser.Scene {
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparado(a)?' },
         ];
 
-        this.interactionMensage = this.add.text(
-                350, 370, '', 
-                { 
-                    fontSize: '13px', 
-                    color: '#fff', 
-                    wordWrap: { width: 210 } 
-                }
-            ).setVisible(false).setScrollFactor(0).setDepth(100);
+        this.interactionMensage = this.add.text(350, 370, '', {
+
+            ...style,
+            wordWrap: { width: 210 }
+
+        }).setVisible(false).setScrollFactor(0).setDepth(100);
 
         this.exclamationIcon = this.add.image(0, 0, 'exclamation').setScale(0.08).setVisible(false).setDepth(100);
         this.dialogIcon = this.add.image(0, 0, 'dialogIcon').setScale(0.08).setVisible(false).setDepth(100);
+
         // ── Player ────────────────────────────────────
-        this.player = this.physics.add.sprite(782, 1900, 'player');
+        this.player = this.physics.add.sprite(645, 1700, 'player'); // começa em 1700 (acima da posição final 1900)
         this.player.setFrame(1);
         this.player.body.setSize(19, 32);
         this.player.body.setOffset(6, 16);
@@ -251,7 +231,6 @@ class World extends Phaser.Scene {
             });
         });
 
-        
         this.anims.create({
             key: 'open_door',
             frames: this.anims.generateFrameNumbers('glass_door', { start: 0, end: 6 }),
@@ -266,13 +245,13 @@ class World extends Phaser.Scene {
         });
 
         const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
-        this.doors = doorObjects; // Armazena as portas para referência futura
+        this.doors = doorObjects;
         doorObjects.forEach(door_obj => {
             this.configureDoor(door_obj);
         })
 
         const npcObjects = map.createFromObjects('npcs', { classType: Phaser.GameObjects.Sprite });
-        this.npcs = npcObjects; // Armazena os NPCs para referência futura
+        this.npcs = npcObjects;
         npcObjects.forEach(npc_obj => {
             this.configureNpc(npc_obj);
         });
@@ -280,15 +259,9 @@ class World extends Phaser.Scene {
         // ── Teclas ────────────────────────────────────
         this.keyE = this.input.keyboard.addKey('E');
         this.keyObjects = this.input.keyboard.addKeys({ 
-            W: 'W', 
-            A: 'A', 
-            S: 'S', 
-            D: 'D', 
+            W: 'W', A: 'A', S: 'S', D: 'D', 
             back: 'ESC',
-            up: 'UP',
-            down: 'DOWN',
-            left: 'LEFT',
-            right: 'RIGHT'
+            up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT'
         });
 
         // ── Colisões ──────────────────────────────────
@@ -304,7 +277,6 @@ class World extends Phaser.Scene {
         decoLayer.setDepth(40);
         decoObjLayer.setDepth(50);
         this.player.setDepth(55);
-        // this.npc.setDepth(55);
         topWallLayer.setDepth(65);
 
         // ── Mundo e câmera ────────────────────────────
@@ -315,6 +287,14 @@ class World extends Phaser.Scene {
     }
 
     update() {
+        // ── Animação de entrada ───────────────────────
+        // Enquanto animating for true, só roda a física manual
+        // Quando terminar, animating vira false e o jogo flui normalmente
+        if (this.animating) {
+            this.renderPosition();
+            return; // interrompe o update — não executa movimento nem input
+        }
+
         this.movePlayer();
         this.animPlayer();
 
@@ -336,6 +316,35 @@ class World extends Phaser.Scene {
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
     }
 
+    renderPosition() {
+        // dt = tempo do último frame em segundos (ex: 0.016 para 60fps)
+        // Dividir por 1000 converte milissegundos para segundos
+        const dt = this.game.loop.delta / 1000;
+
+        // Aumenta a velocidade a cada frame: v = v + a * dt
+        // Ex: se acceleration=800 e dt=0.016 → velocity aumenta 12.8 px/s por frame
+        this.velocity += this.acceleration * dt;
+
+        // Calcula a nova posição Y somando o deslocamento deste frame: y = y + v * dt
+        // Quanto maior a velocity, maior o salto de posição a cada frame
+        const novaY = this.player.y + this.velocity * dt;
+        const novaX = this.player.x + this.velocityX * dt
+
+        // Verifica se passou da posição final (1900)
+        // Usa >= em vez de == porque com floats nunca seria exatamente 1900
+        if (novaY >= 1900) {
+            this.player.setPosition(novaX, novaY); // trava exatamente na posição final
+            this.velocity = 0;  
+            this.velocityX = 0     // zera a velocidade
+            this.animating = false;  // libera o jogo para funcionar normalmente
+            return;
+        }
+
+        // Move o player para a nova posição calculada
+        // Usamos setPosition em vez de física do Phaser para ter controle total
+        this.player.setPosition(novaX, novaY);
+    }
+
     changeRoleAnim() {
         const role_index = this.registry.get('role_index');
         const closeAnim = this.cameras.main.postFX.addPixelate(32);
@@ -353,7 +362,6 @@ class World extends Phaser.Scene {
                 this.player.body.reset(782, 1900);
                 this.player.setFrame(1);
                 
-                // Resetar estado dos NPCs e esconder mensagens
                 this.npcs.forEach(npc => {
                     npc.nearZone = false;
                     npc.messageHappened = false;
@@ -376,7 +384,6 @@ class World extends Phaser.Scene {
                 })
             }
         })
-
     }
 
     movePlayer() {
@@ -406,7 +413,6 @@ class World extends Phaser.Scene {
     }
 
     animPlayer() {
-        // ── Movimento e animação ──────────────────────
         if (this.keyObjects.A.isDown || this.keyObjects.left.isDown) {
             this.player.setFlip(true, false);
             this.playAnim('walk-lateral');
@@ -424,13 +430,13 @@ class World extends Phaser.Scene {
 
     playAnim(key) {
         if (this.currentAnim !== key) {
-        if (key === "idle") {
-            this.player.anims.stop();
+            if (key === "idle") {
+                this.player.anims.stop();
+                this.currentAnim = key;
+                return;
+            }
+            this.player.anims.play(key, true);
             this.currentAnim = key;
-            return;
-        }
-        this.player.anims.play(key, true);
-        this.currentAnim = key;
         }
     }
 
@@ -445,8 +451,8 @@ class World extends Phaser.Scene {
             onEnd: (sucess) => {
                 this.scene.resume();
             },
-            puzzle: puzzle, // Passa o nome da cena do puzzle para o diálogo
-            npc: npc_obj // Passa o objeto NPC para o diálogo
+            puzzle: puzzle,
+            npc: npc_obj
         });
     }
 
@@ -454,12 +460,12 @@ class World extends Phaser.Scene {
         this.physics.add.existing(door, true);
         door.body.setSize(64, 64);
         door.setScale(1.8, 2.2);
-        door.y -= 4; // Ajusta a posição para centralizar o sprite
+        door.y -= 4;
         door.setDepth(60);
         door.opened = false;
         door.block = door.getData('block');
         door.nearZone = false;
-        door.level = door.getData('level'); // Associa a porta a um nível específico
+        door.level = door.getData('level');
 
         const nearZone = this.add.zone(door.x, door.y, 100, 140);
         const nearZone2 = this.add.zone(door.x, door.y, 120, 160);
@@ -473,7 +479,7 @@ class World extends Phaser.Scene {
                 door.once('animationcomplete', () => {
                     this.speed = 150;
                     door.opened = true;
-                    door.body.checkCollision.none = true; // Permite passagem após abrir
+                    door.body.checkCollision.none = true;
                 })
             }
         })
@@ -485,29 +491,27 @@ class World extends Phaser.Scene {
                     door.setFrame(0);
                     door.opened = false;
                     door.body.checkCollision.none = false;
-                }) // Restaura colisão ao sair da zona
+                })
             }
             if (door.nearZone) {
-                door.nearZone = false; // Reseta a flag ao sair da zona
+                door.nearZone = false;
             }
         });
 
-        // Cria zona para o batente ESQUERDO
         const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 62);
         this.physics.add.existing(batenteEsquerdo, true);
         this.physics.add.collider(this.player, batenteEsquerdo);
         
-        // Cria zona para o batente DIREITO
         const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 62);
         this.physics.add.existing(batenteDireito, true);
-        this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
-        this.physics.add.collider(this.player, door,
-        );
+        this.physics.add.collider(this.player, batenteDireito);
+        this.physics.add.collider(this.player, door);
     }
 
     configureNpc(npc) {
         const name = npc.name;
         const direction = npc.getData('direction');
+
         if(this.textures.exists(name)) {
             npc.setTexture(name)
         } else {
@@ -519,7 +523,6 @@ class World extends Phaser.Scene {
         npc.won1 = npc.getData('won1');
         npc.won2 = npc.getData('won2');
 
-        // npc.setImmovable(true);
         switch (direction) {
             case 'down': npc.setFrame(1); break;
             case 'up': npc.setFrame(10); break;
@@ -550,7 +553,7 @@ class World extends Phaser.Scene {
                 this.exclamationIcon.setVisible(false);
             }
             if (npc.nearZone) {
-                npc.nearZone = false; // Reseta a flag ao sair da zona
+                npc.nearZone = false;
             }
         });
     }
@@ -584,7 +587,6 @@ class World extends Phaser.Scene {
     async loadRoles() {
         this.rolesData = await fetch('src/data/roles.json').then(res => res.json());
     }
-
 }
 
 export default World;
