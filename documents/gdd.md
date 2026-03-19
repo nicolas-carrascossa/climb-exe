@@ -117,7 +117,12 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
 
-*Descreva brevemente a solução desenvolvida para o parceiro de negócios. Descreva os aspectos essenciais para a criação de valor da ideia do produto com o objetivo de ajudar a entender melhor a realidade do cliente e entregar uma solução que está alinhado com o que ele espera. Observe a seção 2 e verifique que ali é possível trazer mais detalhes, portanto seja objetivo aqui. Atualize esta descrição até a entrega final, conforme desenvolvimento.*
+A educação no Brasil ainda enfrenta desafios estruturais relacionados ao acesso, permanência e engajamento dos estudantes. Dados da PNAD Contínua: Educação (IBGE, 2023) indicam que, apesar do avanço no acesso ao ensino e às tecnologias digitais, a continuidade dos estudos permanece como um obstáculo relevante. Além disso, tanto em cursos tradicionais quanto no ensino online, observa-se a presença de metodologias predominantemente passivas, que limitam a participação ativa dos alunos e reduzem o engajamento ao longo do processo de aprendizagem. Esse cenário contribui para a desmotivação dos estudantes e para o aumento dos índices de evasão, evidenciando a necessidade de abordagens educacionais mais interativas e centradas no aluno.
+Diante desse contexto, a solução proposta consiste no desenvolvimento do Climb.exe, um jogo digital educacional em 2D com estética pixel, voltado para estudantes universitários interessados em inteligência artificial. Inspirado em Pokémon fire red, Habbo Hotel, 
+Undertale e no curso SkillsBuild da IBM, o jogo tem como objetivo transformar conteúdos teóricos em experiências interativas e práticas, promovendo aprendizado ativo. A narrativa se passa em um ambiente corporativo, onde o jogador acompanha a evolução do personagem protagonista que inicia como estagiário e progride na carreira até cargos de liderança, aprendendo e enfrentando desafios sobre inteligência artificial e ética, incluindo situações que envolvem decisões sobre vieses e responsabilidade no uso ético da inteligência artificial.
+A forma de uso do jogo baseia-se em progressão por níveis estruturados em módulos de aprendizagem. O jogador inicia com desafios introdutórios e, ao avançar, desbloqueia novas salas que simulam situações do ambiente corporativo. Durante a jornada, interage com personagens (NPCs) que apresentam problemas baseados em conceitos de IA, como classificação de dados, reconhecimento de padrões, tomada de decisão e identificação de vieses algorítmicos. As mecânicas envolvem resolução de puzzles e interação com o ambiente, sempre acompanhadas de feedback imediato, permitindo ao jogador compreender seus erros e acertos. A progressão é representada por um sistema de pontos de intelecto.
+Além disso, a solução integra conceitos reais de inteligência artificial de forma aplicada, abordando temas como machine learning, sistemas de recomendação e ética no uso de dados. Essa abordagem conecta teoria e prática em um contexto próximo ao mercado de trabalho, tornando o aprendizado mais significativo e estimulando o pensamento crítico do jogador.
+Como benefícios, o jogo proporciona ao usuário uma experiência de aprendizagem mais dinâmica, interativa e envolvente, contribuindo para maior absorção do conteúdo e redução da evasão. Para organizações e iniciativas educacionais, representa uma solução inovadora alinhada às demandas da transformação digital. Já para a sociedade, contribui para a democratização do conhecimento em inteligência artificial, ampliando o acesso a conteúdos relevantes e preparando indivíduos para lidar com tecnologias cada vez mais presentes no cotidiano.
 
 ### 1.1.6. Matriz de Riscos (sprint 4)
 
@@ -930,6 +935,10 @@ O que poderia melhorar no jogo? | A responsividade do personagem aos controles, 
 *Relacione também quaisquer ideias que o grupo tenha para melhorias futuras*
 
 # <a name="c7"></a>7. Referências (sprint 5)
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. PNAD Contínua: Acesso à internet e à televisão e posse de telefone móvel celular para uso pessoal 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/41026-em-2023-88-0-das-pessoas-com-10-anos-ou-mais-utilizaram-internet. Acesso em: 19 mar. 2026.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. PNAD Contínua: Educação 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/educacao/17270-pnad-continua.html. Acesso em: 19 mar. 2026.
 
 IBGE. Censo Demográfico 2022: Identificação étnico-racial da população, por sexo e idade. Rio de Janeiro: IBGE, 2023. Disponível em: https://agenciadenoticias.ibge.gov.br/. Acesso em: 10 mar. 2026.
 
