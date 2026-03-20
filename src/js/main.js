@@ -21,7 +21,7 @@ let play = true;
 const config = {
     type: Phaser.AUTO,
     width: 900,
-    height: 500,
+    height: 510,
     transparent: true,
     backgroundColor: 0x000000,
     physics: {
