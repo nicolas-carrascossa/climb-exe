@@ -40,12 +40,17 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.velocity = 0;
         this.objects = [];
         this.columns = [
-            {x: 0, y: 500 },
-            {x: 379, y: 500 },
-            {x: 758, y: 500 }
+            {x: 64, y: 494 },
+            {x: 448, y: 494 },
+            {x: 832, y: 494 }
         ]
         this.shuffleData = []
         this.index = 0;
+        this.columnsBox = []
+        this.gravity = 100
+        this.score = 0;
+        this.speed = 150
+        this.scoreText = null
     }
 
     preload() {
@@ -60,6 +65,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     }
 
     create() {
+        // Sem gravidade global - só vamos aplicar nos objetos que caem
         console.log('Dados recebidos em PuzzleLevel3Scene:', this.dados);
 
         const map = this.make.tilemap({ key: 'Puzzle3' });
@@ -71,23 +77,22 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         ];
 
         // Tile layers — bg underneath, path on top
-        const bgLayer   = map.createLayer('bgLayer',   tilesets, 0, 0).setDepth(0).setScale(0.988);
-        const pathLayer = map.createLayer('pathLayer', tilesets, 0, 0).setDepth(1).setScale(0.988);
-        const dropLayer = map.createLayer('dropLayer', tilesets, 0, 0).setDepth(2).setScale(0.988)
+        const bgLayer   = map.createLayer('bgLayer',   tilesets, 0, 0).setDepth(0);
+        const pathLayer = map.createLayer('pathLayer', tilesets, 0, 0).setDepth(1);
+        const dropLayer = map.createLayer('dropLayer', tilesets, 0, 0).setDepth(2)
 
         // 'monitors' is an object layer (objectgroup), not a tile layer
-        const monitorsLayer = map.getObjectLayer('monitors');
+        const monitorsLayer = map.getObjectLayer('monitorObjLayer');
         if (monitorsLayer) {
             monitorsLayer.objects.forEach(obj => {
-                this.add.text(obj.x, obj.y, obj.name, this.HUD_SM)
-                    .setOrigin(0, 1) // Tiled y is bottom-left of object
+                this.physics.add.existing(obj, true)
+                this.columnsBox.push(obj)
+                console.log(obj.x)
+                this.add.text(obj.x+64, obj.y+16, this.dados.classes[obj.id-1], this.HUD_SM)
+                    .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
                     .setDepth(2);
             });
         }
-
-        // Camera bounded to full map size
-        // this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
-        // this.cameras.main.setZoom(0.9);
 
         let puzzleTittle = this.add.text(this.CX, this.CY, 'Puzzle 3: Filtragem de Dados', this.HUD_LG)
             .setOrigin(0.5)
@@ -114,32 +119,74 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 btn.destroy();
                 label.destroy();
                 puzzleTittle.destroy();
-                
-                // this.greenCrate = this.add.image(450, 40, 'greenCrate');
-                // this.greenCrate.setScale(0.5).setDepth(5);
-                // const yellowCrate = this.add.image(450, 40, 'yellowCrate').setScale(0.5).setDepth(5);
-                // const redCrate = this.add.image(450, 40, 'redCrate').setScale(0.5).setDepth(5);
-                // this.startTime = this.game.loop.delta;
+                this.columns.forEach((column) => {
+                    const zone = this.add.zone(column.x, column.y, 128, 32)
+                    this.physics.add.existing(zone, true)
+                    column.zone = zone
+                })
+
+                this.scoreText = this.add.text(20, 20, "Pontos: 0", this.HUD).setDepth(3)
+
                 this.start = true;
                 this.processData();
+                // this.createObject("greenCrate", 0, 0, 0);
+
+
             });
+
+        this.keyObjects = this.input.keyboard.addKeys({ 
+            left: 'Q',
+            right: "E",
+            special: "SPACE"
+        });
+
     }
 
     update() {
-        if (this.start) {
-            this.renderPosition(this.shuffleData[this.index])
-            this.processPosition(this.shuffleData[this.index])
+        if(this.start) {
+            this.moveCurrentObj()
         }
     }
 
+    moveCurrentObj() {
+        if(typeof this.shuffleData[this.index] == 'undefined') return
+        const currentColumn = this.shuffleData[this.index].currentColumn
+        this.shuffleData[this.index].obj.setVelocityY(150);
+        if (Phaser.Input.Keyboard.JustDown(this.keyObjects.left)) {
+            if (currentColumn == 0) {
+                this.shuffleData[this.index].obj.setPosition(this.columns[this.columns.length - 1].x, this.shuffleData[this.index].obj.y)
+                this.shuffleData[this.index].currentColumn = this.columns.length - 1
+            } else {
+                this.shuffleData[this.index].obj.setPosition(this.columns[currentColumn - 1].x, this.shuffleData[this.index].obj.y)
+                this.shuffleData[this.index].currentColumn -= 1 
+            }
+        }
+        if (Phaser.Input.Keyboard.JustDown(this.keyObjects.right)){
+            if (currentColumn == this.columns.length - 1) {
+                this.shuffleData[this.index].obj.setPosition(this.columns[0].x, this.shuffleData[this.index].obj.y)
+                this.shuffleData[this.index].currentColumn = 0
+            } else {
+                this.shuffleData[this.index].obj.setPosition(this.columns[currentColumn + 1].x, this.shuffleData[this.index].obj.y)
+                this.shuffleData[this.index].currentColumn += 1 
+            }
+        }
+        if (this.keyObjects.special.isDown) this.shuffleData[this.index].obj.setVelocityY(this.speed * 2);
+    }
+
     processData(data) {
-        let box1Text = this.add.text(this.columns[0].x+64, 486, this.dados.classes[0], this.BOX_NAME).setOrigin(0.5).setDepth(5);
-        let box2Text = this.add.text(this.columns[1].x+64, 486, this.dados.classes[1], this.BOX_NAME).setOrigin(0.5).setDepth(5);
-        let box3Text = this.add.text(this.columns[2].x+64, 486, this.dados.classes[2], this.BOX_NAME).setOrigin(0.5).setDepth(5);
 
         this.shuffleData = this.shuffleArray(this.dados.objs)
 
-        this.shuffleData[this.index].obj = this.createObject(this.shuffleData[this.index].name, this.getRandomInt(0, 2))
+        const currentData = this.shuffleData[this.index];
+        this.shuffleData[this.index].obj = this.createObject(
+            currentData.texture,
+            this.getRandomInt(0, 2),
+            currentData.right_column,
+            currentData.mid_column,
+            currentData.wrong_column
+        )
+
+
     }
 
     getRandomInt(min, max) {
@@ -155,41 +202,125 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         return newArray;
     }
 
-    createObject(texture = "greenCrate", initial_column, right_column) {
-        const obj = this.add.image(this.columns[initial_column].x + 64, 40, texture).setScale(0.5).setDepth(5);
+    createObject(texture = "greenCrate", initial_column, right_column, mid_column, wrong_column) {
+        const obj = this.physics.add.image(this.columns[initial_column].x, 40, texture).setScale(0.5).setDepth(5);
+        this.shuffleData[this.index].currentColumn = initial_column;
+        // obj.body.setVelocityY(150); // Gravidade só neste objeto
         this.objects.push(obj);
+        this.columns.map((column, index) => {
+            obj.check = false
+            this.physics.add.overlap(obj, column.zone, () => {
+                if(obj.y >= this.columns[right_column].y) {
+                    obj.destroy()
+                    this.index += 1
+                    this.scoreText.setText("Pontos: " + this.score)
+                    if(this.index == this.shuffleData.length) {
+                        this.finishGame();
+                        return
+                    }
+                    const currentData = this.shuffleData[this.index];
+                    this.shuffleData[this.index].obj = this.createObject(
+                        currentData.texture,
+                        this.getRandomInt(0, 2),
+                        currentData.right_column,
+                        currentData.mid_column,
+                        currentData.wrong_column
+                    )
+                    return
+                }
+
+                if (obj.check) return;
+
+                if(index == right_column) {
+                    this.score += 2
+                } else if (index == mid_column) {
+                    this.score += 1
+                }
+                console.log("Pontos: " + this.score)
+                obj.check = true
+            })
+        })
         obj.right_column = right_column;
+        obj.mid_column = mid_column;
+        obj.wrong_column = wrong_column;
         obj.time = this.game.loop.delta/1000;
         obj.velocity = 0;
         
         return obj;
     }
-
-    processPosition(obj) {
-        if (this.isInColumn(obj.right_column, obj)) {
-            console.log('Object in right column!');
-            obj.obj.destroy()
-            this.index += 1
-            this.createNextObject();
-        } else if (this.isInColumn(obj.mid_column, obj)) {
-            console.log('Objeto meio certo');
-            obj.obj.destroy()
-            this.index += 1
-            this.createNextObject();
-        } else if (this.isInColumn(obj.wrong_column, obj)) {
-            console.log('Objeto errado');
-            obj.obj.destroy()
-            this.index += 1
-            this.createNextObject();
+    
+    finishGame() {
+        let corTxt = null;
+        let feedback = null;
+        if(this.score > 7) {
+            corTxt = "#00ff88"
+            feedback = "Você foi muito bem!"
+        } else if (this.score <= 7 && this.score >= 5) {
+            corTxt = "#ffff00"
+            feedback = "Você passou, mas poderia ter ido melhor"
+        } else if (this.score < 5) {
+            corTxt = "#ff4444"
+            feedback = "Por favor, tente novamente"
         }
+
+        const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0); // ← 450, 250
+
+        const bg = this.add.rectangle(0, 0, 420, 200, 0x000000, 0.92);
+        janela.add(bg);
+
+        const topGfx = this.add.graphics();
+        topGfx.fillStyle(parseInt(corTxt.replace('#', '0x')), 0.8);
+        topGfx.fillRect(-210, -100, 420, 2);
+        janela.add(topGfx);
+
+        janela.add(this.add.text(0, -78, "Pontos: " + this.score, {
+        ...this.HUD_SM, fill: corTxt
+        }).setOrigin(0.5));
+
+        janela.add(this.add.text(0, -18, feedback, {
+        ...this.HUD, fill: '#ffffff', align: 'center',
+        wordWrap: { width: 370 }
+        }).setOrigin(0.5));
+
+        const labelBotao = "Continuar";
+        const btnTxt = this.add.text(0, 68, labelBotao, {
+        ...this.HUD_SM, fill: '#666666'
+        }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+
+        btnTxt.on("pointerover", () => btnTxt.setColor(corTxt));
+        btnTxt.on("pointerout",  () => btnTxt.setColor('#666666'));
+        btnTxt.on("pointerdown", () => {
+        janela.destroy();
+        // this.input.enabled = true;
+        // if (escolha.tipo === "ERRO") {
+        //     this.retornarPecas();
+        // } else if (this.level < this.dados.length - 1) {
+        //     this.level++;
+        //     this.pecasParaReset.forEach(c => c.destroy());
+        //     this.pecasParaReset = [];
+        //     this.refreshSituation();
+        //     this.criarPecas(this.level);
+        // } else {
+        //     this.finalizarPuzzle(true);
+        // }
+        });
+
+        janela.add(btnTxt);
+
+        janela.setScale(0);
+        this.tweens.add({ targets: janela, scale: 1, duration: 250, ease: "Back.easeOut" });
     }
 
     createNextObject() {
         console.log(this.shuffleData[this.index])
         if (this.index < this.shuffleData.length) {
+            const currentData = this.shuffleData[this.index];
             this.shuffleData[this.index].obj = this.createObject(
-                this.shuffleData[this.index].texture, 
-                this.getRandomInt(0, 2)
+                currentData.texture,
+                this.getRandomInt(0, 2),
+                currentData.right_column,
+                currentData.mid_column,
+                currentData.wrong_column
             );
         }
     }
@@ -209,14 +340,14 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
     }
 
-    renderPosition(box) {
-        box.obj.time += this.game.loop.delta/1000;
-        // console.log(box.time + "|" +box.velocity)
-        const s = 40 + (box.obj.velocity * box.obj.time) + (0.5 * this.acceleration * (box.obj.time * box.obj.time));
-        box.obj.velocity = box.obj.velocity + this.acceleration * box.obj.time
-        // console.log(s)
-        box.obj.y = s;
-    }
+    // renderPosition(box) {
+    //     box.obj.time += this.game.loop.delta/1000;
+    //     // console.log(box.time + "|" +box.velocity)
+    //     const s = 40 + (box.obj.velocity * box.obj.time) + (0.5 * this.acceleration * (box.obj.time * box.obj.time));
+    //     box.obj.velocity = box.obj.velocity + this.acceleration * box.obj.time
+    //     // console.log(s)
+    //     box.obj.y = s;
+    // }
 }
 
 export default PuzzleLevel3Scene;
