@@ -87,6 +87,8 @@ class World extends Phaser.Scene {
         this.load.spritesheet('FemaleB', 'assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleA',   'assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleB',   'assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+
+        this.load.spritesheet('exclamationG',   'assets/sprites/exclamationG.png',   { frameWidth: 1024, frameHeight: 1024 });
     }
 
     create() {
@@ -284,6 +286,8 @@ class World extends Phaser.Scene {
         this.cameras.main.setBounds(0, 0, 2560, 2560);
         this.cameras.main.startFollow(this.player);
         this.cameras.main.setZoom(1);
+
+        
     }
 
     update() {
@@ -565,8 +569,13 @@ class World extends Phaser.Scene {
             if (d.level === level_index) {
                 console.log(`Destrancando porta do nível ${level_index}`);
                 d.block = false;
+                this.add.sprite( d.x, d.y - 60, 'exclamationG').setScale(0.05).setDepth(200)
+               
+                
             }
+            
         });
+
 
         let warning = this.add.text(this.player.x - 100, this.player.y - 50, 'Nova porta destrancada!', {
             fontSize: '14px',
