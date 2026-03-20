@@ -108,6 +108,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 .setOrigin(0.5)
                 .setDepth(5); // must be above button
 
+            
+
             // Hover effects
             btn.on('pointerover',  () => btn.setFillStyle(0x7b2ff7));
             btn.on('pointerout',   () => btn.setFillStyle(0x4a00e0));

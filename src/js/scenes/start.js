@@ -31,7 +31,8 @@ class Start extends Phaser.Scene {
                     "right_column": 0,
                     "mid_column": 1,
                     "wrong_column": 2,
-                    "texture": "greenCrate"
+                    "texture": "greenCrate",
+                    "pergunta": "que cor e o ceu?"
                 },
                 {
                     "name": "caixa 2",
@@ -63,6 +64,7 @@ class Start extends Phaser.Scene {
                     "wrong_column": 2,
                     "texture": "greenCrate"
                 }
+            
             ]
         } });
         
