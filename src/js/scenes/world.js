@@ -518,6 +518,7 @@ class World extends Phaser.Scene {
         npc.messageHappened = false;
         npc.won1 = npc.getData('won1');
         npc.won2 = npc.getData('won2');
+        npc.won = []
 
         // npc.setImmovable(true);
         switch (direction) {
