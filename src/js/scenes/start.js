@@ -26,6 +26,7 @@ class Start extends Phaser.Scene {
             ],
             "objs": [
                 {
+                    
                     "name": "caixa 1",
                     "right_column": 0,
                     "mid_column": 1,
@@ -38,6 +39,29 @@ class Start extends Phaser.Scene {
                     "mid_column": 1,
                     "wrong_column": 0,
                     "texture": "redCrate"
+                },
+                {
+                    
+                    "name": "caixa 1",
+                    "right_column": 0,
+                    "mid_column": 1,
+                    "wrong_column": 2,
+                    "texture": "greenCrate"
+                },
+                {
+                    "name": "caixa 2",
+                    "right_column": 2,
+                    "mid_column": 1,
+                    "wrong_column": 0,
+                    "texture": "redCrate"
+                },
+                {
+                    
+                    "name": "caixa 1",
+                    "right_column": 0,
+                    "mid_column": 1,
+                    "wrong_column": 2,
+                    "texture": "greenCrate"
                 }
             ]
         } });
