@@ -494,14 +494,14 @@ Figura 16: tileset para construção de escritório
 
 ### 3.3.5. Trilha sonora (sprint 4)
 
-*Descreva a trilha sonora do jogo, indicando quais músicas serão utilizadas no mundo e nas fases. Utilize listas ou tabelas para organizar esta seção. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes.*
+Decidimos criar nossa própria trilha sonora para o nosso jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som para a produção dos temas que compõem o jogo. 
 
-*Exemplo de tabela*
+
 \# | titulo | ocorrência | autoria
 --- | --- | --- | ---
-1 | tema de abertura | tela de início | própria
-2 | tema de combate | cena de combate com inimigos comuns | Hans Zimmer
-3 | ... 
+1 | Tema inicial | tela de início | própria
+2 | Tema do jogo | escritório | própria
+3 | Tema Puzzles | tela do puzzle | própria
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
