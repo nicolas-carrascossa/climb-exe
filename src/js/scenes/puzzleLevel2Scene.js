@@ -1,26 +1,333 @@
 class PuzzleLevel2Scene extends Phaser.Scene {
-    constructor() {
-        super({
-          key: "puzzleLevel2Scene"
-        });
-    }
+  constructor() {
+      super({
+        key: "PuzzleLevel2Scene"
+      });
+  }
 
-    init(data) {
-    
+  init(data) {
+    // Centros
+    this.CX     = 450;
+    this.CY     = 250;
+
+    this.onEnd  = data.onEnd || null;
+    this.npc = data.npc || null;
+    this.puzzles = data.dados;
+    this.currentPuzzle = 0;
+    this.currentPieceIndex = 0;
+
+    this.HUD = {
+      fontSize: '20px',
+      fontFamily: '"Rajdhani", sans-serif',
+      fontStyle: 'bold',
+      fill: '#ffffff',
+      stroke: '#1a0033',
+      strokeThickness: 5,
+      shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
+    };
+    this.HUD_SM = { ...this.HUD, fontSize: '15px' };
+    this.HUD_LG = { ...this.HUD, fontSize: '26px' };
   }
 
   create() {
-    const textoZ1 = this.add.text(200, 280, "DADOS COMUNS", {
-        fill: '#6e6bc6'
-    }).setOrigin(0.5);
-    const textoZ2 = this.add.text(200, 200, "DADOS COMUNS", {
-        fill: '#6e6bc6'
-    }).setOrigin(0.5);
-
-    console.log('PuzzleLevel2Scene criada com dados:', this.dados);
+    console.log('PuzzleLevel2Scene criada com dados:', this.puzzles);
     //this.cameras.main.setBackgroundColor('#1a1a2e');
     this.add.rectangle(0, 0, 900, 500, 0x000000, 0.88).setOrigin(0).setScrollFactor(0);
+  
+    const CX = this.CX;
+    const CY = this.CY;
 
+    // Cria uma linha horizontal para dividir o título da 'situação' que vem logo abaixo
+    const div = this.add.graphics().setScrollFactor(0);
+    div.fillStyle(0x6e6bc6, 0.4);
+    div.fillRect(CX - 200, CY - 190, 400, 1);
+
+    // Situação
+    this.add.text(CX, CY - 200, "Situação :", {
+      ...this.HUD_SM, fill: '#aaaaaa'
+    }).setOrigin(0.5).setScrollFactor(0);
+
+    this.situationText = this.add.text(CX, CY - 148, this.puzzles[this.currentPuzzle].situacao, {
+      ...this.HUD, fill: '#ffff00', align: 'center',
+      wordWrap: { width: 580 }
+    }).setOrigin(0.5).setScrollFactor(0);
+
+    this.createDropZones()
+
+    this.criarPecaAtual();
+    this.configurarInput();
+  }
+
+  createDropZones() {
+    const CX = this.CX;
+    const CY = this.CY;
+    const SLOT_Y = CY - 10;
+
+    // Limpa as zonas de drop antigas caso a cena esteja avançando para o próximo puzzle
+    if (this.leftLabel) this.leftLabel.destroy();
+    if (this.rightLabel) this.rightLabel.destroy();
+    if (this.slotGfxLeft) this.slotGfxLeft.destroy();
+    if (this.slotGfxRight) this.slotGfxRight.destroy();
+    if (this.slotLeft) this.slotLeft.destroy();
+    if (this.slotRight) this.slotRight.destroy();
+
+    // Extrai as opções do puzzle atual a partir do JSON
+    const puzzleAtual = this.puzzles[this.currentPuzzle];
+    const listaOpcoes = puzzleAtual.opcoes || puzzleAtual.cards;
+    
+    // Extrai os 2 tipos que existem nas opções
+    const tipos = [...new Set(listaOpcoes.map(opcao => opcao.tipo))];
+    const tipoEsquerda = tipos[0] || "ESQUERDA";
+    const tipoDireita = tipos[1] || "DIREITA";
+
+    const formatarRotulo = (tipo) => {
+        if (tipo === "SENSIVEIS") return "DADOS SENSÍVEIS";
+        if (tipo === "COMUNS") return "DADOS COMUNS";
+        if (tipo === "LIMPOS") return "DADOS LIMPOS";
+        if (tipo === "RUIDOSOS") return "DADOS RUIDOSOS";
+        if (tipo === "NLP_RESOLVE_BEM") return "RESOLVE BEM";
+        if (tipo === "NLP_TEM_DIFICULDADE") return "TEM DIFICULDADE";
+        return tipo.replace(/_/g, " "); // Fallback genérico (ex: NLP_RESOLVE_BEM -> NLP RESOLVE BEM)
+    };
+
+    // --- ZONA ESQUERDA ---
+    this.add.text(CX - 200, SLOT_Y - 50, formatarRotulo(tipoEsquerda), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.leftLabel = this.add.text(CX - 200, SLOT_Y - 50, formatarRotulo(tipoEsquerda), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.slotGfxLeft = this.add.graphics();
+    this._drawSlot(this.slotGfxLeft, CX - 200, SLOT_Y, false);
+    
+    this.slotLeft = this.add.rectangle(CX - 200, SLOT_Y, 200, 70, 0x000000, 0).setInteractive({ dropZone: true });
+    this.slotLeft.setData("tipoZona", tipoEsquerda);
+
+    // --- ZONA DIREITA ---
+    this.add.text(CX + 200, SLOT_Y - 50, formatarRotulo(tipoDireita), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.rightLabel = this.add.text(CX + 200, SLOT_Y - 50, formatarRotulo(tipoDireita), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.slotGfxRight = this.add.graphics();
+    this._drawSlot(this.slotGfxRight, CX + 200, SLOT_Y, false);
+    
+    this.slotRight = this.add.rectangle(CX + 200, SLOT_Y, 200, 70, 0x000000, 0).setInteractive({ dropZone: true });
+    this.slotRight.setData("tipoZona", tipoDireita);
+  }
+
+  _drawSlot(gfx, x, y, active) {
+    gfx.clear();
+    const color = active ? 0x6e6bc6 : 0x333355;
+    gfx.fillStyle(color, active ? 0.8 : 0.4);
+    gfx.fillRect(x - 100, y - 35, 200, 2); // Cima
+    gfx.fillRect(x - 100, y + 33, 200, 2); // Baixo
+    gfx.fillRect(x - 100, y - 35, 2,  70); // Esquerda
+    gfx.fillRect(x +  98, y - 35, 2,  70); // Direita
+  }
+
+  criarPecaAtual() {
+    const CX = this.CX;
+    const PIECE_Y = this.CY + 120; // Nasce centralizada na parte de baixo
+
+    // Pega as opções do array baseando-se no índice atual
+    const puzzleAtual = this.puzzles[this.currentPuzzle];
+    const listaOpcoes = puzzleAtual.opcoes || puzzleAtual.cards;
+    const opcaoAtual = listaOpcoes[this.currentPieceIndex];
+
+    this.currentPiece = this.add.container(CX, PIECE_Y);
+    this.currentPiece.setData("startX", CX);
+    this.currentPiece.setData("startY", PIECE_Y);
+    this.currentPiece.setData("id", opcaoAtual.id);
+    this.currentPiece.setData("tipoCorreto", opcaoAtual.tipo);
+
+    const gfx = this.add.graphics();
+    this._drawPieceUnderline(gfx, false);
+
+    const hitArea = this.add.rectangle(0, 0, 190, 70, 0x000000, 0).setInteractive({ draggable: true, useHandCursor: true });
+
+    const label = this.add.text(0, -6, opcaoAtual.label, {
+      ...this.HUD, align: 'center', wordWrap: { width: 170 }
+    }).setOrigin(0.5);
+
+    hitArea.on("pointerover", () => {
+      this._drawPieceUnderline(gfx, true);
+      label.setColor('#ffff00');
+      this.currentPiece.setScale(1.05);
+    });
+    hitArea.on("pointerout", () => {
+      this._drawPieceUnderline(gfx, false);
+      label.setColor('#ffffff');
+      this.currentPiece.setScale(1);
+    });
+
+    this.currentPiece.add([gfx, hitArea, label]);
+  }
+
+  // Desenha a barra colorida que fica abaixo de cada opção de resposta
+  _drawPieceUnderline(gfx, hover) {
+    gfx.clear();
+    gfx.fillStyle(hover ? 0xffff00 : 0x6e6bc6, hover ? 0.9 : 0.5);
+    gfx.fillRect(-85, 28, 170, 2);
+  }
+
+  // registra os eventos de arrastar e soltar os cards (opções de resposta)
+  configurarInput() {
+    // quando o jogador inicia o arrasto
+    this.input.on("dragstart", (pointer, gameObject) => {
+      const c = gameObject.parentContainer;
+      c.dragOffsetX = pointer.x - c.x;
+      c.dragOffsetY = pointer.y - c.y;
+      c.setDepth(10);
+    });
+    // quando o jogador move o mouse
+    this.input.on("drag", (pointer, gameObject) => {
+      const c = gameObject.parentContainer;
+      c.x = pointer.x - c.dragOffsetX;
+      c.y = pointer.y - c.dragOffsetY;
+    });
+
+    // Quando passa por cima de qualquer zona de drop
+    this.input.on("dragenter", (pointer, gameObject, dropZone) => {
+      if(dropZone.getData("tipoZona") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, true);
+      if(dropZone.getData("tipoZona") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, true);
+      if(dropZone === this.slotLeft)  this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, true);
+      if(dropZone === this.slotRight) this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, true);
+    });
+
+    this.input.on("dragleave", (pointer, gameObject, dropZone) => {
+      if(dropZone.getData("tipoZona") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, false);
+      if(dropZone.getData("tipoZona") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, false);
+      if(dropZone === this.slotLeft)  this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, false);
+      if(dropZone === this.slotRight) this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, false);
+    });
+
+    // Quando solta a carta dentro de uma das caixas
+    this.input.on("drop", (pointer, gameObject, dropZone) => {
+      const container = gameObject.parentContainer;
+      
+      this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, false);
+      this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, false);
+
+      container.x = dropZone.x;
+      container.y = dropZone.y;
+      container.setDepth(0);
+      
+      // Lê as informações para checar se acertou
+      const tipoDaPeca = container.getData("tipoCorreto");
+      const tipoDaZona = dropZone.getData("tipoZona");
+      
+      const acertou = (tipoDaPeca === tipoDaZona);
+      
+      const puzzleAtual = this.puzzles[this.currentPuzzle];
+      const listaOpcoes = puzzleAtual.opcoes || puzzleAtual.cards;
+      const opcaoCompleta = listaOpcoes[this.currentPieceIndex];
+
+      this.mostrarFeedback(opcaoCompleta, acertou);
+    });
+
+    // quando solta o card em um lugar vazio/inválido     
+    this.input.on("dragend", (pointer, gameObject, dropped) => {
+      if (!dropped) {
+        gameObject.parentContainer.setDepth(0);
+        this.retornarPeca();
+      }
+    });
+  }
+
+  // Devolve somente a peça atual caso o jogador solte no vazio
+  retornarPeca() {
+    if (this.currentPiece) {
+        this.tweens.add({
+            targets: this.currentPiece,
+            x: this.currentPiece.getData("startX"),
+            y: this.currentPiece.getData("startY"),
+            duration: 500, ease: "Cubic.easeOut"
+        });
+    }
+  }
+
+  mostrarFeedback(escolha, acertou) {
+    const corTxt = acertou ? "#00ff88" : "#ff4444";
+    const titulo = acertou ? "CORRETO" : "ERRO";
+    const textoFeedback = acertou ? escolha.feedback.acerto : escolha.feedback.erro;
+
+    const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);
+
+    const bg = this.add.rectangle(0, 0, 420, 220, 0x000000, 0.95);
+    janela.add(bg);
+
+    const topGfx = this.add.graphics();
+    topGfx.fillStyle(parseInt(corTxt.replace('#', '0x')), 0.8);
+    topGfx.fillRect(-210, -110, 420, 2);
+    janela.add(topGfx);
+
+    janela.add(this.add.text(0, -88, titulo, {
+      ...this.HUD_SM, fill: corTxt
+    }).setOrigin(0.5));
+
+    janela.add(this.add.text(0, -18, textoFeedback, {
+      ...this.HUD, fill: '#ffffff', align: 'center',
+      wordWrap: { width: 370 }
+    }).setOrigin(0.5));
+
+    const labelBotao = acertou ? "Continuar" : "Tentar Novamente";
+    const btnTxt = this.add.text(0, 80, labelBotao, {
+      ...this.HUD_SM, fill: '#666666'
+    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+
+    btnTxt.on("pointerover", () => btnTxt.setColor(corTxt));
+    btnTxt.on("pointerout",  () => btnTxt.setColor('#666666'));
+    
+    btnTxt.on("pointerdown", () => {
+      janela.destroy();
+      this.input.enabled = true;
+
+      if (!acertou) {
+        this.retornarPeca();
+      } else {
+        this.currentPiece.destroy();
+        this.currentPieceIndex++;
+
+        const puzzleAtual = this.puzzles[this.currentPuzzle];
+        const listaOpcoes = puzzleAtual.opcoes || puzzleAtual.cards;
+
+        // Verifica se ainda tem mais opções de resposta no JSON deste puzzle
+        if (this.currentPieceIndex < listaOpcoes.length) {
+            this.criarPecaAtual();
+        } else if (this.currentPuzzle < this.puzzles.length - 1) {
+            // Avança para o próximo puzzle
+            this.currentPuzzle++;
+            this.currentPieceIndex = 0;
+            this.refreshSituation();
+            this.createDropZones();
+            this.criarPecaAtual();
+        } else {
+            // Fim das opções deste puzzle
+            this.finalizarPuzzle(true);
+        }
+      }
+    });
+
+    janela.add(btnTxt);
+    janela.setScale(0);
+    this.tweens.add({ targets: janela, scale: 1, duration: 250, ease: "Back.easeOut" });
+  }
+
+  finalizarPuzzle(sucesso) {
+    if (sucesso) {
+      // Garante que a pontuação só seja dada 1 vez por NPC ao fim do puzzle completo
+      if (this.npc && this.npc.wonLevel2 !== 10) {
+        this.npc.wonLevel2 = 10;
+        // Dá 20 pontos por puzzle concluído
+        this.registry.set('score', this.registry.get('score') + 20);
+      }
+
+      this.events.emit("PUZZLE_RESOLVIDO");
+      if (typeof this.onEnd === 'function') {
+        this.onEnd(sucesso);
+      }
+      this.scene.stop();
+    }
+  }
+
+  refreshSituation() {
+    if (this.situationText) {
+      this.situationText.setText(this.puzzles[this.currentPuzzle].situacao);
+    }
   }
 }
 

@@ -57,18 +57,20 @@ class Start extends Phaser.Scene {
                 duration: 500,
                 ease: 'Power2',
                 onComplete: () => {
-                //     this.scene.sleep();
-                //     if (!this.started) {
-                //         this.scene.run('CharacterScene');
-                //         this.scene.bringToTop('CharacterScene');
-                //         this.started = true;
-                //     } else {
-                //         this.scene.resume('World');
-                //     }
-                this.scene.pause('World'); 
-                this.scene.stop("Start");
-                this.scene.launch('PuzzleLevel2Scene'); 
-                this.scene.bringToTop('PuzzleLevel2Scene');
+                    this.scene.sleep();
+                    //this.started = true;
+                    if (!this.started) {
+                        this.scene.run('CharacterScene');
+                        this.scene.bringToTop('CharacterScene');
+                        this.started = true;
+                    } else {
+                        this.scene.resume('World');
+                    }
+                // // this.scene.stop("Start");
+                // // this.scene.launch('World');
+                // this.scene.stop('CharacterScene');
+                // this.scene.run('puzzleLevel2Scene');
+                // this.scene.bringToTop('puzzleLevel2Scene');
                 }
             });
         });

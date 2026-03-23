@@ -99,6 +99,7 @@ class World extends Phaser.Scene {
         const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
         const cam = this.cameras.main;
 
+        const pauseEffect = this.cameras.main.postFX.addPixelate(16);
         // ── Transição de entrada 
         const blur = cam.postFX.addBlur(0, 2, 2, 1);
         blur.strength = 1;
