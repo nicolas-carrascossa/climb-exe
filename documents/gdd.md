@@ -1,6 +1,5 @@
 <img src="../assets/img/inteli.png">
 
-
 # GDD - Game Design Document - Módulo 1 - Inteli
 
 ## Nome do Grupo: Climb.exe
@@ -28,7 +27,6 @@ Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leone
 [Anexos](#c8)
 
 <br>
-
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 4)
 
@@ -80,13 +78,13 @@ Tendo isso em mente, o poder de barganha dos fornecedores é considerado médio/
 
 ##### Análise da Rivalidade entre Concorrentes Existentes
 
-Ao analisar as rivalidades entre concorrentes existentes no mercado de EdTech, destacam-se como concorrentes diretos do IBM SkillsBuild: Coursera (e Coursera for Business), LinkedIn Learning, Udemy (e Udemy Business), Skillsoft (Percipio) e Pluralsight. Essas plataformas competem com a IBM tanto no atendimento a clientes individuais quanto no desenvolvimento profissional e acadêmico, oferecendo cursos online, trilhas de carreira, certificações e programas de desenvolvimento profissional. 
+Ao analisar as rivalidades entre concorrentes existentes no mercado de EdTech, destacam-se como concorrentes diretos do IBM SkillsBuild: Coursera (e Coursera for Business), LinkedIn Learning, Udemy (e Udemy Business), Skillsoft (Percipio) e Pluralsight. Essas plataformas competem com a IBM tanto no atendimento a clientes individuais quanto no desenvolvimento profissional e acadêmico, oferecendo cursos online, trilhas de carreira, certificações e programas de desenvolvimento profissional.
 
-Haja vista a presença de múltiplas plataformas globais com grande escala de usuários, extensos catálogos de cursos e a forte atuação na indústria, intensifica-se a disputa pelo mercado, configurando um ambiente altamente competitivo, no qual as empresas disputam concomitantemente usuários individuais, parcerias institucionais e organizações. Nesse contexto, as plataformas adotam diferentes estratégias para lidar com essa competitividade, como assinaturas mensais e anuais, venda individual de cursos, planos corporativos negociados por volume e modelos com acesso parcial gratuito. 
+Haja vista a presença de múltiplas plataformas globais com grande escala de usuários, extensos catálogos de cursos e a forte atuação na indústria, intensifica-se a disputa pelo mercado, configurando um ambiente altamente competitivo, no qual as empresas disputam concomitantemente usuários individuais, parcerias institucionais e organizações. Nesse contexto, as plataformas adotam diferentes estratégias para lidar com essa competitividade, como assinaturas mensais e anuais, venda individual de cursos, planos corporativos negociados por volume e modelos com acesso parcial gratuito.
 
 Com isso, a sensibilidade dos consumidores é ampliada ao custo-benefício e o poder de precificação de cada empresa é reduzido, resultando em margens mais estreitas e na necessidade de grande escala operacional para a sustentabilidade financeira, assim, é evidenciada uma grande guerra de preços.
 
-A diferenciação do setor, configura-se como moderada, já que, os principais fatores de disparidade incluem: amplitude de catálogo (Udemy e LinkedIn Learning), parcerias acadêmicas e certificações reconhecidas (Coursera), portfólio corporativo robusto (Skillsoft), e foco técnico com avaliações de habilidades e personalização tecnológica (Pluralsight). entretanto, tais estratégias tendem a ser rapidamente replicadas, reduzindo as vantagens competitivas no longo prazo . 
+A diferenciação do setor, configura-se como moderada, já que, os principais fatores de disparidade incluem: amplitude de catálogo (Udemy e LinkedIn Learning), parcerias acadêmicas e certificações reconhecidas (Coursera), portfólio corporativo robusto (Skillsoft), e foco técnico com avaliações de habilidades e personalização tecnológica (Pluralsight). entretanto, tais estratégias tendem a ser rapidamente replicadas, reduzindo as vantagens competitivas no longo prazo .
 
 Ademais, o setor de EdTech apresenta movimentos claros de consolidação, com aquisições e fusões que visam ampliar escala, portfólio e presença no mercado. Um exemplo recente é o anúncio da aquisição da Udemy pela Coursera, com o objetivo de fortalecer a atuação em capacitação digital e treinamento em áreas como inteligência artificial. Esses movimentos indicam a busca por vantagem competitiva sustentável em um mercado já altamente concorrido, caracterizando-o como bem consolidado.
 
@@ -95,7 +93,6 @@ Por fim, com base na análise apresentada, a rivalidade entre concorrentes exist
 ### 1.1.2. Análise SWOT (sprint 2)
 
 Aplicando a análise SWOT, no ambiente interno destacam-se como pontos fortes a marca consolidada da IBM, somada à sua credibilidade institucional, a relevância dos conceitos relacionados à inteligência artificial ensinados no jogo e a jogabilidade imersiva baseada em puzzles educacionais. Como fraquezas, identificam-se as limitações técnicas da plataforma Phaser, o orçamento restrito a recursos gratuitos e a pouca experiência da equipe em design gráfico. No ambiente externo, observam-se oportunidades relacionadas à crescente demanda por educação imersiva, ao aprendizado em inteligência artificial e à inovação pedagógica, que podem favorecer a adoção de jogos educacionais como ferramenta de ensino. Essas tendências ampliam o potencial do jogo ao alinhar sua proposta de puzzles interativos de IA às novas formas de aprendizagem digital. Por fim, as ameaças incluem a alta competitividade do mercado de EdTech e a baixa fidelização de usuários em plataformas educacionais digitais.
-
 
 ### 1.1.3. Missão / Visão / Valores (sprint 2)
 
@@ -113,12 +110,12 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.4. Proposta de Valor (sprint 4)
 
-*Posicione aqui o canvas de proposta de valor. Descreva os aspectos essenciais para a criação de valor da ideia do produto com o objetivo de ajudar a entender melhor a realidade do cliente e entregar uma solução que está alinhado com o que ele espera.*
+_Posicione aqui o canvas de proposta de valor. Descreva os aspectos essenciais para a criação de valor da ideia do produto com o objetivo de ajudar a entender melhor a realidade do cliente e entregar uma solução que está alinhado com o que ele espera._
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
 
 A educação no Brasil ainda enfrenta desafios estruturais relacionados ao acesso, permanência e engajamento dos estudantes. Dados da PNAD Contínua: Educação (IBGE, 2023) indicam que, apesar do avanço no acesso ao ensino e às tecnologias digitais, a continuidade dos estudos permanece como um obstáculo relevante. Além disso, tanto em cursos tradicionais quanto no ensino online, observa-se a presença de metodologias predominantemente passivas, que limitam a participação ativa dos alunos e reduzem o engajamento ao longo do processo de aprendizagem. Esse cenário contribui para a desmotivação dos estudantes e para o aumento dos índices de evasão, evidenciando a necessidade de abordagens educacionais mais interativas e centradas no aluno.
-Diante desse contexto, a solução proposta consiste no desenvolvimento do Climb.exe, um jogo digital educacional em 2D com estética pixel, voltado para estudantes universitários interessados em inteligência artificial. Inspirado em Pokémon fire red, Habbo Hotel, 
+Diante desse contexto, a solução proposta consiste no desenvolvimento do Climb.exe, um jogo digital educacional em 2D com estética pixel, voltado para estudantes universitários interessados em inteligência artificial. Inspirado em Pokémon fire red, Habbo Hotel,
 Undertale e no curso SkillsBuild da IBM, o jogo tem como objetivo transformar conteúdos teóricos em experiências interativas e práticas, promovendo aprendizado ativo. A narrativa se passa em um ambiente corporativo, onde o jogador acompanha a evolução do personagem protagonista que inicia como estagiário e progride na carreira até cargos de liderança, aprendendo e enfrentando desafios sobre inteligência artificial e ética, incluindo situações que envolvem decisões sobre vieses e responsabilidade no uso ético da inteligência artificial.
 A forma de uso do jogo baseia-se em progressão por níveis estruturados em módulos de aprendizagem. O jogador inicia com desafios introdutórios e, ao avançar, desbloqueia novas salas que simulam situações do ambiente corporativo. Durante a jornada, interage com personagens (NPCs) que apresentam problemas baseados em conceitos de IA, como classificação de dados, reconhecimento de padrões, tomada de decisão e identificação de vieses algorítmicos. As mecânicas envolvem resolução de puzzles e interação com o ambiente, sempre acompanhadas de feedback imediato, permitindo ao jogador compreender seus erros e acertos. A progressão é representada por um sistema de pontos de intelecto.
 Além disso, a solução integra conceitos reais de inteligência artificial de forma aplicada, abordando temas como machine learning, sistemas de recomendação e ética no uso de dados. Essa abordagem conecta teoria e prática em um contexto próximo ao mercado de trabalho, tornando o aprendizado mais significativo e estimulando o pensamento crítico do jogador.
@@ -126,44 +123,55 @@ Como benefícios, o jogo proporciona ao usuário uma experiência de aprendizage
 
 ### 1.1.6. Matriz de Riscos (sprint 4)
 
-*Registre na matriz os riscos identificados no projeto, visando avaliar situações que possam representar ameaças e oportunidades, bem como os impactos relevantes sobre o projeto. Apresente os riscos, ressaltando, para cada um, impactos e probabilidades com plano de ação e respostas.*
+A matriz de riscos foi elaborada com o objetivo de identificar, analisar e mitigar possíveis problemas que possam impactar o desenvolvimento do projeto. Foram considerados riscos tecnológicos, pedagógicos, de engajamento, experiência do usuário e estratégicos, buscando antecipar desafios e definir ações concretas para garantir a qualidade do produto final e o alinhamento com as expectativas da IBM.
+
+| Categoria       | Risco                              | Descrição                                                                                                       | Probabilidade | Impacto | Classificação | Plano de Resposta (Ação Concreta)                                                                                                                                     |
+| :-------------- | :--------------------------------- | :-------------------------------------------------------------------------------------------------------------- | :------------ | :------ | :------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tecnológico** | Complexidade na lógica dos puzzles | Dificuldade em programar mecânicas complexas que gerem bugs de progressão no PhaserJS.                          | Média         | Alto    | **Alto**      | Criar uma arquitetura modular para os puzzles e realizar **Code Reviews** focados na lógica de estados antes da integração final.                                     |
+| **Pedagógico**  | Conteúdo superficial ou incorreto  | O jogo pode não abordar os conceitos técnicos dos cursos IBM com a profundidade necessária.                     | Baixa         | Alto    | **Médio**     | Cruzar o roteiro do jogo com a matriz de competências da IBM e validar o conteúdo com o orientador pedagógico.                                                        |
+| **Engajamento** | Curva de dificuldade inadequada    | Puzzles muito fáceis ou frustrantes podem levar o jogador a abandonar a experiência precocemente.               | Média         | Alto    | **Alto**      | Realizar testes de balanceamento e implementar um sistema de **hints (dicas)** progressivas para evitar o bloqueio do jogador.                                        |
+| **UX**          | Interface pouco intuitiva          | Jogador pode se perder nos comandos ou não entender como interagir com os objetos da cena.                      | Média         | Médio   | **Médio**     | Aplicar o método de **"Think Aloud"** em testes com usuários reais, observando onde há hesitação no clique ou confusão visual.                                        |
+| **Estratégico** | Desalinhamento com a marca IBM     | A solução pode não gerar valor ou não refletir a identidade visual e o tom de voz profissional da IBM.          | Baixa         | Alto    | **Médio**     | Realizar reuniões de alinhamento com o **PO (Product Owner)** para garantir que a estética e a mensagem do jogo estejam em conformidade com as diretrizes da empresa. |
+| **Tecnológico** | Falhas na navegação entre cenas    | Problemas na transição entre o mapa global e os mini-games/diálogos dentro do motor de jogo.                    | Baixa         | Alto    | **Médio**     | Implementar um **Gerenciador de Cenas** centralizado no Phaser para controlar o transporte de dados e o estado global do jogo.                                        |
+| **Processos**   | Ausência de validação com usuários | A falta de feedbacks externos pode resultar em um produto final que não atende às expectativas do público-alvo. | Média         | Alto    | **Alto**      | Agendar sessões de **Playtesting** ao final de cada iteração, documentando as críticas em um backlog de melhorias de UX para a próxima Sprint.                        |
+
+Dessa forma, a análise dos riscos permite uma abordagem mais preventiva e organizada, contribuindo para o sucesso do projeto.
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
 
-*Definição de metas SMART (específicas, mensuráveis, alcançáveis, relevantes e temporais) para seu projeto, com indicadores claros para mensuração*
+_Definição de metas SMART (específicas, mensuráveis, alcançáveis, relevantes e temporais) para seu projeto, com indicadores claros para mensuração_
 
 ## 1.2. Requisitos do Projeto (sprints 1 e 2)
 
-Segundo Sommerville (2011), requisitos podem ser definidos como as descrições do que um sistema deve fazer, os serviços específicos que ele oferece e as restrições ao seu funcionamento. 
+Segundo Sommerville (2011), requisitos podem ser definidos como as descrições do que um sistema deve fazer, os serviços específicos que ele oferece e as restrições ao seu funcionamento.
 
 Para o desenvolvimento do Climb.exe, documentar esses requisitos é indispensável para alinhar a execução técnica às expectativas da IBM. É essa base que garante que o jogo cumpra seu propósito pedagógico integrando os conceitos do IBM SkillsBuild, respeite as limitações de plataforma web e evite retrabalhos ao longo das sprints.
 
 Essa seção cita e detalha as diretrizes que orientam o desenvolvimento do jogo, a fim de garantir sua eficiência.
 
-\# | Requisito  
---- | ---
-1 | A narrativa do jogo deve apresentar uma abordagem que não humanize a IA;
-2 | O jogo deve apresentar uma experiência interativa e engajada sem o uso de quizzes e vídeos (ferramentas de cursos tradicionais);
-3 | Os puzzles e os mini-games devem ser inspirados nos conteúdos dos cursos AI Fundamentals: Foundations for Understanding AI, AI Literacy e Artificial Intelligence Fundamentals da IBM SkillsBuild;
-4 | O jogo deve ser executado em navegadores web para garantir acessibilidade aos estudantes e integração com os cursos IBM SkillsBuild;
-5 | O jogo não deve reter dados pessoais dos jogadores;
-6 | O jogo não deve conter logo da IBM;
-7 | O jogo deve integrar conceitos técnicos dos cursos apresentados pelo IBM SkillsBuild dentro de mecânicas de puzzle, de modo que a resolução do desafio depende da compreensão do conteúdo - proposta de revisão;
-8 | A narrativa do jogo conterá dilemas éticos relacionados ao uso indevido da Inteligência Artificial (IA) pela empresa na qual o protagonista trabalha;
-9 | O controle do personagem será realizado usando as teclas WASD para navegação pelas fases;
-10 | O jogo deve apresentar, no mínimo, 3 fases, as quais representam os níveis de hierarquia do protagonista dentro do mundo corporativo, sendo elas: Estagiário, Efetivado e Diretor;
-11 | O jogador só poderá avançar para a próxima fase após a resolução correta de todos os puzzles técnicos da fase atual;
-12 | O jogo deve utilizar estética pixel art 16-bit como parte da identidade visual;
-13 | Cada fase do jogo apresentará mais de um puzzle a ser realizado pelo jogador;
-14 | Qualquer informação a ser dada sobre o enredo para o usuário será feita por meio de uma interação com NPC, com o objetivo de tornar o jogo mais interativo;
-15 | O acesso aos puzzles e minijogos com os conteúdos do IBM SkillsBuild deve ser acionado através do diálogo com os NPCs, atuando como o gatilho para a transição de cenas.
+| \#  | Requisito                                                                                                                                                                                                        |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | A narrativa do jogo deve apresentar uma abordagem que não humanize a IA;                                                                                                                                         |
+| 2   | O jogo deve apresentar uma experiência interativa e engajada sem o uso de quizzes e vídeos (ferramentas de cursos tradicionais);                                                                                 |
+| 3   | Os puzzles e os mini-games devem ser inspirados nos conteúdos dos cursos AI Fundamentals: Foundations for Understanding AI, AI Literacy e Artificial Intelligence Fundamentals da IBM SkillsBuild;               |
+| 4   | O jogo deve ser executado em navegadores web para garantir acessibilidade aos estudantes e integração com os cursos IBM SkillsBuild;                                                                             |
+| 5   | O jogo não deve reter dados pessoais dos jogadores;                                                                                                                                                              |
+| 6   | O jogo não deve conter logo da IBM;                                                                                                                                                                              |
+| 7   | O jogo deve integrar conceitos técnicos dos cursos apresentados pelo IBM SkillsBuild dentro de mecânicas de puzzle, de modo que a resolução do desafio depende da compreensão do conteúdo - proposta de revisão; |
+| 8   | A narrativa do jogo conterá dilemas éticos relacionados ao uso indevido da Inteligência Artificial (IA) pela empresa na qual o protagonista trabalha;                                                            |
+| 9   | O controle do personagem será realizado usando as teclas WASD para navegação pelas fases;                                                                                                                        |
+| 10  | O jogo deve apresentar, no mínimo, 3 fases, as quais representam os níveis de hierarquia do protagonista dentro do mundo corporativo, sendo elas: Estagiário, Efetivado e Diretor;                               |
+| 11  | O jogador só poderá avançar para a próxima fase após a resolução correta de todos os puzzles técnicos da fase atual;                                                                                             |
+| 12  | O jogo deve utilizar estética pixel art 16-bit como parte da identidade visual;                                                                                                                                  |
+| 13  | Cada fase do jogo apresentará mais de um puzzle a ser realizado pelo jogador;                                                                                                                                    |
+| 14  | Qualquer informação a ser dada sobre o enredo para o usuário será feita por meio de uma interação com NPC, com o objetivo de tornar o jogo mais interativo;                                                      |
+| 15  | O acesso aos puzzles e minijogos com os conteúdos do IBM SkillsBuild deve ser acionado através do diálogo com os NPCs, atuando como o gatilho para a transição de cenas.                                         |
 
 ## 1.3. Público-alvo do Projeto (sprint 2)
 
 O jogo tem como público principal jovens, com idade aproximada entre 17 e 23 anos, que estejam em fase de transição para a universidade ou nos primeiros períodos da formação acadêmica. No Brasil, jovens entre 15 e 29 anos representam mais de 47 milhões de pessoas, correspondendo a cerca de 23% da população, segundo dados do Instituto Brasileiro de Geografia e Estatística (IBGE). Trata-se de um público que já possui contato frequente com tecnologia e jogos digitais, especialmente aqueles que utilizam jogos como forma de entretenimento e aprendizado. O jogo é voltado para pessoas que possuem interesse em inteligência artificial, especialmente por meio dos cursos da IBM SkillsBuild.
 Em relação ao perfil educacional, o projeto se direciona a estudantes do ensino médio técnico, graduação ou cursos profissionalizantes. A escolha desse público está diretamente relacionada ao tema do jogo, que aborda o uso de inteligência artificial em ambientes corporativos e situações comuns ao mercado de trabalho, como processos seletivos, tomada de decisão e progressão de carreira.
 Dessa forma, o público-alvo definido é coerente com os objetivos do projeto, alinhando entretenimento, aprendizado e reflexão crítica sobre o papel da inteligência artificial no contexto profissional.
-
 
 # <a name="c2"></a>2. Visão Geral do Jogo (sprint 2)
 
@@ -172,19 +180,19 @@ Dessa forma, o público-alvo definido é coerente com os objetivos do projeto, a
 O objetivo central do Climb.exe é a ascensão profissional ética dentro da Nexus Corp. Para alcançar a vitória, o jogador deve atingir o objetivo lusório do jogo: chegar ao topo da hierarquia corporativa respeitando as regras e mecânicas estabelecidas pelo sistema.
 Ao longo da jornada, o progresso do jogador depende do equilíbrio entre o aprendizado técnico sobre Inteligência Artificial e a investigação das práticas inadequadas da empresa. Dessa forma, a progressão não ocorre apenas pela exploração do mapa, mas pelo cumprimento das regras e desafios propostos pelo jogo.
 Para progredir e alcançar o estado de vitória, o jogador deve realizar as seguintes ações:
+
 - Interação com NPCs
   O jogador deve localizar e dialogar com personagens-chave, como a Secretária, o Supervisor e colegas de trabalho. Essas interações permitem desbloquear tarefas, receber orientações e obter informações importantes para a progressão da história.
 - Resolução de Puzzles Técnicos
   O núcleo da jogabilidade está na resolução de puzzles baseados nos conteúdos da IBM SkillsBuild. O acerto desses desafios é obrigatório para liberar novos espaços do mapa e avançar para as próximas fases do jogo.
 - Sistema de Pontos de Prestígio
-Ao resolver corretamente os puzzles técnicos, o personagem acumula “pontos de prestígio”. Esses pontos representam o desempenho profissional do jogador dentro da empresa e são utilizados como critério para a promoção de cargos.
+  Ao resolver corretamente os puzzles técnicos, o personagem acumula “pontos de prestígio”. Esses pontos representam o desempenho profissional do jogador dentro da empresa e são utilizados como critério para a promoção de cargos.
 - Exploração do Mapa
-Durante a exploração dos ambientes do jogo, o jogador pode encontrar objetos interativos, como o computador de trabalho presente na Fase 1. Esses elementos revelam informações sobre as práticas éticas da empresa e ajudam a construir o conflito narrativo.
+  Durante a exploração dos ambientes do jogo, o jogador pode encontrar objetos interativos, como o computador de trabalho presente na Fase 1. Esses elementos revelam informações sobre as práticas éticas da empresa e ajudam a construir o conflito narrativo.
 - Alcance do Nível Diretor
-O objetivo final da progressão é alcançar o cargo de Diretor e chegar à última sala do mapa, onde ocorre o confronto com o CEO da empresa.
+  O objetivo final da progressão é alcançar o cargo de Diretor e chegar à última sala do mapa, onde ocorre o confronto com o CEO da empresa.
 - Reformulação da Empresa
-No estágio final do jogo, o jogador tem a oportunidade de implementar novos valores éticos dentro da Nexus Corp. A vitória é consolidada quando o personagem substitui práticas voltadas apenas ao lucro pelo uso responsável da Inteligência Artificial, oficializado por meio de um documento de diretrizes éticas conquistado durante a gameplay.
-
+  No estágio final do jogo, o jogador tem a oportunidade de implementar novos valores éticos dentro da Nexus Corp. A vitória é consolidada quando o personagem substitui práticas voltadas apenas ao lucro pelo uso responsável da Inteligência Artificial, oficializado por meio de um documento de diretrizes éticas conquistado durante a gameplay.
 
 ## 2.2. Características do Jogo (sprint 2)
 
@@ -197,10 +205,12 @@ O jogo utiliza elementos de simulação corporativa e aventura para conduzir o j
 
 ### 2.2.2. Plataforma do Jogo (sprint 2)
 
-#### Dispositivo 
+#### Dispositivo
+
 O jogo pode ser acessado por computadores (desktop ou laptop), com interface otimizada para interação por meio de teclado e mouse.
 
 #### Sistema/Navegadores
+
 Plataforma Web, compatível com navegadores que suportam HTML5 e WebGL, como Google Chrome, Mozilla Firefox e Microsoft Edge.
 
 ### 2.2.3. Número de jogadores (sprint 2)
@@ -217,9 +227,9 @@ Inspirou o design dos ambientes corporativos, especialmente a organização de e
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
-*Ex. O jogo pode ser concluído em 3 horas passando por todas as fases.*
+_Ex. O jogo pode ser concluído em 3 horas passando por todas as fases._
 
-*Ex. cada partida dura até 15 minutos*
+_Ex. cada partida dura até 15 minutos_
 
 # <a name="c3"></a>3. Game Design (sprints 2 e 3)
 
@@ -228,12 +238,12 @@ Inspirou o design dos ambientes corporativos, especialmente a organização de e
 A/O jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela/e rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela/e aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
 
 <a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
+
 <figcaption>Narrativa completa realizada na plataforma excalidraw.</figcaption>
 
+### 3.1.1 Arco narrativo de contexto
 
-### 3.1.1 Arco narrativo de contexto 
-
-O enredo do Climb.exe segue a jornada de uma/um jovem talentosa/o contratada/o como estagiária/o em uma grande e renomada empresa de tecnologia chamada Nexus Corp, famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa. 
+O enredo do Climb.exe segue a jornada de uma/um jovem talentosa/o contratada/o como estagiária/o em uma grande e renomada empresa de tecnologia chamada Nexus Corp, famosa por suas inovações em Inteligência Artificial. O jogo utiliza a ascensão corporativa como metáfora para o domínio técnico do conteúdo sobre IA, enquanto resolve um dilema ético sobre o uso indevido de dados pela empresa.
 
 ### 3.1.2 Fases do Climb.exe
 
@@ -253,14 +263,13 @@ Dinâmica: A personagem agora manipula dados reais do projeto do Shopping. A mec
 
 Conflito: Luiz exige o processamento de dados privados sem filtros. A/O personagem deve aplicar a ética escondida/o sugerida por Leo: entregar o resultado rápido, mas com os dados protegidos nos logs.
 
-#### Fase 3: Especialista em IA 
+#### Fase 3: Especialista em IA
 
 Modelagem e Otimização: Ajuste de hiperparâmetros, viés (bias) em algoritmos e seleção de modelos para problemas reais.
 
 #### Fase 4: Líder de Inovação em IA
 
 Governança Estratégica: Decisões de alto nível sobre impacto social, transparência de modelos (XAI) e liderança de equipe.
-
 
 ### 3.1.3 Conflito
 
@@ -272,7 +281,7 @@ O Risco da Descoberta: Cada "sabotagem ética" realizada é um risco duplo. Se o
 
 A Escalada de Responsabilidade: Conforme sobe de cargo, o peso das escolhas aumenta. Se no início o conflito é sobre um simples log de rede, no topo ele se torna uma decisão sobre o impacto algorítmico na vida de milhares de pessoas. A/O protagonista luta para não perder sua essência enquanto joga o jogo político da Nexus Corp.
 
-### 3.1.4 Resolução 
+### 3.1.4 Resolução
 
 A narrativa de Climb.exe atinge seu clímax quando a/o protagonista alcança o cargo de Diretora/Diretor de Inovação. Neste estágio, ela/e possui acesso total aos servidores centrais e às provas da negligência sistêmica da gestão anterior.
 
@@ -281,6 +290,7 @@ O Confronto Intelectual: O embate final é um confronto técnico e ético direto
 A Prova de Fogo (Logs Ocultos): A/O protagonista revela que a eficiência dos modelos que levaram a empresa ao topo não veio da falta de ética, mas sim das camadas de proteção e otimização que ela/e implementou secretamente. Ela/e apresenta os registros protegidos nos puzzles anteriores como evidência de que a IA ética é tecnicamente mais estável e sustentável.
 
 A Nova Nexus Corp: Caso o/a jogador/jogadora vença os desafios finais, a antiga gestão é removida e a/o protagonista assume a liderança para implementar um novo estatuto de transparência. O jogo termina com a transformação da cultura da empresa, provando que a IA é uma ferramenta poderosa que só atinge seu potencial pleno quando guiada por valores humanos corretos.
+
 ## 3.2. Personagens (sprints 2 e 3)
 
 ### 3.2.1. Controláveis
@@ -289,15 +299,17 @@ A Nova Nexus Corp: Caso o/a jogador/jogadora vença os desafios finais, a antiga
 
 O jogo apresenta uma estudante, uma jovem talentosa que está iniciando sua trajetória no mercado de trabalho como estagiária. A personagem encontra-se em fase de aprendizagem sobre Inteligência Artificial, funcionando como uma representação direta do estudante universitário que deseja compreender os fundamentos, aplicações e, principalmente, os impactos éticos do uso dessa tecnologia.
 Ela é uma personagem controlável pelo jogador, permitindo uma experiência direta e imersiva. Sua movimentação ocorre por meio das teclas W, A, S e D, enquanto a tecla E é utilizada para interagir com outros personagens e com elementos do cenário ao longo de toda a progressão do jogo. Essas interações são fundamentais para o avanço narrativo e para o desenvolvimento do aprendizado proposto.
-Quanto à sua personalidade, é uma mulher determinada, resiliente e inspiradora. Ela demonstra constante interesse em aprender com cada experiência vivenciada, sempre guiada por princípios éticos e pelo uso responsável da tecnologia. Seu objetivo central é mudar o sistema da empresa onde trabalha que possibilita o uso ético da IA. A cada promoção conquistada, a personagem  ascende profissionalmente para, então, enfrentar o Diretor na fase final do jogo. Esse antagonista utiliza a Inteligência Artificial de maneira irresponsável e antiética, servindo como contraponto narrativo e pedagógico à postura da protagonista.
-Visualmente, a estudante possui pele parda e cabelos roxos com dreads, características que reforçam sua identidade, diversidade e autenticidade dentro do universo do jogo, além de contribuir para a construção de uma personagem marcante e reconhecível. 
+Quanto à sua personalidade, é uma mulher determinada, resiliente e inspiradora. Ela demonstra constante interesse em aprender com cada experiência vivenciada, sempre guiada por princípios éticos e pelo uso responsável da tecnologia. Seu objetivo central é mudar o sistema da empresa onde trabalha que possibilita o uso ético da IA. A cada promoção conquistada, a personagem ascende profissionalmente para, então, enfrentar o Diretor na fase final do jogo. Esse antagonista utiliza a Inteligência Artificial de maneira irresponsável e antiética, servindo como contraponto narrativo e pedagógico à postura da protagonista.
+Visualmente, a estudante possui pele parda e cabelos roxos com dreads, características que reforçam sua identidade, diversidade e autenticidade dentro do universo do jogo, além de contribuir para a construção de uma personagem marcante e reconhecível.
 
 <br><img src="../assets/img/estagiariaSpriteSheet.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
 <br><img src="../assets/img/estagiaria.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
 #### ESTAGIÁRIA A
@@ -307,23 +319,27 @@ Essa personagem mantém as mesmas funcionalidades e essência narrativa da prota
 Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 
 <br><img src="../assets/sprites/female_skin_character.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
 <br><img src="../assets/sprites/female_skin.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
 #### ESTAGIÁRIO A
 
-Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina. 
+Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina.
 
 <br><img src="../assets/sprites/man_skin_character.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
 <br><img src="../assets/sprites/male_skin_character1.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
 #### ESTAGIÁRIO B
@@ -331,11 +347,13 @@ Essa personagem mantém as mesmas funcionalidades e essência narrativa da prota
 Essa personagem também mantém as mesmas características da protagonista apresentada anteriormente. Também é uma skin masculina alternativa com cor de pele e cabelo diferentes.
 
 <br><img src="../assets/sprites/man2_skin_character.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
 <br><img src="../assets/sprites/male_skin_character2.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
 ### 3.2.2. Non-Playable Characters (NPC)
@@ -345,32 +363,39 @@ Essa personagem também mantém as mesmas características da protagonista apres
 Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias corporativas mascara suas verdadeiras intenções. Embora projete uma imagem pública de profissionalismo e estrito alinhamento às diretrizes da empresa, ele opera, secretamente, um esquema de uso antiético e irresponsável de Inteligência Artificial para consolidar seu poder , obter vantagens pessoais ilícitas e alcançar o lucro máximo. Sua autoridade é exercida de forma impositiva, delegando ordens constantemente para ocultar seus rastros e manter o controle sobre a organização. No contexto do jogo, ele simboliza o risco sistêmico da tecnologia quando desprovida de supervisão ética, atuando como o obstáculo final que Maya deve desmascarar para restaurar a integridade da instituição.
 
 <br><img src="../assets/img/diretorSpriteSheet.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
 <br><img src="../assets/img/diretor.png" width="35%"><br>
-  <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 </div>
 
-#### SECRETÁRIA 
+#### SECRETÁRIA
+
 Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
 
 <br><img src="../assets/img/secretariaSpritSheet.png" width="35%"><br>
-  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
+
 </div>
 
 <br><img src="../assets/secretaria.png" width="35%"><br>
-  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
+
 </div>
 
 #### COLEGA DE TRABALHO 1: LEO (MENTOR)
 
 <br><img src="../assets/sprites/mentor.png" width="35%"><br>
-  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+
 </div>
 
 <br><img src="../assets/sprites/mentor_character.png" width="35%"><br>
-  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+
 </div>
 
 Leonardo, o mentor, é um empregado da Nexus Corp e um desenvolvedor sênior muito experiente. Ele acredita que a IA (Inteligência artificial) só atinge sua máxima eficiência quando usada e construída sobre bases éticas sólidas. No entanto, esse pensamento tende a incomodar o chefe/supervisior, que pensa de forma contrária e cria atritos com Leonardo.
@@ -382,11 +407,13 @@ Narrativamente, ele é fundamental para validar ao jogador que é perfeitamente 
 #### COLEGA DE TRABALHO 2: Vitor
 
 <br><img src="../assets/sprites/vitor.png" width="35%"><br>
-  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+
 </div>
 
 <br><img src="../assets/sprites/vitor_character.png" width="35%"><br>
-  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+
 </div>
 
 Vitor é um colega de equipe bem-intencionado que sabe perfeitamente que as ordens do chefe são erradas, mas escolhe o silêncio por ter medo de perder seu emprego.
@@ -398,11 +425,13 @@ Ele tem o papel crucial de humanizar a história, mostrando que as práticas abu
 #### COLEGA DE TRABALHO 3: Luiz
 
 <br><img src="../assets/sprites/luiz.png" width="35%"><br>
-  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+
 </div>
 
 <br><img src="../assets/sprites/luiz_character.png" width="35%"><br>
-  <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+
 </div>
 
 Luiz é um colega de trabalho que tem plena ciência das práticas antiéticas do Chefe e, pior do que isso, as apoia e justifica abertamente. Assim como seu superior, ele enxerga a ética como um obstáculo para o sucesso da empresa e gosta de espalhar fofocas pelo setor.
@@ -411,30 +440,30 @@ Durante o jogo, esse personagem também aplica puzzles sobre IA para a protagoni
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 
-A ideia do elenco do jogo é representar de verdade a população brasileira, o que é fundamental para o nosso público-alvo se identificar e para o jogo passar uma mensagem de inclusão. O projeto começou com uma protagonista só, mas decidimos evoluir para quatro opções de personagens jogáveis. Isso foi uma escolha estratégica para que o jogador tenha mais opções de identificação e para a gente conseguir mostrar diferentes perfis dentro do universo do game. No visual, focamos em variar tons de pele, tipos de 
+A ideia do elenco do jogo é representar de verdade a população brasileira, o que é fundamental para o nosso público-alvo se identificar e para o jogo passar uma mensagem de inclusão. O projeto começou com uma protagonista só, mas decidimos evoluir para quatro opções de personagens jogáveis. Isso foi uma escolha estratégica para que o jogador tenha mais opções de identificação e para a gente conseguir mostrar diferentes perfis dentro do universo do game. No visual, focamos em variar tons de pele, tipos de
 cabelo (como os dreads, que trazem essa pegada cultural e étnica) e o estilo das roupas. Essa pluralidade não é por acaso: ela reflete o Brasil. Segundo o Censo 2022 do IBGE, 55,5% dos brasileiros são pretos ou pardos. Além disso, a Pesquisa Game Brasil (2024) mostra que esse grupo é a maioria entre quem joga no país, então faz todo sentido o jogo espelhar essa realidade. O que a gente espera com esses personagens é fortalecer o protagonismo de mulheres e grupos minorizados na tecnologia. Queremos que o jogador reflita sobre ética e responsabilidade no uso da IA ao ver que esses espaços também pertencem a essas pessoas, e durante as missões de treinamento de algoritmos, o jogador interage com NPCs de várias aparências e origens.
 
 ## 3.3. Mundo do jogo (sprints 2 e 3)
 
 ### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
 
-*A ambientação do jogo ocorre em um único mapa: o prédio da empresa onde a protagonista inicia sua jornada profissional. O espaço foi projetado para permitir livre movimentação, incentivando a exploração como elemento central da experiência. Ao percorrer o ambiente, o jogador deve localizar NPCs distribuídos estrategicamente pelo mapa, que fornecem informações relevantes para o desenvolvimento da narrativa ou ativam desafios e puzzles essenciais para a progressão da história.*
-*A progressão do jogo está diretamente ligada ao avanço de cargo/nível da protagonista. Conforme o jogador evolui, novas áreas do prédio são desbloqueadas por meio de portas automáticas localizadas nas entradas de cada setor. Essas portas permanecem trancadas nos níveis iniciais e são liberadas automaticamente quando o jogador atinge determinados marcos de progressão, reforçando a sensação de crescimento profissional e expansão de responsabilidades dentro da empresa.*
-*No primeiro nível, estão acessíveis apenas o salão de entrada, o hall principal e a secretaria. O salão de entrada e o hall principal funcionam como espaços introdutórios, sem interações narrativas significativas. Seu objetivo é ambientar o jogador, apresentar a estética e o clima corporativo do jogo e permitir que ele se familiarize com os controles, movimentação e mecânicas básicas.*
-*A secretaria, por outro lado, desempenha papel fundamental na estrutura inicial do jogo. É nesse espaço que se encontra o NPC da secretária, responsável por introduzir o primeiro puzzle, fornecer explicações iniciais sobre o funcionamento do ambiente corporativo e orientar o jogador quanto aos seus primeiros objetivos. Esse momento estabelece o tom narrativo e a dinâmica de desafios que se repetirão ao longo da experiência.*
-*Além dessas áreas, o mapa já conta com outros ambientes planejados, como a sala de computadores, a sala de reunião e a sala do chefe. Embora esses espaços ainda estejam com suas interações em desenvolvimento, eles foram concebidos para expandir tanto a narrativa quanto a complexidade dos desafios, oferecendo novas mecânicas, diálogos e situações à medida que o jogador progride.*
-*Dessa forma, o prédio não é apenas um cenário, mas um elemento ativo da narrativa, refletindo a evolução da protagonista dentro da empresa e estruturando a progressão do jogo por meio da exploração, interação e desbloqueio gradual de áreas.*
+_A ambientação do jogo ocorre em um único mapa: o prédio da empresa onde a protagonista inicia sua jornada profissional. O espaço foi projetado para permitir livre movimentação, incentivando a exploração como elemento central da experiência. Ao percorrer o ambiente, o jogador deve localizar NPCs distribuídos estrategicamente pelo mapa, que fornecem informações relevantes para o desenvolvimento da narrativa ou ativam desafios e puzzles essenciais para a progressão da história._
+_A progressão do jogo está diretamente ligada ao avanço de cargo/nível da protagonista. Conforme o jogador evolui, novas áreas do prédio são desbloqueadas por meio de portas automáticas localizadas nas entradas de cada setor. Essas portas permanecem trancadas nos níveis iniciais e são liberadas automaticamente quando o jogador atinge determinados marcos de progressão, reforçando a sensação de crescimento profissional e expansão de responsabilidades dentro da empresa._
+_No primeiro nível, estão acessíveis apenas o salão de entrada, o hall principal e a secretaria. O salão de entrada e o hall principal funcionam como espaços introdutórios, sem interações narrativas significativas. Seu objetivo é ambientar o jogador, apresentar a estética e o clima corporativo do jogo e permitir que ele se familiarize com os controles, movimentação e mecânicas básicas._
+_A secretaria, por outro lado, desempenha papel fundamental na estrutura inicial do jogo. É nesse espaço que se encontra o NPC da secretária, responsável por introduzir o primeiro puzzle, fornecer explicações iniciais sobre o funcionamento do ambiente corporativo e orientar o jogador quanto aos seus primeiros objetivos. Esse momento estabelece o tom narrativo e a dinâmica de desafios que se repetirão ao longo da experiência._
+_Além dessas áreas, o mapa já conta com outros ambientes planejados, como a sala de computadores, a sala de reunião e a sala do chefe. Embora esses espaços ainda estejam com suas interações em desenvolvimento, eles foram concebidos para expandir tanto a narrativa quanto a complexidade dos desafios, oferecendo novas mecânicas, diálogos e situações à medida que o jogador progride._
+_Dessa forma, o prédio não é apenas um cenário, mas um elemento ativo da narrativa, refletindo a evolução da protagonista dentro da empresa e estruturando a progressão do jogo por meio da exploração, interação e desbloqueio gradual de áreas._
 
 ### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
 
-*Os personagens são apresentados em terceira pessoa, com a câmera posicionada em perspectiva superior ortográfica (top-down), proporcionando ao jogador uma visão ampla e estratégica do ambiente. Esse enquadramento favorece a exploração do mapa, a identificação de NPCs e a leitura espacial dos diferentes setores do prédio.*
-*O mapa é aberto e permite livre movimentação em oito direções, cima, baixo, esquerda, direita e suas combinações diagonais, garantindo fluidez nos deslocamentos e maior sensação de controle. Essa liberdade reforça a proposta exploratória do jogo, incentivando o jogador a circular pelos ambientes em busca de interações, pistas e desafios.*
-*Apesar da liberdade de movimentação, a progressão narrativa é estruturada por meio de áreas específicas do mapa que correspondem a novos níveis (ou cargos) da protagonista. Cada uma dessas áreas permanece inicialmente bloqueada por uma porta automática. O desbloqueio ocorre somente após o cumprimento dos objetivos e desafios dados pelos NPCs (funcionários da empresa) do nível anterior, garantindo uma progressão organizada e coerente com a evolução da personagem dentro da empresa.*
-*Uma vez que os requisitos são atendidos, a porta é liberada e se abre automaticamente quando o jogador se aproxima, criando uma transição fluida entre as fases e simbolizando o avanço profissional da protagonista.*
+_Os personagens são apresentados em terceira pessoa, com a câmera posicionada em perspectiva superior ortográfica (top-down), proporcionando ao jogador uma visão ampla e estratégica do ambiente. Esse enquadramento favorece a exploração do mapa, a identificação de NPCs e a leitura espacial dos diferentes setores do prédio._
+_O mapa é aberto e permite livre movimentação em oito direções, cima, baixo, esquerda, direita e suas combinações diagonais, garantindo fluidez nos deslocamentos e maior sensação de controle. Essa liberdade reforça a proposta exploratória do jogo, incentivando o jogador a circular pelos ambientes em busca de interações, pistas e desafios._
+_Apesar da liberdade de movimentação, a progressão narrativa é estruturada por meio de áreas específicas do mapa que correspondem a novos níveis (ou cargos) da protagonista. Cada uma dessas áreas permanece inicialmente bloqueada por uma porta automática. O desbloqueio ocorre somente após o cumprimento dos objetivos e desafios dados pelos NPCs (funcionários da empresa) do nível anterior, garantindo uma progressão organizada e coerente com a evolução da personagem dentro da empresa._
+_Uma vez que os requisitos são atendidos, a porta é liberada e se abre automaticamente quando o jogador se aproxima, criando uma transição fluida entre as fases e simbolizando o avanço profissional da protagonista._
 
 ### 3.3.3. Condições climáticas e temporais (sprints 2 e 3)
 
-*O jogo não tem condições climáticas ou temporais, pois não possui céu e nem temporizadores em seu mapa e desafios.*
+_O jogo não tem condições climáticas ou temporais, pois não possui céu e nem temporizadores em seu mapa e desafios._
 
 ### 3.3.4. Concept Art (sprint 2)
 
@@ -494,50 +523,49 @@ Figura 16: tileset para construção de escritório
 
 ### 3.3.5. Trilha sonora (sprint 4)
 
-Decidimos criar nossa própria trilha sonora para o nosso jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som para a produção dos temas que compõem o jogo. 
+Decidimos criar nossa própria trilha sonora para o nosso jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som para a produção dos temas que compõem o jogo.
 
-
-\# | titulo | ocorrência | autoria
---- | --- | --- | ---
-1 | Tema inicial | tela de início | própria
-2 | Tema do jogo | escritório | própria
-3 | Tema Puzzles | tela do puzzle | própria
+| \#  | titulo       | ocorrência     | autoria |
+| --- | ------------ | -------------- | ------- |
+| 1   | Tema inicial | tela de início | própria |
+| 2   | Tema do jogo | escritório     | própria |
+| 3   | Tema Puzzles | tela do puzzle | própria |
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
 ### 3.4.1. Inventário
 
-*\<opcional\> Caso seu jogo utilize itens ou poderes para os personagens obterem, descreva-os aqui, indicando títulos, imagens, meios de obtenção e funções no jogo. Utilize listas ou tabelas para organizar esta seção. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes.* 
+_\<opcional\> Caso seu jogo utilize itens ou poderes para os personagens obterem, descreva-os aqui, indicando títulos, imagens, meios de obtenção e funções no jogo. Utilize listas ou tabelas para organizar esta seção. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes._
 
-*Exemplo de tabela*
-\# | item |  | como obter | função | efeito sonoro
+_Exemplo de tabela_
+\# | item | | como obter | função | efeito sonoro
 --- | --- | --- | --- | --- | ---
 1 | moeda | <img src="../assets/coin.png"> | há muitas espalhadas em todas as fases | acumula dinheiro para comprar outros itens | som de moeda
 2 | madeira | <img src="../assets/wood.png"> | há muitas espalhadas em todas as fases | acumula madeira para construir casas | som de madeiras
-3 | ... 
+3 | ...
 
 ### 3.4.2. Bestiário
 
 Supostamente o jogo terá apenas uma batalha, porém ainda não é uma certeza que essa batalha irá existir na versão final do jogo
 
-
-\# | inimigo |  | ocorrências | função | impacto | efeito sonoro
---- | --- | --- | --- | --- | --- | ---
-1 | Chefe(nome a definir) | <img src="../assets/img/diretorSpriteSheet.png" width="10%"> |  ao final do quarto cargo | batalhar com o personagem ao final do jogo (final boss battle): perguntas e respostas cronometradas/ a definir | se errar uma resposta ou demorar muito para responder, o/a personagem principal perde 1 ponto de vida | musica dinâmica de fundo, sons de "certo" e "errado" 
+| \#  | inimigo               |                                                              | ocorrências              | função                                                                                                         | impacto                                                                                               | efeito sonoro                                        |
+| --- | --------------------- | ------------------------------------------------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 1   | Chefe(nome a definir) | <img src="../assets/img/diretorSpriteSheet.png" width="10%"> | ao final do quarto cargo | batalhar com o personagem ao final do jogo (final boss battle): perguntas e respostas cronometradas/ a definir | se errar uma resposta ou demorar muito para responder, o/a personagem principal perde 1 ponto de vida | musica dinâmica de fundo, sons de "certo" e "errado" |
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
 
 O diagrama de cenas é uma representação visual que mapeia a arquitetura de navegação do jogo, demonstrando como o usuário transita entre os diferentes estados da aplicação. Ele é fundamental para o desenvolvimento pois define o fluxo e a estrutura das cenas, bem como o acontecimento de cada uma delas de forma temporal, sequencial e lógica.
 
 <br><img src="../assets/img/diagrama_cenas.png" width="90%"><br>
-  <sup>Fonte: Feito pelos autores por meio do site Lucid Chart</sup>
+<sup>Fonte: Feito pelos autores por meio do site Lucid Chart</sup>
+
 </div>
 
 Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](https://lucid.app/lucidchart/8d5deece-d7e1-4b22-a6fd-09ab7de8a375/edit?viewport_loc=-5481%2C-1335%2C8618%2C4652%2C0_0&invitationId=inv_7d986d7b-326e-45cd-a550-111bc236d059).
 
 ## 3.6. Regras do jogo (sprint 3)
 
-Antes de começar a jogar, o/a jogador/jogadora deve realizar os respectivos módulos dos cursos do IBM SKILLS BUILD sobre inteligencia artificial, o jogo deve ser jogado ao final de cada módulo, e quando o jogador/jogadora identificar um conteúdo nunca visto ele/a deve voltar para o curso e realizar o próximo módulo, o jogo é uma ferramenta de teste/fixação de aprendizados. Haja vista esses requisitos, para completar o jogo, o/a jogador/jogadora deve avançar na narrativa resolvendo corretamente, sem consultar os estudos feitos antes de jogar, os puzzles relacionados a conceitos de Inteligência Artificial apresentados durante os cursos do IBM SKILLS BUILD, por meio de interações com NPCs. Cada puzzle completo de forma 100% correta tem como recompensa 10 pontos de intelecto e cada puzzle completo de forma parcialmente correta tem 5 pontos de intelecto, e os realizados de maneira errada 0 pontos de intelecto, estes podem ser refeitos, porém o player não receberá recompensas extras ao acertá-los.  Com isso, esses pontos de intelecto devem ser conquistados para desbloquear novas fases e conseguir evoluir de cargo na empresa. A cada 55 pontos, ele/a avança de cargo passando por estagiário/a , analista de dados júnior, especialista em IA aplicada e diretor/diretora de governança e ética. Ao se tornar diretor/diretora de governança e ética, o/a jogador/jogadora adquire autoridade para aplicar os conhecimentos acumulados, ao longo do jogo e antes do jogo, corrigindo práticas injustas, filtrando vieses nos processos e orientando o uso responsável da IA dentro da organização. Por fim, ele/a deve desbancar o chefe do setor de IA em uma “batalha final”( essa parte ainda não foi definida por completo, a "batalha final" talvez não exista na versão fina). Portanto, o/a player consegue cumprir seu principal objetivo, que é transformar a cultura desse setor promovendo um uso da inteligência artificial mais justo, responsável e estabelecendo a consciência social no ambiente.
+Antes de começar a jogar, o/a jogador/jogadora deve realizar os respectivos módulos dos cursos do IBM SKILLS BUILD sobre inteligencia artificial, o jogo deve ser jogado ao final de cada módulo, e quando o jogador/jogadora identificar um conteúdo nunca visto ele/a deve voltar para o curso e realizar o próximo módulo, o jogo é uma ferramenta de teste/fixação de aprendizados. Haja vista esses requisitos, para completar o jogo, o/a jogador/jogadora deve avançar na narrativa resolvendo corretamente, sem consultar os estudos feitos antes de jogar, os puzzles relacionados a conceitos de Inteligência Artificial apresentados durante os cursos do IBM SKILLS BUILD, por meio de interações com NPCs. Cada puzzle completo de forma 100% correta tem como recompensa 10 pontos de intelecto e cada puzzle completo de forma parcialmente correta tem 5 pontos de intelecto, e os realizados de maneira errada 0 pontos de intelecto, estes podem ser refeitos, porém o player não receberá recompensas extras ao acertá-los. Com isso, esses pontos de intelecto devem ser conquistados para desbloquear novas fases e conseguir evoluir de cargo na empresa. A cada 55 pontos, ele/a avança de cargo passando por estagiário/a , analista de dados júnior, especialista em IA aplicada e diretor/diretora de governança e ética. Ao se tornar diretor/diretora de governança e ética, o/a jogador/jogadora adquire autoridade para aplicar os conhecimentos acumulados, ao longo do jogo e antes do jogo, corrigindo práticas injustas, filtrando vieses nos processos e orientando o uso responsável da IA dentro da organização. Por fim, ele/a deve desbancar o chefe do setor de IA em uma “batalha final”( essa parte ainda não foi definida por completo, a "batalha final" talvez não exista na versão fina). Portanto, o/a player consegue cumprir seu principal objetivo, que é transformar a cultura desse setor promovendo um uso da inteligência artificial mais justo, responsável e estabelecendo a consciência social no ambiente.
 
 ## 3.7. Mecânicas do jogo (sprint 3)
 
@@ -545,7 +573,7 @@ No jogo “CLIMB.EXE”, o/a jogador/jogadora pode selecionar as ações “STAR
 
 ## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
 
-*Descreva aqui a função que implementa a movimentação/animação de personagens ou elementos gráficos no seu jogo. Sua função deve se basear em alguma formulação matemática (e.g. fórmula de aceleração). A explicação do funcionamento desta função deve conter notação matemática formal de fórmulas/equações. Se necessário, crie subseções para sua descrição.*
+_Descreva aqui a função que implementa a movimentação/animação de personagens ou elementos gráficos no seu jogo. Sua função deve se basear em alguma formulação matemática (e.g. fórmula de aceleração). A explicação do funcionamento desta função deve conter notação matemática formal de fórmulas/equações. Se necessário, crie subseções para sua descrição._
 
 # <a name="c4"></a>4. Desenvolvimento do Jogo
 
@@ -579,7 +607,7 @@ Para os próximos passos, planejamos criar o roteiro detalhado, desenvolver a me
 
 ## 4.2. Desenvolvimento básico do jogo (sprint 2)
 
-O desenvolvimento nesta segunda sprint teve como objetivo transformar o enredo do jogo em um protótipo mais interativo focando na Fase 1: o estagiário. 
+O desenvolvimento nesta segunda sprint teve como objetivo transformar o enredo do jogo em um protótipo mais interativo focando na Fase 1: o estagiário.
 
 As implementações a seguir detalham como a lógica de programação foi utilizada para criar um sistema de diálogo personalizado, integração do mapa com novos elementos, as mecânicas de ambiente que respondem às ações do usuário e do primeiro puzzle a ser feito pelo usuário.
 
@@ -589,9 +617,10 @@ Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alte
 
 <img src="../assets/secretaria_mapa.png" width="35%" ><br>
 <sup>Fonte: domínio gratuito e alterado pelos autores do grupo no Tiled </sup>
+
 </div>
 
-Para realizar a entrevista da secretária com a personagem, implementamos uma mecânica de proximidade, onde verificamos a distância entre as duas e exibimos na tela o comando para iniciar a interação (conversa). 
+Para realizar a entrevista da secretária com a personagem, implementamos uma mecânica de proximidade, onde verificamos a distância entre as duas e exibimos na tela o comando para iniciar a interação (conversa).
 
 ```
 const distancia = Phaser.Math.Distance.Between(
@@ -619,14 +648,17 @@ Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com
 
 <img src="../assets/Textbox_secretaria.png" width="35%" ><br>
 <sup>Fonte: feito pelos autores do grupo no Tiled </sup>
+
 </div>
 
 <img src="../assets/nome_usuario.png" width="35%" ><br>
 <sup> Ferramenta para o usuário inserir um nickname </sup>
+
 </div>
 
 <img src="../assets/textbox_puzzle.png" width="35%" ><br>
 <sup> TextBox pós conclusão do puzzle </sup>
+
 </div>
 
 ```
@@ -657,10 +689,12 @@ Além disso, caso o jogador não tenha completado a entrevista (conversa/intera�
 
 <img src="../assets/porta_aberta.png" width="35%" ><br>
 <sup> Porta aberta </sup>
+
 </div>
 
 <img src="../assets/porta_fechada.png" width="35%" ><br>
 <sup> Porta fechada </sup>
+
 </div>
 
 ```
@@ -673,21 +707,22 @@ this.physics.add.collider(this.player, door, null,
 
 #### 4.2.4. Implementação da mecânica do primeiro puzzle
 
-O primeiro desafio técnico foi criado como um puzzle no estilo "Drag and Drop" (arrastar e soltar). A mecânica consiste em cards que representam conceitos básicos de IA (extraídos do conteúdo AI Literacy da IBM), que devem ser alocados em suas categorias correspondentes. 
+O primeiro desafio técnico foi criado como um puzzle no estilo "Drag and Drop" (arrastar e soltar). A mecânica consiste em cards que representam conceitos básicos de IA (extraídos do conteúdo AI Literacy da IBM), que devem ser alocados em suas categorias correspondentes.
 
 Implementamos uma lógica de verificação em tempo real que fornece feedback visual ao jogador, indicando se a associação está correta ou incorreta.
 
 <img src="../assets/puzzle1.png" width="35%" ><br>
 <sup> Primeiro puzzle </sup>
+
 </div>
 
 #### 4.2.5. Dificuldades encontradas
 
-Tivemos dificuldades para criar o sistema de interação do personagem com o NPC, com transição de falas e interrupção da movimentação do personagem para a abertura do ‘DialogScene’ (diálogo da entrevista). 
+Tivemos dificuldades para criar o sistema de interação do personagem com o NPC, com transição de falas e interrupção da movimentação do personagem para a abertura do ‘DialogScene’ (diálogo da entrevista).
 
 Além disso, a criação da nova textbox personalizada demandou a manipulação de elementos do DOM (HTML) para permitir a inserção do nome do usuário.
 
-Por fim, a estruturação da mecânica de puzzle, validação de cards foi difícil, além da criação  de uma lógica de mini-game que converte o conteúdo da IBM em algo mais interativo e que fornecesse feedback em tempo real para o jogador.
+Por fim, a estruturação da mecânica de puzzle, validação de cards foi difícil, além da criação de uma lógica de mini-game que converte o conteúdo da IBM em algo mais interativo e que fornecesse feedback em tempo real para o jogador.
 
 #### 4.2.6. Próximos passos
 
@@ -731,28 +766,19 @@ Nessa tela também, faz-se presente um botão de options que abre o menu para at
 
 ### 4.3.4 Tela de contextualização
 
-
-
 Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe
 
-
 <sup> Trecho de código responsável pela adição da animação da mudança de cargo e as caixas de texto de parabenização </sup>
-
 
 <img src="../assets/img/contexto1.png"  ><br>
 
 <sup> Primeira tela de contexto</sup>
 
-
-
 <img src="../assets/img/contexto2.png"  ><br>
 
 <sup> Segunda tela de contexto</sup>
 
-
-
 ### 4.3.5 Mudanças de cargo
-
 
 Ao ser promovido, é acionado um Shader de Pixelização (diminuição da resolução aparente) junto de um pequeno diálogo parabenizando o jogador falado pelo narrador quando ele é promovido e avança o nível.
 
@@ -772,7 +798,7 @@ Ao ser promovido, é acionado um Shader de Pixelização (diminuição da resolu
                 this.player.setVelocity(0);
                 this.player.body.reset(782, 1900);
                 this.player.setFrame(1);
-                
+
                 // Resetar estado dos NPCs e esconder mensagens
                 this.npcs.forEach(npc => {
                     npc.nearZone = false;
@@ -782,7 +808,7 @@ Ao ser promovido, é acionado um Shader de Pixelização (diminuição da resolu
                 this.exclamationIcon.setVisible(false);
                 this.dialogIcon.setVisible(false);
                 this._abrirDialogo(this.rolesData[role_index]);
-                
+
                 this.cameras.main.postFX.remove(closeAnim);
                 this.tweens.add({
                     targets: openAnim,
@@ -798,7 +824,6 @@ Ao ser promovido, é acionado um Shader de Pixelização (diminuição da resolu
         })
 
     }
-
 
 ### 4.3.6 Outras mudanças
 
@@ -853,6 +878,7 @@ Nessa sprint foi adicionado o restante dos puzzles e a conclusão da fase 1. Hou
             }
         });
     }
+
 <sup> Trecho do código responsável pelo carregamento dos NPCs e seus respectivos diálogos e puzzles </sup>
 
 <img src="../assets/img/exclamacao.png"  ><br>
@@ -864,14 +890,13 @@ Durante esta sprint, o maior desafio técnico foi a implementação do Menu de P
 
 Para o futuro, além da expansão da diversidade no elenco de personagens já mencionada, planejamos otimizar o sistema dos puzzles e iniciar o desenvolvimento da segunda fase, que trará novas mecânicas de "escalada" narrativa e técnica dentro da Nexus Corp e uma mecânica diferente de puzzles.
 
-
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
-*Descreva e ilustre aqui o desenvolvimento da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e planos futuros.*
+_Descreva e ilustre aqui o desenvolvimento da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e planos futuros._
 
 ## 4.5. Revisão do MVP (sprint 5)
 
-*Descreva e ilustre aqui o desenvolvimento dos refinamentos e revisões da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar.*
+_Descreva e ilustre aqui o desenvolvimento dos refinamentos e revisões da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar._
 
 # <a name="c5"></a>5. Testes
 
@@ -879,60 +904,60 @@ Para o futuro, além da expansão da diversidade no elenco de personagens já me
 
 Os casos de teste são procedimentos sistemáticos utilizados para verificar se as funcionalidades do sistema operam conforme o esperado e se os requisitos técnicos foram atendidos. Eles servem para identificar falhas de integração, erros de lógica e problemas de usabilidade, garantindo a fluidez na experiência do usuário.
 
-\# | pré-condição | descrição do teste | pós-condição 
---- | --- | --- | --- 
-1 | O jogo deve estar na tela de abertura | Clicar no botão "Start" | A cena `Start` deve ser encerrada e a cena `CharacterScene` deve ser inicializada
-2 | O personagem deve estar no mapa próximo à secretária (NPC) | Aproximar o personagem da secretária até um distância inferior a 120 pixels | A mensagem "Pressione E para interagir" deve tornar-se visível na tela, e o simbolo de exclamação deve aparecer sobre o NPC
-3 | A mensagem de interação (com um NPC) deve estar ativa | Pressionar a tecla "E" do teclado | A movimentação do personagem deve pausar e a `DialogScene` (diálogo) deve sobrepor o mapa, durante a interação o simbolo em cima do NPC deve mudar de "!" para "..."
-4 | O diálogo deve atingir o momento de inserção do nome do usuário (nickname) | Inserir um nome no campo de texto e pressionar "Enter" | O atributo `playerName` deve ser atualizado e o nome deve aparecer dinamicamente nas falas seguintes
-5 | O jogador deve estar em frente a uma porta bloqueada | Tentar atravessar a porta antes de completar a interação necessária (com a secretária) | A porta deve atuar como um obstáculo físico, impedindo a passagem
-6 | O diálogo com a Secretária deve ser finalizado | Pressionar "Enter" ou "Espaço" na última fala do roteiro | A `DialogScene` deve fechar e a cena do `PuzzleLevel0Scene` (primeiro puzzle) deve ser iniciada automaticamente
-7 | O jogo deve estar na `Puzzle1Scene` com as peças azuis visíveis | Clicar e arrastar uma das peças (conteiners) de opção | O objeto deve seguir o movimento do cursor, mantendo o offset correto entre o clique e o centro da peça
-8 | Uma peça deve ser arrastada para a drop zone (slot - retângulo branco no centro) | Posicionar a peça dentro dos limites do retângulo de "SOLTE AQUI" | O quadrado branco (slot) tem que ficar azul, avisando que você pode soltar ali
-9 | O jogador está arrastando uma peça | Solta a peça em qualquer lugar vazio do mapa, fora do quadrado central | A peça deve "voar" sozinha de volta para o lugar de onde ela saiu originalmente
-10 | Uma peça do tipo "ERRO" deve ser solta no slot | Arrastar a opção incorreta para o alvo e soltar | Uma janela de feedback com borda vermelha deve surgir e o botão deve exibir "TENTAR NOVAMENTE", 0 pontos devem sem somados aos pontos de intelecto
-11 | A janela de erro está aberta na tela | Clicar no botão "TENTAR NOVAMENTE" | A janela de aviso some e a peça volta para o lugar que estava para o jogador tentar de novo
-12 | O jogador arrastou a opção certa (ou meio certa) para o retângulo central | Soltar a peça correta (ou meio certa) dentro do retângulo | Uma janela com borda verde (ou amarela) deve abrir com um feedback, 10 pontos ou 5 pontos, respectivamente, devem ser somados aos pontos de intelecto
-13 | A janela de acerto está aberta na tela | Ler a explicação e clicar no botão "CONTINUAR" | Se os pontos atingirem o limite necessário, a animação 'pixeled' deve rodar e o cargo deve ser atualizado. Caso contrário, apenas retorna ao mapa.
-14 | Seleção de personagens aberta na tela | Clicar em um personagem  | A cena CharacterScene deve fechar e a cena de introdução narrativa (Context) deve ser iniciada.
-15 | Cargo Estagiario atualizado | andar até a primeira porta | A primeira porta que antes estava bloqueada deve abrir 
-16 | Primeira porta Desbloqueada | andar até a range do NPC da primeira fase | Interagir com o NPC, dialogo deve abrir, após dialogo dois puzzles devem abrir e funcionar como os puzzles prévios
-17 | Dois puzzles da primeira fase completos de maneira correta e um de maneira parcialmente correta | somar 25 pontos na primeira fase com os pontos adquiridos na fase 0 | Animação "pixeled" deve rodar e o cargo deve ser atualizado para Analista
-18 | A tela narrativa (Context) deve estar aberta e digitando o texto | Pressionar a tecla "Enter" enquanto o texto ainda está aparecendo letra por letra | A digitação automática deve ser interrompida e o parágrafo inteiro deve aparecer instantaneamente na tela, exibindo [Pressione Enter]
-19 | A cena World (mapa) deve estar ativa e o jogador controlando a personagem | Pressionar a tecla "ESC" | A movimentação deve pausar, a cena atual deve ser suspensa e o Menu Inicial (Start) deve voltar para a tela (pausa do jogo)
-20 | O Menu Inicial (Start) deve estar ativo na tela | Clicar no botão da engrenagem (Options) | A cena de Start dorme e a cena Options (configurações) é sobreposta na tela
-21 | A cena Options está aberta e a música de fundo está tocando | Clicar no ícone de Áudio/Música (SoundOn) | O ícone deve mudar para "SoundOff", o registro interno deve ser atualizado e a música de fundo deve ser pausada
-22 | A personagem está em frente a uma porta já desbloqueada | Andar na direção da porta até invadir a zona de colisão | A animação open_door deve tocar e a porta deve perder a colisão física, permitindo a passagem
-23 | Jogador tenta refazer um puzzle já resolvido com o NPC | O jogador interage com o NPC, abre o PuzzleLevel1 e acerta as respostas novamente | Como os pontos já foram dados, a pontuação global (score) não deve aumentar, evitando farm infinito de pontos
+| \#  | pré-condição                                                                                    | descrição do teste                                                                     | pós-condição                                                                                                                                                         |
+| --- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | O jogo deve estar na tela de abertura                                                           | Clicar no botão "Start"                                                                | A cena `Start` deve ser encerrada e a cena `CharacterScene` deve ser inicializada                                                                                    |
+| 2   | O personagem deve estar no mapa próximo à secretária (NPC)                                      | Aproximar o personagem da secretária até um distância inferior a 120 pixels            | A mensagem "Pressione E para interagir" deve tornar-se visível na tela, e o simbolo de exclamação deve aparecer sobre o NPC                                          |
+| 3   | A mensagem de interação (com um NPC) deve estar ativa                                           | Pressionar a tecla "E" do teclado                                                      | A movimentação do personagem deve pausar e a `DialogScene` (diálogo) deve sobrepor o mapa, durante a interação o simbolo em cima do NPC deve mudar de "!" para "..." |
+| 4   | O diálogo deve atingir o momento de inserção do nome do usuário (nickname)                      | Inserir um nome no campo de texto e pressionar "Enter"                                 | O atributo `playerName` deve ser atualizado e o nome deve aparecer dinamicamente nas falas seguintes                                                                 |
+| 5   | O jogador deve estar em frente a uma porta bloqueada                                            | Tentar atravessar a porta antes de completar a interação necessária (com a secretária) | A porta deve atuar como um obstáculo físico, impedindo a passagem                                                                                                    |
+| 6   | O diálogo com a Secretária deve ser finalizado                                                  | Pressionar "Enter" ou "Espaço" na última fala do roteiro                               | A `DialogScene` deve fechar e a cena do `PuzzleLevel0Scene` (primeiro puzzle) deve ser iniciada automaticamente                                                      |
+| 7   | O jogo deve estar na `Puzzle1Scene` com as peças azuis visíveis                                 | Clicar e arrastar uma das peças (conteiners) de opção                                  | O objeto deve seguir o movimento do cursor, mantendo o offset correto entre o clique e o centro da peça                                                              |
+| 8   | Uma peça deve ser arrastada para a drop zone (slot - retângulo branco no centro)                | Posicionar a peça dentro dos limites do retângulo de "SOLTE AQUI"                      | O quadrado branco (slot) tem que ficar azul, avisando que você pode soltar ali                                                                                       |
+| 9   | O jogador está arrastando uma peça                                                              | Solta a peça em qualquer lugar vazio do mapa, fora do quadrado central                 | A peça deve "voar" sozinha de volta para o lugar de onde ela saiu originalmente                                                                                      |
+| 10  | Uma peça do tipo "ERRO" deve ser solta no slot                                                  | Arrastar a opção incorreta para o alvo e soltar                                        | Uma janela de feedback com borda vermelha deve surgir e o botão deve exibir "TENTAR NOVAMENTE", 0 pontos devem sem somados aos pontos de intelecto                   |
+| 11  | A janela de erro está aberta na tela                                                            | Clicar no botão "TENTAR NOVAMENTE"                                                     | A janela de aviso some e a peça volta para o lugar que estava para o jogador tentar de novo                                                                          |
+| 12  | O jogador arrastou a opção certa (ou meio certa) para o retângulo central                       | Soltar a peça correta (ou meio certa) dentro do retângulo                              | Uma janela com borda verde (ou amarela) deve abrir com um feedback, 10 pontos ou 5 pontos, respectivamente, devem ser somados aos pontos de intelecto                |
+| 13  | A janela de acerto está aberta na tela                                                          | Ler a explicação e clicar no botão "CONTINUAR"                                         | Se os pontos atingirem o limite necessário, a animação 'pixeled' deve rodar e o cargo deve ser atualizado. Caso contrário, apenas retorna ao mapa.                   |
+| 14  | Seleção de personagens aberta na tela                                                           | Clicar em um personagem                                                                | A cena CharacterScene deve fechar e a cena de introdução narrativa (Context) deve ser iniciada.                                                                      |
+| 15  | Cargo Estagiario atualizado                                                                     | andar até a primeira porta                                                             | A primeira porta que antes estava bloqueada deve abrir                                                                                                               |
+| 16  | Primeira porta Desbloqueada                                                                     | andar até a range do NPC da primeira fase                                              | Interagir com o NPC, dialogo deve abrir, após dialogo dois puzzles devem abrir e funcionar como os puzzles prévios                                                   |
+| 17  | Dois puzzles da primeira fase completos de maneira correta e um de maneira parcialmente correta | somar 25 pontos na primeira fase com os pontos adquiridos na fase 0                    | Animação "pixeled" deve rodar e o cargo deve ser atualizado para Analista                                                                                            |
+| 18  | A tela narrativa (Context) deve estar aberta e digitando o texto                                | Pressionar a tecla "Enter" enquanto o texto ainda está aparecendo letra por letra      | A digitação automática deve ser interrompida e o parágrafo inteiro deve aparecer instantaneamente na tela, exibindo [Pressione Enter]                                |
+| 19  | A cena World (mapa) deve estar ativa e o jogador controlando a personagem                       | Pressionar a tecla "ESC"                                                               | A movimentação deve pausar, a cena atual deve ser suspensa e o Menu Inicial (Start) deve voltar para a tela (pausa do jogo)                                          |
+| 20  | O Menu Inicial (Start) deve estar ativo na tela                                                 | Clicar no botão da engrenagem (Options)                                                | A cena de Start dorme e a cena Options (configurações) é sobreposta na tela                                                                                          |
+| 21  | A cena Options está aberta e a música de fundo está tocando                                     | Clicar no ícone de Áudio/Música (SoundOn)                                              | O ícone deve mudar para "SoundOff", o registro interno deve ser atualizado e a música de fundo deve ser pausada                                                      |
+| 22  | A personagem está em frente a uma porta já desbloqueada                                         | Andar na direção da porta até invadir a zona de colisão                                | A animação open_door deve tocar e a porta deve perder a colisão física, permitindo a passagem                                                                        |
+| 23  | Jogador tenta refazer um puzzle já resolvido com o NPC                                          | O jogador interage com o NPC, abre o PuzzleLevel1 e acerta as respostas novamente      | Como os pontos já foram dados, a pontuação global (score) não deve aumentar, evitando farm infinito de pontos                                                        |
 
 ## 5.2. Testes de jogabilidade (playtests) (sprint 5)
 
 ### 5.2.1 Registros de testes
 
-*Descreva nesta seção as sessões de teste/entrevista com diferentes jogadores. Registre cada teste conforme o template a seguir.*
+_Descreva nesta seção as sessões de teste/entrevista com diferentes jogadores. Registre cada teste conforme o template a seguir._
 
-Nome | João Jonas (use nomes fictícios)
---- | ---
-Já possuía experiência prévia com games? | sim, é um jogador casual
-Conseguiu iniciar o jogo? | sim
-Entendeu as regras e mecânicas do jogo? | entendeu as regras, mas sobre as mecânicas, apenas as essenciais, não explorou os comandos complexos
-Conseguiu progredir no jogo? | sim, sem dificuldades  
-Apresentou dificuldades? | Não, conseguiu jogar com facilidade e afirmou ser fácil
-Que nota deu ao jogo? | 9.0
-O que gostou no jogo? | Gostou  de como o jogo vai ficando mais difícil ao longo do tempo sem deixar de ser divertido
-O que poderia melhorar no jogo? | A responsividade do personagem aos controles, disse que havia um pouco de atraso desde o momento do comando até a resposta do personagem
+| Nome                                     | João Jonas (use nomes fictícios)                                                                                                         |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Já possuía experiência prévia com games? | sim, é um jogador casual                                                                                                                 |
+| Conseguiu iniciar o jogo?                | sim                                                                                                                                      |
+| Entendeu as regras e mecânicas do jogo?  | entendeu as regras, mas sobre as mecânicas, apenas as essenciais, não explorou os comandos complexos                                     |
+| Conseguiu progredir no jogo?             | sim, sem dificuldades                                                                                                                    |
+| Apresentou dificuldades?                 | Não, conseguiu jogar com facilidade e afirmou ser fácil                                                                                  |
+| Que nota deu ao jogo?                    | 9.0                                                                                                                                      |
+| O que gostou no jogo?                    | Gostou de como o jogo vai ficando mais difícil ao longo do tempo sem deixar de ser divertido                                             |
+| O que poderia melhorar no jogo?          | A responsividade do personagem aos controles, disse que havia um pouco de atraso desde o momento do comando até a resposta do personagem |
 
 ### 5.2.2 Melhorias
 
-*Descreva nesta seção um plano de melhorias sobre o jogo, com base nos resultados dos testes de jogabilidade*
+_Descreva nesta seção um plano de melhorias sobre o jogo, com base nos resultados dos testes de jogabilidade_
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros (sprint 5)
 
-*Escreva de que formas a solução do jogo atingiu os objetivos descritos na seção 1 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral.*
+_Escreva de que formas a solução do jogo atingiu os objetivos descritos na seção 1 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral._
 
-*Relacione os pontos de melhorias evidenciados nos testes com plano de ações para serem implementadas no jogo. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para futuros desenvolvimentos.*
+_Relacione os pontos de melhorias evidenciados nos testes com plano de ações para serem implementadas no jogo. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para futuros desenvolvimentos._
 
-*Relacione também quaisquer ideias que o grupo tenha para melhorias futuras*
+_Relacione também quaisquer ideias que o grupo tenha para melhorias futuras_
 
 # <a name="c7"></a>7. Referências (sprint 5)
 
@@ -986,4 +1011,4 @@ HABBO. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. 
 
 # <a name="c8"></a>Anexos
 
-*Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
+_Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)_
