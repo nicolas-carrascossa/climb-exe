@@ -43,11 +43,11 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     div.fillRect(CX - 200, CY - 190, 400, 1);
 
     // Situação
-    this.add.text(CX, CY - 200, "Situação :", {
+    this.add.text(CX, CY - 180, "Situação :", {
       ...this.HUD_SM, fill: '#aaaaaa'
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.situationText = this.add.text(CX, CY - 148, this.puzzles[this.currentPuzzle].situacao, {
+    this.situationText = this.add.text(CX, CY - 135, this.puzzles[this.currentPuzzle].situacao, {
       ...this.HUD, fill: '#ffff00', align: 'center',
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
@@ -87,21 +87,21 @@ class PuzzleLevel2Scene extends Phaser.Scene {
         if (tipo === "RUIDOSOS") return "DADOS RUIDOSOS";
         if (tipo === "NLP_RESOLVE_BEM") return "RESOLVE BEM";
         if (tipo === "NLP_TEM_DIFICULDADE") return "TEM DIFICULDADE";
-        return tipo.replace(/_/g, " "); // Fallback genérico (ex: NLP_RESOLVE_BEM -> NLP RESOLVE BEM)
+        return tipo.replace(/_/g, " ");
     };
 
     // --- ZONA ESQUERDA ---
-    this.add.text(CX - 200, SLOT_Y - 50, formatarRotulo(tipoEsquerda), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
-    this.leftLabel = this.add.text(CX - 200, SLOT_Y - 50, formatarRotulo(tipoEsquerda), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.add.text(CX - 200, SLOT_Y - 50, formatarRotulo(tipoEsquerda), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.leftLabel = this.add.text(CX - 200, SLOT_Y - 50, formatarRotulo(tipoEsquerda), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
     this.slotGfxLeft = this.add.graphics();
     this._drawSlot(this.slotGfxLeft, CX - 200, SLOT_Y, false);
     
     this.slotLeft = this.add.rectangle(CX - 200, SLOT_Y, 200, 70, 0x000000, 0).setInteractive({ dropZone: true });
-    this.slotLeft.setData("tipoZona", tipoEsquerda);
+    this.slotLeft.setData("tipoZona", tipoEsquerda); 
 
     // --- ZONA DIREITA ---
-    this.add.text(CX + 200, SLOT_Y - 50, formatarRotulo(tipoDireita), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
-    this.rightLabel = this.add.text(CX + 200, SLOT_Y - 50, formatarRotulo(tipoDireita), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.add.text(CX + 200, SLOT_Y - 50, formatarRotulo(tipoDireita), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.rightLabel = this.add.text(CX + 200, SLOT_Y - 50, formatarRotulo(tipoDireita), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
     this.slotGfxRight = this.add.graphics();
     this._drawSlot(this.slotGfxRight, CX + 200, SLOT_Y, false);
     
@@ -309,11 +309,11 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
   finalizarPuzzle(sucesso) {
     if (sucesso) {
-      // Garante que a pontuação só seja dada 1 vez por NPC ao fim do puzzle completo
+      // Garante que a pontuação só seja dada 1 vez por NPC ao finalizar o puzzle completo
       if (this.npc && this.npc.wonLevel2 !== 10) {
         this.npc.wonLevel2 = 10;
         // Dá 20 pontos por puzzle concluído
-        this.registry.set('score', this.registry.get('score') + 20);
+        this.registry.set('score', this.registry.get('score') + 10);
       }
 
       this.events.emit("PUZZLE_RESOLVIDO");
