@@ -13,7 +13,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.onEnd  = data.onEnd || null;
     this.npc = data.npc || null;
     this.puzzles = data.dados;
-    this.currentPuzzle = 0;
+    this.currentPuzzleIndex = 0;
     this.currentPieceIndex = 0;
 
     this.HUD = {
@@ -31,7 +31,6 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
   create() {
     console.log('PuzzleLevel2Scene criada com dados:', this.puzzles);
-    //this.cameras.main.setBackgroundColor('#1a1a2e');
     this.add.rectangle(0, 0, 900, 500, 0x000000, 0.88).setOrigin(0).setScrollFactor(0);
   
     const CX = this.CX;
@@ -47,15 +46,15 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       ...this.HUD_SM, fill: '#aaaaaa'
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.situationText = this.add.text(CX, CY - 135, this.puzzles[this.currentPuzzle].situacao, {
+    this.situationText = this.add.text(CX, CY - 148, this.puzzles[this.currentPuzzleIndex].situacao, {
       ...this.HUD, fill: '#ffff00', align: 'center',
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
 
     this.createDropZones()
 
-    this.criarPecaAtual();
-    this.configurarInput();
+    this.createCurrentPiece();
+    this.configureInput();
   }
 
   createDropZones() {
@@ -63,7 +62,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const CY = this.CY;
     const SLOT_Y = CY - 10;
 
-    // Limpa as zonas de drop antigas caso a cena esteja avançando para o próximo puzzle
+    // Limpa as zonas de drop antigas caso a cena avance para o próximo puzzle
     if (this.leftLabel) this.leftLabel.destroy();
     if (this.rightLabel) this.rightLabel.destroy();
     if (this.slotGfxLeft) this.slotGfxLeft.destroy();
@@ -72,15 +71,15 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     if (this.slotRight) this.slotRight.destroy();
 
     // Extrai as opções do puzzle atual a partir do JSON
-    const puzzleAtual = this.puzzles[this.currentPuzzle];
-    const listaOpcoes = puzzleAtual.opcoes || puzzleAtual.cards;
+    const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
+    const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
     
-    // Extrai os 2 tipos que existem nas opções
-    const tipos = [...new Set(listaOpcoes.map(opcao => opcao.tipo))];
-    const tipoEsquerda = tipos[0] || "ESQUERDA";
-    const tipoDireita = tipos[1] || "DIREITA";
+    // Extrai os 2 types que existem nas opções
+    const types = [...new Set(optionsList.map(opcao => opcao.tipo))];
+    const typeLeft = types[0] || "ESQUERDA";
+    const typeRight = types[1] || "DIREITA";
 
-    const formatarRotulo = (tipo) => {
+    const formatOption = (tipo) => {
         if (tipo === "SENSIVEIS") return "DADOS SENSÍVEIS";
         if (tipo === "COMUNS") return "DADOS COMUNS";
         if (tipo === "LIMPOS") return "DADOS LIMPOS";
@@ -90,23 +89,23 @@ class PuzzleLevel2Scene extends Phaser.Scene {
         return tipo.replace(/_/g, " ");
     };
 
-    // --- ZONA ESQUERDA ---
-    this.add.text(CX - 200, SLOT_Y - 50, formatarRotulo(tipoEsquerda), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
-    this.leftLabel = this.add.text(CX - 200, SLOT_Y - 50, formatarRotulo(tipoEsquerda), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    // ZONA ESQUERDA
+    this.add.text(CX - 200, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.leftLabel = this.add.text(CX - 200, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
     this.slotGfxLeft = this.add.graphics();
     this._drawSlot(this.slotGfxLeft, CX - 200, SLOT_Y, false);
     
     this.slotLeft = this.add.rectangle(CX - 200, SLOT_Y, 200, 70, 0x000000, 0).setInteractive({ dropZone: true });
-    this.slotLeft.setData("tipoZona", tipoEsquerda); 
+    this.slotLeft.setData("tipoZona", typeLeft);
 
-    // --- ZONA DIREITA ---
-    this.add.text(CX + 200, SLOT_Y - 50, formatarRotulo(tipoDireita), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
-    this.rightLabel = this.add.text(CX + 200, SLOT_Y - 50, formatarRotulo(tipoDireita), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    // ZONA DIREITA
+    this.add.text(CX + 200, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.rightLabel = this.add.text(CX + 200, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
     this.slotGfxRight = this.add.graphics();
     this._drawSlot(this.slotGfxRight, CX + 200, SLOT_Y, false);
     
     this.slotRight = this.add.rectangle(CX + 200, SLOT_Y, 200, 70, 0x000000, 0).setInteractive({ dropZone: true });
-    this.slotRight.setData("tipoZona", tipoDireita);
+    this.slotRight.setData("tipoZona", typeRight);
   }
 
   _drawSlot(gfx, x, y, active) {
@@ -119,27 +118,27 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     gfx.fillRect(x +  98, y - 35, 2,  70); // Direita
   }
 
-  criarPecaAtual() {
+  createCurrentPiece() {
     const CX = this.CX;
     const PIECE_Y = this.CY + 120; // Nasce centralizada na parte de baixo
 
     // Pega as opções do array baseando-se no índice atual
-    const puzzleAtual = this.puzzles[this.currentPuzzle];
-    const listaOpcoes = puzzleAtual.opcoes || puzzleAtual.cards;
-    const opcaoAtual = listaOpcoes[this.currentPieceIndex];
+    const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
+    const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
+    const currentOption = optionsList[this.currentPieceIndex];
 
     this.currentPiece = this.add.container(CX, PIECE_Y);
     this.currentPiece.setData("startX", CX);
     this.currentPiece.setData("startY", PIECE_Y);
-    this.currentPiece.setData("id", opcaoAtual.id);
-    this.currentPiece.setData("tipoCorreto", opcaoAtual.tipo);
+    this.currentPiece.setData("id", currentOption.id);
+    this.currentPiece.setData("tipoCorreto", currentOption.tipo);
 
     const gfx = this.add.graphics();
     this._drawPieceUnderline(gfx, false);
 
     const hitArea = this.add.rectangle(0, 0, 190, 70, 0x000000, 0).setInteractive({ draggable: true, useHandCursor: true });
 
-    const label = this.add.text(0, -6, opcaoAtual.label, {
+    const label = this.add.text(0, -6, currentOption.label, {
       ...this.HUD, align: 'center', wordWrap: { width: 170 }
     }).setOrigin(0.5);
 
@@ -165,7 +164,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   }
 
   // registra os eventos de arrastar e soltar os cards (opções de resposta)
-  configurarInput() {
+  configureInput() {
     // quando o jogador inicia o arrasto
     this.input.on("dragstart", (pointer, gameObject) => {
       const c = gameObject.parentContainer;
@@ -206,30 +205,30 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       container.y = dropZone.y;
       container.setDepth(0);
       
-      // Lê as informações para checar se acertou
-      const tipoDaPeca = container.getData("tipoCorreto");
-      const tipoDaZona = dropZone.getData("tipoZona");
+      // Lê as informações para checar se IsCorrect
+      const typeOfPiece = container.getData("tipoCorreto");
+      const typeOfSlot = dropZone.getData("tipoZona");
       
-      const acertou = (tipoDaPeca === tipoDaZona);
+      const IsCorrect = (typeOfPiece === typeOfSlot);
       
-      const puzzleAtual = this.puzzles[this.currentPuzzle];
-      const listaOpcoes = puzzleAtual.opcoes || puzzleAtual.cards;
-      const opcaoCompleta = listaOpcoes[this.currentPieceIndex];
+      const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
+      const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
+      const optionComplete = optionsList[this.currentPieceIndex];
 
-      this.mostrarFeedback(opcaoCompleta, acertou);
+      this.showFeedback(optionComplete, IsCorrect);
     });
 
     // quando solta o card em um lugar vazio/inválido     
     this.input.on("dragend", (pointer, gameObject, dropped) => {
       if (!dropped) {
         gameObject.parentContainer.setDepth(0);
-        this.retornarPeca();
+        this.returnPiece();
       }
     });
   }
 
   // Devolve somente a peça atual caso o jogador solte no vazio
-  retornarPeca() {
+  returnPiece() {
     if (this.currentPiece) {
         this.tweens.add({
             targets: this.currentPiece,
@@ -240,10 +239,10 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     }
   }
 
-  mostrarFeedback(escolha, acertou) {
-    const corTxt = acertou ? "#00ff88" : "#ff4444";
-    const titulo = acertou ? "CORRETO" : "ERRO";
-    const textoFeedback = acertou ? escolha.feedback.acerto : escolha.feedback.erro;
+  showFeedback(escolha, IsCorrect) {
+    const corTxt = IsCorrect ? "#00ff88" : "#ff4444";
+    const titulo = IsCorrect ? "CORRETO" : "ERRO";
+    const textoFeedback = IsCorrect ? escolha.feedback.acerto : escolha.feedback.erro;
 
     const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);
 
@@ -264,7 +263,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       wordWrap: { width: 370 }
     }).setOrigin(0.5));
 
-    const labelBotao = acertou ? "Continuar" : "Tentar Novamente";
+    const labelBotao = IsCorrect ? "Continuar" : "Tentar Novamente";
     const btnTxt = this.add.text(0, 80, labelBotao, {
       ...this.HUD_SM, fill: '#666666'
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
@@ -276,28 +275,28 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       janela.destroy();
       this.input.enabled = true;
 
-      if (!acertou) {
-        this.retornarPeca();
+      if (!IsCorrect) {
+        this.returnPiece();
       } else {
         this.currentPiece.destroy();
         this.currentPieceIndex++;
 
-        const puzzleAtual = this.puzzles[this.currentPuzzle];
-        const listaOpcoes = puzzleAtual.opcoes || puzzleAtual.cards;
+        const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
+        const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
 
         // Verifica se ainda tem mais opções de resposta no JSON deste puzzle
-        if (this.currentPieceIndex < listaOpcoes.length) {
-            this.criarPecaAtual();
-        } else if (this.currentPuzzle < this.puzzles.length - 1) {
+        if (this.currentPieceIndex < optionsList.length) {
+            this.createCurrentPiece();
+        } else if (this.currentPuzzleIndex < this.puzzles.length - 1) {
             // Avança para o próximo puzzle
-            this.currentPuzzle++;
+            this.currentPuzzleIndex++;
             this.currentPieceIndex = 0;
             this.refreshSituation();
             this.createDropZones();
-            this.criarPecaAtual();
+            this.createCurrentPiece();
         } else {
             // Fim das opções deste puzzle
-            this.finalizarPuzzle(true);
+            this.finishPuzzle(true);
         }
       }
     });
@@ -318,7 +317,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
       this.events.emit("PUZZLE_RESOLVIDO");
       if (typeof this.onEnd === 'function') {
-        this.onEnd(sucesso);
+        this.onEnd(sucess);
       }
       this.scene.stop();
     }
@@ -326,7 +325,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
   refreshSituation() {
     if (this.situationText) {
-      this.situationText.setText(this.puzzles[this.currentPuzzle].situacao);
+      this.situationText.setText(this.puzzles[this.currentPuzzleIndex].situacao);
     }
   }
 }
