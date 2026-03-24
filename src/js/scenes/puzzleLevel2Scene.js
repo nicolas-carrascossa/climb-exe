@@ -42,11 +42,11 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     div.fillRect(CX - 200, CY - 190, 400, 1);
 
     // Situação
-    this.add.text(CX, CY - 180, "Situação :", {
+    this.add.text(CX, CY - 210, "Situação: ", {
       ...this.HUD_SM, fill: '#aaaaaa'
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.situationText = this.add.text(CX, CY - 148, this.puzzles[this.currentPuzzleIndex].situacao, {
+    this.situationText = this.add.text(CX, CY - 135, this.puzzles[this.currentPuzzleIndex].situacao, {
       ...this.HUD, fill: '#ffff00', align: 'center',
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
@@ -90,21 +90,21 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     };
 
     // ZONA ESQUERDA
-    this.add.text(CX - 200, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
-    this.leftLabel = this.add.text(CX - 200, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.add.text(CX - 240, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.leftLabel = this.add.text(CX - 240, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
     this.slotGfxLeft = this.add.graphics();
-    this._drawSlot(this.slotGfxLeft, CX - 200, SLOT_Y, false);
+    this._drawSlot(this.slotGfxLeft, CX - 240, SLOT_Y + 20, false);
     
-    this.slotLeft = this.add.rectangle(CX - 200, SLOT_Y, 200, 70, 0x000000, 0).setInteractive({ dropZone: true });
+    this.slotLeft = this.add.rectangle(CX - 240, SLOT_Y + 20, 240, 90, 0x000000, 0).setInteractive({ dropZone: true });
     this.slotLeft.setData("tipoZona", typeLeft);
 
     // ZONA DIREITA
-    this.add.text(CX + 200, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
-    this.rightLabel = this.add.text(CX + 200, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.add.text(CX + 240, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.rightLabel = this.add.text(CX + 240, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
     this.slotGfxRight = this.add.graphics();
-    this._drawSlot(this.slotGfxRight, CX + 200, SLOT_Y, false);
+    this._drawSlot(this.slotGfxRight, CX + 240, SLOT_Y + 20, false);
     
-    this.slotRight = this.add.rectangle(CX + 200, SLOT_Y, 200, 70, 0x000000, 0).setInteractive({ dropZone: true });
+    this.slotRight = this.add.rectangle(CX + 240, SLOT_Y + 20, 240, 90, 0x000000, 0).setInteractive({ dropZone: true });
     this.slotRight.setData("tipoZona", typeRight);
   }
 
@@ -112,15 +112,15 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     gfx.clear();
     const color = active ? 0x6e6bc6 : 0x333355;
     gfx.fillStyle(color, active ? 0.8 : 0.4);
-    gfx.fillRect(x - 100, y - 35, 200, 2); // Cima
-    gfx.fillRect(x - 100, y + 33, 200, 2); // Baixo
-    gfx.fillRect(x - 100, y - 35, 2,  70); // Esquerda
-    gfx.fillRect(x +  98, y - 35, 2,  70); // Direita
+    gfx.fillRect(x - 140, y - 50, 280, 2); // Cima
+    gfx.fillRect(x - 140, y + 48, 280, 2); // Baixo
+    gfx.fillRect(x - 140, y - 50, 2,  100); // Esquerda
+    gfx.fillRect(x + 138, y - 50, 2,  100); // Direita
   }
 
   createCurrentPiece() {
     const CX = this.CX;
-    const PIECE_Y = this.CY + 120; // Nasce centralizada na parte de baixo
+    const PIECE_Y = this.CY + 120;
 
     // Pega as opções do array baseando-se no índice atual
     const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
@@ -136,10 +136,10 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const gfx = this.add.graphics();
     this._drawPieceUnderline(gfx, false);
 
-    const hitArea = this.add.rectangle(0, 0, 190, 70, 0x000000, 0).setInteractive({ draggable: true, useHandCursor: true });
+    const hitArea = this.add.rectangle(0, 0, 260, 90, 0x000000, 0).setInteractive({ draggable: true, useHandCursor: true });
 
     const label = this.add.text(0, -6, currentOption.label, {
-      ...this.HUD, align: 'center', wordWrap: { width: 170 }
+      ...this.HUD, align: 'center', wordWrap: { width: 260 }
     }).setOrigin(0.5);
 
     hitArea.on("pointerover", () => {
@@ -160,7 +160,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   _drawPieceUnderline(gfx, hover) {
     gfx.clear();
     gfx.fillStyle(hover ? 0xffff00 : 0x6e6bc6, hover ? 0.9 : 0.5);
-    gfx.fillRect(-85, 28, 170, 2);
+    gfx.fillRect(-120, 30, 220, 2);
   }
 
   // registra os eventos de arrastar e soltar os cards (opções de resposta)
@@ -181,25 +181,25 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
     // Quando passa por cima de qualquer zona de drop
     this.input.on("dragenter", (pointer, gameObject, dropZone) => {
-      if(dropZone.getData("tipoZona") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, true);
-      if(dropZone.getData("tipoZona") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, true);
-      if(dropZone === this.slotLeft)  this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, true);
-      if(dropZone === this.slotRight) this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, true);
+      if(dropZone.getData("tipoZona") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, true);
+      if(dropZone.getData("tipoZona") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, true);
+      if(dropZone === this.slotLeft)  this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, true);
+      if(dropZone === this.slotRight) this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, true);
     });
 
     this.input.on("dragleave", (pointer, gameObject, dropZone) => {
-      if(dropZone.getData("tipoZona") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, false);
-      if(dropZone.getData("tipoZona") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, false);
-      if(dropZone === this.slotLeft)  this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, false);
-      if(dropZone === this.slotRight) this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, false);
+      if(dropZone.getData("tipoZona") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, false);
+      if(dropZone.getData("tipoZona") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, false);
+      if(dropZone === this.slotLeft)  this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, false);
+      if(dropZone === this.slotRight) this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, false);
     });
 
     // Quando solta a carta dentro de uma das caixas
     this.input.on("drop", (pointer, gameObject, dropZone) => {
       const container = gameObject.parentContainer;
       
-      this._drawSlot(this.slotGfxLeft, this.CX - 200, this.CY - 10, false);
-      this._drawSlot(this.slotGfxRight, this.CX + 200, this.CY - 10, false);
+      this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, false);
+      this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, false);
 
       container.x = dropZone.x;
       container.y = dropZone.y;
@@ -295,7 +295,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
             this.createDropZones();
             this.createCurrentPiece();
         } else {
-            // Fim das opções deste puzzle
+            // Fim das opções do puzzle
             this.finishPuzzle(true);
         }
       }
@@ -306,7 +306,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.tweens.add({ targets: janela, scale: 1, duration: 250, ease: "Back.easeOut" });
   }
 
-  finalizarPuzzle(sucesso) {
+  finishPuzzle(sucesso) {
     if (sucesso) {
       // Garante que a pontuação só seja dada 1 vez por NPC ao finalizar o puzzle completo
       if (this.npc && this.npc.wonLevel2 !== 10) {
@@ -317,7 +317,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
       this.events.emit("PUZZLE_RESOLVIDO");
       if (typeof this.onEnd === 'function') {
-        this.onEnd(sucess);
+        this.onEnd(sucesso);
       }
       this.scene.stop();
     }
