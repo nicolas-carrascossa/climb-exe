@@ -27,6 +27,10 @@ class World extends Phaser.Scene {
         this.velocity = 0;       // velocidade vertical atual (px/s), começa em 0
         this.acceleration = 800; // "gravidade" da queda (px/s²)
         this.velocityX = 200
+
+        this.animationTime = 0;  // tempo total da animação
+        this.initialY = 1700;    // posição vertical inicial
+        this.initialVy = 0;      // velocidade vertical inicial
     }
 
     preload() {
@@ -320,34 +324,38 @@ class World extends Phaser.Scene {
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
     }
 
-    renderPosition() {
-        // dt = tempo do último frame em segundos (ex: 0.016 para 60fps)
-        // Dividir por 1000 converte milissegundos para segundos
-        const dt = this.game.loop.delta / 1000;
+renderPosition() {
+    // tempo do último frame em segundos
+    const dt = this.game.loop.delta / 1000;
 
-        // Aumenta a velocidade a cada frame: v = v + a * dt
-        // Ex: se acceleration=800 e dt=0.016 → velocity aumenta 12.8 px/s por frame
-        this.velocity += this.acceleration * dt;
+    // acumula o tempo total decorrido desde o início da animação
+    this.animationTime += dt;
 
-        // Calcula a nova posição Y somando o deslocamento deste frame: y = y + v * dt
-        // Quanto maior a velocity, maior o salto de posição a cada frame
-        const novaY = this.player.y + this.velocity * dt;
-        const novaX = this.player.x + this.velocityX * dt
+    // atualiza a velocidade vertical apenas para manter o valor coerente com o movimento
+    this.velocity = this.initialVy + this.acceleration * this.animationTime;
 
-        // Verifica se passou da posição final (1900)
-        // Usa >= em vez de == porque com floats nunca seria exatamente 1900
-        if (novaY >= 1900) {
-            this.player.setPosition(novaX, novaY); // trava exatamente na posição final
-            this.velocity = 0;  
-            this.velocityX = 0     // zera a velocidade
-            this.animating = false;  // libera o jogo para funcionar normalmente
-            return;
-        }
+    // movimento horizontal permanece uniforme
+    const novaX = this.player.x + this.velocityX * dt;
 
-        // Move o player para a nova posição calculada
-        // Usamos setPosition em vez de física do Phaser para ter controle total
+    // aplica a fórmula horária da posição no eixo y:
+    // y(t) = y0 + v0y*t + (1/2)*ay*t²
+    const novaY =
+        this.initialY +
+        this.initialVy * this.animationTime +
+        0.5 * this.acceleration * (this.animationTime * this.animationTime);
+
+    // encerra a animação ao atingir a posição final
+    if (novaY >= 1900) {
         this.player.setPosition(novaX, novaY);
+        this.velocity = 0;
+        this.velocityX = 0;
+        this.animating = false;
+        return;
     }
+
+    // move o player para a nova posição calculada
+    this.player.setPosition(novaX, novaY);
+}
 
     changeRoleAnim() {
         const role_index = this.registry.get('role_index');
