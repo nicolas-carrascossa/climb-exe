@@ -523,8 +523,8 @@ Figura 16: tileset para construção de escritório
 
 ### 3.3.5. Trilha sonora (sprint 4)
 
-Decidimos criar nossa própria trilha sonora para o nosso jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som para a produção dos temas que compõem o jogo.
-
+Decidimos criar nossa própria trilha sonora para o nosso jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som (reaper) para a produção dos temas que compõem o jogo.
+No tema inicial, optamos por uma música inspiradora e animada, trazendo emoção e curiosidade para o jogador iniciar sua jornada. Ao longo da sua vida pelo escritório, o jogador contará com uma música mais calma e lenta, a fim de trazer uma experiência relaxante ao usuário. Já no tema dos puzzles, a música seguirá uma progressão mais rápida e tensa, para gerar picos de emoção ao longo da resolução dos puzzles
 | \#  | titulo       | ocorrência     | autoria |
 | --- | ------------ | -------------- | ------- |
 | 1   | Tema inicial | tela de início | própria |
