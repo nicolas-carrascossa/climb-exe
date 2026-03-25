@@ -21,6 +21,7 @@ class World extends Phaser.Scene {
         this.roles_score_thresholds = [0, 5, 60, 110, 160]; // Pontuação necessária para cada cargo
         this.npcs = null;
         this.speechs = null;
+        this.skipResumeAnim = false;
     }
 
     preload() {
@@ -114,6 +115,11 @@ class World extends Phaser.Scene {
             // }
         });
         this.events.on('resume', () => {
+            if (this.skipResumeAnim) {
+                this.skipResumeAnim = false; // reseta para o próximo uso normal
+                return;
+            }
+
             this.cameras.main.postFX.clear();
             const remsumeEffect = this.cameras.main.postFX.addPixelate(-1);
 
@@ -182,6 +188,15 @@ class World extends Phaser.Scene {
             }
         });
         this.registry.events.on('changedata-role_index', (parent, value) => {
+            this.npcs.forEach((npc)=>{
+                if(npc.level == value) {
+                    npc.enable();
+                    return;
+                } else if (npc.level == 0) {
+                    return;
+                }
+                npc.disable();
+            })
             this.changeRoleAnim();
             this.textCargo.setText(`Cargo: ${this.roles[value]}`);
             this.textScore.setText(`: ${this.registry.get('score')}`);
@@ -329,6 +344,7 @@ class World extends Phaser.Scene {
     }
 
     changeRoleAnim() {
+        this.skipResumeAnim = true;
         const role_index = this.registry.get('role_index');
         const closeAnim = this.cameras.main.postFX.addPixelate(32);
         const openAnim = this.cameras.main.postFX.addPixelate(1);
@@ -498,6 +514,8 @@ class World extends Phaser.Scene {
     }
 
     configureNpc(npc) {
+        this.physics.add.existing(npc, true)
+        this.physics.add.collider(this.player, npc);
         const name = npc.name;
         const direction = npc.getData('direction');
         if(this.textures.exists(name)) {
@@ -510,6 +528,8 @@ class World extends Phaser.Scene {
         npc.messageHappened = false;
         npc.won1 = npc.getData('won1');
         npc.won2 = npc.getData('won2');
+        npc.level = npc.getData('level');
+        npc.won = []
 
         // npc.setImmovable(true);
         switch (direction) {
@@ -521,8 +541,31 @@ class World extends Phaser.Scene {
         }
         const npcZone = this.add.zone(npc.x, npc.y+8, 160, 100);
         const npcZone2 = this.add.zone(npc.x, npc.y+8, 180, 120);
+        // npc.zone1 = npcZone
+        // npc.zone2 = npcZone2
+
+
         this.physics.add.existing(npcZone, true);
         this.physics.add.existing(npcZone2, true);
+
+        console.log(npcZone.body)
+
+        npc.disable = () => {
+            npc.setActive(false).setVisible(false);
+            // npcZone.disableBody(true, true)
+            // npcZone2.disableBody(true, true)
+            npcZone.setActive(false).setVisible(false);
+            npcZone2.setActive(false).setVisible(false);
+        }
+
+        npc.enable = () => {
+            npc.setActive(true).setVisible(true);
+            // npcZone.enableBody(true, npcZone.x, npcZone.y, true, true);
+            // npcZone2.enableBody(true, npcZone.x, npcZone.y, true, true);
+            npcZone.setActive(true).setVisible(true);
+            npcZone2.setActive(true).setVisible(true);
+        }
+
         this.physics.add.overlap(this.player, npcZone, () => {
             npc.nearZone = true;
             if(typeof this.speechs[name][this.registry.get('role_index')] === 'undefined') return;
@@ -545,6 +588,12 @@ class World extends Phaser.Scene {
                 npc.nearZone = false; // Reseta a flag ao sair da zona
             }
         });
+
+        console.log(npc.level)
+        console.log(this.registry.get("role_index"))
+        if (npc.level != this.registry.get("role_index")) {
+            npc.disable()
+        }
     }
 
     unlockDoor(level_index) {

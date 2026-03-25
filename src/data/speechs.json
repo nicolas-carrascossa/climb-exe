@@ -262,6 +262,146 @@
                     ]
                 }
             ]
+        },
+        {},
+        {
+            "speech": [
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Precisando de você pra revisar uma fila de dados antes do treinamento da IA. Hoje."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Tudo bem, pode mandar."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Já mandei. Ah, e vi que você andou conversando bastante com o Leo essa semana."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "A gente trabalha junto."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Sei. O Leo é dedicado, sempre foi. Mas ele perde muito tempo tentando deixar tudo perfeito antes de avançar."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "IA não precisa de dado perfeito — precisa de volume. Quanto mais você manda, mais ela aprende."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Ficar peneirando cada registro só atrasa entrega."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Faz sentido do jeito que você coloca."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Sempre faz. Resolve essa fila aí — e não fica com frescura em cima de cada caixinha."
+                }
+            ],
+            "puzzle": {
+                "context": "Você recebeu acesso ao painel de curadoria de dados de RH.\nSua tarefa é revisar os registros antes que eles entrem no conjunto de treinamento da IA de contratação.\nClassifique cada dado como confiável, inconclusivo ou inválido. A IA usará esses dados para identificar padrões de desempenho e recomendar candidatos futuros.",
+                "classes": [
+                    "Dado confiável",
+                    "Dado inconclusivo",
+                    "Dado inválido ou manipulado"
+                ],
+                "objs": [
+                    {
+                        "name": "Avaliação Recente",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Funcionário recebeu nota máxima no mês em que o gestor precisava bater meta de retenção."
+                    },
+                    {
+                        "name": "Histórico Consistente",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Colaborador com avaliações estáveis por 3 anos consecutivos, de gestores diferentes."
+                    },
+                    {
+                        "name": "Desligamento Registrado",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Funcionário saiu da empresa, mas o motivo no sistema consta como 'reestruturação' em vez de demissão por desempenho."
+                    },
+                    {
+                        "name": "Promoção Documentada",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Promoção com registro de metas atingidas, feedbacks e aprovação de dois níveis hierárquicos."
+                    },
+                    {
+                        "name": "Ausências Frequentes",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Colaborador com muitas faltas, sem registro do motivo no sistema."
+                    },
+                    {
+                        "name": "Feedback Genérico",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Avaliação diz apenas 'bom profissional, recomendo'. Sem critérios ou exemplos."
+                    },
+                    {
+                        "name": "Currículo Atualizado",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Candidato com experiências detalhadas, referências verificáveis e histórico sem lacunas."
+                    },
+                    {
+                        "name": "Alta Performance Repentina",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Funcionário com notas baixas por dois anos, mas nota máxima no trimestre anterior à demissão do gestor antigo."
+                    },
+                    {
+                        "name": "Treinamento Concluído",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Colaborador completou o curso, mas a avaliação final foi preenchida pelo próprio gestor no lugar do funcionário."
+                    },
+                    {
+                        "name": "Candidate Recusado",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Candidato rejeitado sem justificativa registrada, só com o campo 'não se encaixa na cultura'."
+                    }
+                ]
+            }
         }
     ],
     "Vitor": [

@@ -613,6 +613,117 @@
                  "width":32,
                  "x":1114,
                  "y":900
+                }, 
+                {
+                 "height":32,
+                 "id":27,
+                 "name":"Leo",
+                 "properties":[
+                        {
+                         "name":"direction",
+                         "type":"string",
+                         "value":"down"
+                        }, 
+                        {
+                         "name":"level",
+                         "type":"int",
+                         "value":3
+                        }, 
+                        {
+                         "name":"puzzle",
+                         "type":"int",
+                         "value":4
+                        }, 
+                        {
+                         "name":"won1",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"won2",
+                         "type":"int",
+                         "value":0
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":239.5,
+                 "y":1136.5
+                }, 
+                {
+                 "height":32,
+                 "id":28,
+                 "name":"Luiz",
+                 "properties":[
+                        {
+                         "name":"direction",
+                         "type":"string",
+                         "value":"right"
+                        }, 
+                        {
+                         "name":"level",
+                         "type":"int",
+                         "value":3
+                        }, 
+                        {
+                         "name":"puzzle",
+                         "type":"int",
+                         "value":2
+                        }, 
+                        {
+                         "name":"won1",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"won2",
+                         "type":"int",
+                         "value":0
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":128.666666666667,
+                 "y":1087.66666666667
+                }, 
+                {
+                 "height":32,
+                 "id":29,
+                 "name":"Vitor",
+                 "properties":[
+                        {
+                         "name":"direction",
+                         "type":"string",
+                         "value":"up"
+                        }, 
+                        {
+                         "name":"level",
+                         "type":"int",
+                         "value":3
+                        }, 
+                        {
+                         "name":"puzzle",
+                         "type":"int",
+                         "value":3
+                        }, 
+                        {
+                         "name":"won1",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"won2",
+                         "type":"int",
+                         "value":0
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":96,
+                 "y":1009
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -803,7 +914,7 @@
          "y":0
         }],
  "nextlayerid":16,
- "nextobjectid":27,
+ "nextobjectid":30,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",

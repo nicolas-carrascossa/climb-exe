@@ -7,6 +7,8 @@ import DialogScene from "./DialogueScene.js";
 import Options from "./scenes/options.js";      
 import CharacterScene from "./scenes/characterScene.js";
 import Context from "./scenes/context.js";
+import Context from "./scenes/context.js";   
+import PuzzleLevel3Scene from "./scenes/puzzleLevel3Scene.js";
 
 // Configuração da tela de start
 // const startContainer = document.querySelector('#start-container');
@@ -21,7 +23,7 @@ let play = true;
 const config = {
     type: Phaser.AUTO,
     width: 900,
-    height: 500,
+    height: 510,
     transparent: true,
     backgroundColor: 0x000000,
     physics: {
@@ -32,12 +34,14 @@ const config = {
     dom: {
         createContainer: true
     },
-    scene: [Start, Options, World, DialogScene, PuzzleLevel0Scene, PuzzleLevel1Scene, PuzzleLevel2Scene, CharacterScene, Context]
+    scene: [Start, Options, World, DialogScene, PuzzleLevel0Scene, PuzzleLevel1Scene, CharacterScene, Context, PuzzleLevel3Scene, PuzzleLevel2Scene]
 };
 
 const game = new Phaser.Game(config);
 
 game.registry.set('started', false);
+
+
 
 
 
