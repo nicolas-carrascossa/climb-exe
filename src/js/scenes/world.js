@@ -99,18 +99,10 @@ class World extends Phaser.Scene {
         const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
         const cam = this.cameras.main;
 
-        // const role_index = this.registry.get('role_index');
-        // const closeAnim = this.cameras.main.postFX.addPixelate(32);
-        // const openAnim = this.cameras.main.postFX.addPixelate(1);
-
-        // this.tweens.add({
-        //     targets: closeAnim,
-        //     amount: { from: 1, to: 32 },
-        //     duration: 1000,
-        //     ease: 'linear',
-        //     onComplete: () => {
-        
         const pauseEffect = this.cameras.main.postFX.addPixelate(16);
+        // ── Transição de entrada 
+        const blur = cam.postFX.addBlur(0, 2, 2, 1);
+        blur.strength = 1;
 
         this.tweens.add({
             targets: pauseEffect,

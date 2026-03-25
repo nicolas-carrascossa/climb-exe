@@ -57,14 +57,20 @@ class Start extends Phaser.Scene {
                 duration: 500,
                 ease: 'Power2',
                 onComplete: () => {
+                    this.scene.sleep();
+                    //this.started = true;
                     if (!this.started) {
                         this.scene.run('CharacterScene');
-                        startButton.setTexture('resume');
-                        startButton.setScale(0.52);
+                        this.scene.bringToTop('CharacterScene');
                         this.started = true;
+                    } else {
+                        this.scene.resume('World');
                     }
-                    this.scene.sleep();
-                    this.scene.bringToTop('CharacterScene');
+                // // this.scene.stop("Start");
+                // // this.scene.launch('World');
+                // this.scene.stop('CharacterScene');
+                // this.scene.run('puzzleLevel2Scene');
+                // this.scene.bringToTop('puzzleLevel2Scene');
                 }
             });
         });
@@ -96,8 +102,7 @@ class Start extends Phaser.Scene {
 
         this.add.text(20, 375, 'Interagir : "E"', style);
         this.add.text(20, 425, 'Andar : ', style);
-        this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);
-    
+        this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);    
 }
 }
 

@@ -165,105 +165,104 @@
         },
         {
             "speech": [
-    {
-        "speaker": "LUIZ",
-        "type": "luiz",
-        "text": "A Nexus Corp quer lançar um assistente virtual para atendimento ao cliente. Fui designado pra liderar. E você vai me ajudar."
-    },
-    {
-        "speaker": "PLAYER",
-        "type": "player",
-        "text": "Que tipo de assistente?"
-    },
-    {
-        "speaker": "LUIZ",
-        "type": "luiz",
-        "text": "Um modelo de NLP — Processamento de Linguagem Natural. Ele lê texto, entende intenção, responde. Parece mágico. Mas tem limites sérios que a maioria ignora."
-    },
-    {
-        "speaker": "PLAYER",
-        "type": "player",
-        "text": "Que tipo de limites?"
-    },
-    {
-        "speaker": "LUIZ",
-        "type": "luiz",
-        "text": "Ironia. Contexto cultural. Ambiguidade. O modelo não 'entende' de verdade — ele apenas calcula probabilidades. E quando o time de produto me manda esses casos de uso, eu preciso saber quais o modelo consegue resolver bem e quais vão falhar."
-    },
-    {
-        "speaker": "PLAYER",
-        "type": "player",
-        "text": "E agora você quer que eu faça essa triagem."
-    },
-    {
-        "speaker": "LUIZ",
-        "type": "luiz",
-        "text": "Exatamente. Separa esses cenários: o que o nosso modelo de NLP consegue fazer bem, e o que está além das suas capacidades atuais."
-    }
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "A Nexus Corp quer lançar um assistente virtual para atendimento ao cliente. Fui designado pra liderar. E você vai me ajudar."
+                },
+                {
+                    "speaker": "PLAYER",
+                    "type": "player",
+                    "text": "Que tipo de assistente?"
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Um modelo de NLP — Processamento de Linguagem Natural. Ele lê texto, entende intenção, responde. Parece mágico. Mas tem limites sérios que a maioria ignora."
+                },
+                {
+                    "speaker": "PLAYER",
+                    "type": "player",
+                    "text": "Que tipo de limites?"
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Ironia. Contexto cultural. Ambiguidade. O modelo não 'entende' de verdade — ele apenas calcula probabilidades. E quando o time de produto me manda esses casos de uso, eu preciso saber quais o modelo consegue resolver bem e quais vão falhar."
+                },
+                {
+                    "speaker": "PLAYER",
+                    "type": "player",
+                    "text": "E agora você quer que eu faça essa triagem."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Exatamente. Separa esses cenários: o que o nosso modelo de NLP consegue fazer bem, e o que está além das suas capacidades atuais."
+                }
 ],
             "puzzle": [
-    {
-        "situacao": "A Nexus Corp quer lançar um assistente virtual de atendimento. Luiz precisa que você faça a triagem dos casos de uso: separe o que o modelo de NLP consegue executar bem do que ainda está além das suas capacidades.",
-        "cards": [
-            {
-                "id": 1,
-                "label": "Cliente escreve 'Quero cancelar minha assinatura.' O modelo identifica a intenção de cancelamento.",
-                "tipo": "NLP_RESOLVE_BEM",
-                "feedback": {
-                    "acerto": "Correto. Identificar intenções diretas e explícitas em texto é uma das tarefas mais consolidadas do NLP. O modelo reconhece padrões de linguagem associados a ações como cancelamento com alta precisão.",
-                    "erro": "Atenção! Quando o usuário expressa uma intenção de forma clara e direta, o NLP lida muito bem com isso. O modelo foi treinado exatamente para reconhecer esse tipo de padrão linguístico."
+                {
+                    "situacao": "A Nexus Corp quer lançar um assistente virtual de atendimento. Luiz precisa que você faça a triagem dos casos de uso: separe o que o modelo de NLP consegue executar bem do que ainda está além das suas capacidades.",
+                    "cards": [
+                        {
+                            "id": 1,
+                            "label": "Cliente escreve 'Quero cancelar minha assinatura.' O modelo identifica a intenção de cancelamento.",
+                            "tipo": "NLP_RESOLVE_BEM",
+                            "feedback": {
+                                "acerto": "Correto. Identificar intenções diretas e explícitas em texto é uma das tarefas mais consolidadas do NLP. O modelo reconhece padrões de linguagem associados a ações como cancelamento com alta precisão.",
+                                "erro": "Atenção! Quando o usuário expressa uma intenção de forma clara e direta, o NLP lida muito bem com isso. O modelo foi treinado exatamente para reconhecer esse tipo de padrão linguístico."
+                            }
+                        },
+                        {
+                            "id": 2,
+                            "label": "Cliente escreve 'Nossa, que atendimento incrível...' em tom sarcástico. O modelo interpreta como elogio.",
+                            "tipo": "NLP_TEM_DIFICULDADE",
+                            "feedback": {
+                                "acerto": "Exato. Sarcasmo e ironia são um dos maiores desafios do NLP. Sem tom de voz ou contexto emocional, o modelo analisa as palavras isoladamente e frequentemente interpreta ironia como elogio genuíno.",
+                                "erro": "Cuidado! O NLP não enxerga tom de voz — ele lê palavras e calcula probabilidades. 'Atendimento incrível' ativa padrões positivos no modelo, mesmo que a intenção real seja o oposto. Ironia é um ponto cego crítico."
+                            }
+                        },
+                        {
+                            "id": 3,
+                            "label": "Modelo classifica avaliações de produto como positivas, negativas ou neutras com base nas palavras usadas.",
+                            "tipo": "NLP_RESOLVE_BEM",
+                            "feedback": {
+                                "acerto": "Perfeito. Análise de sentimentos é uma das aplicações mais maduras do NLP. Com dados de treino suficientes, o modelo classifica o tom de textos com alta precisão.",
+                                "erro": "Esse é um ponto forte do NLP! Classificar sentimentos em texto é exatamente o tipo de tarefa para o qual os modelos de linguagem foram amplamente treinados e testados."
+                            }
+                        },
+                        {
+                            "id": 4,
+                            "label": "Cliente mistura português e gírias regionais: 'Tô lesado com esse trem aí.' O modelo precisa entender o contexto cultural.",
+                            "tipo": "NLP_TEM_DIFICULDADE",
+                            "feedback": {
+                                "acerto": "Isso. Modelos de NLP são tão bons quanto os dados com que foram treinados. Gírias regionais, dialetos e misturas informais de linguagem são pontos cegos frequentes — especialmente em português brasileiro.",
+                                "erro": "Atenção! 'Tô lesado com esse trem' pode significar coisas completamente diferentes dependendo da região. Se o modelo não foi treinado com dados regionais brasileiros, ele não vai compreender esse contexto cultural — e vai errar a interpretação."
+                            }
+                        },
+                        {
+                            "id": 5,
+                            "label": "Modelo extrai automaticamente nomes, datas e valores de contratos em texto corrido.",
+                            "tipo": "NLP_RESOLVE_BEM",
+                            "feedback": {
+                                "acerto": "Correto. Extração de entidades — nomes, datas, valores — é uma das aplicações mais consolidadas e precisas do NLP, amplamente usada em automação de documentos jurídicos e financeiros.",
+                                "erro": "Essa é uma tarefa clássica de NLP chamada NER — Named Entity Recognition. O modelo identifica e extrai entidades específicas do texto com alta confiabilidade. É exatamente o tipo de problema que o NLP resolve bem."
+                            }
+                        },
+                        {
+                            "id": 6,
+                            "label": "Cliente pergunta 'Pode me ajudar?' sem nenhum contexto anterior. O modelo precisa inferir o assunto.",
+                            "tipo": "NLP_TEM_DIFICULDADE",
+                            "feedback": {
+                                "acerto": "Exato. Sem contexto anterior, 'Pode me ajudar?' não diz nada sobre o assunto. O modelo não consegue inferir a intenção com uma frase tão vaga — e tende a dar respostas genéricas ou errar completamente.",
+                                "erro": "Cuidado! O NLP depende de contexto para funcionar bem. Uma frase isolada e ambígua como essa não oferece pistas linguísticas suficientes para o modelo identificar a intenção do usuário. Ambiguidade sem contexto é uma limitação real."
+                            }
+                        }
+                    ]
                 }
-            },
-            {
-                "id": 2,
-                "label": "Cliente escreve 'Nossa, que atendimento incrível...' em tom sarcástico. O modelo interpreta como elogio.",
-                "tipo": "NLP_TEM_DIFICULDADE",
-                "feedback": {
-                    "acerto": "Exato. Sarcasmo e ironia são um dos maiores desafios do NLP. Sem tom de voz ou contexto emocional, o modelo analisa as palavras isoladamente e frequentemente interpreta ironia como elogio genuíno.",
-                    "erro": "Cuidado! O NLP não enxerga tom de voz — ele lê palavras e calcula probabilidades. 'Atendimento incrível' ativa padrões positivos no modelo, mesmo que a intenção real seja o oposto. Ironia é um ponto cego crítico."
-                }
-            },
-            {
-                "id": 3,
-                "label": "Modelo classifica avaliações de produto como positivas, negativas ou neutras com base nas palavras usadas.",
-                "tipo": "NLP_RESOLVE_BEM",
-                "feedback": {
-                    "acerto": "Perfeito. Análise de sentimentos é uma das aplicações mais maduras do NLP. Com dados de treino suficientes, o modelo classifica o tom de textos com alta precisão.",
-                    "erro": "Esse é um ponto forte do NLP! Classificar sentimentos em texto é exatamente o tipo de tarefa para o qual os modelos de linguagem foram amplamente treinados e testados."
-                }
-            },
-            {
-                "id": 4,
-                "label": "Cliente mistura português e gírias regionais: 'Tô lesado com esse trem aí.' O modelo precisa entender o contexto cultural.",
-                "tipo": "NLP_TEM_DIFICULDADE",
-                "feedback": {
-                    "acerto": "Isso. Modelos de NLP são tão bons quanto os dados com que foram treinados. Gírias regionais, dialetos e misturas informais de linguagem são pontos cegos frequentes — especialmente em português brasileiro.",
-                    "erro": "Atenção! 'Tô lesado com esse trem' pode significar coisas completamente diferentes dependendo da região. Se o modelo não foi treinado com dados regionais brasileiros, ele não vai compreender esse contexto cultural — e vai errar a interpretação."
-                }
-            },
-            {
-                "id": 5,
-                "label": "Modelo extrai automaticamente nomes, datas e valores de contratos em texto corrido.",
-                "tipo": "NLP_RESOLVE_BEM",
-                "feedback": {
-                    "acerto": "Correto. Extração de entidades — nomes, datas, valores — é uma das aplicações mais consolidadas e precisas do NLP, amplamente usada em automação de documentos jurídicos e financeiros.",
-                    "erro": "Essa é uma tarefa clássica de NLP chamada NER — Named Entity Recognition. O modelo identifica e extrai entidades específicas do texto com alta confiabilidade. É exatamente o tipo de problema que o NLP resolve bem."
-                }
-            },
-            {
-                "id": 6,
-                "label": "Cliente pergunta 'Pode me ajudar?' sem nenhum contexto anterior. O modelo precisa inferir o assunto.",
-                "tipo": "NLP_TEM_DIFICULDADE",
-                "feedback": {
-                    "acerto": "Exato. Sem contexto anterior, 'Pode me ajudar?' não diz nada sobre o assunto. O modelo não consegue inferir a intenção com uma frase tão vaga — e tende a dar respostas genéricas ou errar completamente.",
-                    "erro": "Cuidado! O NLP depende de contexto para funcionar bem. Uma frase isolada e ambígua como essa não oferece pistas linguísticas suficientes para o modelo identificar a intenção do usuário. Ambiguidade sem contexto é uma limitação real."
-                }
-            }
-        ]
-    }
-]
+            ]
         }
-
     ],
     "Vitor": [
         {},
@@ -363,7 +362,7 @@
                     "opcoes": [
                     {
                         "id": 1,
-                        "label": " Registros com data e hora padronizados (ISO 8601)",
+                        "label": "Registros com data e hora padronizados (ISO 8601)",
                         "tipo": "LIMPOS",
                         "feedback": {
                             "acerto": "Excelente. Datas padronizadas permitem que o modelo entenda a cronologia dos eventos sem erros.",
@@ -519,7 +518,7 @@
             ],
             "puzzle": [
                 {
-                    "situacao": "O jogador deverá alocar as informações dadas em formato de 6  cards em duas caixas de 'Dados comuns' e 'Dados sensíveis'. A box de dados comuns não possue limites de cards, enquanto a box de dados sensíveis possue um limite de 3 cards no máximo.",
+                    "situacao": "Aloque as informações dadas em uma das duas caixas: 'Dados comuns' ou 'Dados sensíveis'.",
                     "opcoes": [
                     {
                         "id": 1,
