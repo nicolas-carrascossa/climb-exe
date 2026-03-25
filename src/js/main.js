@@ -6,8 +6,7 @@ import Start from "./scenes/start.js";
 import DialogScene from "./DialogueScene.js";
 import Options from "./scenes/options.js";      
 import CharacterScene from "./scenes/characterScene.js";
-import Context from "./scenes/context.js";
-import Context from "./scenes/context.js";   
+import Context from "./scenes/context.js";  
 import PuzzleLevel3Scene from "./scenes/puzzleLevel3Scene.js";
 
 // Configuração da tela de start
