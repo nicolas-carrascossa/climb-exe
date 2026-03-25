@@ -21,6 +21,7 @@ class World extends Phaser.Scene {
         this.roles_score_thresholds = [0, 5, 60, 110, 160]; // Pontuação necessária para cada cargo
         this.npcs = null;
         this.speechs = null;
+        this.skipResumeAnim = false;
     }
 
     preload() {
@@ -122,6 +123,11 @@ class World extends Phaser.Scene {
             // }
         });
         this.events.on('resume', () => {
+            if (this.skipResumeAnim) {
+                this.skipResumeAnim = false; // reseta para o próximo uso normal
+                return;
+            }
+
             this.cameras.main.postFX.clear();
             const remsumeEffect = this.cameras.main.postFX.addPixelate(-1);
 
@@ -337,6 +343,7 @@ class World extends Phaser.Scene {
     }
 
     changeRoleAnim() {
+        this.skipResumeAnim = true;
         const role_index = this.registry.get('role_index');
         const closeAnim = this.cameras.main.postFX.addPixelate(32);
         const openAnim = this.cameras.main.postFX.addPixelate(1);
