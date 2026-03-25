@@ -136,6 +136,146 @@
                     ]
                 }
             ]
+        },
+        {},
+        {
+            "speech": [
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Precisando de você pra revisar uma fila de dados antes do treinamento da IA. Hoje."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Tudo bem, pode mandar."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Já mandei. Ah, e vi que você andou conversando bastante com o Leo essa semana."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "A gente trabalha junto."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Sei. O Leo é dedicado, sempre foi. Mas ele perde muito tempo tentando deixar tudo perfeito antes de avançar."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "IA não precisa de dado perfeito — precisa de volume. Quanto mais você manda, mais ela aprende."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Ficar peneirando cada registro só atrasa entrega."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Faz sentido do jeito que você coloca."
+                },
+                {
+                    "speaker": "LUIZ",
+                    "type": "luiz",
+                    "text": "Sempre faz. Resolve essa fila aí — e não fica com frescura em cima de cada caixinha."
+                }
+            ],
+            "puzzle": {
+                "context": "Você recebeu acesso ao painel de curadoria de dados de RH.\nSua tarefa é revisar os registros antes que eles entrem no conjunto de treinamento da IA de contratação.\nClassifique cada dado como confiável, inconclusivo ou inválido. A IA usará esses dados para identificar padrões de desempenho e recomendar candidatos futuros.",
+                "classes": [
+                    "Dado confiável",
+                    "Dado inconclusivo",
+                    "Dado inválido ou manipulado"
+                ],
+                "objs": [
+                    {
+                        "name": "Avaliação Recente",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Funcionário recebeu nota máxima no mês em que o gestor precisava bater meta de retenção."
+                    },
+                    {
+                        "name": "Histórico Consistente",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Colaborador com avaliações estáveis por 3 anos consecutivos, de gestores diferentes."
+                    },
+                    {
+                        "name": "Desligamento Registrado",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Funcionário saiu da empresa, mas o motivo no sistema consta como 'reestruturação' em vez de demissão por desempenho."
+                    },
+                    {
+                        "name": "Promoção Documentada",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Promoção com registro de metas atingidas, feedbacks e aprovação de dois níveis hierárquicos."
+                    },
+                    {
+                        "name": "Ausências Frequentes",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Colaborador com muitas faltas, sem registro do motivo no sistema."
+                    },
+                    {
+                        "name": "Feedback Genérico",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Avaliação diz apenas 'bom profissional, recomendo'. Sem critérios ou exemplos."
+                    },
+                    {
+                        "name": "Currículo Atualizado",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Candidato com experiências detalhadas, referências verificáveis e histórico sem lacunas."
+                    },
+                    {
+                        "name": "Alta Performance Repentina",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Funcionário com notas baixas por dois anos, mas nota máxima no trimestre anterior à demissão do gestor antigo."
+                    },
+                    {
+                        "name": "Treinamento Concluído",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Colaborador completou o curso, mas a avaliação final foi preenchida pelo próprio gestor no lugar do funcionário."
+                    },
+                    {
+                        "name": "Candidate Recusado",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Candidato rejeitado sem justificativa registrada, só com o campo 'não se encaixa na cultura'."
+                    }
+                ]
+            }
         }
     ],
     "Vitor": [
@@ -201,6 +341,116 @@
                     ]
                 }
             ]
+        },
+        {},
+        {
+            "speech": [
+                {
+                    "speaker": "VITOR",
+                    "type": "vitor",
+                    "text": "Tá estranho aqui hoje. Todo mundo na dele, ninguém trocando ideia. Nem o Leo apareceu ainda."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Percebi isso também."
+                },
+                {
+                    "speaker": "VITOR",
+                    "type": "vitor",
+                    "text": "Seja lá o que for, o trabalho não para. Tem uma fila de dados de treinamento de rede neural pra revisar antes do fim do dia. Pode pegar isso pra mim?"
+                }
+            ],
+            "puzzle": {
+                "context": "Você recebeu acesso ao painel de curadoria de dados de treinamento.\nEsses registros serão usados para treinar uma rede neural de classificação de imagens médicas.\nClassifique cada dado como válido, com risco ou inválido. A IA usará esses dados para aprender padrões e melhorar a acurácia diagnóstica.",
+                "classes": [
+                    "Dado válido",
+                    "Dado com risco",
+                    "Dado inválido ou que quebra o modelo"
+                ],
+                "objs": [
+                    {
+                        "name": "Imagem Rotulada",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Raio-x com diagnóstico confirmado por dois médicos especialistas."
+                    },
+                    {
+                        "name": "Rótulo Automático",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Imagem classificada por script em lote, sem nenhuma revisão humana."
+                    },
+                    {
+                        "name": "Amostra Desbalanceada",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "9.000 imagens saudáveis e só 200 com anomalia no mesmo dataset."
+                    },
+                    {
+                        "name": "Dado Aumentado",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Imagem original espelhada e rotacionada para gerar mais exemplos."
+                    },
+                    {
+                        "name": "Validação Cruzada",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Modelo testado em 5 subconjuntos diferentes, resultados consistentes."
+                    },
+                    {
+                        "name": "Overfitting Detectado",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "99% de acurácia no treino, 61% nos dados de teste."
+                    },
+                    {
+                        "name": "Rótulo Divergente",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Mesma imagem classificada como positivo por um médico e negativo por outro."
+                    },
+                    {
+                        "name": "Dado Sintético",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Imagens geradas por IA para preencher lacunas, sem revisão clínica."
+                    },
+                    {
+                        "name": "Feature Irrelevante",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Modelo treinado usando o horário do exame como variável preditora."
+                    },
+                    {
+                        "name": "Epoch Documentado",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Registro completo de treinamento com loss, acurácia e validação separada."
+                    }
+                ]
+            }
         }
     ],
     "Leo": [
@@ -266,6 +516,156 @@
                     ]
                 }
             ]
+        },
+        {},
+        {
+            "speech": [
+                {
+                    "speaker": "LEO",
+                    "type": "leo",
+                    "text": "Parabéns.\nAgora a gente tá no mesmo nível."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Obrigado(a)… já começaram os problemas."
+                },
+                {
+                    "speaker": "LEO",
+                    "type": "leo",
+                    "text": "Pedido estranho vindo de cima?"
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Querem que eu ajuste dados pra parecer melhor."
+                },
+                {
+                    "speaker": "LEO",
+                    "type": "leo",
+                    "text": "…eu já passei por isso."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "O que você fez?"
+                },
+                {
+                    "speaker": "LEO",
+                    "type": "leo",
+                    "text": "Fui direto. Confrontei.\nE depois disso… parei de crescer aqui."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "…"
+                },
+                {
+                    "speaker": "LEO",
+                    "type": "leo",
+                    "text": "Não é sobre aceitar.\nÉ sobre saber como você joga."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Como assim?"
+                },
+                {
+                    "speaker": "LEO",
+                    "type": "leo",
+                    "text": "Você ainda tem margem.\nSó não gasta ela à toa."
+                }
+            ],
+            "puzzle": {
+                "context": "Você recebeu acesso ao painel de curadoria de dados. \nSua tarefa é revisar os registros abaixo antes que eles entrem no conjunto de treinamento da IA.\nClassifique cada dado como confiável, inconclusivo ou inválido. A IA aprende com o que você aprovar.",
+                "classes": [
+                    "Dado confiável",
+                    "Dado inconclusivo",
+                    "Dado inválido ou manipulado"
+                ],
+                "objs": [
+                    {
+                        "name": "Volume Alto",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Produto mais vendido do mês, mas 70% das compras vieram de um único revendedor."
+                    },
+                    {
+                        "name": "Satisfação Registrada",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Cliente avaliou 5 estrelas logo após receber um cupom de desconto por e-mail."
+                    },
+                    {
+                        "name": "Nota Revisada",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Avaliação de 3 estrelas corrigida para 5 pelo supervisor antes de entrar no sistema."
+                    },
+                    {
+                        "name": "Engajamento Constante",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Usuário acessa o app todo dia, mas nunca compra nada."
+                    },
+                    {
+                        "name": "Perfil Verificado",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Cadastro completo, e-mail confirmado, histórico de 8 compras no último ano."
+                    },
+                    {
+                        "name": "Retorno Espontâneo",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Cliente voltou ao site três vezes na mesma semana sem nenhuma campanha ativa."
+                    },
+                    {
+                        "name": "Pesquisa Respondida",
+                        "right_column": 1,
+                        "mid_column": 0,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Formulário preenchido, mas todas as respostas foram 'neutro' ou deixadas em branco."
+                    },
+                    {
+                        "name": "Reclamação Detalhada",
+                        "right_column": 0,
+                        "mid_column": 1,
+                        "wrong_column": 2,
+                        "texture": "greenCrate",
+                        "question": "Cliente descreveu exatamente o que falhou: produto, prazo e atendimento."
+                    },
+                    {
+                        "name": "Meta Batida",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Equipe atingiu 100% da meta de cadastros no trimestre."
+                    },
+                    {
+                        "name": "Comportamento Padrão",
+                        "right_column": 2,
+                        "mid_column": 1,
+                        "wrong_column": 0,
+                        "texture": "greenCrate",
+                        "question": "Mesma sequência de cliques repetida por 200 usuários diferentes no mesmo dia."
+                    }
+                ]
+            }
         }
     ]
 }
