@@ -6,7 +6,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     init(data) {
         this.onEnd  = data.onEnd || null;
         this.CX     = 450;
-        this.CY     = 250;
+        this.CY     = 160;
         this.level  = 0;
         this.situationText = null;
         this.npc    = data.npc || null;
@@ -32,6 +32,12 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         }
         this.HUD_SM = { ...this.HUD, fontSize: '15px' };
         this.HUD_LG = { ...this.HUD, fontSize: '26px' };
+        this.CONTEXT = {...this.BOX_NAME, align: 'center'};
+        this.QUESTION = {
+            ...this.BOX_NAME,
+            align: 'center',
+            wordWrap: {width: 170}
+        }
         this.acceleration = 2;
         this.time = 0;
         this.greenCrate = null;
@@ -40,17 +46,19 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.velocity = 0;
         this.objects = [];
         this.columns = [
-            {x: 64, y: 494 },
-            {x: 448, y: 494 },
-            {x: 832, y: 494 }
+            {x: 64, y: 478 },
+            {x: 448, y: 478 },
+            {x: 832, y: 478 }
         ]
         this.shuffleData = []
         this.index = 0;
         this.columnsBox = []
         this.gravity = 100
         this.score = 0;
-        this.speed = 150
+        this.speed = 100
         this.scoreText = null
+        this.question = null
+        this.nameQuestion = null
     }
 
     preload() {
@@ -79,7 +87,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         // Tile layers — bg underneath, path on top
         const bgLayer   = map.createLayer('bgLayer',   tilesets, 0, 0).setDepth(0);
         const pathLayer = map.createLayer('pathLayer', tilesets, 0, 0).setDepth(1);
-        const dropLayer = map.createLayer('dropLayer', tilesets, 0, 0).setDepth(2)
+        const dropLayer = map.createLayer('dropLayer', tilesets, 0, 0).setDepth(3)
 
         // 'monitors' is an object layer (objectgroup), not a tile layer
         const monitorsLayer = map.getObjectLayer('monitorObjLayer');
@@ -88,9 +96,10 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 this.physics.add.existing(obj, true)
                 this.columnsBox.push(obj)
                 console.log(obj.x)
+                console.log(this.dados.classes[obj.id-1])
                 this.add.text(obj.x+64, obj.y+16, this.dados.classes[obj.id-1], this.HUD_SM)
                     .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
-                    .setDepth(2);
+                    .setDepth(3);
             });
         }
 
@@ -98,43 +107,66 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             .setOrigin(0.5)
             .setDepth(10);
 
-            let overlay = this.add.rectangle(0, 0, 900, 500, 0x000000, 0.88).setOrigin(0).setDepth(3);
+        console.log(this.dados)
+        let context = this.add.text(this.CX, this.CY+30, this.dados.context, this.CONTEXT).setOrigin(0.5, 0).setDepth(10)
 
-            const btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
-                .setInteractive()
-                .setDepth(4); // must be above overlay (depth 3)
+        let overlay = this.add.rectangle(0, 0, 900, 510, 0x000000, 0.88).setOrigin(0).setDepth(3);
 
-            const label = this.add.text(450, 300, 'Start', this.HUD)
-                .setOrigin(0.5)
-                .setDepth(5); // must be above button
+        const btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
+            .setInteractive()
+            .setDepth(4); // must be above overlay (depth 3)
 
-            
+        const label = this.add.text(450, 300, 'Start', this.HUD)
+            .setOrigin(0.5)
+            .setDepth(5); // must be above button
 
-            // Hover effects
-            btn.on('pointerover',  () => btn.setFillStyle(0x7b2ff7));
-            btn.on('pointerout',   () => btn.setFillStyle(0x4a00e0));
-            btn.on('pointerdown',  () => btn.setFillStyle(0x2a0080));
-            btn.on('pointerup',    () => {
-                btn.setFillStyle(0x4a00e0);
-                // your action here
-                overlay.destroy();
-                btn.destroy();
-                label.destroy();
-                puzzleTittle.destroy();
-                this.columns.forEach((column) => {
-                    const zone = this.add.zone(column.x, column.y, 128, 32)
-                    this.physics.add.existing(zone, true)
-                    column.zone = zone
-                })
+        
 
-                this.scoreText = this.add.text(20, 20, "Pontos: 0", this.HUD).setDepth(3)
+        // Hover effects
+        btn.on('pointerover',  () => btn.setFillStyle(0x7b2ff7));
+        btn.on('pointerout',   () => btn.setFillStyle(0x4a00e0));
+        btn.on('pointerdown',  () => btn.setFillStyle(0x2a0080));
+        btn.on('pointerup',    () => {
+            // alert('o jogo vai ser iniciado')
+            btn.setFillStyle(0x4a00e0);
+            // your action here
+            overlay.destroy();
+            btn.destroy();
+            label.destroy();
+            puzzleTittle.destroy();
+            context.destroy();
+            this.columns.forEach((column, index) => {
+                const zone = this.add.zone(column.x, column.y, 128, 32);
+                console.log(index);
+                let style = {...this.HUD_SM, wordWrap: { width: 128 }, align: "center"}
+                switch (index) {
+                    case 0:
+                        style.fill = "#2bff00";
+                        break;
+                    case 1:
+                        style.fill = "#ffff00";
+                        break;
+                    case 2:
+                        style.fill = "#ff0000";
 
-                this.start = true;
-                this.processData();
-                // this.createObject("greenCrate", 0, 0, 0);
+                }
+                this.question = this.add.text(644, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
+                this.nameQuestion = this.add.text(256, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
+                this.add.text(column.x, column.y, this.dados.classes[index], style)
+                    .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
+                    .setDepth(5);
+                this.physics.add.existing(zone, true)
+                column.zone = zone
+            })
+
+            this.scoreText = this.add.text(20, 20, "Pontos: 0", this.HUD).setDepth(3)
+
+            this.start = true;
+            this.processData();
+            // this.createObject("greenCrate", 0, 0, 0);
 
 
-            });
+        });
 
         this.keyObjects = this.input.keyboard.addKeys({ 
             left: 'Q',
@@ -188,7 +220,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             currentData.wrong_column
         )
 
-
+        this.scoreText.setText("Pontos: " + this.score)
     }
 
     getRandomInt(min, max) {
@@ -205,9 +237,10 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     }
 
     createObject(texture = "greenCrate", initial_column, right_column, mid_column, wrong_column) {
-        const obj = this.physics.add.image(this.columns[initial_column].x, 40, texture).setScale(0.5).setDepth(5);
+        const obj = this.physics.add.image(this.columns[initial_column].x, 40, texture).setScale(0.5).setDepth(2);
         this.shuffleData[this.index].currentColumn = initial_column;
-        // obj.body.setVelocityY(150); // Gravidade só neste objeto
+        this.question.setText(this.shuffleData[this.index].question);
+        this.nameQuestion.setText(this.shuffleData[this.index].name)
         this.objects.push(obj);
         this.columns.map((column, index) => {
             obj.check = false
@@ -238,7 +271,6 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 } else if (index == mid_column) {
                     this.score += 1
                 }
-                console.log("Pontos: " + this.score)
                 obj.check = true
             })
         })
@@ -254,13 +286,13 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     finishGame() {
         let corTxt = null;
         let feedback = null;
-        if(this.score > 7) {
+        if(this.score > 15) {
             corTxt = "#00ff88"
             feedback = "Você foi muito bem!"
-        } else if (this.score <= 7 && this.score >= 5) {
+        } else if (this.score <= 15 && this.score >= 10) {
             corTxt = "#ffff00"
             feedback = "Você passou, mas poderia ter ido melhor"
-        } else if (this.score < 5) {
+        } else if (this.score < 10) {
             corTxt = "#ff4444"
             feedback = "Por favor, tente novamente"
         }
@@ -291,20 +323,23 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
         btnTxt.on("pointerover", () => btnTxt.setColor(corTxt));
         btnTxt.on("pointerout",  () => btnTxt.setColor('#666666'));
-        btnTxt.on("pointerdown", () => {
-        janela.destroy();
-        // this.input.enabled = true;
-        // if (escolha.tipo === "ERRO") {
-        //     this.retornarPecas();
-        // } else if (this.level < this.dados.length - 1) {
-        //     this.level++;
-        //     this.pecasParaReset.forEach(c => c.destroy());
-        //     this.pecasParaReset = [];
-        //     this.refreshSituation();
-        //     this.criarPecas(this.level);
-        // } else {
-        //     this.finalizarPuzzle(true);
-        // }
+        btnTxt.on("pointerup", () => {
+            if(this.score < 10) {
+                this.scene.restart()
+                return
+            }
+            const score_registry = this.registry.get('score')
+            console.log(this.npc.won[0])
+            if (typeof this.npc.won[0] == "undefined") {
+                this.registry.set('score', score_registry + this.score)
+                this.npc.won[0] = this.score;
+            } else if (this.score >= this.npc.won[0]) {
+                this.registry.set('score', score_registry + (this.score - this.npc.won))
+                this.npc.won[0] = this.score;
+            }
+            janela.destroy();
+            this.scene.stop()
+            this.scene.resume('World')
         });
 
         janela.add(btnTxt);
