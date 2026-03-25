@@ -22,6 +22,15 @@ class World extends Phaser.Scene {
         this.npcs = null;
         this.speechs = null;
         this.skipResumeAnim = false;
+        this.animating = true;   // true = animação rodando, bloqueia movimento do player
+        this.velocity = 0;       // velocidade vertical atual (px/s), começa em 0
+        this.acceleration = 800; // "gravidade" da queda (px/s²)
+        this.velocityX = 200
+
+
+        this.animationTime = 0;  // tempo total da animação
+        this.initialY = 1700;    // posição vertical inicial
+        this.initialVy = 0;      // velocidade vertical inicial
     }
 
     preload() {
@@ -83,6 +92,7 @@ class World extends Phaser.Scene {
         this.load.spritesheet('FemaleB', 'assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleA',   'assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleB',   'assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('exclamationG',   'assets/sprites/exclamationG.png',   { frameWidth: 1024, frameHeight: 1024 });
     }
 
     create() {
@@ -217,19 +227,17 @@ class World extends Phaser.Scene {
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Resolva este desafio sobre tipos de IA e sua credencial de acesso será autorizada. Preparado(a)?' },
         ];
 
-        this.interactionMensage = this.add.text(
-                350, 370, '', 
-                { 
-                    fontSize: '13px', 
-                    color: '#fff', 
-                    wordWrap: { width: 210 } 
-                }
-            ).setVisible(false).setScrollFactor(0).setDepth(100);
+        this.interactionMensage = this.add.text(350, 370, '', {
+
+            ...style,
+            wordWrap: { width: 210 }
+
+        }).setVisible(false).setScrollFactor(0).setDepth(100);
 
         this.exclamationIcon = this.add.image(0, 0, 'exclamation').setScale(0.08).setVisible(false).setDepth(100);
         this.dialogIcon = this.add.image(0, 0, 'dialogIcon').setScale(0.08).setVisible(false).setDepth(100);
         // ── Player ────────────────────────────────────
-        this.player = this.physics.add.sprite(782, 1900, 'player');
+        this.player = this.physics.add.sprite(645, 1700, 'player');
         this.player.setFrame(1);
         this.player.body.setSize(19, 32);
         this.player.body.setOffset(6, 16);
@@ -341,6 +349,53 @@ class World extends Phaser.Scene {
         }
 
         document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
+
+        // ── Animação de entrada ───────────────────────
+        // Enquanto animating for true, só roda a física manual
+        // Quando terminar, animating vira false e o jogo flui normalmente
+        if (this.animating) {
+            this.renderPosition();
+            return; // interrompe o update — não executa movimento nem input
+        }
+    }
+
+    renderPosition() {
+        // tempo do último frame em segundos
+        const dt = this.game.loop.delta / 1000;
+
+
+        // acumula o tempo total decorrido desde o início da animação
+        this.animationTime += dt;
+
+
+        // atualiza a velocidade vertical apenas para manter o valor coerente com o movimento
+        this.velocity = this.initialVy + this.acceleration * this.animationTime;
+
+
+        // movimento horizontal permanece uniforme
+        const novaX = this.player.x + this.velocityX * dt;
+
+
+        // aplica a fórmula horária da posição no eixo y:
+        // y(t) = y0 + v0y*t + (1/2)*ay*t²
+        const novaY =
+            this.initialY +
+            this.initialVy * this.animationTime +
+            0.5 * this.acceleration * (this.animationTime * this.animationTime);
+
+
+        // encerra a animação ao atingir a posição final
+        if (novaY >= 1900) {
+            this.player.setPosition(novaX, novaY);
+            this.velocity = 0;
+            this.velocityX = 0;
+            this.animating = false;
+            return;
+        }
+
+
+        // move o player para a nova posição calculada
+        this.player.setPosition(novaX, novaY);
     }
 
     changeRoleAnim() {
@@ -603,6 +658,9 @@ class World extends Phaser.Scene {
             if (d.level === level_index) {
                 console.log(`Destrancando porta do nível ${level_index}`);
                 d.block = false;
+                this.add.sprite( d.x, d.y - 60, 'exclamationG').setScale(0.05).setDepth(200)
+               
+               
             }
         });
 
