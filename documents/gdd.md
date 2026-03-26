@@ -131,7 +131,7 @@ c) Ganhos (Gains)
 
  Os estudantes valorizam experiências mais interativas e aplicadas, que facilitem a compreensão de conteúdos complexos. Buscam maior engajamento, sensação de progresso, melhor retenção do conhecimento e contato com situações próximas ao mercado.
 
-####B. Mapa de Valor
+#### B. Mapa de Valor
 
 a) Produtos e Serviços
 
@@ -221,7 +221,51 @@ Em suma, a elaboração desta Matriz de Riscos demonstra o compromisso da equipe
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
 
-_Definição de metas SMART (específicas, mensuráveis, alcançáveis, relevantes e temporais) para seu projeto, com indicadores claros para mensuração_
+#### 1. Objetivos Estratégicos
+
+- Dinamizar o aprendizado de Inteligência Artificial: substituir abordagens passivas por experiências interativas baseadas na resolução de problemas, como classificação de dados e identificação de vieses algorítmicos dentro de uma narrativa gamificada. Esse tipo de abordagem tende a aumentar o engajamento do usuário, conforme discutido por Karl M. Kapp (2012).
+
+- Aumentar a taxa de conclusão de cursos online: contribuir para a elevação da média de conclusão de cursos digitais de aproximadamente 10–15% para 20–25%, conforme estabelecido na visão do projeto.
+
+- Promover o uso ético da Inteligência Artificial: desenvolver a capacidade crítica dos usuários em relação aos impactos sociais e riscos associados a sistemas inteligentes, alinhando-se às diretrizes de uso responsável propostas pela IBM.
+
+- Fomentar a retenção de conhecimento: reforçar conceitos de Machine Learning por meio de prática contínua, feedback imediato e interação com NPCs, favorecendo a aprendizagem significativa, conforme apontado por Richard E. Mayer (2009).
+
+#### 2. Metas SMART
+
+- Taxa de conclusão: aumentar a taxa de conclusão dos módulos de IA de uma base estimada de 10–15% para pelo menos 20–25% entre usuários ativos no período de até 12 meses após o lançamento do MVP, em alinhamento com a visão estratégica do projeto.
+
+- Progressão no sistema gamificado: garantir que no mínimo 60% dos usuários que iniciam no nível “Estagiário” alcancem o nível “Analista” em até 30 dias de uso, indicando engajamento com a narrativa e com os desafios propostos.
+
+- Desempenho educacional: alcançar uma média de acertos de pelo menos 70% nos desafios relacionados a conceitos de IA e ética algorítmica durante a primeira fase do jogo.
+
+- Retenção de usuários: manter uma taxa de retenção semanal (Weekly Retention Rate) de no mínimo 40% ao longo dos primeiros 6 meses de uso, reduzindo a evasão comum em cursos online tradicionais.
+
+#### 3. Indicadores (KPIs)
+
+- Taxa de Conclusão (%)
+ 
+ Mede a proporção de usuários que finalizam os módulos do jogo, sendo o principal indicador de sucesso da solução.
+
+- Taxa de Progressão de Cargo (%)
+ 
+ Indica o percentual de jogadores que avançam entre os níveis (de “Estagiário” para níveis superiores), refletindo engajamento e continuidade na experiência.
+
+- Média de Pontuação de Desempenho (MPD)
+ 
+ Avalia o desempenho dos usuários com base na taxa de acerto nos desafios de IA propostos ao longo do jogo.
+
+- Taxa de Abandono por Módulo (%)
+
+ Identifica em quais etapas do conteúdo ocorre maior evasão, permitindo ajustes na dificuldade ou na abordagem pedagógica.
+
+- Tempo Médio de Interação (minutos por sessão)
+ 
+ Mede o tempo de permanência do usuário no jogo, indicando nível de engajamento com a experiência.
+
+- Net Promoter Score (NPS)
+ 
+ Avalia o nível de satisfação dos usuários e a probabilidade de recomendação da solução para outros estudantes.
 
 ## 1.2. Requisitos do Projeto (sprints 1 e 2)
 
@@ -1047,6 +1091,12 @@ _Relacione os pontos de melhorias evidenciados nos testes com plano de ações p
 _Relacione também quaisquer ideias que o grupo tenha para melhorias futuras_
 
 # <a name="c7"></a>7. Referências (sprint 5)
+
+KAPP, Karl M. The gamification of learning and instruction: game-based methods and strategies for training and education. San Francisco: Pfeiffer, 2012.
+
+MAYER, Richard E. Multimedia learning. 2. ed. New York: Cambridge University Press, 2009.
+
+IBM. What is artificial intelligence? Disponível em: https://www.ibm.com/topics/artificial-intelligence. Acesso em: 26 mar. 2026.
 
 FREEMAN, S. et al. Active learning increases student performance in science, engineering, and mathematics. PNAS, 2014.
 
