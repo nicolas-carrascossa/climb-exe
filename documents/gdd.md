@@ -527,13 +527,18 @@ Figura 16: tileset para construção de escritório
 
 ### 3.3.5. Trilha sonora (sprint 4)
 
-Decidimos criar nossa própria trilha sonora para o nosso jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som (reaper) para a produção dos temas que compõem o jogo.
-No tema inicial, optamos por uma música inspiradora e animada, trazendo emoção e curiosidade para o jogador iniciar sua jornada. Ao longo da sua vida pelo escritório, o jogador contará com uma música mais calma e lenta, a fim de trazer uma experiência relaxante ao usuário. Já no tema dos puzzles, a música seguirá uma progressão mais rápida e tensa, para gerar picos de emoção ao longo da resolução dos puzzles
+Decidimos criar nossa própria trilha sonora para o jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som (reaper) para a produção dos temas que compõem o jogo.
+No tema inicial, optamos por uma música inspiradora e animada, trazendo emoção e curiosidade para o jogador iniciar sua jornada. Ao longo da sua vida pelo escritório, o jogo contará com uma música mais calma e lenta, a fim de trazer uma experiência relaxante ao usuário. Já no tema dos puzzles, a música seguirá uma progressão mais rápida e tensa, para gerar picos de emoção ao longo da resolução dos puzzles
 | \#  | titulo       | ocorrência     | autoria |
 | --- | ------------ | -------------- | ------- |
 | 1   | Tema inicial | tela de início | própria |
 | 2   | Tema do jogo | escritório     | própria |
 | 3   | Tema Puzzles | tela do puzzle | própria |
+
+### 3.3.6 Efeitos sonoros (Sprint 4)
+
+Além dos temas musicais que compõem o nosso jogo, adicionamos também uma gama de efeitos sonoros, a fim de gerar interatividade e melhorar a experiência do usuário. 
+Foi adicionado os efeitos de feedback dos puzzles, que será emitido um efeito sonoro alegre, caso o jogador acerte o desafio e um efeito triste, para simbolizar o erro do jogador. Além disso, foi implementado sons diegéticos para trabalhar na ambientação do local, como o som de portas abrindo, som de falas e um som de interação dos personagens.
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
