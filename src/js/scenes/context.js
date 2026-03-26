@@ -9,7 +9,22 @@ class Context extends Phaser.Scene {
         this.isTyping = false;
     }
 
+    preload() {
+        this.load.audio('typing1', 'assets/audio/typing1.mp3');
+        this.load.audio('typing2', 'assets/audio/typing2.mp3');
+        this.load.audio('typing3', 'assets/audio/typing3.mp3');
+        this.load.audio('typing4', 'assets/audio/typing4.mp3');
+    }
+ 
     create() {
+        // Som de teclado durante a cena
+        this.typing1 = this.sound.add('typing1', { volume: 0.6 });
+        this.typing2 = this.sound.add('typing2', { volume: 0.6 });
+        this.typing3 = this.sound.add('typing3', { volume: 0.6 });
+        this.typing4 = this.sound.add('typing3', { volume: 0.6 });
+
+        this.audio = [this.typing1, this.typing2, this.typing3, this.typing4];
+
         this.x = this.cameras.main.width / 2;
         this.y = this.cameras.main.height / 2;
         this.altura = 500;
@@ -57,13 +72,7 @@ class Context extends Phaser.Scene {
 
         this.typeParagraph();
         this.input.keyboard.on('keydown-ENTER', () => {
-            // se this.isTyping == true 
-            //     paragrafo inteiro
-            // se nao 
-            //     proximo paragrafo
-
             if (this.isTyping == true) {
-                //let currentParagraph = this.speech[this.currentIndexSpeech];
                 this.typeTimer.destroy();
                 this.mainText.setText(this.textMemory + this.currentParagraph);
                 this.isTyping = false;
@@ -103,13 +112,11 @@ class Context extends Phaser.Scene {
                     }
                 }
             }
-        })
+        });
+
     }
 
     designBox() {
-        // Cria o background
-        //this.cameras.main.setBackgroundColor('#000000');
-
         // Cria a caixa de texto
         this.box = this.add.graphics();
         this.box.fillStyle(0x000000, 1);
@@ -134,6 +141,11 @@ class Context extends Phaser.Scene {
             callback: () => {
                 i++;
                 this.mainText.setText(this.textMemory + this.currentParagraph.substring(0, i));
+                
+                // Escolhe um índice aleatório (0, 1 ou 2) e toca apenas ele
+                const randomIndex = Phaser.Math.Between(0, this.audio.length - 1);
+                this.audio[randomIndex].play();
+
                 if (i == this.currentParagraph.length) {
                     this.isTyping = false;
                     this.mainNotice.setVisible(true);
@@ -144,4 +156,3 @@ class Context extends Phaser.Scene {
 }
 
 export default Context;
-
