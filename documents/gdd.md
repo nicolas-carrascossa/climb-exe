@@ -110,33 +110,45 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.4. Proposta de Valor (sprint 4)
 
-A. Perfil do Cliente
+<br><img src="../assets/img/Canva proposta de valor.png" width="35%"><br>
+<sup>Fonte: Canvas Proposta de Valor </sup>
+
+</div>
+
+#### A. Perfil do Cliente
 
 Público-alvo: Estudantes universitários interessados em aprender inteligência artificial
 
 a) Tarefas do cliente (Customer Jobs)
+
  Os estudantes buscam aprender conceitos fundamentais de inteligência artificial, como machine learning, redes neurais e IA generativa, com foco no desenvolvimento de competências para o mercado de trabalho. Também desejam concluir cursos online, compreender conteúdos complexos com clareza e aplicar o conhecimento em projetos acadêmicos e profissionais.
 
 b) Dores (Pains)
+
  Os usuários enfrentam baixo engajamento em cursos online, especialmente assíncronos, devido ao excesso de teoria e à pouca interatividade. Isso dificulta a aplicação prática, gerando frustração e sensação de aprendizado superficial. Como consequência, há desmotivação e alta evasão.
 
 c) Ganhos (Gains)
+
  Os estudantes valorizam experiências mais interativas e aplicadas, que facilitem a compreensão de conteúdos complexos. Buscam maior engajamento, sensação de progresso, melhor retenção do conhecimento e contato com situações próximas ao mercado.
 
-B. Mapa de Valor
+####B. Mapa de Valor
 
 a) Produtos e Serviços
+
  A solução é um jogo digital educacional voltado ao ensino de inteligência artificial, com módulos gamificados compostos por níveis, desafios e simulações práticas. Inspirado em iniciativas como o IBM SkillsBuild, o jogo combina narrativa, progressão e resolução de problemas reais.
 
 b) Aliviadores de Dores
+
 A solução substitui o modelo passivo por uma aprendizagem ativa, com desafios que exigem participação constante, aumentando o engajamento. Segundo Freeman et al. (2014), abordagens de aprendizagem ativa estão associadas a melhores resultados, pois envolvem o estudante de forma mais direta no processo.
  
  As simulações permitem aplicar os conceitos na prática, reduzindo a dificuldade de compreensão.
+
  O feedback imediato ajuda o usuário a entender erros e acertos rapidamente, diminuindo a frustração.
  
  A progressão em níveis cria metas claras, mantendo a motivação e reduzindo a evasão.
 
 c) Criadores de Ganho
+
  A narrativa imersiva aumenta o envolvimento do usuário.
  
  A progressão por níveis e recompensas gera sensação contínua de evolução.
