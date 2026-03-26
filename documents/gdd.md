@@ -127,19 +127,51 @@ Como benefícios, o jogo proporciona ao usuário uma experiência de aprendizage
 
 ### 1.1.6. Matriz de Riscos (sprint 4)
 
-A matriz de riscos foi elaborada com o objetivo de identificar, analisar e mitigar possíveis problemas que possam impactar o desenvolvimento do projeto. Foram considerados riscos tecnológicos, pedagógicos, de engajamento, experiência do usuário e estratégicos, buscando antecipar desafios e definir ações concretas para garantir a qualidade do produto final e o alinhamento com as expectativas da IBM.
+A Matriz de Riscos, também conhecida como Matriz de Probabilidade e Impacto, é uma ferramenta estratégica e visual indispensável para a gestão ágil de projetos. Seu principal objetivo é mapear, classificar e priorizar eventos incertos que possuam potencial para afetar o ciclo de desenvolvimento, permitindo à equipe substituir uma postura reativa por uma tomada de decisão proativa e planejada (PROJECT MANAGEMENT INSTITUTE, 2021).
 
-| Categoria       | Risco                              | Descrição                                                                                                       | Probabilidade | Impacto | Classificação | Plano de Resposta (Ação Concreta)                                                                                                                                     |
-| :-------------- | :--------------------------------- | :-------------------------------------------------------------------------------------------------------------- | :------------ | :------ | :------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tecnológico** | Complexidade na lógica dos puzzles | Dificuldade em programar mecânicas complexas que gerem bugs de progressão no PhaserJS.                          | Média         | Alto    | **Alto**      | Criar uma arquitetura modular para os puzzles e realizar **Code Reviews** focados na lógica de estados antes da integração final.                                     |
-| **Pedagógico**  | Conteúdo superficial ou incorreto  | O jogo pode não abordar os conceitos técnicos dos cursos IBM com a profundidade necessária.                     | Baixa         | Alto    | **Médio**     | Cruzar o roteiro do jogo com a matriz de competências da IBM e validar o conteúdo com o orientador pedagógico.                                                        |
-| **Engajamento** | Curva de dificuldade inadequada    | Puzzles muito fáceis ou frustrantes podem levar o jogador a abandonar a experiência precocemente.               | Média         | Alto    | **Alto**      | Realizar testes de balanceamento e implementar um sistema de **hints (dicas)** progressivas para evitar o bloqueio do jogador.                                        |
-| **UX**          | Interface pouco intuitiva          | Jogador pode se perder nos comandos ou não entender como interagir com os objetos da cena.                      | Média         | Médio   | **Médio**     | Aplicar o método de **"Think Aloud"** em testes com usuários reais, observando onde há hesitação no clique ou confusão visual.                                        |
-| **Estratégico** | Desalinhamento com a marca IBM     | A solução pode não gerar valor ou não refletir a identidade visual e o tom de voz profissional da IBM.          | Baixa         | Alto    | **Médio**     | Realizar reuniões de alinhamento com o **PO (Product Owner)** para garantir que a estética e a mensagem do jogo estejam em conformidade com as diretrizes da empresa. |
-| **Tecnológico** | Falhas na navegação entre cenas    | Problemas na transição entre o mapa global e os mini-games/diálogos dentro do motor de jogo.                    | Baixa         | Alto    | **Médio**     | Implementar um **Gerenciador de Cenas** centralizado no Phaser para controlar o transporte de dados e o estado global do jogo.                                        |
-| **Processos**   | Ausência de validação com usuários | A falta de feedbacks externos pode resultar em um produto final que não atende às expectativas do público-alvo. | Média         | Alto    | **Alto**      | Agendar sessões de **Playtesting** ao final de cada iteração, documentando as críticas em um backlog de melhorias de UX para a próxima Sprint.                        |
+A metodologia de análise estrutura-se no cruzamento de duas dimensões fundamentais. A primeira é a Probabilidade, que quantifica a chance de um evento se concretizar ao longo do projeto (classificada percentualmente de 10% a 90%). A segunda dimensão é o Impacto, que mede a severidade das consequências que esse evento traria para o escopo, prazo ou qualidade final (classificado de Muito Baixo a Muito Alto). O produto desses dois eixos determina a zona de criticidade do risco.
 
-Dessa forma, a análise dos riscos permite uma abordagem mais preventiva e organizada, contribuindo para o sucesso do projeto.
+Uma gestão de riscos madura reconhece que as incertezas possuem naturezas distintas e atua em duas frentes:
+
+#
+
+<b>Ameaças:</b> Riscos com impacto negativo que podem comprometer a entrega. Para estes, elaboram-se planos de resposta focados na mitigação, prevenção ou transferência do problema.
+
+<img src="../assets/img/ameacas.jpeg" alt="Matriz de Risco - Ameaças    " >
+<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+
+<b>Conteúdo superficial ou incorreto.</b> Impacto: Alto Probabilidade: 70% Descrição: O jogo pode falhar em abordar os conceitos técnicos exigidos de forma profunda, não cumprindo o objetivo educacional dos cursos da IBM. Plano de Ação: Cruzar o roteiro narrativo e os desafios do jogo com a matriz de competências da IBM, validando o conteúdo frequentemente com o orientador pedagógico.
+
+<b>Ausência de validação com usuários.</b> Impacto: Muito Alto Probabilidade: 70% Descrição: A falta de feedbacks externos e testes práticos com o público-alvo pode resultar em um produto final que não atende às expectativas pedagógicas e de usabilidade do projeto. Plano de Ação: Agendar sessões de Playtesting ao final de cada iteração, documentando as críticas em um backlog de melhorias de UX para a próxima Sprint.
+
+<b>Complexidade na lógica dos puzzles.</b> Impacto: Alto Probabilidade: 50% Descrição: Dificuldade em programar mecânicas complexas que gerem bugs de progressão, travamentos ou falhas de estado dentro do motor PhaserJS. Plano de Ação: Criar uma arquitetura modular para os puzzles e realizar Code Reviews focados na lógica de estados antes da integração final no repositório.
+
+<b>Curva de dificuldade inadequada.</b> Impacto: Alto Probabilidade: 30% Descrição: Puzzles muito fáceis ou excessivamente frustrantes podem quebrar o engajamento, levando o jogador a abandonar a experiência precocemente. Plano de Ação: Realizar testes de balanceamento contínuos e implementar um sistema de hints (dicas) progressivas no código para evitar o bloqueio permanente do jogador.
+
+<b>Falhas na navegação entre cenas.</b> Impacto: Alto Probabilidade: 10% Descrição: Problemas de transição, vazamento de memória ou perda de dados ao mudar do mapa global para os mini-games e diálogos. Plano de Ação: Implementar um Gerenciador de Cenas (Scene Manager) centralizado no Phaser para controlar o transporte de dados, o estado global do jogo e a destruição correta de assets.
+
+<b>Desalinhamento com a marca IBM.</b> Impacto: Muito Alto Probabilidade: 10% Descrição: A solução final pode não gerar o valor de negócio esperado ou não refletir a identidade visual e o tom de voz corporativo exigido pelo parceiro. Plano de Ação: Realizar reuniões de alinhamento estratégico com o PO (Product Owner) para garantir que a estética, a narrativa e a mensagem estejam em total conformidade com as diretrizes da empresa.
+
+#
+
+<b>Oportunidades:</b> Riscos com impacto positivo. Aqui, os planos de ação são desenhados para explorar, potencializar e garantir que essas vantagens competitivas (como aceleração do aprendizado ou reaproveitamento técnico) se concretizem.
+
+<img src="../assets/img/oportunidades.jpeg" alt="Matriz de Risco - Oportunidades" >
+<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+
+<b>Expansão do jogo para outras áreas da IBM.</b> Impacto: Muito Alto Probabilidade: 30% Descrição: O jogo apresentar uma qualidade e eficácia tão altas que a parceira decida adotá-lo no onboarding ou treinamento de outros setores além do escopo inicial da Sprint. Plano de Ação: Desenvolver a narrativa e a arquitetura do jogo de forma modular, permitindo que os textos e desafios sejam facilmente substituídos para outras trilhas de aprendizado da empresa no futuro.
+
+<b>Reaproveitamento de componentes no PhaserJS.</b> Impacto: Alto Probabilidade: 70% Descrição: A criação de uma base de código limpa permitir a reutilização rápida de componentes (como botões, caixas de diálogo e inventário) em futuros mini-games, acelerando drasticamente o desenvolvimento. Plano de Ação: Documentar o código no repositório e criar prefabs (classes reutilizáveis) no Phaser para facilitar o uso pelos demais desenvolvedores do grupo nas próximas Sprints.
+
+<b>Aceleração da curva de aprendizado.</b> Impacto: Muito Alto Probabilidade: 50% Descrição: As mecânicas do jogo se provarem superiores aos métodos de ensino tradicionais, reduzindo significativamente o tempo que o usuário leva para absorver os conceitos técnicos da IBM. Plano de Ação: Coletar métricas de desempenho e tempo de conclusão via código durante os playtests para gerar um relatório de eficácia, comprovando matematicamente o valor educacional da solução ao parceiro.
+
+<b>Alto índice de engajamento e replayabilidade.</b> Impacto: Alto Probabilidade: 50% Descrição: Os puzzles e a estética do jogo serem tão atrativos que os usuários sintam vontade de jogar novamente, mesmo após completarem o conteúdo obrigatório. Plano de Ação: Implementar um sistema simples de pontuação por tempo (Timer) ou sistema de estrelas ao final de cada puzzle para incentivar os jogadores a melhorarem suas próprias marcas.
+
+<b>Validação orgânica acelerada de UX.</b> Impacto: Moderado Probabilidade: 70% Descrição: A interface ser tão intuitiva que gere aprovação quase imediata nas primeiras rodadas de teste, eliminando a necessidade de refações na interface gráfica. Plano de Ação: Compilar esses feedbacks positivos em um guia de estilos (Style Guide) definitivo, garantindo que as próximas telas desenvolvidas sigam exatamente o mesmo padrão já validado, economizando tempo do grupo.
+
+#
+
+Em suma, a elaboração desta Matriz de Riscos demonstra o compromisso da equipe com uma gestão proativa e estratégica do projeto. Ao mapear criticamente tanto as ameaças que exigem mitigação contínua quanto as oportunidades que merecem ser exploradas, estabelecemos uma base sólida para a tomada de decisão e priorização de tarefas nas próximas Sprints. A adoção rigorosa dos planos de ação descritos não apenas protege o escopo, o cronograma e a qualidade técnica do jogo, mas também assegura que a entrega final gere o máximo de valor educacional e estratégico para a IBM.
 
 ### 1.1.7. Objetivos, Metas e Indicadores (sprint 4)
 
@@ -529,11 +561,11 @@ Figura 16: tileset para construção de escritório
 
 Decidimos criar nossa própria trilha sonora para o nosso jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som (reaper) para a produção dos temas que compõem o jogo.
 No tema inicial, optamos por uma música inspiradora e animada, trazendo emoção e curiosidade para o jogador iniciar sua jornada. Ao longo da sua vida pelo escritório, o jogador contará com uma música mais calma e lenta, a fim de trazer uma experiência relaxante ao usuário. Já no tema dos puzzles, a música seguirá uma progressão mais rápida e tensa, para gerar picos de emoção ao longo da resolução dos puzzles
-| \#  | titulo       | ocorrência     | autoria |
+| \# | titulo | ocorrência | autoria |
 | --- | ------------ | -------------- | ------- |
-| 1   | Tema inicial | tela de início | própria |
-| 2   | Tema do jogo | escritório     | própria |
-| 3   | Tema Puzzles | tela do puzzle | própria |
+| 1 | Tema inicial | tela de início | própria |
+| 2 | Tema do jogo | escritório | própria |
+| 3 | Tema Puzzles | tela do puzzle | própria |
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
@@ -1012,6 +1044,8 @@ POKÉMON FireRed e LeafGreen. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikim
 UNDERTALE. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Undertale>. Acesso em: 11 mar. 2026.
 
 HABBO. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Habbo>. Acesso em: 11 mar. 2026.
+
+PROJECT MANAGEMENT INSTITUTE (PMI). A Guide to the Project Management Body of Knowledge (PMBOK® Guide). 7. ed. Newtown Square, PA: Project Management Institute, 2021. Disponível em: <https://www.pmi.org/pmbok-guide-standards/foundational/pmbok>. Acesso em: 26 mar. 2026.
 
 # <a name="c8"></a>Anexos
 
