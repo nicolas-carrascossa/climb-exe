@@ -110,7 +110,7 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.4. Proposta de Valor (sprint 4)
 
-<br><img src="../assets/img/Canva proposta de valor.png" width="35%"><br>
+<br><img src="../assets/img/Canva_proposta_de_valor.png" width="45%"><br>
 <sup>Fonte: Canvas Proposta de Valor </sup>
 
 </div>
@@ -1015,6 +1015,8 @@ _Relacione os pontos de melhorias evidenciados nos testes com plano de ações p
 _Relacione também quaisquer ideias que o grupo tenha para melhorias futuras_
 
 # <a name="c7"></a>7. Referências (sprint 5)
+
+FREEMAN, S. et al. Active learning increases student performance in science, engineering, and mathematics. PNAS, 2014.
 
 INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. PNAD Contínua: Acesso à internet e à televisão e posse de telefone móvel celular para uso pessoal 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/41026-em-2023-88-0-das-pessoas-com-10-anos-ou-mais-utilizaram-internet. Acesso em: 19 mar. 2026.
 
