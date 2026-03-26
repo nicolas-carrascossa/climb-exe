@@ -110,15 +110,65 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.4. Proposta de Valor (sprint 4)
 
-_Posicione aqui o canvas de proposta de valor. Descreva os aspectos essenciais para a criação de valor da ideia do produto com o objetivo de ajudar a entender melhor a realidade do cliente e entregar uma solução que está alinhado com o que ele espera._
+<br><img src="../assets/img/Canva_proposta_de_valor.png" width="45%"><br>
+<sup>Fonte: Canvas Proposta de Valor </sup>
+
+</div>
+
+#### A. Perfil do Cliente
+
+Público-alvo: Estudantes universitários interessados em aprender inteligência artificial
+
+a) Tarefas do cliente (Customer Jobs)
+
+ Os estudantes buscam aprender conceitos fundamentais de inteligência artificial, como machine learning, redes neurais e IA generativa, com foco no desenvolvimento de competências para o mercado de trabalho. Também desejam concluir cursos online, compreender conteúdos complexos com clareza e aplicar o conhecimento em projetos acadêmicos e profissionais.
+
+b) Dores (Pains)
+
+ Os usuários enfrentam baixo engajamento em cursos online, especialmente assíncronos, devido ao excesso de teoria e à pouca interatividade. Isso dificulta a aplicação prática, gerando frustração e sensação de aprendizado superficial. Como consequência, há desmotivação e alta evasão.
+
+c) Ganhos (Gains)
+
+ Os estudantes valorizam experiências mais interativas e aplicadas, que facilitem a compreensão de conteúdos complexos. Buscam maior engajamento, sensação de progresso, melhor retenção do conhecimento e contato com situações próximas ao mercado.
+
+####B. Mapa de Valor
+
+a) Produtos e Serviços
+
+ A solução é um jogo digital educacional voltado ao ensino de inteligência artificial, com módulos gamificados compostos por níveis, desafios e simulações práticas. Inspirado em iniciativas como o IBM SkillsBuild, o jogo combina narrativa, progressão e resolução de problemas reais.
+
+b) Aliviadores de Dores
+
+A solução substitui o modelo passivo por uma aprendizagem ativa, com desafios que exigem participação constante, aumentando o engajamento. Segundo Freeman et al. (2014), abordagens de aprendizagem ativa estão associadas a melhores resultados, pois envolvem o estudante de forma mais direta no processo.
+ 
+ As simulações permitem aplicar os conceitos na prática, reduzindo a dificuldade de compreensão.
+
+ O feedback imediato ajuda o usuário a entender erros e acertos rapidamente, diminuindo a frustração.
+ 
+ A progressão em níveis cria metas claras, mantendo a motivação e reduzindo a evasão.
+
+c) Criadores de Ganho
+
+ A narrativa imersiva aumenta o envolvimento do usuário.
+ 
+ A progressão por níveis e recompensas gera sensação contínua de evolução.
+ 
+ Os desafios práticos reforçam a retenção ao conectar teoria e prática.
+ 
+ Assim, a solução oferece uma experiência mais envolvente, prática e alinhada às demandas do mercado.
+
 
 ### 1.1.5. Descrição da Solução Desenvolvida (sprint 4)
 
 A educação no Brasil ainda enfrenta desafios estruturais relacionados ao acesso, permanência e engajamento dos estudantes. Dados da PNAD Contínua: Educação (IBGE, 2023) indicam que, apesar do avanço no acesso ao ensino e às tecnologias digitais, a continuidade dos estudos permanece como um obstáculo relevante. Além disso, tanto em cursos tradicionais quanto no ensino online, observa-se a presença de metodologias predominantemente passivas, que limitam a participação ativa dos alunos e reduzem o engajamento ao longo do processo de aprendizagem. Esse cenário contribui para a desmotivação dos estudantes e para o aumento dos índices de evasão, evidenciando a necessidade de abordagens educacionais mais interativas e centradas no aluno.
+
 Diante desse contexto, a solução proposta consiste no desenvolvimento do Climb.exe, um jogo digital educacional em 2D com estética pixel, voltado para estudantes universitários interessados em inteligência artificial. Inspirado em Pokémon fire red, Habbo Hotel,
 Undertale e no curso SkillsBuild da IBM, o jogo tem como objetivo transformar conteúdos teóricos em experiências interativas e práticas, promovendo aprendizado ativo. A narrativa se passa em um ambiente corporativo, onde o jogador acompanha a evolução do personagem protagonista que inicia como estagiário e progride na carreira até cargos de liderança, aprendendo e enfrentando desafios sobre inteligência artificial e ética, incluindo situações que envolvem decisões sobre vieses e responsabilidade no uso ético da inteligência artificial.
+
 A forma de uso do jogo baseia-se em progressão por níveis estruturados em módulos de aprendizagem. O jogador inicia com desafios introdutórios e, ao avançar, desbloqueia novas salas que simulam situações do ambiente corporativo. Durante a jornada, interage com personagens (NPCs) que apresentam problemas baseados em conceitos de IA, como classificação de dados, reconhecimento de padrões, tomada de decisão e identificação de vieses algorítmicos. As mecânicas envolvem resolução de puzzles e interação com o ambiente, sempre acompanhadas de feedback imediato, permitindo ao jogador compreender seus erros e acertos. A progressão é representada por um sistema de pontos de intelecto.
+
 Além disso, a solução integra conceitos reais de inteligência artificial de forma aplicada, abordando temas como machine learning, sistemas de recomendação e ética no uso de dados. Essa abordagem conecta teoria e prática em um contexto próximo ao mercado de trabalho, tornando o aprendizado mais significativo e estimulando o pensamento crítico do jogador.
+
 Como benefícios, o jogo proporciona ao usuário uma experiência de aprendizagem mais dinâmica, interativa e envolvente, contribuindo para maior absorção do conteúdo e redução da evasão. Para organizações e iniciativas educacionais, representa uma solução inovadora alinhada às demandas da transformação digital. Já para a sociedade, contribui para a democratização do conhecimento em inteligência artificial, ampliando o acesso a conteúdos relevantes e preparando indivíduos para lidar com tecnologias cada vez mais presentes no cotidiano.
 
 ### 1.1.6. Matriz de Riscos (sprint 4)
@@ -523,13 +573,18 @@ Figura 16: tileset para construção de escritório
 
 ### 3.3.5. Trilha sonora (sprint 4)
 
-Decidimos criar nossa própria trilha sonora para o nosso jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som (reaper) para a produção dos temas que compõem o jogo.
-No tema inicial, optamos por uma música inspiradora e animada, trazendo emoção e curiosidade para o jogador iniciar sua jornada. Ao longo da sua vida pelo escritório, o jogador contará com uma música mais calma e lenta, a fim de trazer uma experiência relaxante ao usuário. Já no tema dos puzzles, a música seguirá uma progressão mais rápida e tensa, para gerar picos de emoção ao longo da resolução dos puzzles
+Decidimos criar nossa própria trilha sonora para o jogo, haja vista que possuimos membros com conhecimentos musicais integrando o projeto. Utilizamos de instrumentos reais (guitarra e teclado) unidos a uma interface de som (reaper) para a produção dos temas que compõem o jogo.
+No tema inicial, optamos por uma música inspiradora e animada, trazendo emoção e curiosidade para o jogador iniciar sua jornada. Ao longo da sua vida pelo escritório, o jogo contará com uma música mais calma e lenta, a fim de trazer uma experiência relaxante ao usuário. Já no tema dos puzzles, a música seguirá uma progressão mais rápida e tensa, para gerar picos de emoção ao longo da resolução dos puzzles
 | \#  | titulo       | ocorrência     | autoria |
 | --- | ------------ | -------------- | ------- |
 | 1   | Tema inicial | tela de início | própria |
 | 2   | Tema do jogo | escritório     | própria |
 | 3   | Tema Puzzles | tela do puzzle | própria |
+
+### 3.3.6 Efeitos sonoros (Sprint 4)
+
+Além dos temas musicais que compõem o nosso jogo, adicionamos também uma gama de efeitos sonoros, a fim de gerar interatividade e melhorar a experiência do usuário. 
+Foi adicionado os efeitos de feedback dos puzzles, que será emitido um efeito sonoro alegre, caso o jogador acerte o desafio e um efeito triste, para simbolizar o erro do jogador. Além disso, foi implementado sons diegéticos para trabalhar na ambientação do local, como o som de portas abrindo, som de falas e um som de interação dos personagens.
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
@@ -960,6 +1015,8 @@ _Relacione os pontos de melhorias evidenciados nos testes com plano de ações p
 _Relacione também quaisquer ideias que o grupo tenha para melhorias futuras_
 
 # <a name="c7"></a>7. Referências (sprint 5)
+
+FREEMAN, S. et al. Active learning increases student performance in science, engineering, and mathematics. PNAS, 2014.
 
 INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. PNAD Contínua: Acesso à internet e à televisão e posse de telefone móvel celular para uso pessoal 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/41026-em-2023-88-0-das-pessoas-com-10-anos-ou-mais-utilizaram-internet. Acesso em: 19 mar. 2026.
 
