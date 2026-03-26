@@ -903,6 +903,27 @@ Para o futuro, além da expansão da diversidade no elenco de personagens já me
 
 _Descreva e ilustre aqui o desenvolvimento da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e planos futuros._
 
+Trouxemos ao Climb.exe na quarta sprint o desenvolvimento final do MVP, que agora consta com três fases principais, a do usuário enquanto estagiário, analista de dados junior e especialista em IA aplicada. Além disso, trouxemos maior interatividade por meio de sons e HUDs em nosso jogo. 
+
+### 4.4.1 Sons
+
+Adicionamos efeitos e trilhas sonoras no jogo, trazendo assim maior interatividade e troca de informação com o jogador. 
+
+_Mais informações nas seções 3.3.5 e 3.3.6_
+
+### 4.4.2 HUDs
+
+Para facilitar a navegação, adicionamos um indicador simbolizado por meio de um ponto de exclamação sobre as portas, que sinaliza quando o jogador já pode progredir de nível.
+
+<img src="../assets/sprites/exclamationG.png"  ><br>
+<sup> Representação da indicação de próximo nível alcançado</sup>
+
+### 4.4.3 Fase 2
+
+Agora, o jogo consta com um nível onde o personagem desempenha a função de Analista de dados júnior. Desta forma, seus puzzles são mais complexos e requerem um conhecimento mais aprofundado sobre os conceitos abordados nos cursos da plataforma IBM Skillsbuild.
+Ao avançar de nível, o usuário libera uma nova sala, onde será realizado todos os outros desafios. Essa sala constará com a presença dos mesmos NPCs da fase 1, porém com diferentes diálogos e tarefas passadas para o analista.
+
+
 ## 4.5. Revisão do MVP (sprint 5)
 
 _Descreva e ilustre aqui o desenvolvimento dos refinamentos e revisões da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar._
