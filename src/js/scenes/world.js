@@ -201,9 +201,8 @@ class World extends Phaser.Scene {
             this.npcs.forEach((npc)=>{
                 if(npc.level == value) {
                     npc.enable();
-                    return;
-                } else if (npc.level == 0) {
-                    return;
+                } else if (npc.level !== 0) {
+                    npc.disable();
                 }
                 npc.disable();
             })
@@ -570,7 +569,6 @@ class World extends Phaser.Scene {
 
     configureNpc(npc) {
         this.physics.add.existing(npc, true)
-        this.physics.add.collider(this.player, npc);
         const name = npc.name;
         const direction = npc.getData('direction');
         if(this.textures.exists(name)) {
@@ -607,16 +605,18 @@ class World extends Phaser.Scene {
 
         npc.disable = () => {
             npc.setActive(false).setVisible(false);
-            // npcZone.disableBody(true, true)
-            // npcZone2.disableBody(true, true)
+            npc.body.enable = false;
+            npcZone.body.enable = false;
+            npcZone2.body.enable = false;
             npcZone.setActive(false).setVisible(false);
             npcZone2.setActive(false).setVisible(false);
         }
 
         npc.enable = () => {
             npc.setActive(true).setVisible(true);
-            // npcZone.enableBody(true, npcZone.x, npcZone.y, true, true);
-            // npcZone2.enableBody(true, npcZone.x, npcZone.y, true, true);
+            npc.body.enable = true;
+            npcZone.body.enable = true;
+            npcZone2.body.enable = true;
             npcZone.setActive(true).setVisible(true);
             npcZone2.setActive(true).setVisible(true);
         }
