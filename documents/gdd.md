@@ -183,7 +183,7 @@ Uma gestão de riscos madura reconhece que as incertezas possuem naturezas disti
 
 <b>Ameaças:</b> Riscos com impacto negativo que podem comprometer a entrega. Para estes, elaboram-se planos de resposta focados na mitigação, prevenção ou transferência do problema.
 
-<img src="../assets/img/ameacas.jpeg" alt="Matriz de Risco - Ameaças    " >
+<img src="../assets/img/ameacas.png" alt="Matriz de Risco - Ameaças    " >
 <p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
 
 <b>Conteúdo superficial ou incorreto.</b> Impacto: Alto Probabilidade: 70% Descrição: O jogo pode falhar em abordar os conceitos técnicos exigidos de forma profunda, não cumprindo o objetivo educacional dos cursos da IBM. Plano de Ação: Cruzar o roteiro narrativo e os desafios do jogo com a matriz de competências da IBM, validando o conteúdo frequentemente com o orientador pedagógico.
