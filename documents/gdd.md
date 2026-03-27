@@ -705,7 +705,235 @@ No jogo “CLIMB.EXE”, o/a jogador/jogadora pode selecionar as ações “STAR
 
 ## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
 
-_Descreva aqui a função que implementa a movimentação/animação de personagens ou elementos gráficos no seu jogo. Sua função deve se basear em alguma formulação matemática (e.g. fórmula de aceleração). A explicação do funcionamento desta função deve conter notação matemática formal de fórmulas/equações. Se necessário, crie subseções para sua descrição._
+3.8. Implementação Matemática de Animação/Movimento (sprint 4)
+A função renderPosition() é responsável pela animação do personagem principal no início do jogo. Essa função implementa um lançamento horizontal composto por um deslocamento horizontal uniforme e aceleração vertical constante. Durante a animação, o personagem se desloca durante aproximadamente 0,71 segundos da posição inicial (645,1700) até atingir a coordenada (784, 1900)
+
+Código da animação:
+```javascript
+ 
+        constructor() {
+    super({
+      key: "World",
+      backgroundColor: "#000000",
+    });
+   
+        // resto do código…
+
+
+        this.animating = true;   
+        this.velocity = 0;       
+        this.acceleration = 800; 
+        this.velocityX = 200
+        this.animationTime = 0;  
+        this.initialY = 1700;    
+        this.initialVy = 0;     
+
+
+	  
+
+
+        // resto do código…
+    }
+	
+// resto do código…
+
+
+renderPosition() {
+
+
+    const dt = this.game.loop.delta / 1000;
+
+
+
+
+    this.animationTime += dt;
+
+
+    this.velocity = this.initialVy + this.acceleration * this.animationTime;
+
+
+    
+    const novaX = this.player.x + this.velocityX * dt;
+
+
+ 
+    const novaY =
+        this.initialY +
+        this.initialVy * this.animationTime +
+        0.5 * this.acceleration * (this.animationTime * this.animationTime);
+
+
+    
+    if (novaY >= 1900) {
+        this.player.setPosition(novaX, novaY);
+        this.velocity = 0;
+        this.velocityX = 0;
+        this.animating = false;
+        return;
+    }
+	
+        console.log("MU vx:", this.velocityX, "x:", novaX);
+        console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", novaY);
+
+
+    
+    this.player.setPosition(novaX, novaY);
+}
+
+
+
+
+    update()
+
+
+    //resto do código...
+
+
+     if (this.animating) {
+            this.renderPosition();
+            return;
+        }
+
+
+    //resto do código...
+
+
+
+
+
+
+```
+
+3.8.1 Atributos utilizados 
+
+No constructor da cena são definidos :
+
+```javascript	   
+        this.animating = true;   
+        this.velocity = 0;       
+        this.acceleration = 800; 
+        this.velocityX = 200
+        this.animationTime = 0;  
+        this.initialY = 1700;    
+        this.initialVy = 0; 
+```
+Cada um dos atributos representa uma função específica que possibilita a aplicação do lançamento horizontal
+
+ this.animating : Flag, variável booleana que controla a ativação da animação
+ this.velocity : Velocidade vertical atual do personagem, em pixels por segundo 
+ this.acceleration (a = 800): Aceleração vertical constante, em pixels por segundo
+ this.velocity (VoX = 200): Velocidade horizontal constante, em pixels por segundo
+ this.animationTime : Tempo total desde o início da animação, em milissegundos
+ this.initialY :(Yo = 1700) Posição Inicial Y do personagem, em pixels
+ this.initialVy :(VoY= 0) Velocidade vertical inicial do personagem, em pixels por segundo
+
+3.8.1.1 Funções matemáticas do movimento 
+```
+Vx = dX / dT
+X(T) = Xi + Vx * T
+a = 2dY/ T* T
+Vy(T) = aY * T
+Y(T) = Yo + aY * T * T * ½
+```
+Movimento uniforme no eixo X: 
+```
+Vx = dX / dT
+X(T) = Xi + Vx * T
+```
+Movimento uniformemente variado no eixo Y:
+```
+a = 2dY/ T* T
+Vy(T) = aY * T
+Y(T) = Yo + aY * T * T * ½ 
+```
+
+3.8.2 Cálculo do intervalo de tempo
+
+Para aplicar a animação é preciso calcular o tempo entre um frame em outro
+```javascript
+const dt = this.game.loop.delta / 1000;
+```
+A constante dt (deltaT) representa a variação de tempo em segundos, .delta  é o tempo do último frame em milissegundos, para realizar a conversão basta dividir esse valor por 1000, e  this.animationTime += dt; representa o tempo acumulado. Durante a execução do programa. 
+o tempo é acumulado a cada frame pela equação:
+
+Tacumulado = Tacumulado + dt
+onde dt  é o intervalo de tempo entre frames.
+
+O tempo total da animação é determinado pelo movimento uniformemente variado no eixo vertical. Utilizando a equação do MUV: ( Y(T) = Yo + aY * T * T * ½  )
+
+```
+Substituindo os valores:
+1900 = 1700 + ½ * 800 * T * T
+200 = 400 * T * T
+
+T * T = 0,5
+	
+T=~ 0,71 
+```
+Portanto, o tempo total da animação é T= 0,71s.
+
+3.8.3 Atualização da velocidade vertical atual
+
+A velocidade vertical atual é atualizada por meio da seguinte linha:
+```javascript
+this.velocity = this.initialVy + this.acceleration * this.animationTime;
+```
+Essa equação corresponde a ( Vy(T) = aY * T ) => fórmula da velocidade de um corpo com aceleração constante. Dessa maneira, a velocidade vertical atual é calculada em qualquer instante. Com isso a velocidade vertical é atualizada e é mantida a coerência com o movimento
+
+3.8.4 Atualização da posição do personagem
+
+Após calcular a velocidade a função calcula a nova posição do personagem por meio das seguintes linhas:
+```javascript
+    
+    const novaX = this.player.x + this.velocityX * dt;
+
+
+   
+    const novaY =
+        this.initialY +
+        this.initialVy * this.animationTime +
+        0.5 * this.acceleration * (this.animationTime * this.animationTime);
+
+
+```
+const novaX  representa a posição X do personagem, calculada utilizando como princípio a fórmula ( X(T) = Xi + Vx * T ) e const novaY representa a posição Y do personagem, calculada utilizando como princípio a fórmula (S = So + Vo * T + a * t * t * ½). Com isso, novaX descreve um movimento uniforme, já que o personagem se desloca no eixo horizontal de forma constante e novay  descreve um movimento uniformemente variado, já que o personagem desloca no eixo vertical de forma acelerada
+
+3.8.5 Condição de parada da animação
+
+a animação é encerrada quando a coordenada Y é maior ou igual a 1900:
+```javascript
+if (novaY >= 1900) {
+        this.player.setPosition(novaX, novaY);
+        this.velocity = 0;
+        this.velocityX = 0;
+        this.animating = false;
+        return;
+    }
+```
+Quando essa condição é verdadeira, o personagem é fixado em sua posição, a velocidade vertical é definida como 0, a velocidade horizontal é definida como 0, a flag this.animating é definida como false, e o return  faz a função retornar.
+
+Além disso, durante a animação, console.log("MU vx:", this.velocityX, "x:", novaX); e console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", novaY);  fazem com que durante cada frame, o programa imprima no console os valores de posição e velocidade no eixo X, e aceleração, velocidade e posição no eixo Y, permitindo a verificação e validação do modelo matemático.
+
+Por fim,  this.player.setPosition(novaX, novaY);  faz com que o player seja movido para a posição final calculada (784, 1900).
+
+
+3.8.6 Atualização no método update()
+
+No update()  a animação é controlada pela condicional:
+```javascript
+     if (this.animating) {
+            this.renderPosition();
+            return;
+        }
+```
+Essa condicional verifica se a flag this.animating é true, caso essa verificação seja de fato verdadeira, o método renderPosition() é chamado e a condição é retornada, assim garantindo que ela não continue sendo verificada
+
+3.8.7 conclusão 
+
+A função renderPosition() implementa a movimentação do personagem com base em princípios matemáticos da cinemática. O movimento horizontal é uniforme, enquanto o movimento vertical é uniformemente variado, descrito pela fórmula (Y(T) = Yo + aY * T * T * ½ ) Dessa forma, a animação simula um lançamento horizontal, no qual o personagem se desloca para a direita com velocidade constante e simultaneamente sofre aceleração vertical até atingir a posição final definida no cenário. 
+
+LINK PARA O ARQUIVO JS: 
+https://git.inteli.edu.br/graduacao/2026-1a/t29/g05/-/blob/main/src/js/scenes/world.js?ref_type=heads LINHA : 
 
 # <a name="c4"></a>4. Desenvolvimento do Jogo
 
