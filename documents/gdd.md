@@ -1389,12 +1389,16 @@ Segue uma versão resumida do código usado para a implementação dos puzzles d
 
 Além dos avanços das novas fases do jogo, adicionamos uma função físico-matemática que traz uma pequena animação no início do jogo. O personagem se desloca durante 0,71 segundos até a posição inicial, para fazer essa aplicação, unimos as fórmulas do movimento uniforme e movimento uniformimente variado.
 
-_Mais informações na seção 3.8_
+_Mais informações na seção 3.8_  
 
 ### 4.4.6 Desafios e implementações futuras
 
 Tivemos um pequeno problema em relação a implementação da trilha sonora autoral e grande parte do nosso tempo foi alocada no desenvolvimento da fase 2 e 3. 
 Já na próxima sprint, planejamos refinar o jogo, fazendo alguns ajustes estéticos e resolvendo alguns bugs ainda presente em nosso jogo.
+
+### 4.4.7 Link do jogo na Web (deploy git pages):
+
+https://graduacao.pages.git.inteli.edu.br/2026-1a/t29/g05
 
 ## 4.5. Revisão do MVP (sprint 5)
 
@@ -1452,6 +1456,7 @@ _Descreva nesta seção as sessões de teste/entrevista com diferentes jogadores
 ### 5.2.2 Melhorias
 
 _Descreva nesta seção um plano de melhorias sobre o jogo, com base nos resultados dos testes de jogabilidade_
+
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros (sprint 5)
 
