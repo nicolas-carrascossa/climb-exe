@@ -70,7 +70,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     if (bgMusic && bgMusic.isPlaying) {
       bgMusic.pause();
     }
-    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); // Adiciona a música do puzzle com loop
+    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 }); // Adiciona a música do puzzle com loop
     this.musicPuzzle.play(); // Toca a música do puzzle
   }
 

@@ -117,7 +117,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
         let overlay = this.add.rectangle(0, 0, 900, 510, 0x000000, 0.88).setOrigin(0).setDepth(3);
 
-        this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); // Adiciona a música do puzzle com loop
+        this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 }); // Adiciona a música do puzzle com loop
 
         const btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
             .setInteractive()

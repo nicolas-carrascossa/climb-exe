@@ -95,11 +95,11 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     this.halfRightFeedback = this.sound.add('halfRightFeedback', { volume: 0.6 });
 
     // Music
-    const bgMusic = this.registry.get('bgMusic');
-    if (bgMusic && bgMusic.isPlaying) {
-      bgMusic.pause();
-    }
-    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); // Adicionado loop: true
+    // const bgMusic = this.registry.get('bgMusic');
+    // if (bgMusic && bgMusic.isPlaying) {
+    //   bgMusic.pause();
+    // }
+    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 }); // Adicionado loop: true
     this.musicPuzzle.play();
   }
 
