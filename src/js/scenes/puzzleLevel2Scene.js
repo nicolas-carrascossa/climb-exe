@@ -210,6 +210,10 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       const typeOfSlot = dropZone.getData("tipoZona");
       
       const IsCorrect = (typeOfPiece === typeOfSlot);
+      if(IsCorrect && !this.npc.won[this.currentPieceIndex]) {
+        this.registry.set('score', this.registry.get("score")+1)
+        this.npc.won[this.currentPieceIndex] = 1
+      }
       
       const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
       const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
@@ -277,29 +281,30 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
       if (!IsCorrect) {
         this.returnPiece();
-      } else {
-        this.currentPiece.destroy();
-        this.currentPieceIndex++;
-
-        const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
-        const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
-
-        // Verifica se ainda tem mais opções de resposta no JSON deste puzzle
-        if (this.currentPieceIndex < optionsList.length) {
-            this.createCurrentPiece();
-        } else if (this.currentPuzzleIndex < this.puzzles.length - 1) {
-            // Avança para o próximo puzzle
-            this.currentPuzzleIndex++;
-            this.currentPieceIndex = 0;
-            this.refreshSituation();
-            this.createDropZones();
-            this.createCurrentPiece();
-        } else {
-            // Fim das opções do puzzle
-            this.finishPuzzle(true);
-        }
+        return;
       }
-    });
+      this.currentPiece.destroy();
+      this.currentPieceIndex++;
+
+      const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
+      const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
+
+      // Verifica se ainda tem mais opções de resposta no JSON deste puzzle
+      if (this.currentPieceIndex < optionsList.length) {
+          this.createCurrentPiece();
+      } else if (this.currentPuzzleIndex < this.puzzles.length - 1) {
+          // Avança para o próximo puzzle
+          this.currentPuzzleIndex++;
+          this.currentPieceIndex = 0;
+          this.refreshSituation();
+          this.createDropZones();
+          this.createCurrentPiece();
+      } else {
+          // Fim das opções do puzzle
+          this.finishPuzzle(true);
+      }
+    }
+    );
 
     janela.add(btnTxt);
     janela.setScale(0);
@@ -309,11 +314,11 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   finishPuzzle(sucesso) {
     if (sucesso) {
       // Garante que a pontuação só seja dada 1 vez por NPC ao finalizar o puzzle completo
-      if (this.npc && this.npc.wonLevel2 !== 10) {
-        this.npc.wonLevel2 = 10;
-        // Dá 20 pontos por puzzle concluído
-        this.registry.set('score', this.registry.get('score') + 10);
-      }
+      // if (this.npc && this.npc.wonLevel2 !== 10) {
+      //   this.npc.wonLevel2 = 10;
+      //   // Dá 20 pontos por puzzle concluído
+      //   this.registry.set('score', this.registry.get('score') + 10);
+      // }
 
       this.events.emit("PUZZLE_RESOLVIDO");
       if (typeof this.onEnd === 'function') {
