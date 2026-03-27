@@ -30,6 +30,12 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     this.HUD_LG = { ...this.HUD, fontSize: '26px' };
   }
 
+  preload() {
+    this.load.audio('positiveFeedback', 'assets/audio/large_positive_feedback.mp3');
+    this.load.audio('negativeFeedback', 'assets/audio/negative_feedback.mp3');
+    this.load.audio('halfRightFeedback', 'assets/audio/half_right_feedback.mp3');
+  }
+
   create() {
     const CX = this.CX;
     const CY = this.CY;
@@ -81,6 +87,11 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     this.pecasParaReset = [];
     this.criarPecas();
     this.configurarInput();
+
+    // Audio
+    this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
+    this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
+    this.halfRightFeedback = this.sound.add('halfRightFeedback', { volume: 0.6 });
   }
 
   _drawSlot(active) {
@@ -198,8 +209,15 @@ class PuzzleLevel0Scene extends Phaser.Scene {
   }
 
   mostrarFeedback(escolha) {
-    if (escolha.tipo === "CORRETO")     this.registry.set('score', this.registry.get('score') + 10);
-    else if (escolha.tipo === "RIGIDO") this.registry.set('score', this.registry.get('score') + 5);
+    if (escolha.tipo === "CORRETO") {
+      this.registry.set('score', this.registry.get('score') + 10);
+      this.positiveFeedback.play();      
+    } else if (escolha.tipo === "RIGIDO") {
+      this.registry.set('score', this.registry.get('score') + 5);
+      this.halfRightFeedback.play(); 
+    } else {
+      this.negativeFeedback.play();
+    }
 
     const corTxt = escolha.tipo === "CORRETO" ? "#00ff88"
                  : escolha.tipo === "RIGIDO"  ? "#ffff00"
@@ -234,8 +252,11 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     btnTxt.on("pointerdown", () => {
       janela.destroy();
       this.input.enabled = true;
-      if (escolha.tipo === "ERRO") this.retornarPecas();
-      else this.finalizarPuzzle(true);
+      if (escolha.tipo === "ERRO") {
+        this.retornarPecas();
+      } else {
+        this.finalizarPuzzle(true);
+      }
     });
 
     janela.add(btnTxt);

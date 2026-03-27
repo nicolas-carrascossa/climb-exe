@@ -29,6 +29,11 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.HUD_LG = { ...this.HUD, fontSize: '26px' };
   }
 
+  preload() {
+    this.load.audio('positiveFeedback', 'assets/audio/large_positive_feedback.mp3');
+    this.load.audio('negativeFeedback', 'assets/audio/negative_feedback.mp3');
+  }
+
   create() {
     console.log('PuzzleLevel2Scene criada com dados:', this.puzzles);
     this.add.rectangle(0, 0, 900, 500, 0x000000, 0.88).setOrigin(0).setScrollFactor(0);
@@ -55,6 +60,10 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
     this.createCurrentPiece();
     this.configureInput();
+
+    // Audio
+    this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
+    this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
   }
 
   createDropZones() {
@@ -247,6 +256,12 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const corTxt = IsCorrect ? "#00ff88" : "#ff4444";
     const titulo = IsCorrect ? "CORRETO" : "ERRO";
     const textoFeedback = IsCorrect ? escolha.feedback.acerto : escolha.feedback.erro;
+
+    if (textoFeedback == escolha.feedback.acerto) {
+      this.positiveFeedback.play();
+    } else {
+      this.negativeFeedback.play();
+    }
 
     const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);
 
