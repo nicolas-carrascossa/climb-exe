@@ -34,6 +34,7 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     this.load.audio('positiveFeedback', 'assets/audio/large_positive_feedback.mp3');
     this.load.audio('negativeFeedback', 'assets/audio/negative_feedback.mp3');
     this.load.audio('halfRightFeedback', 'assets/audio/half_right_feedback.mp3');
+    this.load.audio('puzzleMusic', 'assets/audio/puzzle.mp3');
   }
 
   create() {
@@ -92,6 +93,14 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
     this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
     this.halfRightFeedback = this.sound.add('halfRightFeedback', { volume: 0.6 });
+
+    // Music
+    const bgMusic = this.registry.get('bgMusic');
+    if (bgMusic && bgMusic.isPlaying) {
+      bgMusic.pause();
+    }
+    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); // Adicionado loop: true
+    this.musicPuzzle.play();
   }
 
   _drawSlot(active) {
@@ -267,6 +276,7 @@ class PuzzleLevel0Scene extends Phaser.Scene {
 
   finalizarPuzzle(sucesso) {
     if (sucesso) {
+      this.musicPuzzle.stop(); // Para a música do puzzle
       this.events.emit("PUZZLE_RESOLVIDO");
       this.onEnd(sucesso);
       this.scene.stop();

@@ -31,6 +31,8 @@ class Start extends Phaser.Scene {
             this.musicStart.play();
         }
 
+        this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
+        this.registry.set('bgMusic', this.music); // Armazena a instância da música no registro
         const title = this.add.image(450, 100, 'title').setScale(1);
         const wasd = this.add.image(100, 460, 'wasd').setScale(0.08);
 

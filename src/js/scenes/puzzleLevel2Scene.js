@@ -32,6 +32,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   preload() {
     this.load.audio('positiveFeedback', 'assets/audio/large_positive_feedback.mp3');
     this.load.audio('negativeFeedback', 'assets/audio/negative_feedback.mp3');
+    this.load.audio('puzzleMusic', 'assets/audio/puzzle.mp3'); // Carrega a música do puzzle
   }
 
   create() {
@@ -64,6 +65,13 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     // Audio
     this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
     this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
+
+    const bgMusic = this.registry.get('bgMusic');
+    if (bgMusic && bgMusic.isPlaying) {
+      bgMusic.pause();
+    }
+    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); // Adiciona a música do puzzle com loop
+    this.musicPuzzle.play(); // Toca a música do puzzle
   }
 
   createDropZones() {
@@ -328,6 +336,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
   finishPuzzle(sucesso) {
     if (sucesso) {
+      this.musicPuzzle.stop(); // Para a música do puzzle
       // Garante que a pontuação só seja dada 1 vez por NPC ao finalizar o puzzle completo
       // if (this.npc && this.npc.wonLevel2 !== 10) {
       //   this.npc.wonLevel2 = 10;
