@@ -819,13 +819,20 @@ No constructor da cena são definidos :
 ```
 Cada um dos atributos representa uma função específica que possibilita a aplicação do lançamento horizontal
 
- this.animating : Flag, variável booleana que controla a ativação da animação
- this.velocity : Velocidade vertical atual do personagem, em pixels por segundo 
- this.acceleration (a = 800): Aceleração vertical constante, em pixels por segundo
- this.velocity (VoX = 200): Velocidade horizontal constante, em pixels por segundo
- this.animationTime : Tempo total desde o início da animação, em milissegundos
- this.initialY :(Yo = 1700) Posição Inicial Y do personagem, em pixels
- this.initialVy :(VoY= 0) Velocidade vertical inicial do personagem, em pixels por segundo
+ 
+- this.animating : Flag, variável booleana que controla a ativação da animação
+ 
+- this.velocity : Velocidade vertical atual do personagem, em pixels por segundo 
+ 
+- this.acceleration (a = 800): Aceleração vertical constante, em pixels por segundo
+ 
+- this.velocity (VoX = 200): Velocidade horizontal constante, em pixels por segundo
+ 
+- this.animationTime : Tempo total desde o início da animação, em milissegundos
+ 
+- this.initialY :(Yo = 1700) Posição Inicial Y do personagem, em pixels
+
+- this.initialVy :(VoY= 0) Velocidade vertical inicial do personagem, em pixels por segundo
 
 3.8.1.1 Funções matemáticas do movimento 
 ```
