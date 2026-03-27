@@ -93,6 +93,8 @@ class World extends Phaser.Scene {
         this.load.spritesheet('MaleA',   'assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleB',   'assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('exclamationG',   'assets/sprites/exclamationG.png',   { frameWidth: 1024, frameHeight: 1024 });
+        this.load.audio('openDoor', 'assets/audio/snd_elecdoor_open.wav');
+        this.load.audio('interaction', 'assets/audio/snd_select.wav');
     }
 
     create() {
@@ -531,6 +533,7 @@ class World extends Phaser.Scene {
             if (!door.block && !door.opened) {
                 this.speed = 50;
                 door.anims.play('open_door', true);
+                this.sound.play('openDoor', { volume: 0.1 });
                 door.once('animationcomplete', () => {
                     this.speed = 150;
                     door.opened = true;
@@ -627,6 +630,7 @@ class World extends Phaser.Scene {
             this.exclamationIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
             npc.messageHappened = true;
             if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
+                this.sound.play('interaction', { volume: 0.4 });
                 this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
                 this.exclamationIcon.setVisible(false);
                 this.dialogIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);

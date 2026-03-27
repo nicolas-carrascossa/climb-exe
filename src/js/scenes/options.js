@@ -25,26 +25,37 @@ class Options extends Phaser.Scene {
         bg.postFX.addBlur(0, 2, 2, 1);
         const soundOn = this.add.image(325, 260, 'soundOn').setInteractive();
         const musicOn = this.add.image(525, 260, 'soundOn').setInteractive();
-        const soundLabel = this.add.image(325, 200, 'soundLabel');
-        const musicLabel = this.add.image(525, 200, 'musicLabel');
+        const soundLabel = this.add.image(525, 200, 'soundLabel');
+        const musicLabel = this.add.image(325, 200, 'musicLabel');
         const backButton = this.add.image(100, 50, 'backButton').setInteractive();
         soundOn.setTexture(this.soundOff ? 'soundOff' : 'soundOn');
         musicOn.setTexture(this.musicOff ? 'soundOff' : 'soundOn');
+
         backButton.on('pointerdown', () => {
             this.scene.stop();
             this.scene.wake('Start');
         });
+
         soundOn.on('pointerdown', () => {
             this.soundOff = !this.soundOff;
             soundOn.setTexture(this.soundOff ? 'soundOff' : 'soundOn');
             this.registry.set('soundOff', this.soundOff);
+
+            this.sound.sounds.forEach(s => {
+                if (this.soundOff) {
+                    s.pause();
+                } else {
+                    s.resume();
+                }
+            });
         });
+
         musicOn.on('pointerdown', () => {
             this.musicOff = !this.musicOff;
             musicOn.setTexture(this.musicOff ? 'soundOff' : 'soundOn');
             this.registry.set('musicOff', this.musicOff);
 
-            const music = this.sound.sounds.find(s => s.key === 'bgMusic'); // ← changed
+            const music = this.sound.sounds.find(s => s.key === 'bgMusic');
             if (!music) return;
             if (this.musicOff) {
                 music.pause();
@@ -52,6 +63,7 @@ class Options extends Phaser.Scene {
                 music.resume();
             }
         });
+
         backButton.setScale(0.3);
         soundLabel.setScale(0.42);
         musicLabel.setScale(0.4);

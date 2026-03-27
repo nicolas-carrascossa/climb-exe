@@ -1,8 +1,10 @@
 const DIALOG_FONT = '"Courier New", monospace';
 
+
 // Dimensões do jogo
 const GAME_W = 800;
 const GAME_H = 500;
+
 
 // Caixa centralizada horizontalmente e posicionada na parte inferior
 const BW = 752;
@@ -10,8 +12,10 @@ const BH = 160;
 const BX = (GAME_W - BW) / 2; // 24 — centralizado
 const BY = GAME_H - BH - 20;  // 20px acima da borda inferior
 
+
 class DialogScene extends Phaser.Scene {
   constructor() { super({ key: 'DialogScene' }); }
+
 
   init(data) {
     this.DIALOG          = data.dialog;
@@ -26,9 +30,11 @@ class DialogScene extends Phaser.Scene {
     this.npc = data.npc || null; // Dados do NPC para passar adiante
   }
 
+
   create() {
     this.playerName = this.registry.get('playerName', 'PLAYER');
     this.input.keyboard.disableGlobalCapture();
+
 
     this.domInput = document.createElement('input');
     Object.assign(this.domInput.style, {
@@ -36,9 +42,10 @@ class DialogScene extends Phaser.Scene {
     });
     this.domInput.maxLength = 12;
     document.body.appendChild(this.domInput);
-
+   
     this._buildUI();
     this._showDialog(0);
+
 
     this.input.keyboard.on('keydown-ENTER', () => {
       if (this.inputMode) { this._confirmName(); return; }
@@ -93,6 +100,12 @@ class DialogScene extends Phaser.Scene {
     });
   }
 
+
+  preload(){
+    this.load.audio('typeText', 'assets/audio/snd_txtal.wav');
+  }
+
+
   // ── UI ────────────────────────────────────────
   _buildUI() {
     // Borda branca
@@ -103,10 +116,12 @@ class DialogScene extends Phaser.Scene {
     border.fillStyle(0x000000);
     border.fillRect(BX + 4, BY + 4, BW - 8, BH - 8);
 
+
     // Nome do speaker
     this.speakerText = this.add.text(BX + 16, BY - 26, '', {
       fontSize: '16px', fontFamily: DIALOG_FONT, color: '#ffffff'
     });
+
 
     // Texto do diálogo
     this.dialogText = this.add.text(BX + 20, BY + 18, '', {
@@ -115,6 +130,7 @@ class DialogScene extends Phaser.Scene {
       wordWrap: { width: BW - 40 },
       lineSpacing: 10
     });
+
 
     // Triângulo piscante
     this.tri = this.add.graphics().setAlpha(0);
@@ -126,7 +142,9 @@ class DialogScene extends Phaser.Scene {
       duration: 380, yoyo: true, repeat: -1
     });
 
+
     this.BOX = { BX, BY, BW, BH };
+
 
     // Elementos do input de nome
     this.inputFrame = this.add.graphics().setVisible(false);
@@ -141,45 +159,62 @@ class DialogScene extends Phaser.Scene {
     }).setOrigin(0.5, 0).setVisible(false);
   }
 
+
   // ── DIÁLOGO ───────────────────────────────────
   _showDialog(index) {
     if (index >= this.DIALOG.length) { this._endDialog(); return; }
+
 
     const entry   = this.DIALOG[index];
     const speaker = entry.speaker.replace('{NAME}', this.playerName);
     const text    = entry.text.replace('{NAME}', this.playerName);
     const color   = entry.type === 'player' ? '#ffff00' : '#ffffff';
 
+
     this.speakerText.setText(speaker).setColor(color);
+
 
     if (entry.type === 'input') this._showInputMode();
     else this._typeText(text);
   }
 
-  _typeText(text) {
-    this.isTyping = true;
-    this.tri.setAlpha(0);
-    this.dialogText.setText('');
-    this._hideInputUI();
 
-    let i = 0;
-    this.currentFullText = text;
-    if (this.typeTimer) this.typeTimer.remove();
+_typeText(text) {
+  this.isTyping = true;
+  this.tri.setAlpha(0);
+  this.dialogText.setText('');
+  this._hideInputUI();
 
-    this.typeTimer = this.time.addEvent({
-      delay: 48,
-      callback: () => {
-        i++;
-        this.dialogText.setText(text.substring(0, i));
-        if (i >= text.length) {
-          this.isTyping = false;
-          this.tri.setAlpha(1);
-          this.typeTimer = null;
-        }
-      },
-      repeat: text.length - 1
-    });
+
+  // cria o som uma vez se ainda não existe
+  if (!this.typeSound) {
+    this.typeSound = this.sound.add('typeText', { volume: 0.3 });
   }
+
+
+  let i = 0;
+  this.currentFullText = text;
+  if (this.typeTimer) this.typeTimer.remove();
+
+
+  this.typeTimer = this.time.addEvent({
+    delay: 48,
+    callback: () => {
+      i++;
+      if (!this.typeSound.isPlaying) { // só toca se o anterior terminou
+        this.typeSound.play();
+      }
+      this.dialogText.setText(text.substring(0, i));
+      if (i >= text.length) {
+        this.isTyping = false;
+        this.tri.setAlpha(1);
+        this.typeTimer = null;
+      }
+    },
+    repeat: text.length - 1
+  });
+}
+
 
   _skipType() {
     if (this.typeTimer) { this.typeTimer.remove(); this.typeTimer = null; }
@@ -188,10 +223,12 @@ class DialogScene extends Phaser.Scene {
     this.tri.setAlpha(1);
   }
 
+
   _nextDialog() {
     this.dialogIndex++;
     this._showDialog(this.dialogIndex);
   }
+
 
   // ── INPUT DE NOME ─────────────────────────────
   _showInputMode() {
@@ -199,11 +236,15 @@ class DialogScene extends Phaser.Scene {
     this.dialogText.setText('');
     this.tri.setAlpha(0);
 
+
     this.input.keyboard.disableGlobalCapture();
+
 
     const cx = BX + BW / 2;
 
+
     this.inputLabel.setPosition(cx, BY + 20).setVisible(true);
+
 
     this.inputFrame.clear().setVisible(true);
     this.inputFrame.fillStyle(0xffffff);
@@ -211,12 +252,15 @@ class DialogScene extends Phaser.Scene {
     this.inputFrame.fillStyle(0x000000);
     this.inputFrame.fillRect(cx - 127, BY + 55, 254, 42);
 
+
     this.inputCursor.setPosition(cx, BY + 76).setVisible(true);
     this.inputSubtitle.setPosition(cx, BY + 108).setVisible(true);
+
 
     this.domInput.value = '';
     this.domInput.style.pointerEvents = 'auto';
     setTimeout(() => this.domInput.focus(), 50);
+
 
     this._onInputChange = () => {
       this.inputCursor.setText(this.domInput.value.toUpperCase());
@@ -226,10 +270,12 @@ class DialogScene extends Phaser.Scene {
     this.domInput.addEventListener('keydown', this._onDomEnter);
   }
 
+
   _confirmName() {
     if (!this.inputMode) return;
     const name = this.domInput.value.trim();
     if (!name) return;
+
 
     this.registry.set('playerName', name.toUpperCase());
     this.playerName = name.toUpperCase();
@@ -240,9 +286,11 @@ class DialogScene extends Phaser.Scene {
     this.domInput.style.pointerEvents = 'none';
     this._hideInputUI();
 
+
     this.dialogIndex++;
     this._showDialog(this.dialogIndex);
   }
+
 
   _hideInputUI() {
     this.inputFrame.setVisible(false);
@@ -250,6 +298,7 @@ class DialogScene extends Phaser.Scene {
     this.inputCursor.setVisible(false);
     this.inputSubtitle.setVisible(false);
   }
+
 
   // ── FIM ───────────────────────────────────────
   _endDialog() {
@@ -259,6 +308,7 @@ class DialogScene extends Phaser.Scene {
     this.scene.stop();
   }
 
+
   update() {
     if (this.inputMode && this.inputCursor.visible) {
       const val   = this.domInput.value.toUpperCase();
@@ -267,5 +317,6 @@ class DialogScene extends Phaser.Scene {
     }
   }
 }
+
 
 export default DialogScene;

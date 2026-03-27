@@ -14,26 +14,28 @@ class Start extends Phaser.Scene {
         this.load.image('options', 'assets/img/options_button.png');
         this.load.image('wasd', 'assets/img/wasd.png');
         this.load.audio('bgMusic', 'assets/audio/bgMusic.mp3');
+        this.load.audio('startMusic', 'assets/audio/startMusic.mp3');
     }
 
     create() {
-
-        
         this.scene.launch('World');
         this.scene.get('World').events.once('create', () => {
             this.scene.pause('World');
             this.scene.bringToTop('Start');
         });
 
-        this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
+        this.music = this.sound.add('bgMusic', { loop: true, volume: 0.3 });
+        this.musicStart = this.sound.add('startMusic', { loop: true, volume: 0.3 });
+
+        if (!this.registry.get('soundOff')) {
+            this.musicStart.play();
+        }
 
         const title = this.add.image(450, 100, 'title').setScale(1);
-
         const wasd = this.add.image(100, 460, 'wasd').setScale(0.08);
 
         const optionsButton = this.add.image(450, 330, 'options').setInteractive();
         optionsButton.setScale(0.45);
-        optionsButton.setBody
         optionsButton.on('pointerdown', () => {
             this.scene.sleep();
             this.scene.run('Options');
@@ -43,15 +45,14 @@ class Start extends Phaser.Scene {
         const startButton = this.add.image(450, 250, 'start').setInteractive();
         startButton.setScale(0.5);
         startButton.on('pointerdown', () => {
-            if (!this.music.isPlaying && !this.music.isPaused) this.music.play(); // ← changed
+            if (!this.registry.get('soundOff')) {
+                if (!this.music.isPlaying && !this.music.isPaused) this.music.play();
+            }
+            this.musicStart.stop();
 
             const cam = this.cameras.main;
             const pixel = cam.postFX.addPixelate(16);
             pixel.strength = 0;
-
-            if (this.started) {
-                this.scene.resume('World');
-            }
 
             this.tweens.add({
                 targets: pixel,
@@ -60,7 +61,6 @@ class Start extends Phaser.Scene {
                 ease: 'Power2',
                 onComplete: () => {
                     this.scene.sleep();
-                    //this.started = true;
                     if (!this.started) {
                         this.scene.run('CharacterScene');
                         this.scene.bringToTop('CharacterScene');
@@ -68,16 +68,15 @@ class Start extends Phaser.Scene {
                     } else {
                         this.scene.resume('World');
                     }
-                // // this.scene.stop("Start");
-                // // this.scene.launch('World');
-                // this.scene.stop('CharacterScene');
-                // this.scene.run('puzzleLevel2Scene');
-                // this.scene.bringToTop('puzzleLevel2Scene');
                 }
             });
         });
 
         this.events.on('wake', () => {
+            this.music.stop();
+            if (!this.registry.get('soundOff')) {
+                this.musicStart.play();
+            }
             this.cameras.main.postFX.clear();
             const pixel = this.cameras.main.postFX.addPixelate(16);
             pixel.strength = 16;
@@ -104,8 +103,8 @@ class Start extends Phaser.Scene {
 
         this.add.text(20, 375, 'Interagir : "E"', style);
         this.add.text(20, 425, 'Andar : ', style);
-        this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);    
-}
+        this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);
+    }
 }
 
 export default Start;
