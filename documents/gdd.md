@@ -507,7 +507,7 @@ Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fu
 
 </div>
 
-<br><img src="../assets/secretaria.png" width="35%"><br>
+<br><img src="../assets/secretaria1.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 
 </div>
@@ -573,23 +573,31 @@ cabelo (como os dreads, que trazem essa pegada cultural e étnica) e o estilo da
 
 ### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
 
-_A ambientação do jogo ocorre em um único mapa: o prédio da empresa onde a protagonista inicia sua jornada profissional. O espaço foi projetado para permitir livre movimentação, incentivando a exploração como elemento central da experiência. Ao percorrer o ambiente, o jogador deve localizar NPCs distribuídos estrategicamente pelo mapa, que fornecem informações relevantes para o desenvolvimento da narrativa ou ativam desafios e puzzles essenciais para a progressão da história._
-_A progressão do jogo está diretamente ligada ao avanço de cargo/nível da protagonista. Conforme o jogador evolui, novas áreas do prédio são desbloqueadas por meio de portas automáticas localizadas nas entradas de cada setor. Essas portas permanecem trancadas nos níveis iniciais e são liberadas automaticamente quando o jogador atinge determinados marcos de progressão, reforçando a sensação de crescimento profissional e expansão de responsabilidades dentro da empresa._
-_No primeiro nível, estão acessíveis apenas o salão de entrada, o hall principal e a secretaria. O salão de entrada e o hall principal funcionam como espaços introdutórios, sem interações narrativas significativas. Seu objetivo é ambientar o jogador, apresentar a estética e o clima corporativo do jogo e permitir que ele se familiarize com os controles, movimentação e mecânicas básicas._
-_A secretaria, por outro lado, desempenha papel fundamental na estrutura inicial do jogo. É nesse espaço que se encontra o NPC da secretária, responsável por introduzir o primeiro puzzle, fornecer explicações iniciais sobre o funcionamento do ambiente corporativo e orientar o jogador quanto aos seus primeiros objetivos. Esse momento estabelece o tom narrativo e a dinâmica de desafios que se repetirão ao longo da experiência._
-_Além dessas áreas, o mapa já conta com outros ambientes planejados, como a sala de computadores, a sala de reunião e a sala do chefe. Embora esses espaços ainda estejam com suas interações em desenvolvimento, eles foram concebidos para expandir tanto a narrativa quanto a complexidade dos desafios, oferecendo novas mecânicas, diálogos e situações à medida que o jogador progride._
-_Dessa forma, o prédio não é apenas um cenário, mas um elemento ativo da narrativa, refletindo a evolução da protagonista dentro da empresa e estruturando a progressão do jogo por meio da exploração, interação e desbloqueio gradual de áreas._
+A ambientação do jogo ocorre em um único mapa: o prédio da empresa onde a protagonista inicia sua jornada profissional. O espaço foi projetado para permitir livre movimentação, incentivando a exploração como elemento central da experiência. Ao percorrer o ambiente, o jogador deve localizar NPCs distribuídos estrategicamente pelo mapa, que fornecem informações relevantes para o desenvolvimento da narrativa ou ativam desafios e puzzles essenciais para a progressão da história._
+
+A progressão do jogo está diretamente ligada ao avanço de cargo/nível da protagonista. Conforme o jogador evolui, novas áreas do prédio são desbloqueadas por meio de portas automáticas localizadas nas entradas de cada setor. Essas portas permanecem trancadas nos níveis iniciais e são liberadas automaticamente quando o jogador atinge determinados marcos de progressão, reforçando a sensação de crescimento profissional e expansão de responsabilidades dentro da empresa._
+
+No primeiro nível, estão acessíveis apenas o salão de entrada, o hall principal e a secretaria. O salão de entrada e o hall principal funcionam como espaços introdutórios, sem interações narrativas significativas. Seu objetivo é ambientar o jogador, apresentar a estética e o clima corporativo do jogo e permitir que ele se familiarize com os controles, movimentação e mecânicas básicas._
+
+A secretaria, por outro lado, desempenha papel fundamental na estrutura inicial do jogo. É nesse espaço que se encontra o NPC da secretária, responsável por introduzir o primeiro puzzle, fornecer explicações iniciais sobre o funcionamento do ambiente corporativo e orientar o jogador quanto aos seus primeiros objetivos. Esse momento estabelece o tom narrativo e a dinâmica de desafios que se repetirão ao longo da experiência._
+
+Além dessas áreas, o mapa já conta com outros ambientes planejados, como a sala de computadores, a sala de reunião e a sala do chefe. Embora esses espaços ainda estejam com suas interações em desenvolvimento, eles foram concebidos para expandir tanto a narrativa quanto a complexidade dos desafios, oferecendo novas mecânicas, diálogos e situações à medida que o jogador progride._
+
+Dessa forma, o prédio não é apenas um cenário, mas um elemento ativo da narrativa, refletindo a evolução da protagonista dentro da empresa e estruturando a progressão do jogo por meio da exploração, interação e desbloqueio gradual de áreas._
 
 ### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
 
-_Os personagens são apresentados em terceira pessoa, com a câmera posicionada em perspectiva superior ortográfica (top-down), proporcionando ao jogador uma visão ampla e estratégica do ambiente. Esse enquadramento favorece a exploração do mapa, a identificação de NPCs e a leitura espacial dos diferentes setores do prédio._
-_O mapa é aberto e permite livre movimentação em oito direções, cima, baixo, esquerda, direita e suas combinações diagonais, garantindo fluidez nos deslocamentos e maior sensação de controle. Essa liberdade reforça a proposta exploratória do jogo, incentivando o jogador a circular pelos ambientes em busca de interações, pistas e desafios._
-_Apesar da liberdade de movimentação, a progressão narrativa é estruturada por meio de áreas específicas do mapa que correspondem a novos níveis (ou cargos) da protagonista. Cada uma dessas áreas permanece inicialmente bloqueada por uma porta automática. O desbloqueio ocorre somente após o cumprimento dos objetivos e desafios dados pelos NPCs (funcionários da empresa) do nível anterior, garantindo uma progressão organizada e coerente com a evolução da personagem dentro da empresa._
-_Uma vez que os requisitos são atendidos, a porta é liberada e se abre automaticamente quando o jogador se aproxima, criando uma transição fluida entre as fases e simbolizando o avanço profissional da protagonista._
+Os personagens são apresentados em terceira pessoa, com a câmera posicionada em perspectiva superior ortográfica (top-down), proporcionando ao jogador uma visão ampla e estratégica do ambiente. Esse enquadramento favorece a exploração do mapa, a identificação de NPCs e a leitura espacial dos diferentes setores do prédio._
+
+O mapa é aberto e permite livre movimentação em oito direções, cima, baixo, esquerda, direita e suas combinações diagonais, garantindo fluidez nos deslocamentos e maior sensação de controle. Essa liberdade reforça a proposta exploratória do jogo, incentivando o jogador a circular pelos ambientes em busca de interações, pistas e desafios._
+
+Apesar da liberdade de movimentação, a progressão narrativa é estruturada por meio de áreas específicas do mapa que correspondem a novos níveis (ou cargos) da protagonista. Cada uma dessas áreas permanece inicialmente bloqueada por uma porta automática. O desbloqueio ocorre somente após o cumprimento dos objetivos e desafios dados pelos NPCs (funcionários da empresa) do nível anterior, garantindo uma progressão organizada e coerente com a evolução da personagem dentro da empresa._
+
+Uma vez que os requisitos são atendidos, a porta é liberada e se abre automaticamente quando o jogador se aproxima, criando uma transição fluida entre as fases e simbolizando o avanço profissional da protagonista._
 
 ### 3.3.3. Condições climáticas e temporais (sprints 2 e 3)
 
-_O jogo não tem condições climáticas ou temporais, pois não possui céu e nem temporizadores em seu mapa e desafios._
+O jogo não tem condições climáticas ou temporais, pois não possui céu e nem temporizadores em seu mapa e desafios._
 
 ### 3.3.4. Concept Art (sprint 2)
 
@@ -666,14 +674,7 @@ Foi adicionado os efeitos de feedback dos puzzles, que será emitido um efeito s
 
 ### 3.4.1. Inventário
 
-_\<opcional\> Caso seu jogo utilize itens ou poderes para os personagens obterem, descreva-os aqui, indicando títulos, imagens, meios de obtenção e funções no jogo. Utilize listas ou tabelas para organizar esta seção. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes._
-
-_Exemplo de tabela_
-\# | item | | como obter | função | efeito sonoro
---- | --- | --- | --- | --- | ---
-1 | moeda | <img src="../assets/coin.png"> | há muitas espalhadas em todas as fases | acumula dinheiro para comprar outros itens | som de moeda
-2 | madeira | <img src="../assets/wood.png"> | há muitas espalhadas em todas as fases | acumula madeira para construir casas | som de madeiras
-3 | ...
+O nosso jogo não possui inventário.
 
 ### 3.4.2. Bestiário
 
@@ -746,7 +747,7 @@ As implementações a seguir detalham como a lógica de programação foi utiliz
 
 Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alteração de alguns elementos de design do nosso mapa como as cores, objetos, etc, além de adicionar um novo espaço que faz parte do nosso enredo: a secretaria.
 
-<img src="../assets/secretaria_mapa.png" width="35%" ><br>
+<img src="../assets/secretaria1.png" width="35%" ><br>
 <sup>Fonte: domínio gratuito e alterado pelos autores do grupo no Tiled </sup>
 
 </div>
@@ -777,20 +778,13 @@ Nesta parte, focamos na personalização da narrativa e no design da interação
 
 Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
 
-<img src="../assets/Textbox_secretaria.png" width="35%" ><br>
+<img src="../assets/textbox_secretaria1.png" width="35%" ><br>
 <sup>Fonte: feito pelos autores do grupo no Tiled </sup>
 
 </div>
 
 <img src="../assets/nome_usuario.png" width="35%" ><br>
 <sup> Ferramenta para o usuário inserir um nickname </sup>
-
-</div>
-
-<img src="../assets/textbox_puzzle.png" width="35%" ><br>
-<sup> TextBox pós conclusão do puzzle </sup>
-
-</div>
 
 ```
 _showDialog(index) {
@@ -897,15 +891,13 @@ Nessa tela também, faz-se presente um botão de options que abre o menu para at
 
 ### 4.3.4 Tela de contextualização
 
-Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe
+Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe.
 
-<sup> Trecho de código responsável pela adição da animação da mudança de cargo e as caixas de texto de parabenização </sup>
-
-<img src="../assets/img/contexto1.png"  ><br>
+<img src="../assets/img/contexto1.png" width="70%" ><br>
 
 <sup> Primeira tela de contexto</sup>
 
-<img src="../assets/img/contexto2.png"  ><br>
+<img src="../assets/img/contexto2.png" width="70%" ><br>
 
 <sup> Segunda tela de contexto</sup>
 
