@@ -18,7 +18,7 @@ class World extends Phaser.Scene {
         this.scorePainel = null;
         this.roles = ['Candidato', 'Estagiário', 'Analista', 'Gerente', 'Diretor'];
         this.rolesData = [];
-        this.roles_score_thresholds = [0, 5, 60, 110, 160]; // Pontuação necessária para cada cargo
+        this.roles_score_thresholds = [0, 5, 60, 88, 138];
         this.npcs = null;
         this.speechs = null;
         this.skipResumeAnim = false;
@@ -204,7 +204,6 @@ class World extends Phaser.Scene {
                 } else if (npc.level !== 0) {
                     npc.disable();
                 }
-                npc.disable();
             })
             this.changeRoleAnim();
             this.textCargo.setText(`Cargo: ${this.roles[value]}`);
