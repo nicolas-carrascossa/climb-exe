@@ -171,7 +171,7 @@
                     "text": "A Nexus Corp quer lançar um assistente virtual para atendimento ao cliente. Fui designado pra liderar. E você vai me ajudar."
                 },
                 {
-                    "speaker": "PLAYER",
+                    "speaker": "{NAME}",
                     "type": "player",
                     "text": "Que tipo de assistente?"
                 },
@@ -181,7 +181,7 @@
                     "text": "Um modelo de NLP — Processamento de Linguagem Natural. Ele lê texto, entende intenção, responde. Parece mágico. Mas tem limites sérios que a maioria ignora."
                 },
                 {
-                    "speaker": "PLAYER",
+                    "speaker": "{NAME}",
                     "type": "player",
                     "text": "Que tipo de limites?"
                 },
@@ -191,7 +191,7 @@
                     "text": "Ironia. Contexto cultural. Ambiguidade. O modelo não 'entende' de verdade — ele apenas calcula probabilidades. E quando o time de produto me manda esses casos de uso, eu preciso saber quais o modelo consegue resolver bem e quais vão falhar."
                 },
                 {
-                    "speaker": "PLAYER",
+                    "speaker": "{NAME}",
                     "type": "player",
                     "text": "E agora você quer que eu faça essa triagem."
                 },
@@ -263,7 +263,6 @@
                 }
             ]
         },
-        {},
         {
             "speech": [
                 {
@@ -476,7 +475,7 @@
                     "text": "E aí! Como está o primeiro dia oficial como Analista? O clima aqui em cima é bem mais tenso que no lobby, né?"
                 },
                 {
-                   "speaker": "PLAYER",  
+                   "speaker": "{NAME}",  
                     "type": "player", 
                     "text": "Com certeza. O Luiz não dá um segundo de descanso, parece que tudo é urgente por aqui." 
                 },
@@ -486,7 +485,7 @@
                     "text": "Nem me fale. Ele foca tanto nos prazos que às vezes esquece que, se a gente alimentar a IA com lixo, o resultado vai ser lixo. É o famoso 'Garbage In, Garbage Out'."
                 },
                 {
-                   "speaker": "PLAYER",  
+                   "speaker": "{NAME}",  
                     "type": "player", 
                     "text": "Faz sentido. Se o dado não estiver limpo, não tem milagre que o algoritmo faça." 
                 },
@@ -740,7 +739,7 @@
                     "text": "Parabéns pela promoção. Como Analista, você vai sentir a pressão: o Diretor quer velocidade, não privacidade."
                 },
                 {
-                   "speaker": "PLAYER",  
+                   "speaker": "{NAME}",  
                     "type": "player", 
                     "text": "Já percebi. Querem que eu processe dados brutos sem filtros para poupar tempo." 
                 },
@@ -750,7 +749,7 @@
                     "text": "Pois é. Mas aqui está o segredo: faça o certo. Separe os dados sensíveis por baixo dos panos."
                 },
                 {
-                    "speaker": "PLAYER",  
+                    "speaker": "{NAME}",  
                     "type": "player", 
                     "text": "Eles não vão notar o 'atraso' dos filtros?"
                 },
