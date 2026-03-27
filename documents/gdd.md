@@ -705,7 +705,6 @@ No jogo “CLIMB.EXE”, o/a jogador/jogadora pode selecionar as ações “STAR
 
 ## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
 
-3.8. Implementação Matemática de Animação/Movimento (sprint 4)
 A função renderPosition() é responsável pela animação do personagem principal no início do jogo. Essa função implementa um lançamento horizontal composto por um deslocamento horizontal uniforme e aceleração vertical constante. Durante a animação, o personagem se desloca durante aproximadamente 0,71 segundos da posição inicial (645,1700) até atingir a coordenada (784, 1900)
 
 Código da animação:
