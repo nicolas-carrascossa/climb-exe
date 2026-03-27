@@ -25,6 +25,13 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     this.HUD_LG = { ...this.HUD, fontSize: '26px' };
   }
 
+  preload() {
+    this.load.audio('positiveFeedback', 'assets/audio/large_positive_feedback.mp3');
+    this.load.audio('negativeFeedback', 'assets/audio/negative_feedback.mp3');
+    this.load.audio('halfRightFeedback', 'assets/audio/half_right_feedback.mp3');
+    this.load.audio('puzzleMusic', 'assets/audio/puzzle.mp3'); // Carrega a música do puzzle
+  }
+
   create() {
     console.log('PuzzleLevel1Scene criada com dados:', this.dados);
     const CX = this.CX;
@@ -77,6 +84,18 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     this.pecasParaReset = [];
     this.criarPecas(this.level);
     this.configurarInput();
+
+    // Audio
+    this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
+    this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
+    this.halfRightFeedback = this.sound.add('halfRightFeedback', { volume: 0.6 });
+
+    const bgMusic = this.registry.get('bgMusic');
+    if (bgMusic && bgMusic.isPlaying) {
+      bgMusic.pause();
+    }
+    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); // Adiciona a música do puzzle com loop
+    this.musicPuzzle.play(); // Toca a música do puzzle
   }
 
   _drawSlot(active) {
@@ -196,6 +215,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
 
   mostrarFeedback(escolha) {
     if (escolha.tipo === "CORRETO") {
+        this.positiveFeedback.play();
         if (this.level === 0) {
           if (this.npc.won1 === 0) {
             this.npc.won1 = 10; // Marca que o jogador venceu o primeiro puzzle com esse NPC
@@ -215,6 +235,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
         }
     } else if (escolha.tipo === "RIGIDO") {
         this.registry.set('score', this.registry.get('score') + 5);
+        this.halfRightFeedback.play();
         if (this.level === 0) {
           if (this.npc.won1 === 0) {
             this.npc.won1 = 10; // Marca que o jogador venceu o primeiro puzzle com esse NPC
@@ -226,6 +247,8 @@ class PuzzleLevel1Scene extends Phaser.Scene {
         } else if (this.level === 1) {
             this.npc.won2 += this.npc.won2 === 0 ? 5 : 0; // Marca que o jogador venceu o segundo puzzle com esse NPC
         }
+    } else {
+      this.negativeFeedback.play();
     }
 
     const corTxt = escolha.tipo === "CORRETO" ? "#00ff88"
@@ -282,6 +305,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
 
   finalizarPuzzle(sucesso) {
     if (sucesso) {
+      this.musicPuzzle.stop(); // Para a música do puzzle
       this.events.emit("PUZZLE_RESOLVIDO");
       this.onEnd(sucesso);
       this.scene.stop();

@@ -29,6 +29,12 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.HUD_LG = { ...this.HUD, fontSize: '26px' };
   }
 
+  preload() {
+    this.load.audio('positiveFeedback', 'assets/audio/large_positive_feedback.mp3');
+    this.load.audio('negativeFeedback', 'assets/audio/negative_feedback.mp3');
+    this.load.audio('puzzleMusic', 'assets/audio/puzzle.mp3'); // Carrega a música do puzzle
+  }
+
   create() {
     console.log('PuzzleLevel2Scene criada com dados:', this.puzzles);
     this.add.rectangle(0, 0, 900, 500, 0x000000, 0.88).setOrigin(0).setScrollFactor(0);
@@ -55,6 +61,17 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
     this.createCurrentPiece();
     this.configureInput();
+
+    // Audio
+    this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
+    this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
+
+    const bgMusic = this.registry.get('bgMusic');
+    if (bgMusic && bgMusic.isPlaying) {
+      bgMusic.pause();
+    }
+    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); // Adiciona a música do puzzle com loop
+    this.musicPuzzle.play(); // Toca a música do puzzle
   }
 
   createDropZones() {
@@ -244,6 +261,12 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const titulo = IsCorrect ? "CORRETO" : "ERRO";
     const textoFeedback = IsCorrect ? escolha.feedback.acerto : escolha.feedback.erro;
 
+    if (textoFeedback == escolha.feedback.acerto) {
+      this.positiveFeedback.play();
+    } else {
+      this.negativeFeedback.play();
+    }
+
     const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);
 
     const bg = this.add.rectangle(0, 0, 420, 220, 0x000000, 0.95);
@@ -308,6 +331,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
   finishPuzzle(sucesso) {
     if (sucesso) {
+      this.musicPuzzle.stop(); // Para a música do puzzle
       // Garante que a pontuação só seja dada 1 vez por NPC ao finalizar o puzzle completo
       if (this.npc && this.npc.wonLevel2 !== 10) {
         this.npc.wonLevel2 = 10;

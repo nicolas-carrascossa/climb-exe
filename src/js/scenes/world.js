@@ -143,6 +143,12 @@ class World extends Phaser.Scene {
                 }
             });
         })
+        this.events.on('resume', () => {
+            const bgMusic = this.registry.get('bgMusic');
+            if (bgMusic && bgMusic.isPaused) {
+                bgMusic.resume();
+            }
+        });
         // ── Transição de entrada 
 
         // Placar
