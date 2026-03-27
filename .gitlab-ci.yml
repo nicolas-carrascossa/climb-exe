@@ -1,0 +1,16 @@
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp -r src/ public/
+    - cp -r src/* public/
+    - cp -r assets/ public/
+    - cp -r assets/* public/
+    - cp -r documents/ public/
+    - cp -r documents/* public/
+    - cp -r index.html public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
