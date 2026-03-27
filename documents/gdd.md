@@ -1249,8 +1249,6 @@ Para o futuro, além da expansão da diversidade no elenco de personagens já me
 
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
-_Descreva e ilustre aqui o desenvolvimento da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e planos futuros._
-
 Trouxemos ao Climb.exe na quarta sprint o desenvolvimento final do MVP, que agora consta com três fases principais, a do usuário enquanto estagiário, analista de dados junior e especialista em IA aplicada. Além disso, trouxemos maior interatividade por meio de sons e HUDs em nosso jogo. 
 
 ### 4.4.1 Sons
