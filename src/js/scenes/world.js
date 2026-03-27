@@ -31,6 +31,7 @@ class World extends Phaser.Scene {
         this.animationTime = 0;  // tempo total da animação
         this.initialY = 1700;    // posição vertical inicial
         this.initialVy = 0;      // velocidade vertical inicial
+        this.music = null
     }
 
     preload() {
@@ -95,6 +96,7 @@ class World extends Phaser.Scene {
         this.load.spritesheet('exclamationG',   'assets/sprites/exclamationG.png',   { frameWidth: 1024, frameHeight: 1024 });
         this.load.audio('openDoor', 'assets/audio/snd_elecdoor_open.wav');
         this.load.audio('interaction', 'assets/audio/snd_select.wav');
+        this.load.audio('bgMusic', 'assets/audio/bgMusic.mp3');
     }
 
     create() {
@@ -111,6 +113,8 @@ class World extends Phaser.Scene {
         const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
         const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
         const cam = this.cameras.main;
+        this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
+        this.music.play()
 
         const pauseEffect = this.cameras.main.postFX.addPixelate(16);
         // ── Transição de entrada 
@@ -126,7 +130,23 @@ class World extends Phaser.Scene {
             //     pauseEffect.amount = 32;
             // }
         });
+
+        this.events.on('pause', ()=>{
+            // if (this.music && this.music.isPlaying) {
+            //     this.music.pause();
+            // }
+            this.music.setVolume(0.2)
+            console.log("pause: ")
+            console.log(this.music.volume)
+        })
         this.events.on('resume', () => {
+            console.log("resume: ")
+            // if (this.music && this.music.isPaused) {
+            //     this.music.resume();
+            // }
+            // this.music.setVolume(1)
+            this.music.volume = 1
+            console.log(this.music.volume)
             if (this.skipResumeAnim) {
                 this.skipResumeAnim = false; // reseta para o próximo uso normal
                 return;
@@ -145,12 +165,10 @@ class World extends Phaser.Scene {
                 }
             });
         })
-        this.events.on('resume', () => {
-            const bgMusic = this.registry.get('bgMusic');
-            if (bgMusic && bgMusic.isPaused) {
-                bgMusic.resume();
-            }
-        });
+        // const bgMusic = this.registry.get('bgMusic');
+        // if (bgMusic && bgMusic.isPaused) {
+        //     bgMusic.resume();
+        // }
         // ── Transição de entrada 
 
         // Placar
@@ -512,11 +530,16 @@ class World extends Phaser.Scene {
         this.scene.launch('DialogScene', {
             dialog: falas,
             onEnd: (sucess) => {
-                this.scene.resume();
+                this.scene.resume('World');
+                this.subirVolume()
             },
             puzzle: puzzle, // Passa o nome da cena do puzzle para o diálogo
             npc: npc_obj // Passa o objeto NPC para o diálogo
         });
+    }
+
+    subirVolume() {
+        this.music.setVolume(1)
     }
 
     configureDoor(door) {

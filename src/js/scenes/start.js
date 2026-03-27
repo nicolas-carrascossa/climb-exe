@@ -23,8 +23,7 @@ class Start extends Phaser.Scene {
             this.scene.pause('World');
             this.scene.bringToTop('Start');
         });
-
-        this.music = this.sound.add('bgMusic', { loop: true, volume: 0.3 });
+        
         this.musicStart = this.sound.add('startMusic', { loop: true, volume: 0.3 });
 
         if (!this.registry.get('soundOff')) {
@@ -47,9 +46,9 @@ class Start extends Phaser.Scene {
         const startButton = this.add.image(450, 250, 'start').setInteractive();
         startButton.setScale(0.5);
         startButton.on('pointerdown', () => {
-            if (!this.registry.get('soundOff')) {
-                if (!this.music.isPlaying && !this.music.isPaused) this.music.play();
-            }
+            // if (!this.registry.get('soundOff')) {
+            //     if (!this.music.isPlaying && !this.music.isPaused) this.music.play();
+            // }
             this.musicStart.stop();
 
             const cam = this.cameras.main;
@@ -75,7 +74,7 @@ class Start extends Phaser.Scene {
         });
 
         this.events.on('wake', () => {
-            this.music.stop();
+            // this.music.stop();
             if (!this.registry.get('soundOff')) {
                 this.musicStart.play();
             }
