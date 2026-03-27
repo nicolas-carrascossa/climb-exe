@@ -939,7 +939,7 @@ Essa condicional verifica se a flag this.animating é true, caso essa verificaç
 A função renderPosition() implementa a movimentação do personagem com base em princípios matemáticos da cinemática. O movimento horizontal é uniforme, enquanto o movimento vertical é uniformemente variado, descrito pela fórmula (Y(T) = Yo + aY * T * T * ½ ) Dessa forma, a animação simula um lançamento horizontal, no qual o personagem se desloca para a direita com velocidade constante e simultaneamente sofre aceleração vertical até atingir a posição final definida no cenário. 
 
 LINK PARA O ARQUIVO JS: 
-https://git.inteli.edu.br/graduacao/2026-1a/t29/g05/-/blob/main/src/js/scenes/world.js?ref_type=heads LINHA : 
+https://git.inteli.edu.br/graduacao/2026-1a/t29/g05/-/blob/main/src/js/scenes/world.js?ref_type=heads LINHA : 386(renderPosition()) ; 380(condicional no update())
 
 # <a name="c4"></a>4. Desenvolvimento do Jogo
 
