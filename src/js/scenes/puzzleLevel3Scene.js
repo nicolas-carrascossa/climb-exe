@@ -55,10 +55,12 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.columnsBox = []
         this.gravity = 100
         this.score = 0;
-        this.speed = 100
+        this.speed = 120
         this.scoreText = null
         this.question = null
         this.nameQuestion = null
+        this.timer = null
+        this.initCount = 0;
     }
 
     preload() {
@@ -110,6 +112,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         console.log(this.dados)
         let context = this.add.text(this.CX, this.CY+30, this.dados.context, this.CONTEXT).setOrigin(0.5, 0).setDepth(10)
 
+        this.timer = this.add.text(450, 255, "", this.HUD_LG).setOrigin(0.5,0.5).setDepth(10)
+
         let overlay = this.add.rectangle(0, 0, 900, 510, 0x000000, 0.88).setOrigin(0).setDepth(3);
 
         const btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
@@ -137,7 +141,6 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             context.destroy();
             this.columns.forEach((column, index) => {
                 const zone = this.add.zone(column.x, column.y, 128, 32);
-                console.log(index);
                 let style = {...this.HUD_SM, wordWrap: { width: 128 }, align: "center"}
                 switch (index) {
                     case 0:
@@ -184,6 +187,14 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
     moveCurrentObj() {
         if(typeof this.shuffleData[this.index] == 'undefined') return
+        const timePassed = Math.floor((this.game.getTime()-this.shuffleData[this.index].creationTime)/1000)
+        console.log("creationTime: " + this.shuffleData[this.index].creationTime)
+        if(timePassed < 5) {
+            this.timer.setText(5-timePassed)
+            return;
+        } else if (timePassed == 5) {
+            this.timer.setText("")
+        }
         const currentColumn = this.shuffleData[this.index].currentColumn
         this.shuffleData[this.index].obj.setVelocityY(150);
         if (Phaser.Input.Keyboard.JustDown(this.keyObjects.left)) {
@@ -204,7 +215,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 this.shuffleData[this.index].currentColumn += 1 
             }
         }
-        if (this.keyObjects.special.isDown) this.shuffleData[this.index].obj.setVelocityY(this.speed * 2);
+        if (this.keyObjects.special.isDown) this.shuffleData[this.index].obj.setVelocityY(this.speed * 4);
     }
 
     processData(data) {
@@ -238,6 +249,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
     createObject(texture = "greenCrate", initial_column, right_column, mid_column, wrong_column) {
         const obj = this.physics.add.image(this.columns[initial_column].x, 40, texture).setScale(0.5).setDepth(2);
+        this.shuffleData[this.index].creationTime = this.game.getTime()
+
         this.shuffleData[this.index].currentColumn = initial_column;
         this.question.setText(this.shuffleData[this.index].question);
         this.nameQuestion.setText(this.shuffleData[this.index].name)
