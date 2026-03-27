@@ -17,8 +17,6 @@ class Start extends Phaser.Scene {
     }
 
     create() {
-
-        
         this.scene.launch('World');
         this.scene.get('World').events.once('create', () => {
             this.scene.pause('World');
@@ -26,7 +24,7 @@ class Start extends Phaser.Scene {
         });
 
         this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
-
+        this.registry.set('bgMusic', this.music); // Armazena a instância da música no registro
         const title = this.add.image(450, 100, 'title').setScale(1);
 
         const wasd = this.add.image(100, 460, 'wasd').setScale(0.08);

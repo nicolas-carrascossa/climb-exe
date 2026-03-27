@@ -67,6 +67,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.load.image('factoryTiles',  './assets/mapas/puzzle3/factoryTiles.png');
         this.load.image('monitorTiles',  './assets/mapas/puzzle3/monitorTiles.png');
 
+        this.load.audio('puzzleMusic', 'assets/audio/puzzle.mp3'); // Carrega a música do puzzle
         this.load.image('greenCrate', './assets/mapas/puzzle3/greenCrate.png');
         this.load.image('yellowCrate', './assets/mapas/puzzle3/yellowCrate.png');
         this.load.image('redCrate', './assets/mapas/puzzle3/redCrate.png');
@@ -112,6 +113,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
         let overlay = this.add.rectangle(0, 0, 900, 510, 0x000000, 0.88).setOrigin(0).setDepth(3);
 
+        this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); // Adiciona a música do puzzle com loop
+
         const btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
             .setInteractive()
             .setDepth(4); // must be above overlay (depth 3)
@@ -129,6 +132,11 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         btn.on('pointerup',    () => {
             // alert('o jogo vai ser iniciado')
             btn.setFillStyle(0x4a00e0);
+            const bgMusic = this.registry.get('bgMusic');
+            if (bgMusic && bgMusic.isPlaying) {
+              bgMusic.pause();
+            }
+            this.musicPuzzle.play(); // Toca a música do puzzle após o clique no botão
             // your action here
             overlay.destroy();
             btn.destroy();
@@ -338,6 +346,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 this.npc.won[0] = this.score;
             }
             janela.destroy();
+            this.musicPuzzle.stop(); // Para a música do puzzle
             this.scene.stop()
             this.scene.resume('World')
         });
