@@ -76,6 +76,9 @@ class Context extends Phaser.Scene {
                 if (this.currentIndexSpeech == this.speech.length) {
                     this.scene.stop();
                     this.scene.resume('World');
+                    // Reload dos registros para ativar o evento de change-data na cena World
+                    this.registry.set('character', this.registry.get('character'));
+                    this.registry.set('started', this.registry.get('started'));
                     
                     return;
                 }

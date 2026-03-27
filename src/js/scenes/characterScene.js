@@ -54,10 +54,10 @@ export default class CharacterScene extends Phaser.Scene {
             });
             btn.on('pointerdown', () => {
                 this.scene.sleep();
-                this.scene.resume('World');
+                // this.scene.resume('World');
                 this.registry.set('character', keys[i]);
                 this.registry.set('started', true);
-                this.scene.pause("World");
+                // this.scene.pause("World");
                 this.scene.launch("Context");
             });
         });
