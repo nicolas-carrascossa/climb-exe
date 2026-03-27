@@ -119,15 +119,15 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 Público-alvo: Estudantes universitários interessados em aprender inteligência artificial
 
-a) Tarefas do cliente (Customer Jobs)
+a) Tarefas do cliente
 
  Os estudantes buscam aprender conceitos fundamentais de inteligência artificial, como machine learning, redes neurais e IA generativa, com foco no desenvolvimento de competências para o mercado de trabalho. Também desejam concluir cursos online, compreender conteúdos complexos com clareza e aplicar o conhecimento em projetos acadêmicos e profissionais.
 
-b) Dores (Pains)
+b) Dores
 
  Os usuários enfrentam baixo engajamento em cursos online, especialmente assíncronos, devido ao excesso de teoria e à pouca interatividade. Isso dificulta a aplicação prática, gerando frustração e sensação de aprendizado superficial. Como consequência, há desmotivação e alta evasão.
 
-c) Ganhos (Gains)
+c) Ganhos
 
  Os estudantes valorizam experiências mais interativas e aplicadas, que facilitem a compreensão de conteúdos complexos. Buscam maior engajamento, sensação de progresso, melhor retenção do conhecimento e contato com situações próximas ao mercado.
 
