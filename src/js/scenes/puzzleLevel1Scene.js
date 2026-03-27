@@ -234,7 +234,6 @@ class PuzzleLevel1Scene extends Phaser.Scene {
             }
         }
     } else if (escolha.tipo === "RIGIDO") {
-        this.registry.set('score', this.registry.get('score') + 5);
         this.halfRightFeedback.play();
         if (this.level === 0) {
           if (this.npc.won1 === 0) {
@@ -245,7 +244,13 @@ class PuzzleLevel1Scene extends Phaser.Scene {
             this.registry.set('score', this.registry.get('score') + 5);
           }
         } else if (this.level === 1) {
-            this.npc.won2 += this.npc.won2 === 0 ? 5 : 0; // Marca que o jogador venceu o segundo puzzle com esse NPC
+            if (this.npc.won2 === 0) {
+              this.npc.won2 = 10; // Marca que o jogador venceu o segundo puzzle com esse NPC
+              this.registry.set('score', this.registry.get('score') + 10);
+            } else if (this.npc.won2 === 5) {
+              this.npc.won2 += 5;
+              this.registry.set('score', this.registry.get('score') + 5);
+            }
         }
     } else {
       this.negativeFeedback.play();
