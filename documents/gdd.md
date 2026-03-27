@@ -907,7 +907,29 @@ Trouxemos ao Climb.exe na quarta sprint o desenvolvimento final do MVP, que agor
 
 ### 4.4.1 Sons
 
-Adicionamos efeitos e trilhas sonoras no jogo, trazendo assim maior interatividade e troca de informação com o jogador. 
+Adicionamos efeitos e trilhas sonoras no jogo, trazendo assim maior interatividade e troca de informação com o jogador.
+
+Som de digitação na tela de contextualização:
+
+        this.typing1 = this.sound.add   ('typing1', { volume: 0.6 });
+        this.typing2 = this.sound.add('typing2', { volume: 0.6 });
+        this.typing3 = this.sound.add('typing3', { volume: 0.6 });
+        this.typing4 = this.sound.add('typing3', { volume: 0.6 });
+
+        this.audio = [this.typing1, this.typing2, this.typing3, this.typing4];
+        ....
+        const randomIndex = Phaser.Math.Between(0, this.audio.length - 1);
+        this.audio[randomIndex].play();
+
+Música dos puzzles:
+
+    // Music
+    const bgMusic = this.registry.get('bgMusic');
+    if (bgMusic && bgMusic.isPlaying) {
+      bgMusic.pause();
+    }
+    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); 
+    this.musicPuzzle.play();
 
 _Mais informações nas seções 3.3.5 e 3.3.6_
 
@@ -920,9 +942,113 @@ Para facilitar a navegação, adicionamos um indicador simbolizado por meio de u
 
 ### 4.4.3 Fase 2
 
-Agora, o jogo consta com um nível onde o personagem desempenha a função de Analista de dados júnior. Desta forma, seus puzzles são mais complexos e requerem um conhecimento mais aprofundado sobre os conceitos abordados nos cursos da plataforma IBM Skillsbuild.
-Ao avançar de nível, o usuário libera uma nova sala, onde será realizado todos os outros desafios. Essa sala constará com a presença dos mesmos NPCs da fase 1, porém com diferentes diálogos e tarefas passadas para o analista.
+Agora, o jogo consta com um nível onde o personagem desempenh a a funçãode Analista de dados júnior. Desta forma, seus puzzles são mais complexos e requerem um conhecimento mais aprofundado sobre os conceitos abordados nos cursos da plataforma IBM Skillsbuild.
+Ao avançar de nível, o usuário libera uma nova sala, onde será realizado todos os outros desafios. Essa sala contará com a presença dos mesmos NPCs da fase 1, porém com diferentes diálogos e tarefas passadas para o analista, dessa forma, conseguimos criar uma maior interatividade e linearidade no enredo do jogo.
 
+
+<img src="../assets/img/puzzle2img.jpeg"  ><br>
+<sup> Exemplo de puzzle abordado na fase 2</sup>
+
+Trouxemos uma mudança na mecânica do jogo nessa fase. O usuário precisa alocar um card em uma das duas categorias presentes, escolhendo aquela que mais se adequa a situação. Mantivemos o sistema de feedbacks de acertos e erros, porém agora com os efeitos sonoros que trazem maior interatividade com o usuário.
+
+O código abaixo ilustra de forma resumida o formato dos puzzles da fase dois a partir da utilização de duas zonas principais, onde o usuário deve alocar cards de contextos diferentes em cada uma delas:
+
+    const formatOption = (tipo) => {
+        if (tipo === "SENSIVEIS") return "DADOS SENSÍVEIS";
+        if (tipo === "COMUNS") return "DADOS COMUNS";
+        if (tipo === "LIMPOS") return "DADOS LIMPOS";
+        if (tipo === "RUIDOSOS") return "DADOS RUIDOSOS";
+        if (tipo === "NLP_RESOLVE_BEM") return "RESOLVE BEM";
+        if (tipo === "NLP_TEM_DIFICULDADE") return "TEM DIFICULDADE";
+        return tipo.replace(/_/g, " ");
+    };
+
+    // ZONA ESQUERDA
+    this.add.text(CX - 240, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.leftLabel = this.add.text(CX - 240, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.slotGfxLeft = this.add.graphics();
+    this._drawSlot(this.slotGfxLeft, CX - 240, SLOT_Y + 20, false);
+    
+    this.slotLeft = this.add.rectangle(CX - 240, SLOT_Y + 20, 240, 90, 0x000000, 0).setInteractive({ dropZone: true });
+    this.slotLeft.setData("tipoZona", typeLeft);
+
+    // ZONA DIREITA
+    this.add.text(CX + 240, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.rightLabel = this.add.text(CX + 240, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.slotGfxRight = this.add.graphics();
+    this._drawSlot(this.slotGfxRight, CX + 240, SLOT_Y + 20, false);
+    
+    this.slotRight = this.add.rectangle(CX + 240, SLOT_Y + 20, 240, 90, 0x000000, 0).setInteractive({ dropZone: true });
+    this.slotRight.setData("tipoZona", typeRight);
+
+### 4.4.4 Fase 3
+
+Já nessa fase, o jogador agora desempenha o papel de Especialista em IA aplicada, dessa forma, seus desafios são ainda mais complexos e demandando uma junção entre conhecimentos aprofundados dos conteúdos dos cursos com as habilidades construídas para avançar os puzzles. 
+
+<img src="../assets/img/puzzle3img.jpeg"  ><br>
+<sup> Exemplo de puzzle abordado na fase 3</sup>
+
+Nessa fase, a mecânica é de movimentar uma caixa caindo no estilo Tetris e alocá-la no local correto conforme a descrição dividida em 2 caixas de texto na tela. Por exemplo, no caso mostrado na imagem, a caixa deverá ser alocada na caixa de "Dado inconclusivo", pois esse engajamento constante não implica que o usuário esteja necessariamente interessado no produto, haja vista que ele nunca compra nada.
+
+Segue uma versão resumida do código usado para a implementação dos puzzles da fase 3:
+
+    console.log('Dados recebidos em PuzzleLevel3Scene:', this.dados);
+
+        const map = this.make.tilemap({ key: 'Puzzle3' });
+
+        // Names must match the (now fixed) dataPuzzle.json tileset names
+        const tilesets = [
+            map.addTilesetImage('factoryTiles',  'factoryTiles'),
+            map.addTilesetImage('monitorTiles',  'monitorTiles'),
+        ];
+
+        // Tile layers — bg underneath, path on top
+        const bgLayer   = map.createLayer('bgLayer',   tilesets, 0, 0).setDepth(0);
+        const pathLayer = map.createLayer('pathLayer', tilesets, 0, 0).setDepth(1);
+        const dropLayer = map.createLayer('dropLayer', tilesets, 0, 0).setDepth(3)
+
+        // 'monitors' is an object layer (objectgroup), not a tile layer
+        const monitorsLayer = map.getObjectLayer('monitorObjLayer');
+        if (monitorsLayer) {
+            monitorsLayer.objects.forEach(obj => {
+                this.physics.add.existing(obj, true)
+                this.columnsBox.push(obj)
+                console.log(obj.x)
+                console.log(this.dados.classes[obj.id-1])
+                this.add.text(obj.x+64, obj.y+16, this.dados.classes[obj.id-1], this.HUD_SM)
+                    .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
+                    .setDepth(3);
+            });
+        }
+
+        let puzzleTittle = this.add.text(this.CX, this.CY, 'Puzzle 3: Filtragem de Dados', this.HUD_LG)
+            .setOrigin(0.5)
+            .setDepth(10);
+
+        console.log(this.dados)
+        let context = this.add.text(this.CX, this.CY+30, this.dados.context, this.CONTEXT).setOrigin(0.5, 0).setDepth(10)
+
+        let overlay = this.add.rectangle(0, 0, 900, 510, 0x000000, 0.88).setOrigin(0).setDepth(3);
+
+        const btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
+            .setInteractive()
+            .setDepth(4); // must be above overlay (depth 3)
+
+        const label = this.add.text(450, 300, 'Start', this.HUD)
+            .setOrigin(0.5)
+            .setDepth(5); // must be above button
+
+
+### 4.4.5 Implementação da matemática
+
+Além dos avanços das novas fases do jogo, adicionamos uma função físico-matemática que traz uma pequena animação no início do jogo. O personagem se desloca durante 0,71 segundos até a posição inicial, para fazer essa aplicação, unimos as fórmulas do movimento uniforme e movimento uniformimente variado.
+
+_Mais informações na seção 3.8_
+
+### 4.4.6 Desafios e implementações futuras
+
+Tivemos um pequeno problema em relação a implementação da trilha sonora autoral e grande parte do nosso tempo foi alocada no desenvolvimento da fase 2 e 3. 
+Já na próxima sprint, planejamos refinar o jogo, fazendo alguns ajustes estéticos e resolvendo alguns bugs ainda presente em nosso jogo.
 
 ## 4.5. Revisão do MVP (sprint 5)
 
