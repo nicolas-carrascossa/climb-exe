@@ -1,16 +1,12 @@
+image: node:lts
+
 pages:
   stage: deploy
   script:
     - mkdir -p public
-    - cp -r src/ public/
-    - cp -r src/* public/
-    - cp -r assets/ public/
-    - cp -r assets/* public/
-    - cp -r documents/ public/
-    - cp -r documents/* public/
-    - cp -r index.html public/
+    - cp -r assets src documents index.html public/
   artifacts:
     paths:
       - public
-  only:
-    - main
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
