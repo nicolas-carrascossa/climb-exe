@@ -507,7 +507,7 @@ Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fu
 
 </div>
 
-<br><img src="../assets/secretaria.png" width="35%"><br>
+<br><img src="../assets/secretaria1.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 
 </div>
@@ -573,23 +573,31 @@ cabelo (como os dreads, que trazem essa pegada cultural e étnica) e o estilo da
 
 ### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
 
-_A ambientação do jogo ocorre em um único mapa: o prédio da empresa onde a protagonista inicia sua jornada profissional. O espaço foi projetado para permitir livre movimentação, incentivando a exploração como elemento central da experiência. Ao percorrer o ambiente, o jogador deve localizar NPCs distribuídos estrategicamente pelo mapa, que fornecem informações relevantes para o desenvolvimento da narrativa ou ativam desafios e puzzles essenciais para a progressão da história._
-_A progressão do jogo está diretamente ligada ao avanço de cargo/nível da protagonista. Conforme o jogador evolui, novas áreas do prédio são desbloqueadas por meio de portas automáticas localizadas nas entradas de cada setor. Essas portas permanecem trancadas nos níveis iniciais e são liberadas automaticamente quando o jogador atinge determinados marcos de progressão, reforçando a sensação de crescimento profissional e expansão de responsabilidades dentro da empresa._
-_No primeiro nível, estão acessíveis apenas o salão de entrada, o hall principal e a secretaria. O salão de entrada e o hall principal funcionam como espaços introdutórios, sem interações narrativas significativas. Seu objetivo é ambientar o jogador, apresentar a estética e o clima corporativo do jogo e permitir que ele se familiarize com os controles, movimentação e mecânicas básicas._
-_A secretaria, por outro lado, desempenha papel fundamental na estrutura inicial do jogo. É nesse espaço que se encontra o NPC da secretária, responsável por introduzir o primeiro puzzle, fornecer explicações iniciais sobre o funcionamento do ambiente corporativo e orientar o jogador quanto aos seus primeiros objetivos. Esse momento estabelece o tom narrativo e a dinâmica de desafios que se repetirão ao longo da experiência._
-_Além dessas áreas, o mapa já conta com outros ambientes planejados, como a sala de computadores, a sala de reunião e a sala do chefe. Embora esses espaços ainda estejam com suas interações em desenvolvimento, eles foram concebidos para expandir tanto a narrativa quanto a complexidade dos desafios, oferecendo novas mecânicas, diálogos e situações à medida que o jogador progride._
-_Dessa forma, o prédio não é apenas um cenário, mas um elemento ativo da narrativa, refletindo a evolução da protagonista dentro da empresa e estruturando a progressão do jogo por meio da exploração, interação e desbloqueio gradual de áreas._
+A ambientação do jogo ocorre em um único mapa: o prédio da empresa onde a protagonista inicia sua jornada profissional. O espaço foi projetado para permitir livre movimentação, incentivando a exploração como elemento central da experiência. Ao percorrer o ambiente, o jogador deve localizar NPCs distribuídos estrategicamente pelo mapa, que fornecem informações relevantes para o desenvolvimento da narrativa ou ativam desafios e puzzles essenciais para a progressão da história._
+
+A progressão do jogo está diretamente ligada ao avanço de cargo/nível da protagonista. Conforme o jogador evolui, novas áreas do prédio são desbloqueadas por meio de portas automáticas localizadas nas entradas de cada setor. Essas portas permanecem trancadas nos níveis iniciais e são liberadas automaticamente quando o jogador atinge determinados marcos de progressão, reforçando a sensação de crescimento profissional e expansão de responsabilidades dentro da empresa._
+
+No primeiro nível, estão acessíveis apenas o salão de entrada, o hall principal e a secretaria. O salão de entrada e o hall principal funcionam como espaços introdutórios, sem interações narrativas significativas. Seu objetivo é ambientar o jogador, apresentar a estética e o clima corporativo do jogo e permitir que ele se familiarize com os controles, movimentação e mecânicas básicas._
+
+A secretaria, por outro lado, desempenha papel fundamental na estrutura inicial do jogo. É nesse espaço que se encontra o NPC da secretária, responsável por introduzir o primeiro puzzle, fornecer explicações iniciais sobre o funcionamento do ambiente corporativo e orientar o jogador quanto aos seus primeiros objetivos. Esse momento estabelece o tom narrativo e a dinâmica de desafios que se repetirão ao longo da experiência._
+
+Além dessas áreas, o mapa já conta com outros ambientes planejados, como a sala de computadores, a sala de reunião e a sala do chefe. Embora esses espaços ainda estejam com suas interações em desenvolvimento, eles foram concebidos para expandir tanto a narrativa quanto a complexidade dos desafios, oferecendo novas mecânicas, diálogos e situações à medida que o jogador progride._
+
+Dessa forma, o prédio não é apenas um cenário, mas um elemento ativo da narrativa, refletindo a evolução da protagonista dentro da empresa e estruturando a progressão do jogo por meio da exploração, interação e desbloqueio gradual de áreas._
 
 ### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
 
-_Os personagens são apresentados em terceira pessoa, com a câmera posicionada em perspectiva superior ortográfica (top-down), proporcionando ao jogador uma visão ampla e estratégica do ambiente. Esse enquadramento favorece a exploração do mapa, a identificação de NPCs e a leitura espacial dos diferentes setores do prédio._
-_O mapa é aberto e permite livre movimentação em oito direções, cima, baixo, esquerda, direita e suas combinações diagonais, garantindo fluidez nos deslocamentos e maior sensação de controle. Essa liberdade reforça a proposta exploratória do jogo, incentivando o jogador a circular pelos ambientes em busca de interações, pistas e desafios._
-_Apesar da liberdade de movimentação, a progressão narrativa é estruturada por meio de áreas específicas do mapa que correspondem a novos níveis (ou cargos) da protagonista. Cada uma dessas áreas permanece inicialmente bloqueada por uma porta automática. O desbloqueio ocorre somente após o cumprimento dos objetivos e desafios dados pelos NPCs (funcionários da empresa) do nível anterior, garantindo uma progressão organizada e coerente com a evolução da personagem dentro da empresa._
-_Uma vez que os requisitos são atendidos, a porta é liberada e se abre automaticamente quando o jogador se aproxima, criando uma transição fluida entre as fases e simbolizando o avanço profissional da protagonista._
+Os personagens são apresentados em terceira pessoa, com a câmera posicionada em perspectiva superior ortográfica (top-down), proporcionando ao jogador uma visão ampla e estratégica do ambiente. Esse enquadramento favorece a exploração do mapa, a identificação de NPCs e a leitura espacial dos diferentes setores do prédio._
+
+O mapa é aberto e permite livre movimentação em oito direções, cima, baixo, esquerda, direita e suas combinações diagonais, garantindo fluidez nos deslocamentos e maior sensação de controle. Essa liberdade reforça a proposta exploratória do jogo, incentivando o jogador a circular pelos ambientes em busca de interações, pistas e desafios._
+
+Apesar da liberdade de movimentação, a progressão narrativa é estruturada por meio de áreas específicas do mapa que correspondem a novos níveis (ou cargos) da protagonista. Cada uma dessas áreas permanece inicialmente bloqueada por uma porta automática. O desbloqueio ocorre somente após o cumprimento dos objetivos e desafios dados pelos NPCs (funcionários da empresa) do nível anterior, garantindo uma progressão organizada e coerente com a evolução da personagem dentro da empresa._
+
+Uma vez que os requisitos são atendidos, a porta é liberada e se abre automaticamente quando o jogador se aproxima, criando uma transição fluida entre as fases e simbolizando o avanço profissional da protagonista._
 
 ### 3.3.3. Condições climáticas e temporais (sprints 2 e 3)
 
-_O jogo não tem condições climáticas ou temporais, pois não possui céu e nem temporizadores em seu mapa e desafios._
+O jogo não tem condições climáticas ou temporais, pois não possui céu e nem temporizadores em seu mapa e desafios._
 
 ### 3.3.4. Concept Art (sprint 2)
 
@@ -666,14 +674,7 @@ Foi adicionado os efeitos de feedback dos puzzles, que será emitido um efeito s
 
 ### 3.4.1. Inventário
 
-_\<opcional\> Caso seu jogo utilize itens ou poderes para os personagens obterem, descreva-os aqui, indicando títulos, imagens, meios de obtenção e funções no jogo. Utilize listas ou tabelas para organizar esta seção. Caso utilize material de terceiros em licença Creative Commons, não deixe de citar os autores/fontes._
-
-_Exemplo de tabela_
-\# | item | | como obter | função | efeito sonoro
---- | --- | --- | --- | --- | ---
-1 | moeda | <img src="../assets/coin.png"> | há muitas espalhadas em todas as fases | acumula dinheiro para comprar outros itens | som de moeda
-2 | madeira | <img src="../assets/wood.png"> | há muitas espalhadas em todas as fases | acumula madeira para construir casas | som de madeiras
-3 | ...
+O nosso jogo não possui inventário.
 
 ### 3.4.2. Bestiário
 
@@ -704,7 +705,241 @@ No jogo “CLIMB.EXE”, o/a jogador/jogadora pode selecionar as ações “STAR
 
 ## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
 
-_Descreva aqui a função que implementa a movimentação/animação de personagens ou elementos gráficos no seu jogo. Sua função deve se basear em alguma formulação matemática (e.g. fórmula de aceleração). A explicação do funcionamento desta função deve conter notação matemática formal de fórmulas/equações. Se necessário, crie subseções para sua descrição._
+A função renderPosition() é responsável pela animação do personagem principal no início do jogo. Essa função implementa um lançamento horizontal composto por um deslocamento horizontal uniforme e aceleração vertical constante. Durante a animação, o personagem se desloca durante aproximadamente 0,71 segundos da posição inicial (645,1700) até atingir a coordenada (784, 1900)
+
+Código da animação:
+```javascript
+ 
+        constructor() {
+    super({
+      key: "World",
+      backgroundColor: "#000000",
+    });
+   
+        // resto do código…
+
+
+        this.animating = true;   
+        this.velocity = 0;       
+        this.acceleration = 800; 
+        this.velocityX = 200
+        this.animationTime = 0;  
+        this.initialY = 1700;    
+        this.initialVy = 0;     
+
+
+	  
+
+
+        // resto do código…
+    }
+	
+// resto do código…
+
+
+renderPosition() {
+
+
+    const dt = this.game.loop.delta / 1000;
+
+
+
+
+    this.animationTime += dt;
+
+
+    this.velocity = this.initialVy + this.acceleration * this.animationTime;
+
+
+    
+    const novaX = this.player.x + this.velocityX * dt;
+
+
+ 
+    const novaY =
+        this.initialY +
+        this.initialVy * this.animationTime +
+        0.5 * this.acceleration * (this.animationTime * this.animationTime);
+
+
+    
+    if (novaY >= 1900) {
+        this.player.setPosition(novaX, novaY);
+        this.velocity = 0;
+        this.velocityX = 0;
+        this.animating = false;
+        return;
+    }
+	
+        console.log("MU vx:", this.velocityX, "x:", novaX);
+        console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", novaY);
+
+
+    
+    this.player.setPosition(novaX, novaY);
+}
+
+
+
+
+    update()
+
+
+    //resto do código...
+
+
+     if (this.animating) {
+            this.renderPosition();
+            return;
+        }
+
+
+    //resto do código...
+
+
+
+
+
+
+```
+
+3.8.1 Atributos utilizados 
+
+No constructor da cena são definidos :
+
+```javascript	   
+        this.animating = true;   
+        this.velocity = 0;       
+        this.acceleration = 800; 
+        this.velocityX = 200
+        this.animationTime = 0;  
+        this.initialY = 1700;    
+        this.initialVy = 0; 
+```
+Cada um dos atributos representa uma função específica que possibilita a aplicação do lançamento horizontal
+
+ 
+- this.animating : Flag, variável booleana que controla a ativação da animação
+ 
+- this.velocity : Velocidade vertical atual do personagem, em pixels por segundo 
+ 
+- this.acceleration (a = 800): Aceleração vertical constante, em pixels por segundo
+ 
+- this.velocity (VoX = 200): Velocidade horizontal constante, em pixels por segundo
+ 
+- this.animationTime : Tempo total desde o início da animação, em milissegundos
+ 
+- this.initialY :(Yo = 1700) Posição Inicial Y do personagem, em pixels
+
+- this.initialVy :(VoY= 0) Velocidade vertical inicial do personagem, em pixels por segundo
+
+3.8.1.1 Funções matemáticas do movimento 
+```
+Vx = dX / dT
+X(T) = Xi + Vx * T
+a = 2dY/ T* T
+Vy(T) = aY * T
+Y(T) = Yo + aY * T * T * ½
+```
+Movimento uniforme no eixo X: 
+```
+Vx = dX / dT
+X(T) = Xi + Vx * T
+```
+Movimento uniformemente variado no eixo Y:
+```
+a = 2dY/ T* T
+Vy(T) = aY * T
+Y(T) = Yo + aY * T * T * ½ 
+```
+
+3.8.2 Cálculo do intervalo de tempo
+
+Para aplicar a animação é preciso calcular o tempo entre um frame em outro
+```javascript
+const dt = this.game.loop.delta / 1000;
+```
+A constante dt (deltaT) representa a variação de tempo em segundos, .delta  é o tempo do último frame em milissegundos, para realizar a conversão basta dividir esse valor por 1000, e  this.animationTime += dt; representa o tempo acumulado. Durante a execução do programa. 
+o tempo é acumulado a cada frame pela equação:
+
+Tacumulado = Tacumulado + dt
+onde dt  é o intervalo de tempo entre frames.
+
+O tempo total da animação é determinado pelo movimento uniformemente variado no eixo vertical. Utilizando a equação do MUV: ( Y(T) = Yo + aY * T * T * ½  )
+
+```
+Substituindo os valores:
+1900 = 1700 + ½ * 800 * T * T
+200 = 400 * T * T
+
+T * T = 0,5
+	
+T=~ 0,71 
+```
+Portanto, o tempo total da animação é T= 0,71s.
+
+3.8.3 Atualização da velocidade vertical atual
+
+A velocidade vertical atual é atualizada por meio da seguinte linha:
+```javascript
+this.velocity = this.initialVy + this.acceleration * this.animationTime;
+```
+Essa equação corresponde a ( Vy(T) = aY * T ) => fórmula da velocidade de um corpo com aceleração constante. Dessa maneira, a velocidade vertical atual é calculada em qualquer instante. Com isso a velocidade vertical é atualizada e é mantida a coerência com o movimento
+
+3.8.4 Atualização da posição do personagem
+
+Após calcular a velocidade a função calcula a nova posição do personagem por meio das seguintes linhas:
+```javascript
+    
+    const novaX = this.player.x + this.velocityX * dt;
+
+
+   
+    const novaY =
+        this.initialY +
+        this.initialVy * this.animationTime +
+        0.5 * this.acceleration * (this.animationTime * this.animationTime);
+
+
+```
+const novaX  representa a posição X do personagem, calculada utilizando como princípio a fórmula ( X(T) = Xi + Vx * T ) e const novaY representa a posição Y do personagem, calculada utilizando como princípio a fórmula (S = So + Vo * T + a * t * t * ½). Com isso, novaX descreve um movimento uniforme, já que o personagem se desloca no eixo horizontal de forma constante e novay  descreve um movimento uniformemente variado, já que o personagem desloca no eixo vertical de forma acelerada
+
+3.8.5 Condição de parada da animação
+
+a animação é encerrada quando a coordenada Y é maior ou igual a 1900:
+```javascript
+if (novaY >= 1900) {
+        this.player.setPosition(novaX, novaY);
+        this.velocity = 0;
+        this.velocityX = 0;
+        this.animating = false;
+        return;
+    }
+```
+Quando essa condição é verdadeira, o personagem é fixado em sua posição, a velocidade vertical é definida como 0, a velocidade horizontal é definida como 0, a flag this.animating é definida como false, e o return  faz a função retornar.
+
+Além disso, durante a animação, console.log("MU vx:", this.velocityX, "x:", novaX); e console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", novaY);  fazem com que durante cada frame, o programa imprima no console os valores de posição e velocidade no eixo X, e aceleração, velocidade e posição no eixo Y, permitindo a verificação e validação do modelo matemático.
+
+Por fim,  this.player.setPosition(novaX, novaY);  faz com que o player seja movido para a posição final calculada (784, 1900).
+
+
+3.8.6 Atualização no método update()
+
+No update()  a animação é controlada pela condicional:
+```javascript
+     if (this.animating) {
+            this.renderPosition();
+            return;
+        }
+```
+Essa condicional verifica se a flag this.animating é true, caso essa verificação seja de fato verdadeira, o método renderPosition() é chamado e a condição é retornada, assim garantindo que ela não continue sendo verificada
+
+3.8.7 conclusão 
+
+A função renderPosition() implementa a movimentação do personagem com base em princípios matemáticos da cinemática. O movimento horizontal é uniforme, enquanto o movimento vertical é uniformemente variado, descrito pela fórmula (Y(T) = Yo + aY * T * T * ½ ) Dessa forma, a animação simula um lançamento horizontal, no qual o personagem se desloca para a direita com velocidade constante e simultaneamente sofre aceleração vertical até atingir a posição final definida no cenário. 
+
+LINK PARA O ARQUIVO JS: 
+https://git.inteli.edu.br/graduacao/2026-1a/t29/g05/-/blob/main/src/js/scenes/world.js?ref_type=heads LINHA : 
 
 # <a name="c4"></a>4. Desenvolvimento do Jogo
 
@@ -746,7 +981,7 @@ As implementações a seguir detalham como a lógica de programação foi utiliz
 
 Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alteração de alguns elementos de design do nosso mapa como as cores, objetos, etc, além de adicionar um novo espaço que faz parte do nosso enredo: a secretaria.
 
-<img src="../assets/secretaria_mapa.png" width="35%" ><br>
+<img src="../assets/secretaria1.png" width="35%" ><br>
 <sup>Fonte: domínio gratuito e alterado pelos autores do grupo no Tiled </sup>
 
 </div>
@@ -777,20 +1012,13 @@ Nesta parte, focamos na personalização da narrativa e no design da interação
 
 Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
 
-<img src="../assets/Textbox_secretaria.png" width="35%" ><br>
+<img src="../assets/textbox_secretaria1.png" width="35%" ><br>
 <sup>Fonte: feito pelos autores do grupo no Tiled </sup>
 
 </div>
 
 <img src="../assets/nome_usuario.png" width="35%" ><br>
 <sup> Ferramenta para o usuário inserir um nickname </sup>
-
-</div>
-
-<img src="../assets/textbox_puzzle.png" width="35%" ><br>
-<sup> TextBox pós conclusão do puzzle </sup>
-
-</div>
 
 ```
 _showDialog(index) {
@@ -897,15 +1125,13 @@ Nessa tela também, faz-se presente um botão de options que abre o menu para at
 
 ### 4.3.4 Tela de contextualização
 
-Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe
+Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe.
 
-<sup> Trecho de código responsável pela adição da animação da mudança de cargo e as caixas de texto de parabenização </sup>
-
-<img src="../assets/img/contexto1.png"  ><br>
+<img src="../assets/img/contexto1.png" width="70%" ><br>
 
 <sup> Primeira tela de contexto</sup>
 
-<img src="../assets/img/contexto2.png"  ><br>
+<img src="../assets/img/contexto2.png" width="70%" ><br>
 
 <sup> Segunda tela de contexto</sup>
 
@@ -1024,6 +1250,153 @@ Para o futuro, além da expansão da diversidade no elenco de personagens já me
 ## 4.4. Desenvolvimento final do MVP (sprint 4)
 
 _Descreva e ilustre aqui o desenvolvimento da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar. Indique as eventuais dificuldades e planos futuros._
+
+Trouxemos ao Climb.exe na quarta sprint o desenvolvimento final do MVP, que agora consta com três fases principais, a do usuário enquanto estagiário, analista de dados junior e especialista em IA aplicada. Além disso, trouxemos maior interatividade por meio de sons e HUDs em nosso jogo. 
+
+### 4.4.1 Sons
+
+Adicionamos efeitos e trilhas sonoras no jogo, trazendo assim maior interatividade e troca de informação com o jogador.
+
+Som de digitação na tela de contextualização:
+
+        this.typing1 = this.sound.add   ('typing1', { volume: 0.6 });
+        this.typing2 = this.sound.add('typing2', { volume: 0.6 });
+        this.typing3 = this.sound.add('typing3', { volume: 0.6 });
+        this.typing4 = this.sound.add('typing3', { volume: 0.6 });
+
+        this.audio = [this.typing1, this.typing2, this.typing3, this.typing4];
+        ....
+        const randomIndex = Phaser.Math.Between(0, this.audio.length - 1);
+        this.audio[randomIndex].play();
+
+Música dos puzzles:
+
+    // Music
+    const bgMusic = this.registry.get('bgMusic');
+    if (bgMusic && bgMusic.isPlaying) {
+      bgMusic.pause();
+    }
+    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true }); 
+    this.musicPuzzle.play();
+
+_Mais informações nas seções 3.3.5 e 3.3.6_
+
+### 4.4.2 HUDs
+
+Para facilitar a navegação, adicionamos um indicador simbolizado por meio de um ponto de exclamação sobre as portas, que sinaliza quando o jogador já pode progredir de nível.
+
+<img src="../assets/sprites/exclamationG.png"  ><br>
+<sup> Representação da indicação de próximo nível alcançado</sup>
+
+### 4.4.3 Fase 2
+
+Agora, o jogo consta com um nível onde o personagem desempenh a a funçãode Analista de dados júnior. Desta forma, seus puzzles são mais complexos e requerem um conhecimento mais aprofundado sobre os conceitos abordados nos cursos da plataforma IBM Skillsbuild.
+Ao avançar de nível, o usuário libera uma nova sala, onde será realizado todos os outros desafios. Essa sala contará com a presença dos mesmos NPCs da fase 1, porém com diferentes diálogos e tarefas passadas para o analista, dessa forma, conseguimos criar uma maior interatividade e linearidade no enredo do jogo.
+
+
+<img src="../assets/img/puzzle2img.jpeg"  ><br>
+<sup> Exemplo de puzzle abordado na fase 2</sup>
+
+Trouxemos uma mudança na mecânica do jogo nessa fase. O usuário precisa alocar um card em uma das duas categorias presentes, escolhendo aquela que mais se adequa a situação. Mantivemos o sistema de feedbacks de acertos e erros, porém agora com os efeitos sonoros que trazem maior interatividade com o usuário.
+
+O código abaixo ilustra de forma resumida o formato dos puzzles da fase dois a partir da utilização de duas zonas principais, onde o usuário deve alocar cards de contextos diferentes em cada uma delas:
+
+    const formatOption = (tipo) => {
+        if (tipo === "SENSIVEIS") return "DADOS SENSÍVEIS";
+        if (tipo === "COMUNS") return "DADOS COMUNS";
+        if (tipo === "LIMPOS") return "DADOS LIMPOS";
+        if (tipo === "RUIDOSOS") return "DADOS RUIDOSOS";
+        if (tipo === "NLP_RESOLVE_BEM") return "RESOLVE BEM";
+        if (tipo === "NLP_TEM_DIFICULDADE") return "TEM DIFICULDADE";
+        return tipo.replace(/_/g, " ");
+    };
+
+    // ZONA ESQUERDA
+    this.add.text(CX - 240, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.leftLabel = this.add.text(CX - 240, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
+    this.slotGfxLeft = this.add.graphics();
+    this._drawSlot(this.slotGfxLeft, CX - 240, SLOT_Y + 20, false);
+    
+    this.slotLeft = this.add.rectangle(CX - 240, SLOT_Y + 20, 240, 90, 0x000000, 0).setInteractive({ dropZone: true });
+    this.slotLeft.setData("tipoZona", typeLeft);
+
+    // ZONA DIREITA
+    this.add.text(CX + 240, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.rightLabel = this.add.text(CX + 240, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
+    this.slotGfxRight = this.add.graphics();
+    this._drawSlot(this.slotGfxRight, CX + 240, SLOT_Y + 20, false);
+    
+    this.slotRight = this.add.rectangle(CX + 240, SLOT_Y + 20, 240, 90, 0x000000, 0).setInteractive({ dropZone: true });
+    this.slotRight.setData("tipoZona", typeRight);
+
+### 4.4.4 Fase 3
+
+Já nessa fase, o jogador agora desempenha o papel de Especialista em IA aplicada, dessa forma, seus desafios são ainda mais complexos e demandando uma junção entre conhecimentos aprofundados dos conteúdos dos cursos com as habilidades construídas para avançar os puzzles. 
+
+<img src="../assets/img/puzzle3img.jpeg"  ><br>
+<sup> Exemplo de puzzle abordado na fase 3</sup>
+
+Nessa fase, a mecânica é de movimentar uma caixa caindo no estilo Tetris e alocá-la no local correto conforme a descrição dividida em 2 caixas de texto na tela. Por exemplo, no caso mostrado na imagem, a caixa deverá ser alocada na caixa de "Dado inconclusivo", pois esse engajamento constante não implica que o usuário esteja necessariamente interessado no produto, haja vista que ele nunca compra nada.
+
+Segue uma versão resumida do código usado para a implementação dos puzzles da fase 3:
+
+    console.log('Dados recebidos em PuzzleLevel3Scene:', this.dados);
+
+        const map = this.make.tilemap({ key: 'Puzzle3' });
+
+        // Names must match the (now fixed) dataPuzzle.json tileset names
+        const tilesets = [
+            map.addTilesetImage('factoryTiles',  'factoryTiles'),
+            map.addTilesetImage('monitorTiles',  'monitorTiles'),
+        ];
+
+        // Tile layers — bg underneath, path on top
+        const bgLayer   = map.createLayer('bgLayer',   tilesets, 0, 0).setDepth(0);
+        const pathLayer = map.createLayer('pathLayer', tilesets, 0, 0).setDepth(1);
+        const dropLayer = map.createLayer('dropLayer', tilesets, 0, 0).setDepth(3)
+
+        // 'monitors' is an object layer (objectgroup), not a tile layer
+        const monitorsLayer = map.getObjectLayer('monitorObjLayer');
+        if (monitorsLayer) {
+            monitorsLayer.objects.forEach(obj => {
+                this.physics.add.existing(obj, true)
+                this.columnsBox.push(obj)
+                console.log(obj.x)
+                console.log(this.dados.classes[obj.id-1])
+                this.add.text(obj.x+64, obj.y+16, this.dados.classes[obj.id-1], this.HUD_SM)
+                    .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
+                    .setDepth(3);
+            });
+        }
+
+        let puzzleTittle = this.add.text(this.CX, this.CY, 'Puzzle 3: Filtragem de Dados', this.HUD_LG)
+            .setOrigin(0.5)
+            .setDepth(10);
+
+        console.log(this.dados)
+        let context = this.add.text(this.CX, this.CY+30, this.dados.context, this.CONTEXT).setOrigin(0.5, 0).setDepth(10)
+
+        let overlay = this.add.rectangle(0, 0, 900, 510, 0x000000, 0.88).setOrigin(0).setDepth(3);
+
+        const btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
+            .setInteractive()
+            .setDepth(4); // must be above overlay (depth 3)
+
+        const label = this.add.text(450, 300, 'Start', this.HUD)
+            .setOrigin(0.5)
+            .setDepth(5); // must be above button
+
+
+### 4.4.5 Implementação da matemática
+
+Além dos avanços das novas fases do jogo, adicionamos uma função físico-matemática que traz uma pequena animação no início do jogo. O personagem se desloca durante 0,71 segundos até a posição inicial, para fazer essa aplicação, unimos as fórmulas do movimento uniforme e movimento uniformimente variado.
+
+_Mais informações na seção 3.8_
+
+### 4.4.6 Desafios e implementações futuras
+
+Tivemos um pequeno problema em relação a implementação da trilha sonora autoral e grande parte do nosso tempo foi alocada no desenvolvimento da fase 2 e 3. 
+Já na próxima sprint, planejamos refinar o jogo, fazendo alguns ajustes estéticos e resolvendo alguns bugs ainda presente em nosso jogo.
 
 ## 4.5. Revisão do MVP (sprint 5)
 
