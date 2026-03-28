@@ -506,7 +506,7 @@ Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fu
 
 </div>
 
-<br><img src="../assets/secretaria1.png" width="35%"><br>
+<br><img src="../assets/secretaria.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 
 </div>
@@ -565,38 +565,41 @@ Durante o jogo, esse personagem também aplica puzzles sobre IA para a protagoni
 
 ### 3.2.3. Diversidade e Representatividade dos Personagens
 
-A ideia do elenco do jogo é representar de verdade a população brasileira, o que é fundamental para o nosso público-alvo se identificar e para o jogo passar uma mensagem de inclusão. O projeto começou com uma protagonista só, mas decidimos evoluir para quatro opções de personagens jogáveis. Isso foi uma escolha estratégica para que o jogador tenha mais opções de identificação e para a gente conseguir mostrar diferentes perfis dentro do universo do game. No visual, focamos em variar tons de pele, tipos de
-cabelo (como os dreads, que trazem essa pegada cultural e étnica) e o estilo das roupas. Essa pluralidade não é por acaso: ela reflete o Brasil. Segundo o Censo 2022 do IBGE, 55,5% dos brasileiros são pretos ou pardos. Além disso, a Pesquisa Game Brasil (2024) mostra que esse grupo é a maioria entre quem joga no país, então faz todo sentido o jogo espelhar essa realidade. O que a gente espera com esses personagens é fortalecer o protagonismo de mulheres e grupos minorizados na tecnologia. Queremos que o jogador reflita sobre ética e responsabilidade no uso da IA ao ver que esses espaços também pertencem a essas pessoas, e durante as missões de treinamento de algoritmos, o jogador interage com NPCs de várias aparências e origens.
+A ideia do elenco do jogo é representar de verdade a população brasileira, o que é fundamental para o nosso público-alvo se identificar e para o jogo passar uma mensagem de inclusão. O projeto começou com uma protagonista só, mas decidimos evoluir para quatro opções de personagens jogáveis. Isso foi uma escolha estratégica para que o jogador tenha mais opções de identificação e para nós conseguirmos mostrar diferentes perfis dentro do universo do game. 
+
+No visual, focamos em variar tons de pele, tipos de cabelo (como os dreads, que trazem essa pegada cultural e étnica) e o estilo das roupas. Essa pluralidade não é por acaso: ela reflete o Brasil. 
+
+Segundo o Censo 2022 do IBGE, 55,5% dos brasileiros são pretos ou pardos. Além disso, a Pesquisa Game Brasil (2024) mostra que esse grupo é a maioria entre quem joga no país, então faz todo sentido o jogo espelhar essa realidade. O que esperamos com esses personagens é fortalecer o protagonismo de mulheres e grupos minoritários na tecnologia. Queremos que o jogador reflita sobre ética e responsabilidade no uso da IA ao ver que esses espaços também pertencem a essas pessoas, e durante as missões de treinamento de algoritmos, o jogador interage com NPCs de várias aparências e origens.
 
 ## 3.3. Mundo do jogo (sprints 2 e 3)
 
 ### 3.3.1. Locações Principais e/ou Mapas (sprints 2 e 3)
 
-A ambientação do jogo ocorre em um único mapa: o prédio da empresa onde a protagonista inicia sua jornada profissional. O espaço foi projetado para permitir livre movimentação, incentivando a exploração como elemento central da experiência. Ao percorrer o ambiente, o jogador deve localizar NPCs distribuídos estrategicamente pelo mapa, que fornecem informações relevantes para o desenvolvimento da narrativa ou ativam desafios e puzzles essenciais para a progressão da história._
+A ambientação do jogo ocorre em um único mapa: o prédio da empresa onde a protagonista inicia sua jornada profissional. O espaço foi projetado para permitir livre movimentação, incentivando a exploração como elemento central da experiência. Ao percorrer o ambiente, o jogador deve localizar NPCs distribuídos estrategicamente pelo mapa, que fornecem informações relevantes para o desenvolvimento da narrativa ou ativam desafios e puzzles essenciais para a progressão da história.
 
-A progressão do jogo está diretamente ligada ao avanço de cargo/nível da protagonista. Conforme o jogador evolui, novas áreas do prédio são desbloqueadas por meio de portas automáticas localizadas nas entradas de cada setor. Essas portas permanecem trancadas nos níveis iniciais e são liberadas automaticamente quando o jogador atinge determinados marcos de progressão, reforçando a sensação de crescimento profissional e expansão de responsabilidades dentro da empresa._
+A progressão do jogo está diretamente ligada ao avanço de cargo/nível da protagonista. Conforme o jogador evolui, novas áreas do prédio são desbloqueadas por meio de portas automáticas localizadas nas entradas de cada setor. Essas portas permanecem trancadas nos níveis iniciais e são liberadas automaticamente quando o jogador atinge determinados marcos de progressão, reforçando a sensação de crescimento profissional e expansão de responsabilidades dentro da empresa.
 
-No primeiro nível, estão acessíveis apenas o salão de entrada, o hall principal e a secretaria. O salão de entrada e o hall principal funcionam como espaços introdutórios, sem interações narrativas significativas. Seu objetivo é ambientar o jogador, apresentar a estética e o clima corporativo do jogo e permitir que ele se familiarize com os controles, movimentação e mecânicas básicas._
+No primeiro nível, estão acessíveis apenas o salão de entrada, o hall principal e a secretaria. O salão de entrada e o hall principal funcionam como espaços introdutórios, sem interações narrativas significativas. Seu objetivo é ambientar o jogador, apresentar a estética e o clima corporativo do jogo e permitir que ele se familiarize com os controles, movimentação e mecânicas básicas.
 
-A secretaria, por outro lado, desempenha papel fundamental na estrutura inicial do jogo. É nesse espaço que se encontra o NPC da secretária, responsável por introduzir o primeiro puzzle, fornecer explicações iniciais sobre o funcionamento do ambiente corporativo e orientar o jogador quanto aos seus primeiros objetivos. Esse momento estabelece o tom narrativo e a dinâmica de desafios que se repetirão ao longo da experiência._
+A secretaria, por outro lado, desempenha papel fundamental na estrutura inicial do jogo. É nesse espaço que se encontra o NPC da secretária, responsável por introduzir o primeiro puzzle, fornecer explicações iniciais sobre o funcionamento do ambiente corporativo e orientar o jogador quanto aos seus primeiros objetivos. Esse momento estabelece o tom narrativo e a dinâmica de desafios que se repetirão ao longo da experiência.
 
-Além dessas áreas, o mapa já conta com outros ambientes planejados, como a sala de computadores, a sala de reunião e a sala do chefe. Embora esses espaços ainda estejam com suas interações em desenvolvimento, eles foram concebidos para expandir tanto a narrativa quanto a complexidade dos desafios, oferecendo novas mecânicas, diálogos e situações à medida que o jogador progride._
+Além dessas áreas, o mapa já conta com outros ambientes planejados, como a sala de computadores, a sala de reunião e a sala do chefe. Embora esses espaços ainda estejam com suas interações em desenvolvimento, eles foram concebidos para expandir tanto a narrativa quanto a complexidade dos desafios, oferecendo novas mecânicas, diálogos e situações à medida que o jogador progride.
 
-Dessa forma, o prédio não é apenas um cenário, mas um elemento ativo da narrativa, refletindo a evolução da protagonista dentro da empresa e estruturando a progressão do jogo por meio da exploração, interação e desbloqueio gradual de áreas._
+Dessa forma, o prédio não é apenas um cenário, mas um elemento ativo da narrativa, refletindo a evolução da protagonista dentro da empresa e estruturando a progressão do jogo por meio da exploração, interação e desbloqueio gradual de áreas.
 
 ### 3.3.2. Navegação pelo mundo (sprints 2 e 3)
 
-Os personagens são apresentados em terceira pessoa, com a câmera posicionada em perspectiva superior ortográfica (top-down), proporcionando ao jogador uma visão ampla e estratégica do ambiente. Esse enquadramento favorece a exploração do mapa, a identificação de NPCs e a leitura espacial dos diferentes setores do prédio._
+Os personagens são apresentados em terceira pessoa, com a câmera posicionada em perspectiva superior ortográfica (top-down), proporcionando ao jogador uma visão ampla e estratégica do ambiente. Esse enquadramento favorece a exploração do mapa, a identificação de NPCs e a leitura espacial dos diferentes setores do prédio.
 
-O mapa é aberto e permite livre movimentação em oito direções, cima, baixo, esquerda, direita e suas combinações diagonais, garantindo fluidez nos deslocamentos e maior sensação de controle. Essa liberdade reforça a proposta exploratória do jogo, incentivando o jogador a circular pelos ambientes em busca de interações, pistas e desafios._
+O mapa é aberto e permite livre movimentação em oito direções, cima, baixo, esquerda, direita e suas combinações diagonais, garantindo fluidez nos deslocamentos e maior sensação de controle. Essa liberdade reforça a proposta exploratória do jogo, incentivando o jogador a circular pelos ambientes em busca de interações, pistas e desafios.
 
-Apesar da liberdade de movimentação, a progressão narrativa é estruturada por meio de áreas específicas do mapa que correspondem a novos níveis (ou cargos) da protagonista. Cada uma dessas áreas permanece inicialmente bloqueada por uma porta automática. O desbloqueio ocorre somente após o cumprimento dos objetivos e desafios dados pelos NPCs (funcionários da empresa) do nível anterior, garantindo uma progressão organizada e coerente com a evolução da personagem dentro da empresa._
+Apesar da liberdade de movimentação, a progressão narrativa é estruturada por meio de áreas específicas do mapa que correspondem a novos níveis (ou cargos) da protagonista. Cada uma dessas áreas permanece inicialmente bloqueada por uma porta automática. O desbloqueio ocorre somente após o cumprimento dos objetivos e desafios dados pelos NPCs (funcionários da empresa) do nível anterior, garantindo uma progressão organizada e coerente com a evolução da personagem dentro da empresa.
 
-Uma vez que os requisitos são atendidos, a porta é liberada e se abre automaticamente quando o jogador se aproxima, criando uma transição fluida entre as fases e simbolizando o avanço profissional da protagonista._
+Uma vez que os requisitos são atendidos, a porta é liberada e se abre automaticamente quando o jogador se aproxima, criando uma transição fluida entre as fases e simbolizando o avanço profissional da protagonista.
 
 ### 3.3.3. Condições climáticas e temporais (sprints 2 e 3)
 
-O jogo não tem condições climáticas ou temporais, pois não possui céu e nem temporizadores em seu mapa e desafios._
+O jogo não tem condições climáticas ou temporais, pois não possui céu e nem temporizadores em seu mapa e desafios.
 
 ### 3.3.4. Concept Art (sprint 2)
 
@@ -616,7 +619,7 @@ Figura 3: personagem Feminina B, FemininaA, MasculinaA, MasculinaB
 <img src="../assets/img/diretorSpriteSheet.png"><br>
 <img src="../assets/sprites/vitor.png"><br>
 <img src="../assets/sprites/luiz.png"><br>
-Figura 4: spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo), spritesheet do chefe/diretor(NPC boss do jogo), spritesheet do Vitor (NPC colega de trabalho), spritesheet do Luiz (NPC colega e trablho)
+Figura 4: spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo), spritesheet do chefe/diretor(NPC boss do jogo), spritesheet do Vitor (NPC colega de trabalho), spritesheet do Luiz (NPC colega e trabalho)
 
 <img src="../assets/mapas/tutorial/!modern-edits-doors.png"><br>
 Figura 5: tileset de portas modernas
@@ -681,7 +684,7 @@ Supostamente o jogo terá apenas uma batalha, porém ainda não é uma certeza q
 
 | \#  | inimigo               |                                                              | ocorrências              | função                                                                                                         | impacto                                                                                               | efeito sonoro                                        |
 | --- | --------------------- | ------------------------------------------------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 1   | Chefe(nome a definir) | <img src="../assets/img/diretorSpriteSheet.png" width="10%"> | ao final do quarto cargo | batalhar com o personagem ao final do jogo (final boss battle): perguntas e respostas cronometradas/ a definir | se errar uma resposta ou demorar muito para responder, o/a personagem principal perde 1 ponto de vida | musica dinâmica de fundo, sons de "certo" e "errado" |
+| 1   | Chefe (nome a definir) | <img src="../assets/img/diretorSpriteSheet.png" width="10%"> | ao final do quarto cargo | batalhar com o personagem ao final do jogo (final boss battle): perguntas e respostas cronometradas/ a definir | se errar uma resposta ou demorar muito para responder, o/a personagem principal perde 1 ponto de vida | musica dinâmica de fundo, sons de "certo" e "errado" |
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
 
@@ -696,11 +699,25 @@ Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](htt
 
 ## 3.6. Regras do jogo (sprint 3)
 
-Antes de começar a jogar, o/a jogador/jogadora deve realizar os respectivos módulos dos cursos do IBM SKILLS BUILD sobre inteligencia artificial, o jogo deve ser jogado ao final de cada módulo, e quando o jogador/jogadora identificar um conteúdo nunca visto ele/a deve voltar para o curso e realizar o próximo módulo, o jogo é uma ferramenta de teste/fixação de aprendizados. Haja vista esses requisitos, para completar o jogo, o/a jogador/jogadora deve avançar na narrativa resolvendo corretamente, sem consultar os estudos feitos antes de jogar, os puzzles relacionados a conceitos de Inteligência Artificial apresentados durante os cursos do IBM SKILLS BUILD, por meio de interações com NPCs. Cada puzzle completo de forma 100% correta tem como recompensa 10 pontos de intelecto e cada puzzle completo de forma parcialmente correta tem 5 pontos de intelecto, e os realizados de maneira errada 0 pontos de intelecto, estes podem ser refeitos, porém o player não receberá recompensas extras ao acertá-los. Com isso, esses pontos de intelecto devem ser conquistados para desbloquear novas fases e conseguir evoluir de cargo na empresa. A cada 55 pontos, ele/a avança de cargo passando por estagiário/a , analista de dados júnior, especialista em IA aplicada e diretor/diretora de governança e ética. Ao se tornar diretor/diretora de governança e ética, o/a jogador/jogadora adquire autoridade para aplicar os conhecimentos acumulados, ao longo do jogo e antes do jogo, corrigindo práticas injustas, filtrando vieses nos processos e orientando o uso responsável da IA dentro da organização. Por fim, ele/a deve desbancar o chefe do setor de IA em uma “batalha final”( essa parte ainda não foi definida por completo, a "batalha final" talvez não exista na versão fina). Portanto, o/a player consegue cumprir seu principal objetivo, que é transformar a cultura desse setor promovendo um uso da inteligência artificial mais justo, responsável e estabelecendo a consciência social no ambiente.
+Antes de começar a jogar, o/a jogador/jogadora deve realizar os respectivos módulos dos cursos do IBM SKILLS BUILD sobre inteligencia artificial, o jogo deve ser jogado ao final de cada módulo, e quando o jogador/jogadora identificar um conteúdo nunca visto ele/a deve voltar para o curso e realizar o próximo módulo, o jogo é uma ferramenta de teste/fixação de aprendizados. 
+
+Haja vista esses requisitos, para completar o jogo, o/a jogador/jogadora deve avançar na narrativa resolvendo corretamente os puzzles, sem consultar os estudos feitos antes de jogar, relacionados a conceitos de Inteligência Artificial apresentados durante os cursos do IBM SKILLS BUILD, por meio de interações com NPCs. 
+
+Cada puzzle completo de forma 100% correta tem como recompensa 10 pontos de intelecto e cada puzzle completo de forma parcialmente correta tem 5 pontos de intelecto. Os realizados de maneira errada 0 pontos de intelecto podem ser refeitos, porém o player não receberá recompensas extras ao acertá-los. 
+
+Com isso, essa pontuação deve ser conquistada para desbloquear novas fases e conseguir evoluir de cargo na empresa. A cada 55 pontos, ele/a avança de cargo passando por estagiário/a , analista de dados júnior, especialista em IA aplicada e diretor/diretora de governança e ética. Ao se tornar diretor/diretora de governança e ética, o/a jogador/jogadora adquire autoridade para aplicar os conhecimentos acumulados, ao longo do jogo e antes do jogo, corrigindo práticas injustas, filtrando vieses nos processos e orientando o uso responsável da IA dentro da organização. Por fim, ele/a deve desbancar o chefe do setor de IA em uma “batalha final”( essa parte ainda não foi definida por completo, a "batalha final" talvez não exista na versão fina). Portanto, o/a player consegue cumprir seu principal objetivo, que é transformar a cultura desse setor promovendo um uso da inteligência artificial mais justo, responsável e estabelecendo a consciência social no ambiente.
 
 ## 3.7. Mecânicas do jogo (sprint 3)
 
-No jogo “CLIMB.EXE”, o/a jogador/jogadora pode selecionar as ações “START” e “OPTIONS” no menu utilizando o botão esquerdo do mouse (“MOUSE1”). Ao clicar em “OPTIONS”, ele/a pode silenciar a música e/ou o som clicando com o botão esquerdo do mouse (“MOUSE1”) sobre os botões “SOUND” e/ou “MUSIC”. Para voltar ao menu principal, ele/a pode clicar com o botão esquerdo do mouse (“MOUSE1”) no ícone de voltar. Ao clicar no botão “START”, o/a jogador/jogadora pode usar a tecla “ESC” para abrir o menu principal e clicar com o botão esquerdo do mouse ("MOUSE1") no botão "RESUME" para voltar ao jogo. Para se movimentar, ele/a pode utilizar as teclas “W” (para frente), “A” (para a esquerda), “S” (para trás) e “D” (para a direita). Além disso, ele/a pode interagir com NPCs usando a tecla “E”. Para pular ou avançar os diálogos com os NPCs, ele/a pode utilizar a tecla “ENTER” ou clicar com o botão esquerdo do mouse (“MOUSE1”) na tela. Ademais, ao iniciar os puzzles das fases 1 e 2, o/a jogador/jogadora pode clicar com o botão esquerdo do mouse (“MOUSE1”) e segurar sobre os cards para arrastá-los até a caixa de resposta. Nos puzzles da fase 3, a dinâmica é diferente: o jogador deve utilizar a tecla “Q” para mover os recursos que caem do topo da tela para a esquerda e a tecla “E” para mover os recursos para a direita. Já na fase 4, o jogador pode clicar com o botão esquerdo do mouse (“MOUSE1”) sobre as checkboxes para marcá-las e clicar no botão “ENVIAR” para enviar os relatórios. Sobre a última fase (TALVEZ NÃO EXISTA NA VERSÂO FINAL), correrá uma "batalha final" contra o chefe, o/a jogador/jogadora deve utilizar o botão esquerdo do mouse ("MOUSE1") para selecionar as ações que devem ser tomadas durante a batalha.
+No jogo “CLIMB.EXE”, o/a jogador/jogadora pode selecionar as ações “START” e “OPTIONS” no menu utilizando o botão esquerdo do mouse (“MOUSE1”). Ao clicar em “OPTIONS”, ele/a pode silenciar a música e/ou o som clicando com o botão esquerdo do mouse (“MOUSE1”) sobre os botões “SOUND” e/ou “MUSIC”. Para voltar ao menu principal, ele/a pode clicar com o botão esquerdo do mouse (“MOUSE1”) no ícone de voltar. Ao clicar no botão “START”, o/a jogador/jogadora pode usar a tecla “ESC” para abrir o menu principal e clicar com o botão esquerdo do mouse ("MOUSE1") em "RESUME" para voltar ao jogo. 
+
+Para se movimentar, ele/a pode utilizar as teclas “W” (para frente), “A” (para a esquerda), “S” (para trás) e “D” (para a direita). Além disso, ele/a pode interagir com NPCs usando a tecla “E”. 
+
+Para pular ou avançar os diálogos com os NPCs, ele/a pode utilizar a tecla “ENTER” ou clicar com o botão esquerdo do mouse (“MOUSE1”) na tela. 
+
+Ademais, ao iniciar os puzzles das fases 1 e 2, o/a jogador/jogadora pode clicar com o botão esquerdo do mouse (“MOUSE1”) e segurar sobre os cards para arrastá-los até a caixa de resposta. Nos puzzles da fase 3, a dinâmica é diferente: o jogador deve utilizar a tecla “Q” para mover os recursos que caem do topo da tela para a esquerda e a tecla “E” para mover os recursos para a direita. Já na fase 4, o jogador pode clicar com o botão esquerdo do mouse (“MOUSE1”) sobre as checkboxes para marcá-las e clicar no botão “ENVIAR” para enviar os relatórios. 
+
+Sobre a última fase (TALVEZ NÃO EXISTA NA VERSÃO FINAL), correrá uma "batalha final" contra o chefe, o/a jogador/jogadora deve utilizar o botão esquerdo do mouse ("MOUSE1") para selecionar as ações que devem ser tomadas durante a batalha.
 
 ## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
 
@@ -714,53 +731,30 @@ Código da animação:
       key: "World",
       backgroundColor: "#000000",
     });
-   
         // resto do código…
-
-
         this.animating = true;   
         this.velocity = 0;       
         this.acceleration = 800; 
         this.velocityX = 200
         this.animationTime = 0;  
         this.initialY = 1700;    
-        this.initialVy = 0;     
-
-
-	  
-
-
+        this.initialVy = 0;
         // resto do código…
     }
 	
+
 // resto do código…
 
-
 renderPosition() {
-
-
     const dt = this.game.loop.delta / 1000;
-
-
-
-
     this.animationTime += dt;
-
-
     this.velocity = this.initialVy + this.acceleration * this.animationTime;
-
-
-    
     const novaX = this.player.x + this.velocityX * dt;
 
-
- 
     const novaY =
         this.initialY +
         this.initialVy * this.animationTime +
         0.5 * this.acceleration * (this.animationTime * this.animationTime);
-
-
     
     if (novaY >= 1900) {
         this.player.setPosition(novaX, novaY);
@@ -773,17 +767,10 @@ renderPosition() {
         console.log("MU vx:", this.velocityX, "x:", novaX);
         console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", novaY);
 
-
-    
     this.player.setPosition(novaX, novaY);
 }
 
-
-
-
     update()
-
-
     //resto do código...
 
 
@@ -794,12 +781,6 @@ renderPosition() {
 
 
     //resto do código...
-
-
-
-
-
-
 ```
 
 3.8.1 Atributos utilizados 
@@ -854,15 +835,16 @@ Y(T) = Yo + aY * T * T * ½
 
 3.8.2 Cálculo do intervalo de tempo
 
-Para aplicar a animação é preciso calcular o tempo entre um frame em outro
+Para aplicar a animação é preciso calcular o tempo entre um frame em outro:
+
 ```javascript
 const dt = this.game.loop.delta / 1000;
 ```
-A constante dt (deltaT) representa a variação de tempo em segundos, .delta  é o tempo do último frame em milissegundos, para realizar a conversão basta dividir esse valor por 1000, e  this.animationTime += dt; representa o tempo acumulado. Durante a execução do programa. 
+
+A constante dt (deltaT) representa a variação de tempo em segundos, .delta  é o tempo do último frame em milissegundos, para realizar a conversão basta dividir esse valor por 1000, e  'this.animationTime += dt' representa o tempo acumulado. Durante a execução do programa. 
 o tempo é acumulado a cada frame pela equação:
 
-Tacumulado = Tacumulado + dt
-onde dt  é o intervalo de tempo entre frames.
+'Tacumulado = Tacumulado + dt', onde dt  é o intervalo de tempo entre frames.
 
 O tempo total da animação é determinado pelo movimento uniformemente variado no eixo vertical. Utilizando a equação do MUV: ( Y(T) = Yo + aY * T * T * ½  )
 
@@ -880,6 +862,7 @@ Portanto, o tempo total da animação é T= 0,71s.
 3.8.3 Atualização da velocidade vertical atual
 
 A velocidade vertical atual é atualizada por meio da seguinte linha:
+
 ```javascript
 this.velocity = this.initialVy + this.acceleration * this.animationTime;
 ```
@@ -892,20 +875,17 @@ Após calcular a velocidade a função calcula a nova posição do personagem po
     
     const novaX = this.player.x + this.velocityX * dt;
 
-
-   
     const novaY =
         this.initialY +
         this.initialVy * this.animationTime +
         0.5 * this.acceleration * (this.animationTime * this.animationTime);
-
-
 ```
-const novaX  representa a posição X do personagem, calculada utilizando como princípio a fórmula ( X(T) = Xi + Vx * T ) e const novaY representa a posição Y do personagem, calculada utilizando como princípio a fórmula (S = So + Vo * T + a * t * t * ½). Com isso, novaX descreve um movimento uniforme, já que o personagem se desloca no eixo horizontal de forma constante e novay  descreve um movimento uniformemente variado, já que o personagem desloca no eixo vertical de forma acelerada
+'Const novaX' representa a posição X do personagem, calculada utilizando como princípio a fórmula ( X(T) = Xi + Vx * T ) e const novaY representa a posição Y do personagem, calculada utilizando como princípio a fórmula (S = So + Vo * T + a * t * t * ½). Com isso, novaX descreve um movimento uniforme, já que o personagem se desloca no eixo horizontal de forma constante e novay  descreve um movimento uniformemente variado, já que o personagem desloca no eixo vertical de forma acelerada
 
 3.8.5 Condição de parada da animação
 
-a animação é encerrada quando a coordenada Y é maior ou igual a 1900:
+A animação é encerrada quando a coordenada Y é maior ou igual a 1900:
+
 ```javascript
 if (novaY >= 1900) {
         this.player.setPosition(novaX, novaY);
@@ -917,10 +897,9 @@ if (novaY >= 1900) {
 ```
 Quando essa condição é verdadeira, o personagem é fixado em sua posição, a velocidade vertical é definida como 0, a velocidade horizontal é definida como 0, a flag this.animating é definida como false, e o return  faz a função retornar.
 
-Além disso, durante a animação, console.log("MU vx:", this.velocityX, "x:", novaX); e console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", novaY);  fazem com que durante cada frame, o programa imprima no console os valores de posição e velocidade no eixo X, e aceleração, velocidade e posição no eixo Y, permitindo a verificação e validação do modelo matemático.
+Além disso, durante a animação, 'console.log("MU vx:", this.velocityX, "x:", novaX)' e 'console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", novaY)'  fazem com que durante cada frame, o programa imprima no console os valores de posição e velocidade no eixo X, e aceleração, velocidade e posição no eixo Y, permitindo a verificação e validação do modelo matemático.
 
-Por fim,  this.player.setPosition(novaX, novaY);  faz com que o player seja movido para a posição final calculada (784, 1900).
-
+Por fim,  'this.player.setPosition(novaX, novaY)'  faz com que o player seja movido para a posição final calculada (784, 1900).
 
 3.8.6 Atualização no método update()
 
@@ -931,11 +910,11 @@ No update()  a animação é controlada pela condicional:
             return;
         }
 ```
-Essa condicional verifica se a flag this.animating é true, caso essa verificação seja de fato verdadeira, o método renderPosition() é chamado e a condição é retornada, assim garantindo que ela não continue sendo verificada
+Essa condicional verifica se a flag 'this.animating' é true, caso essa verificação seja de fato verdadeira, o método renderPosition() é chamado e a condição é retornada, assim garantindo que ela não continue sendo verificada
 
-3.8.7 conclusão 
+3.8.7 Conclusão 
 
-A função renderPosition() implementa a movimentação do personagem com base em princípios matemáticos da cinemática. O movimento horizontal é uniforme, enquanto o movimento vertical é uniformemente variado, descrito pela fórmula (Y(T) = Yo + aY * T * T * ½ ) Dessa forma, a animação simula um lançamento horizontal, no qual o personagem se desloca para a direita com velocidade constante e simultaneamente sofre aceleração vertical até atingir a posição final definida no cenário. 
+A função 'renderPosition()' implementa a movimentação do personagem com base em princípios matemáticos da cinemática. O movimento horizontal é uniforme, enquanto o movimento vertical é uniformemente variado, descrito pela fórmula (Y(T) = Yo + aY * T * T * ½ ) Dessa forma, a animação simula um lançamento horizontal, no qual o personagem se desloca para a direita com velocidade constante e simultaneamente sofre aceleração vertical até atingir a posição final definida no cenário. 
 
 LINK PARA O ARQUIVO JS: 
 https://git.inteli.edu.br/graduacao/2026-1a/t29/g05/-/blob/main/src/js/scenes/world.js?ref_type=heads LINHA : 386(renderPosition()) ; 380(condicional no update())
@@ -1023,15 +1002,12 @@ Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com
 _showDialog(index) {
     if (index >= this.DIALOG.length) { this._endDialog(); return; }
 
-
     const entry   = this.DIALOG[index];
     const speaker = entry.speaker.replace('{NAME}', this.playerName);
     const text    = entry.text.replace('{NAME}', this.playerName);
     const color   = entry.type === 'player' ? '#ffff00' : '#ffffff';
 
-
     this.speakerText.setText(speaker).setColor(color);
-
 
     if (entry.type === 'input') this._showInputMode();
     else this._typeText(text);
@@ -1045,12 +1021,12 @@ Além disso, a DialogScene implementa um efeito de "máquina de escrever" (typew
 Desenvolvemos também um sistema de portas automáticas que reagem à proximidade do jogador. Tecnicamente, utilizamos uma lógica de callback de colisão que verifica o estado da porta. Se o jogador colidir com a porta e ela não estiver bloqueada, a animação open_door (de abrir a porta) é acionada.
 Além disso, caso o jogador não tenha completado a entrevista (conversa/interação com a NPC secretária) ele não consegue atravessar uma porta e avançar para as próximas partes do mapa
 
-<img src="../assets/porta_aberta.png" width="35%" ><br>
+<img src="../assets/img/porta_aberta.png" width="35%" ><br>
 <sup> Porta aberta </sup>
 
 </div>
 
-<img src="../assets/porta_fechada.png" width="35%" ><br>
+<img src="../assets/img/porta_fechada.png" width="35%" ><br>
 <sup> Porta fechada </sup>
 
 </div>
@@ -1069,7 +1045,7 @@ O primeiro desafio técnico foi criado como um puzzle no estilo "Drag and Drop" 
 
 Implementamos uma lógica de verificação em tempo real que fornece feedback visual ao jogador, indicando se a associação está correta ou incorreta.
 
-<img src="../assets/puzzle1.png" width="35%" ><br>
+<img src="../assets/img/puzzle1.png" width="35%" ><br>
 <sup> Primeiro puzzle </sup>
 
 </div>
@@ -1290,8 +1266,7 @@ Para facilitar a navegação, adicionamos um indicador simbolizado por meio de u
 Agora, o jogo consta com um nível onde o personagem desempenh a a funçãode Analista de dados júnior. Desta forma, seus puzzles são mais complexos e requerem um conhecimento mais aprofundado sobre os conceitos abordados nos cursos da plataforma IBM Skillsbuild.
 Ao avançar de nível, o usuário libera uma nova sala, onde será realizado todos os outros desafios. Essa sala contará com a presença dos mesmos NPCs da fase 1, porém com diferentes diálogos e tarefas passadas para o analista, dessa forma, conseguimos criar uma maior interatividade e linearidade no enredo do jogo.
 
-
-<img src="../assets/img/puzzle2img.jpeg"  ><br>
+<img src="../assets/img/puzzle2img.jpeg" width="70%" ><br>
 <sup> Exemplo de puzzle abordado na fase 2</sup>
 
 Trouxemos uma mudança na mecânica do jogo nessa fase. O usuário precisa alocar um card em uma das duas categorias presentes, escolhendo aquela que mais se adequa a situação. Mantivemos o sistema de feedbacks de acertos e erros, porém agora com os efeitos sonoros que trazem maior interatividade com o usuário.
@@ -1330,7 +1305,7 @@ O código abaixo ilustra de forma resumida o formato dos puzzles da fase dois a 
 
 Já nessa fase, o jogador agora desempenha o papel de Especialista em IA aplicada, dessa forma, seus desafios são ainda mais complexos e demandando uma junção entre conhecimentos aprofundados dos conteúdos dos cursos com as habilidades construídas para avançar os puzzles. 
 
-<img src="../assets/img/puzzle3img.jpeg"  ><br>
+<img src="../assets/img/puzzle3img.jpeg" width="70%" ><br>
 <sup> Exemplo de puzzle abordado na fase 3</sup>
 
 Nessa fase, a mecânica é de movimentar uma caixa caindo no estilo Tetris e alocá-la no local correto conforme a descrição dividida em 2 caixas de texto na tela. Por exemplo, no caso mostrado na imagem, a caixa deverá ser alocada na caixa de "Dado inconclusivo", pois esse engajamento constante não implica que o usuário esteja necessariamente interessado no produto, haja vista que ele nunca compra nada.
