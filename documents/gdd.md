@@ -5,8 +5,7 @@
 ## Nome do Grupo: Climb.exe
 
 #### Nomes dos integrantes do grupo
-
-Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leonel D’Angelo, Nicolas Rigolin Carrascossa, Vanessa Carli Andrade e Vitor Medrado Lisboa.
+Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leonel D’Angelo, Nicolas Rigolin Carrascossa, Vanessa Carli Andrade e Vitor Medrado Lisboa.
 
 ## Sumário
 
@@ -111,7 +110,7 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 ### 1.1.4. Proposta de Valor (sprint 4)
 
 <br><img src="../assets/img/Canva_proposta_de_valor.png" width="45%"><br>
-<sup>Fonte: Canvas Proposta de Valor </sup>
+<sup>Fonte: Elaborado pelos autores, 2026. </sup>
 
 </div>
 
