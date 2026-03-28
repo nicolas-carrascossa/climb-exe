@@ -11,7 +11,6 @@
 ## Nome do grupo
 Climb.exe's
 ## 👨‍🎓 Integrantes: 
-- <a href="https://www.linkedin.com/in/júlia-soares-silva/">Júlia Soares Silva</a>
 - <a href="https://www.linkedin.com/in/leonardo-a-afonso-18460b242/">Leonardo Augusto Afonso</a>
 - <a href="https://www.linkedin.com/in/luiz-eduardo-assis-campos-505a973aa/">Luiz Eduardo Campos</a> 
 - <a href="https://www.linkedin.com/in/melissa-d’angelo-0008a63a0/">Melissa Leonel D’Angelo</a> 
