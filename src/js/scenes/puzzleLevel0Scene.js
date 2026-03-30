@@ -4,15 +4,15 @@ class PuzzleLevel0Scene extends Phaser.Scene {
   }
 
   init(data) {
-    this.dados = {
-      situacao: "Um candidato envia um currículo com informações incompletas.",
-      opcoes: [
-        { id: 1, label: "Solicitar\nInformações",    tipo: "CORRETO", feedback: "Boa decisão. O sistema tenta obter mais dados." },
-        { id: 2, label: "Rejeitar\nAutomaticamente", tipo: "RIGIDO",  feedback: "Essa decisão funciona, mas pode eliminar bons candidatos." },
-        { id: 3, label: "Aprovar\nMesmo Assim",      tipo: "ERRO",    feedback: "O sistema toma uma decisão sem informações suficientes." },
+    this.data = {
+      situation: "Um candidato envia um currículo com informações incompletas.",
+      options: [
+        { id: 1, label: "Solicitar\nInformações",    type: "CORRETO", feedback: "Boa decisão. O sistema tenta obter mais dados." },
+        { id: 2, label: "Rejeitar\nAutomaticamente", type: "RIGIDO",  feedback: "Essa decisão funciona, mas pode eliminar bons candidatos." },
+        { id: 3, label: "Aprovar\nMesmo Assim",      type: "ERRO",    feedback: "O sistema toma uma decisão sem informações suficientes." },
       ],
     };
-    this.opcoes = this.dados.opcoes;
+    this.options = this.data.options;
     this.onEnd  = data.onEnd || null;
     this.CX     = 450; // ← 900 / 2
     this.CY     = 250;
@@ -59,7 +59,7 @@ class PuzzleLevel0Scene extends Phaser.Scene {
       ...this.HUD_SM, fill: '#aaaaaa'
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.add.text(CX, CY - 148, this.dados.situacao, {
+    this.add.text(CX, CY - 148, this.data.situation, {
       ...this.HUD, fill: '#ffff00', align: 'center',
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
@@ -85,9 +85,9 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     this.slot.setScrollFactor(0);
 
     // ── Pieces ────────────────────────────────────
-    this.pecasParaReset = [];
-    this.criarPecas();
-    this.configurarInput();
+    this.piecesReset = [];
+    this.createPieces();
+    this.configureInput();
 
     // Audio
     this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
@@ -115,14 +115,14 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     this.slotGfx.fillRect(CX + 118,  Y - 30, 2,   60);
   }
 
-  criarPecas() {
+  createPieces() {
     const CX      = this.CX;
     const PIECE_Y = this.CY + 95;
     const gap     = 220;
-    const total   = this.opcoes.length;
+    const total   = this.options.length;
     const startX  = CX - gap * (total - 1) / 2;
 
-    this.opcoes.forEach((opcao, index) => {
+    this.options.forEach((options, index) => {
       const xPos = startX + index * gap;
 
       const container = this.add.container(xPos, PIECE_Y);
@@ -136,7 +136,7 @@ class PuzzleLevel0Scene extends Phaser.Scene {
       const hitArea = this.add.rectangle(0, 0, 190, 70, 0x000000, 0)
         .setInteractive({ draggable: true, useHandCursor: true });
 
-      const label = this.add.text(0, -6, opcao.label, {
+      const label = this.add.text(0, -6, options.label, {
         ...this.HUD, align: 'center', wordWrap: { width: 170 }
       }).setOrigin(0.5);
 
@@ -152,8 +152,8 @@ class PuzzleLevel0Scene extends Phaser.Scene {
       });
 
       container.add([gfx, hitArea, label]);
-      container.setData("id", opcao.id);
-      this.pecasParaReset.push(container);
+      container.setData("id", options.id);
+      this.piecesReset.push(container);
     });
   }
 
@@ -163,7 +163,7 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     gfx.fillRect(-85, 28, 170, 2);
   }
 
-  configurarInput() {
+  configureInput() {
     this.input.on("dragstart", (pointer, gameObject) => {
       const c = gameObject.parentContainer;
       c.dragOffsetX = pointer.x - c.x;
@@ -189,25 +189,25 @@ class PuzzleLevel0Scene extends Phaser.Scene {
 
     this.input.on("drop", (pointer, gameObject, dropZone) => {
       const container = gameObject.parentContainer;
-      const escolha = this.opcoes.find(o => o.id === container.getData("id"));
+      const choice = this.options.find(o => o.id === container.getData("id"));
       container.x = dropZone.x;
       container.y = dropZone.y;
       container.setDepth(0);
       this._drawSlot(false);
       this.slotLabel.setColor('#333333');
-      this.mostrarFeedback(escolha);
+      this.showFeedback(choice);
     });
 
     this.input.on("dragend", (pointer, gameObject, dropped) => {
       if (!dropped) {
         gameObject.parentContainer.setDepth(0);
-        this.retornarPecas();
+        this.returnPieces();
       }
     });
   }
 
-  retornarPecas() {
-    this.pecasParaReset.forEach(c => {
+  returnPieces() {
+    this.piecesReset.forEach(c => {
       this.tweens.add({
         targets: c,
         x: c.getData("startX"),
@@ -217,68 +217,68 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     });
   }
 
-  mostrarFeedback(escolha) {
-    if (escolha.tipo === "CORRETO") {
+  showFeedback(choice) {
+    if (choice.type === "CORRETO") {
       this.registry.set('score', this.registry.get('score') + 10);
       this.positiveFeedback.play();      
-    } else if (escolha.tipo === "RIGIDO") {
+    } else if (choice.type === "RIGIDO") {
       this.registry.set('score', this.registry.get('score') + 5);
       this.halfRightFeedback.play(); 
     } else {
       this.negativeFeedback.play();
     }
 
-    const corTxt = escolha.tipo === "CORRETO" ? "#00ff88"
-                 : escolha.tipo === "RIGIDO"  ? "#ffff00"
+    const colorTxt = choice.type === "CORRETO" ? "#00ff88"
+                 : choice.type === "RIGIDO"  ? "#ffff00"
                  : "#ff4444";
 
-    const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0); // ← 450, 250
+    const window = this.add.container(450, 250).setDepth(1000).setScrollFactor(0); // ← 450, 250
 
     const bg = this.add.rectangle(0, 0, 420, 200, 0x000000, 0.92);
-    janela.add(bg);
+    window.add(bg);
 
     const topGfx = this.add.graphics();
-    topGfx.fillStyle(parseInt(corTxt.replace('#', '0x')), 0.8);
+    topGfx.fillStyle(parseInt(colorTxt.replace('#', '0x')), 0.8);
     topGfx.fillRect(-210, -100, 420, 2);
-    janela.add(topGfx);
+    window.add(topGfx);
 
-    janela.add(this.add.text(0, -78, escolha.tipo, {
-      ...this.HUD_SM, fill: corTxt
+    window.add(this.add.text(0, -78, choice.type, {
+      ...this.HUD_SM, fill: colorTxt
     }).setOrigin(0.5));
 
-    janela.add(this.add.text(0, -18, escolha.feedback, {
+    window.add(this.add.text(0, -18, choice.feedback, {
       ...this.HUD, fill: '#ffffff', align: 'center',
       wordWrap: { width: 370 }
     }).setOrigin(0.5));
 
-    const labelBotao = escolha.tipo === "ERRO" ? "Tentar Novamente" : "Continuar";
-    const btnTxt = this.add.text(0, 68, labelBotao, {
+    const labelButton = choice.type === "ERRO" ? "Tentar Novamente" : "Continuar";
+    const btnTxt = this.add.text(0, 68, labelButton, {
       ...this.HUD_SM, fill: '#666666'
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
-    btnTxt.on("pointerover", () => btnTxt.setColor(corTxt));
+    btnTxt.on("pointerover", () => btnTxt.setColor(colorTxt));
     btnTxt.on("pointerout",  () => btnTxt.setColor('#666666'));
     btnTxt.on("pointerdown", () => {
-      janela.destroy();
+      window.destroy();
       this.input.enabled = true;
-      if (escolha.tipo === "ERRO") {
-        this.retornarPecas();
+      if (choice.type === "ERRO") {
+        this.returnPieces();
       } else {
-        this.finalizarPuzzle(true);
+        this.finishPuzzle(true);
       }
     });
 
-    janela.add(btnTxt);
+    window.add(btnTxt);
 
-    janela.setScale(0);
-    this.tweens.add({ targets: janela, scale: 1, duration: 250, ease: "Back.easeOut" });
+    window.setScale(0);
+    this.tweens.add({ targets: window, scale: 1, duration: 250, ease: "Back.easeOut" });
   }
 
-  finalizarPuzzle(sucesso) {
-    if (sucesso) {
+  finishPuzzle(success) {
+    if (success) {
       this.musicPuzzle.stop(); // Para a música do puzzle
       this.events.emit("PUZZLE_RESOLVIDO");
-      this.onEnd(sucesso);
+      this.onEnd(success);
       this.scene.stop();
     }
   }

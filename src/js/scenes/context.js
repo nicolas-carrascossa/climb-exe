@@ -27,8 +27,8 @@ class Context extends Phaser.Scene {
 
         this.x = this.cameras.main.width / 2;
         this.y = this.cameras.main.height / 2;
-        this.altura = 500;
-        this.largura = 600;
+        this.height = 500;
+        this.width = 600;
         this.title = "[ BEM-VINDO AO CLIMB.EXE ]"
            
         // Texto
@@ -123,11 +123,11 @@ class Context extends Phaser.Scene {
         // Cria a caixa de texto
         this.box = this.add.graphics();
         this.box.fillStyle(0x000000, 1);
-        this.box.fillRoundedRect(this.x - this.largura /2, this.y - this.altura / 2, this.largura, this.altura);
+        this.box.fillRoundedRect(this.x - this.width /2, this.y - this.height / 2, this.width, this.height);
 
         // Cria a borda da caixa
         this.box.lineStyle(4, 0xffffff, 1);
-        this.box.strokeRoundedRect(this.x - this.largura / 2, this.y - this.altura / 2, this.largura, this.altura);
+        this.box.strokeRoundedRect(this.x - this.width / 2, this.y - this.height / 2, this.width, this.height);
     }
 
     typeParagraph() {

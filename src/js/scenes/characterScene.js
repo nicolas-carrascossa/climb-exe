@@ -23,8 +23,8 @@ export default class CharacterScene extends Phaser.Scene {
             //     this.cameras.main.postFX.clear(); // remove todos os efeitos da câmera
             // }
         });
-        const largura = 80;
-        const altura  = 140;
+        const widthE = 80;
+        const heightE  = 140;
 
         const { width, height } = this.scale;
         const y = height / 2;
@@ -33,24 +33,24 @@ export default class CharacterScene extends Phaser.Scene {
         
 
         // Espaça os 4 botões igualmente pela largura da tela
-        const espacamento = width / (keys.length + 1);
+        const spacing = width / (keys.length + 1);
 
-        const botoes = keys.map((key, i) => {
-            const x = espacamento * (i + 1);
+        const buttons = keys.map((key, i) => {
+            const x = spacing * (i + 1);
 
             const btn = this.add.sprite(x, y, key, 1)
-                .setDisplaySize(largura, altura)
+                .setDisplaySize(widthE, heightE)
                 .setInteractive();
 
             return btn;
         });
 
-        botoes.forEach((btn, i) => {
+        buttons.forEach((btn, i) => {
             btn.on('pointerover', () => {
-                this.tweens.add({ targets: btn, displayWidth: largura * 1.2, displayHeight: altura * 1.2, duration: 150, ease: 'Power2' });
+                this.tweens.add({ targets: btn, displayWidth: widthE * 1.2, displayHeight: heightE * 1.2, duration: 150, ease: 'Power2' });
             });
             btn.on('pointerout', () => {
-                this.tweens.add({ targets: btn, displayWidth: largura, displayHeight: altura, duration: 150, ease: 'Power2' });
+                this.tweens.add({ targets: btn, displayWidth: widthE, displayHeight: heightE, duration: 150, ease: 'Power2' });
             });
             btn.on('pointerdown', () => {
                 this.scene.sleep();
