@@ -96,10 +96,10 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const typeRight = types[1] || "DIREITA";
 
     const formatOption = (type) => {
-        if (type === "SENSIVEIS") return "data SENSÍVEIS";
-        if (type === "COMUNS") return "data COMUNS";
-        if (type === "LIMPOS") return "data LIMPOS";
-        if (type === "RUIDOSOS") return "data RUIDOSOS";
+        if (type === "SENSIVEIS") return "DADOS SENSÍVEIS";
+        if (type === "COMUNS") return "DADOS COMUNS";
+        if (type === "LIMPOS") return "DADOS LIMPOS";
+        if (type === "RUIDOSOS") return "DADOS RUIDOSOS";
         if (type === "NLP_RESOLVE_BEM") return "RESOLVE BEM";
         if (type === "NLP_TEM_DIFICULDADE") return "TEM DIFICULDADE";
         return type.replace(/_/g, " ");
@@ -155,7 +155,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const hitArea = this.add.rectangle(0, 0, 260, 90, 0x000000, 0).setInteractive({ draggable: true, useHandCursor: true });
 
     const label = this.add.text(0, -6, currentOption.label, {
-      ...this.HUD, align: 'center', wordWrap: { width: 260 }
+      ...this.HUD, align: 'center', wordWrap: { width: 270 }
     }).setOrigin(0.5);
 
     hitArea.on("pointerover", () => {
@@ -176,7 +176,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   _drawPieceUnderline(gfx, hover) {
     gfx.clear();
     gfx.fillStyle(hover ? 0xffff00 : 0x6e6bc6, hover ? 0.9 : 0.5);
-    gfx.fillRect(-120, 30, 220, 2);
+    gfx.fillRect(-110, 30, 220, 2);
   }
 
   // registra os eventos de arrastar e soltar os cards (opções de resposta)

@@ -173,7 +173,7 @@
                 {
                     "speaker": "{NAME}",
                     "type": "player",
-                    "text": "Que type de assistente?"
+                    "text": "Que tipo de assistente?"
                 },
                 {
                     "speaker": "LUIZ",
@@ -183,7 +183,7 @@
                 {
                     "speaker": "{NAME}",
                     "type": "player",
-                    "text": "Que type de limites?"
+                    "text": "Que tipo de assistente?"
                 },
                 {
                     "speaker": "LUIZ",
@@ -207,56 +207,56 @@
                     "cards": [
                         {
                             "id": 1,
-                            "label": "Cliente escreve 'Quero cancelar minha assinatura.' O modelo identifica a intenção de cancelamento.",
+                            "label": "O cliente pede para cancelar sua assinatura",
                             "type": "NLP_RESOLVE_BEM",
                             "feedback": {
-                                "correct": "Correto. Identificar intenções diretas e explícitas em texto é uma das tarefas mais consolidadas do NLP. O modelo reconhece padrões de linguagem associados a ações como cancelamento com alta precisão.",
-                                "error": "Atenção! Quando o usuário expressa uma intenção de forma clara e direta, o NLP lida muito bem com isso. O modelo foi treinado exatamente para reconhecer esse type de padrão linguístico."
+                                "correct": "Correto. Identificar intenções diretas em um texto é uma das tarefas mais consolidadas do NLP. O modelo reconhece padrões de linguagem associados a ações precisas.",
+                                "error": "Atenção! Quando o usuário expressa uma intenção clara, o NLP lida muito bem com isso. O modelo foi treinado exatamente para reconhecer esse padrão."
                             }
                         },
                         {
                             "id": 2,
-                            "label": "Cliente escreve 'Nossa, que atendimento incrível...' em tom sarcástico. O modelo interpreta como elogio.",
+                            "label": "Cliente escreve 'Nossa, que atendimento incrível...' em tom sarcástico",
                             "type": "NLP_TEM_DIFICULDADE",
                             "feedback": {
-                                "correct": "Exato. Sarcasmo e ironia são um dos maiores desafios do NLP. Sem tom de voz ou contexto emocional, o modelo analisa as palavras isoladamente e frequentemente interpreta ironia como elogio genuíno.",
-                                "error": "Cuidado! O NLP não enxerga tom de voz — ele lê palavras e calcula probabilidades. 'Atendimento incrível' ativa padrões positivos no modelo, mesmo que a intenção real seja o oposto. Ironia é um ponto cego crítico."
+                                "correct": "Exato. Sarcasmo e ironia são um dos maiores desafios do NLP. Sem contexto emocional, o modelo analisa as palavras isoladamente e frequentemente interpreta ironia como elogio genuíno.",
+                                "error": "Cuidado! O NLP não entende tom de voz! Ele lê palavras e calcula probabilidades. 'Atendimento incrível' ativa padrões positivos no modelo, mesmo que a intenção real seja o oposto."
                             }
                         },
                         {
                             "id": 3,
-                            "label": "Modelo classifica avaliações de produto como positivas, negativas ou neutras com base nas palavras usadas.",
+                            "label": "Classificação de avaliações de produto como positivas, negativas ou neutras",
                             "type": "NLP_RESOLVE_BEM",
                             "feedback": {
-                                "correct": "Perfeito. Análise de sentimentos é uma das aplicações mais maduras do NLP. Com dados de treino suficientes, o modelo classifica o tom de textos com alta precisão.",
-                                "error": "Esse é um ponto forte do NLP! Classificar sentimentos em texto é exatamente o type de tarefa para o qual os modelos de linguagem foram amplamente treinados e testados."
+                                "correct": "Perfeito! Com dados de treino suficientes, o modelo classifica o tipo dos textos com alta precisão.",
+                                "error": "Esse é um ponto forte do NLP! Classificar sentimentos em texto é exatamente o tipo de tarefa para o qual os modelos de linguagem foram amplamente treinados e testados."
                             }
                         },
                         {
                             "id": 4,
-                            "label": "Cliente mistura português e gírias regionais: 'Tô lesado com esse trem aí.' O modelo precisa entender o contexto cultural.",
-                            "type": "NLP_TEM_DIFICULDADE",
+                            "label": "Cliente mistura português e gírias regionais",
+                            "type": "NLP_RESOLVE_BEM",
                             "feedback": {
-                                "correct": "Isso. Modelos de NLP são tão bons quanto os dados com que foram treinados. Gírias regionais, dialetos e misturas informais de linguagem são pontos cegos frequentes — especialmente em português brasileiro.",
-                                "error": "Atenção! 'Tô lesado com esse trem' pode significar coisas completamente diferentes dependendo da região. Se o modelo não foi treinado com dados regionais brasileiros, ele não vai compreender esse contexto cultural — e vai errar a interpretação."
+                                "correct": "Isso. Modelos de NLP já conseguem entender gírias regionais, dialetos e misturas informais de linguagem.",
+                                "error": "Atenção! Modelos de NLP já entendem bem gírias e variações coloquiais. Embora dialetos complexos ainda sejam um desafio, a precisão geral é alta."
                             }
                         },
                         {
                             "id": 5,
-                            "label": "Modelo extrai automaticamente nomes, datas e valores de contratos em texto corrido.",
+                            "label": "Modelo extrai automaticamente nomes, datas e valores de contratos",
                             "type": "NLP_RESOLVE_BEM",
                             "feedback": {
-                                "correct": "Correto. Extração de entidades — nomes, datas, valores — é uma das aplicações mais consolidadas e precisas do NLP, amplamente usada em automação de documentos jurídicos e financeiros.",
-                                "error": "Essa é uma tarefa clássica de NLP chamada NER — Named Entity Recognition. O modelo identifica e extrai entidades específicas do texto com alta confiabilidade. É exatamente o type de problema que o NLP resolve bem."
+                                "correct": "Correto. Extração de entidades — nomes, datas, valores — é uma das aplicações mais consolidadas e precisas do NLP, amplamente usada em automação de documentos.",
+                                "error": "Essa é uma tarefa clássica de NLP chamada NER (Named Entity Recognition). O modelo identifica e extrai entidades específicas do texto com alta confiabilidade."
                             }
                         },
                         {
                             "id": 6,
-                            "label": "Cliente pergunta 'Pode me ajudar?' sem nenhum contexto anterior. O modelo precisa inferir o assunto.",
+                            "label": "Cliente pergunta 'Pode me ajudar?' sem nenhum contexto anterior",
                             "type": "NLP_TEM_DIFICULDADE",
                             "feedback": {
-                                "correct": "Exato. Sem contexto anterior, 'Pode me ajudar?' não diz nada sobre o assunto. O modelo não consegue inferir a intenção com uma frase tão vaga — e tende a dar respostas genéricas ou errar completamente.",
-                                "error": "Cuidado! O NLP depende de contexto para funcionar bem. Uma frase isolada e ambígua como essa não oferece pistas linguísticas suficientes para o modelo identificar a intenção do usuário. Ambiguidade sem contexto é uma limitação real."
+                                "correct": "Exato. Sem contexto anterior, 'Pode me ajudar?' não diz nada sobre o assunto. O modelo não consegue inferir a intenção com uma frase tão vaga.",
+                                "error": "Cuidado! O NLP depende de contexto para funcionar bem. Uma frase isolada e ambígua como essa não oferece pistas suficientes para o modelo identificar a intenção do usuário."
                             }
                         }
                     ]
@@ -514,16 +514,16 @@
                         "type": "RUIDOSOS",
                         "feedback": {
                             "correct": "Correto. Campos vazios podem travar o treinamento ou gerar cálculos matemáticos enviesados.",
-                            "error": "Cuidado. Valores nulos em campos importantes indicam ausência de informação. Esses dados precisam ser tratados antes do treinamento, pois podem causar errors ou distorções no modelo."
+                            "error": "Cuidado. Valores nulos em campos importantes indicam ausência de informação. Esses dados precisam ser tratados antes do treinamento."
                         }
                     },
                     {
                         "id": 3,
-                        "label": "Texto com caracteres especiais ilegíveis (error de Encoding)",
+                        "label": "Texto com caracteres especiais ilegíveis (erro de Encoding)",
                         "type": "RUIDOSOS",
                         "feedback": {
-                            "correct": "Isso. errors de codificação impedem que o processamento de linguagem natural entenda o conteúdo.",
-                            "error": "Incorreto. Quando o texto possui caracteres ilegíveis ou corrompidos por error de encoding, os sistemas não conseguem interpretar corretamente a informação, tornando o dado ruidoso."
+                            "correct": "Isso! erros de codificação impedem que o processamento de linguagem natural entenda o conteúdo.",
+                            "error": "Incorreto. Quando o texto possui caracteres ilegíveis ou corrompidos por erro de encoding, os sistemas não conseguem interpretar corretamente a informação."
                         }
                     },
                     {
@@ -531,7 +531,7 @@
                         "label": "Entradas duplicadas do mesmo evento no sistema",
                         "type": "RUIDOSOS",
                         "feedback": {
-                            "correct": "Boa. Dados duplicados dão um peso falso a certas informações, 'viciando' o aprendizado da máquina.",
+                            "correct": "Boooa! Dados duplicados dão um peso falso a certas informações, 'viciando' o aprendizado da máquina.",
                             "error": "Atenção. Registros duplicados fazem o modelo acreditar que certos eventos são mais frequentes do que realmente são, gerando viés no aprendizado."
                         }
                     },
@@ -540,8 +540,8 @@
                         "label": "Rótulos (Labels) de categoria consistentes e revisados",
                         "type": "LIMPOS",
                         "feedback": {
-                            "correct": "Perfeito. Categorias bem definidas são fundamentais para que a IA classifique as informações corretamente.",
-                            "error": "Cuidado. Labels consistentes ajudam o modelo a entender corretamente cada categoria. Quando os rótulos estão organizados e revisados, eles representam dados limpos."
+                            "correct": "Muito bem! Categorias bem definidas são fundamentais para que a IA classifique as informações corretamente.",
+                            "error": "Cuidado... Labels consistentes ajudam o modelo a entender corretamente cada categoria. Quando os rótulos estão organizados e revisados, eles representam dados limpos."
                         }
                     },
                     {
@@ -549,8 +549,8 @@
                         "label": "Números dentro da escala técnica esperada (Outliers tratados)",
                         "type": "LIMPOS",
                         "feedback": {
-                            "correct": "Certinho. Dados normalizados facilitam a convergência do algoritmo durante o processamento.",
-                            "error": "Atenção. Valores muito fora da escala esperada podem distorcer o aprendizado do modelo. Quando os outliers são tratados e os números estão dentro da escala adequada, os dados são considerados limpos."
+                            "correct": "Certinho! Dados normalizados facilitam a convergência do algoritmo durante o processamento.",
+                            "error": "Atenção! Valores muito fora da escala esperada podem distorcer o aprendizado do modelo."
                         }
                     }
                     ]
@@ -774,7 +774,7 @@
                         "type": "SENSIVEIS",
                         "feedback": {
                             "correct": "Correto. Imagens de rostos sem autorização são dados críticos de privacidade.",
-                            "error": "Cuidado! Imagens de rostos são Dados Biométricos. Sem anonimização (blur), elas permitem a identificação direta de indivíduos, o que viola as leis de privacidade e os pilares de IA Confiável."
+                            "error": "Cuidado! Imagens de rostos são Dados Biométricos. Sem anonimização (blur), elas permitem a identificação direta de indivíduos, o que viola as leis de privacidade!"
                         }
                     },
                     {
@@ -782,7 +782,7 @@
                         "label": "Histórico de rotas de GPS dos clientes",
                         "type": "SENSIVEIS",
                         "feedback": {
-                            "correct": "Isso. O rastreamento de localização individual é um risco ético alto.",
+                            "correct": "Isso! O rastreamento de localização individual é um risco ético alto.",
                             "error": "Atenção! A geolocalização precisa pode revelar hábitos íntimos e endereços residenciais. Isso é considerado PII (Personally Identifiable Information) por inferência e deve ser tratado com segurança máxima."
                         }
                     },
@@ -791,8 +791,8 @@
                         "label": "Quantidade de pessoas que entraram no shopping",
                         "type": "COMUNS",
                         "feedback": {
-                            "correct": "Certo. Contagens numéricas gerais não identificam ninguém.",
-                            "error": "Desnecessário. Dados agregados (contagem numérica) não possuem ligação com a identidade de ninguém. Colocá-los na caixa sensível sobrecarrega o sistema de criptografia sem necessidade técnica."
+                            "correct": "Certo! Contagens numéricas gerais não identificam ninguém.",
+                            "error": "Atenção! Dados de contagem numérica não possuem ligação com a identidade de ninguém."
                         }
                     },
                     {
@@ -801,7 +801,7 @@
                         "type": "SENSIVEIS",
                         "feedback": {
                             "correct": "Perfeito. Informações de contato direto devem ser protegidas.",
-                            "error": "Risco Crítico! Nomes e e-mails são portas de entrada para ataques de engenharia social. Deixar esses dados expostos no processamento comum é uma falha grave de Governança de Dados"
+                            "error": "Risco Crítico! Nomes e e-mails são portas de entrada para ataques de engenharia social. Deixar esses dados expostos é uma falha grave de Governança de Dados!"
                         }
                     },
                     {
@@ -810,7 +810,7 @@
                         "type": "COMUNS",
                         "feedback": {
                             "correct": "Correto. Dados ambientais são puramente técnicos e inofensivos.",
-                            "error": "Equívoco Técnico. A temperatura do ambiente é um dado físico que não afeta a privacidade humana. Ocupar um dos seus 3 slots sensíveis com isso impede que você proteja dados que realmente importam."
+                            "error": "Equívoco técnico... A temperatura do ambiente é um dado físico que não afeta a privacidade humana."
                         }
                     },
                     {
@@ -819,7 +819,7 @@
                         "type": "COMUNS",
                         "feedback": {
                             "correct": "Isso. Padrões de horário ajudam na logística sem expor o indivíduo.",
-                            "error": "Não é necessário proteger este card. Padrões temporais de fluxo são Dados Estatísticos. Eles servem para otimizar o ar-condicionado ou a segurança, sem expor a rotina de um cliente específico."
+                            "error": "Padrões temporais de fluxo são Dados Estatísticos. Eles servem para otimizar o ar-condicionado ou a segurança, sem expor a rotina dos clientes."
                         }
                     }
                     ]
