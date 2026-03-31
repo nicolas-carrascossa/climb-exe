@@ -1,0 +1,111 @@
+class Start extends Phaser.Scene {
+    constructor() {
+        super({
+            key: 'Start'
+        });
+        this.started = false;
+    }
+
+    preload() {
+        this.load.image('start', './public/assets/img/start_button.png');
+        this.load.image('resume', './public/assets/img/resumeButton.png');
+        this.load.image('background', './public/assets/img/start_screen.jpeg');
+        this.load.image('title', './public/assets/img/start_title.png');
+        this.load.image('options', './public/assets/img/options_button.png');
+        this.load.image('wasd', './public/assets/img/wasd.png');
+        this.load.audio('bgMusic', './public/assets/audio/bgMusic.mp3');
+        this.load.audio('startMusic', './public/assets/audio/startMusic.mp3');
+    }
+
+    create() {
+        this.scene.launch('World');
+        this.scene.get('World').events.once('create', () => {
+            this.scene.pause('World');
+            this.scene.bringToTop('Start');
+        });
+        
+        this.musicStart = this.sound.add('startMusic', { loop: true, volume: 0.3 });
+
+        if (!this.registry.get('soundOff')) {
+            this.musicStart.play();
+        }
+
+        this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
+        this.registry.set('bgMusic', this.music); // Armazena a instância da música no registro
+        const title = this.add.image(450, 100, 'title').setScale(1);
+        const wasd = this.add.image(100, 460, 'wasd').setScale(0.08);
+
+        const optionsButton = this.add.image(450, 330, 'options').setInteractive();
+        optionsButton.setScale(0.45);
+        optionsButton.on('pointerdown', () => {
+            this.scene.sleep();
+            this.scene.run('Options');
+            this.scene.bringToTop('Options');
+        });
+
+        const startButton = this.add.image(450, 250, 'start').setInteractive();
+        startButton.setScale(0.5);
+        startButton.on('pointerdown', () => {
+            // if (!this.registry.get('soundOff')) {
+            //     if (!this.music.isPlaying && !this.music.isPaused) this.music.play();
+            // }
+            this.musicStart.stop();
+
+            const cam = this.cameras.main;
+            const pixel = cam.postFX.addPixelate(16);
+            pixel.strength = 0;
+
+            this.tweens.add({
+                targets: pixel,
+                amount: { from: -1, to: 16 },
+                duration: 500,
+                ease: 'Power2',
+                onComplete: () => {
+                    this.scene.sleep();
+                    if (!this.started) {
+                        this.scene.run('CharacterScene');
+                        this.scene.bringToTop('CharacterScene');
+                        this.started = true;
+                    } else {
+                        this.scene.resume('World');
+                    }
+                }
+            });
+        });
+
+        this.events.on('wake', () => {
+            // this.music.stop();
+            if (!this.registry.get('soundOff')) {
+                this.musicStart.play();
+            }
+            this.cameras.main.postFX.clear();
+            const pixel = this.cameras.main.postFX.addPixelate(16);
+            pixel.strength = 16;
+
+            this.tweens.add({
+                targets: pixel,
+                amount: { from: 16, to: -1 },
+                duration: 1000,
+                ease: 'Power2'
+            });
+        });
+
+        const style = {
+            fontSize: '15px',
+            fontFamily: '"Rajdhani", sans-serif',
+            fontStyle: 'bold',
+            fill: '#ffffff',
+            stroke: '#1a0033',
+            strokeThickness: 5,
+            backgroundColor: '#34343400',
+            padding: { x: 14, y: 8 },
+            shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
+        };
+
+        this.add.text(20, 375, 'Interagir : "E"', style);
+        this.add.text(20, 425, 'Andar : ', style);
+        this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);
+    }
+}
+
+export default Start;
