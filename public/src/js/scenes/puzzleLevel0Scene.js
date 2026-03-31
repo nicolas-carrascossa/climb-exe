@@ -28,6 +28,7 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     };
     this.HUD_SM = { ...this.HUD, fontSize: '15px' };
     this.HUD_LG = { ...this.HUD, fontSize: '26px' };
+    this.selected = false;
   }
 
   preload() {
@@ -165,6 +166,7 @@ class PuzzleLevel0Scene extends Phaser.Scene {
 
   configureInput() {
     this.input.on("dragstart", (pointer, gameObject) => {
+      if (this.selected) return;
       const c = gameObject.parentContainer;
       c.dragOffsetX = pointer.x - c.x;
       c.dragOffsetY = pointer.y - c.y;
@@ -172,22 +174,27 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     });
 
     this.input.on("drag", (pointer, gameObject) => {
+      if (this.selected) return;
       const c = gameObject.parentContainer;
       c.x = pointer.x - c.dragOffsetX;
       c.y = pointer.y - c.dragOffsetY;
     });
 
     this.input.on("dragenter", () => {
+      if (this.selected) return;
       this._drawSlot(true);
       this.slotLabel.setColor('#6e6bc6');
     });
 
     this.input.on("dragleave", () => {
+      if (this.selected) return;
       this._drawSlot(false);
       this.slotLabel.setColor('#333333');
     });
 
     this.input.on("drop", (pointer, gameObject, dropZone) => {
+      if (this.selected) return;
+      this.selected = true;
       const container = gameObject.parentContainer;
       const choice = this.options.find(o => o.id === container.getData("id"));
       container.x = dropZone.x;
@@ -262,6 +269,7 @@ class PuzzleLevel0Scene extends Phaser.Scene {
       window.destroy();
       this.input.enabled = true;
       if (choice.type === "ERRO") {
+        this.selected = false;
         this.returnPieces();
       } else {
         this.finishPuzzle(true);
