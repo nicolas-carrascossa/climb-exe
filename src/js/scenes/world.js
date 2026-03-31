@@ -11,7 +11,7 @@ class World extends Phaser.Scene {
         this.currentAnim = '';
         this.tileSize = 32;
         this.keyE = null;
-        this.secretariaFalas = [];
+        this.secretarySpeechs = [];
         this.doors = [];
         this.interactionMensage = null;
         this.speed = 150;
@@ -37,10 +37,10 @@ class World extends Phaser.Scene {
     preload() {
         this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json');
         this.loadSpeechs().then(() => {
-            console.log('Speechs carregados:', this.speechs);
+            // console.log('Speechs carregados:', this.speechs);
         })
         this.loadRoles().then(() => {
-            console.log('Roles carregados:', this.rolesData);
+            // console.log('Roles carregados:', this.rolesData);
         })
 
         this.load.spritesheet('player', 'assets/sprites/female_character.png', {
@@ -136,17 +136,17 @@ class World extends Phaser.Scene {
             //     this.music.pause();
             // }
             this.music.setVolume(0.2)
-            console.log("pause: ")
-            console.log(this.music.volume)
+            // console.log("pause: ")
+            // console.log(this.music.volume)
         })
         this.events.on('resume', () => {
-            console.log("resume: ")
+            // console.log("resume: ")
             // if (this.music && this.music.isPaused) {
             //     this.music.resume();
             // }
             // this.music.setVolume(1)
             this.music.volume = 1
-            console.log(this.music.volume)
+            // console.log(this.music.volume)
             if (this.skipResumeAnim) {
                 this.skipResumeAnim = false; // reseta para o próximo uso normal
                 return;
@@ -190,19 +190,19 @@ class World extends Phaser.Scene {
         };
 
         // Linha 1 — Cargo
-        this.textCargo = this.add.text(5, 5,
+        this.textRole = this.add.text(5, 5,
             `Cargo :  ${this.roles[this.registry.get('role_index')]}`, style)
             .setScrollFactor(0).setDepth(100);
 
         // Linha 2 — "Intelecto "
-        const y2 = 5 + this.textCargo.height;
-        this.textIntelecto = this.add.text(5, y2, `Intelecto`, {
+        const y2 = 5 + this.textRole.height;
+        this.textIntellect = this.add.text(5, y2, `Intelecto`, {
             ...style, backgroundColor: '#00000000', padding: { x: pad.x, y: 0 }
         }).setScrollFactor(0).setDepth(100);
 
         // Imagem da lâmpada
         this.bulbIcon = this.add.image(
-            5 + this.textIntelecto.width,
+            5 + this.textIntellect.width,
             y2 + fs / 2.5,
             'bulb'
         ).setDisplaySize(fs, fs).setOrigin(0.35, 0.6)
@@ -210,7 +210,7 @@ class World extends Phaser.Scene {
 
         // Score
         this.textScore = this.add.text(
-            -8 + this.textIntelecto.width + fs + 4, y2,
+            -8 + this.textIntellect.width + fs + 4, y2,
             `:  ${this.registry.get('score')}`, {
             ...style, backgroundColor: '#00000000', padding: { x: 0, y: 0 }
         }).setScrollFactor(0).setDepth(100);
@@ -218,7 +218,7 @@ class World extends Phaser.Scene {
         // Eventos de atualização
         this.registry.events.on('changedata-score', (parent, value) => {
             this.textScore.setText(`: ${value}`);
-            this.textCargo.setText(`Cargo: ${this.roles[this.registry.get('role_index')]}`);
+            this.textRole.setText(`Cargo: ${this.roles[this.registry.get('role_index')]}`);
             if (value >= this.roles_score_thresholds[this.registry.get('role_index') + 1]) {
                 this.registry.set('role_index', this.registry.get('role_index') + 1);
             }
@@ -232,14 +232,14 @@ class World extends Phaser.Scene {
                 }
             })
             this.changeRoleAnim();
-            this.textCargo.setText(`Cargo: ${this.roles[value]}`);
+            this.textRole.setText(`Cargo: ${this.roles[value]}`);
             this.textScore.setText(`: ${this.registry.get('score')}`);
             this.unlockDoor(value);
         });
 
 
         // ── Diálogos da secretária ──────────────────────────
-        this.secretariaFalas = [
+        this.secretarySpeechs = [
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Bom dia!\n Você deve ser o(a) novo(a) estagiário(a), certo? Seja bem-vindo(a) à Nexus Corp!' },
             { speaker: 'PLAYER',  type: 'player', text: 'Sim, sou eu!' },
             { speaker: 'SECRETÁRIA',    type: 'secretaria',   text: 'Qual é o seu nome?' },
@@ -521,14 +521,14 @@ class World extends Phaser.Scene {
         }
     }
 
-    _abrirDialogo(falas, puzzle = false, npc_obj = false) {
+    _abrirDialogo(speechs, puzzle = false, npc_obj = false) {
         if (this.scene.isActive('DialogScene')) return;
 
         this.player.setVelocity(0);
         this.scene.pause();
 
         this.scene.launch('DialogScene', {
-            dialog: falas,
+            dialog: speechs,
             onEnd: (sucess) => {
                 this.scene.resume('World');
                 this.subirVolume()
@@ -586,16 +586,15 @@ class World extends Phaser.Scene {
         });
 
         // Cria zona para o batente ESQUERDO
-        const batenteEsquerdo = this.add.zone(door.x - 22, door.y+4, 20, 62);
-        this.physics.add.existing(batenteEsquerdo, true);
-        this.physics.add.collider(this.player, batenteEsquerdo);
+        const leftJamb = this.add.zone(door.x - 22, door.y+4, 20, 62);
+        this.physics.add.existing(leftJamb, true);
+        this.physics.add.collider(this.player, leftJamb);
         
         // Cria zona para o batente DIREITO
-        const batenteDireito = this.add.zone(door.x + 22, door.y+4, 20, 62);
-        this.physics.add.existing(batenteDireito, true);
-        this.physics.add.collider(this.player, batenteDireito); // true = pixel perfect
-        this.physics.add.collider(this.player, door,
-        );
+        const rightJamb = this.add.zone(door.x + 22, door.y+4, 20, 62);
+        this.physics.add.existing(rightJamb, true);
+        this.physics.add.collider(this.player, rightJamb); // true = pixel perfect
+        this.physics.add.collider(this.player, door);
     }
 
     configureNpc(npc) {
@@ -632,7 +631,7 @@ class World extends Phaser.Scene {
         this.physics.add.existing(npcZone, true);
         this.physics.add.existing(npcZone2, true);
 
-        console.log(npcZone.body)
+        // console.log(npcZone.body)
 
         npc.disable = () => {
             npc.setActive(false).setVisible(false);
@@ -651,6 +650,7 @@ class World extends Phaser.Scene {
             npcZone.setActive(true).setVisible(true);
             npcZone2.setActive(true).setVisible(true);
         }
+        // [name]?.[3]?.puzzle
 
         this.physics.add.overlap(this.player, npcZone, () => {
             npc.nearZone = true;
@@ -676,8 +676,8 @@ class World extends Phaser.Scene {
             }
         });
 
-        console.log(npc.level)
-        console.log(this.registry.get("role_index"))
+        // console.log(npc.level)
+        // console.log(this.registry.get("role_index"))
         if (npc.level != this.registry.get("role_index")) {
             npc.disable()
         }

@@ -26,8 +26,8 @@ class DialogScene extends Phaser.Scene {
     this.typeTimer       = null;
     this.inputMode       = false;
     this.currentFullText = '';
-    this.puzzle       = data.puzzle; // Dados do puzzle para passar adiante
-    this.npc = data.npc || null; // Dados do NPC para passar adiante
+    this.puzzle       = data.puzzle; // data do puzzle para passar adiante
+    this.npc = data.npc || null; // data do NPC para passar adiante
   }
 
 
@@ -58,8 +58,8 @@ class DialogScene extends Phaser.Scene {
           this.scene.launch(`PuzzleLevel${this.registry.get('role_index')}Scene`, {
             onEnd: this.onEnd,
             npc: this.npc,
-            dados: this.puzzle // Passa os dados do puzzle para a próxima cena
-          }); // Passa os dados do puzzle para a próxima cena
+            data: this.puzzle // Passa os data do puzzle para a próxima cena
+          }); // Passa os data do puzzle para a próxima cena
         }
       }
       this._nextDialog();
@@ -75,8 +75,8 @@ class DialogScene extends Phaser.Scene {
           this.scene.launch(`PuzzleLevel${this.registry.get('role_index')}Scene`, {
             onEnd: this.onEnd,
             npc: this.npc,
-            dados: this.puzzle // Passa os dados do puzzle para a próxima cena
-          }); // Passa os dados do puzzle para a próxima cena
+            data: this.puzzle // Passa os data do puzzle para a próxima cena
+          }); // Passa os data do puzzle para a próxima cena
         }
       }
       this._nextDialog();
@@ -92,8 +92,8 @@ class DialogScene extends Phaser.Scene {
           this.scene.launch(`PuzzleLevel${this.registry.get('role_index')}Scene`, {
             onEnd: this.onEnd,
             npc: this.npc,
-            dados: this.puzzle // Passa os dados do puzzle para a próxima cena
-          }); // Passa os dados do puzzle para a próxima cena
+            data: this.puzzle // Passa os data do puzzle para a próxima cena
+          }); // Passa os data do puzzle para a próxima cena
         }
       }
       this._nextDialog();

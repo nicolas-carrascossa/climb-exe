@@ -10,7 +10,9 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.level  = 0;
         this.situationText = null;
         this.npc    = data.npc || null;
-        this.dados  = data.dados;
+        this.data  = data.data;
+
+        console.log(data.data)
 
         this.HUD = {
             fontSize: '20px',
@@ -77,7 +79,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
     create() {
         // Sem gravidade global - só vamos aplicar nos objetos que caem
-        console.log('Dados recebidos em PuzzleLevel3Scene:', this.dados);
+        console.log('Dados recebidos em PuzzleLevel3Scene:', this.data);
 
         const map = this.make.tilemap({ key: 'Puzzle3' });
 
@@ -99,8 +101,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 this.physics.add.existing(obj, true)
                 this.columnsBox.push(obj)
                 console.log(obj.x)
-                console.log(this.dados.classes[obj.id-1])
-                this.add.text(obj.x+64, obj.y+16, this.dados.classes[obj.id-1], this.HUD_SM)
+                console.log(this.data.classes[obj.id-1])
+                this.add.text(obj.x+64, obj.y+16, this.data.classes[obj.id-1], this.HUD_SM)
                     .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
                     .setDepth(3);
             });
@@ -110,8 +112,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             .setOrigin(0.5)
             .setDepth(10);
 
-        console.log(this.dados)
-        let context = this.add.text(this.CX, this.CY+30, this.dados.context, this.CONTEXT).setOrigin(0.5, 0).setDepth(10)
+        console.log(this.data)
+        let context = this.add.text(this.CX, this.CY+30, this.data.context, this.CONTEXT).setOrigin(0.5, 0).setDepth(10)
 
         this.timer = this.add.text(450, 255, "", this.HUD_LG).setOrigin(0.5,0.5).setDepth(10)
 
@@ -163,7 +165,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 }
                 this.question = this.add.text(644, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
                 this.nameQuestion = this.add.text(256, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
-                this.add.text(column.x, column.y, this.dados.classes[index], style)
+                this.add.text(column.x, column.y, this.data.classes[index], style)
                     .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
                     .setDepth(5);
                 this.physics.add.existing(zone, true)
@@ -228,7 +230,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
     processData(data) {
 
-        this.shuffleData = this.shuffleArray(this.dados.objs)
+        this.shuffleData = this.shuffleArray(this.data.objs)
 
         const currentData = this.shuffleData[this.index];
         this.shuffleData[this.index].obj = this.createObject(

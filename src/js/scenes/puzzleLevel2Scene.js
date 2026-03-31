@@ -12,7 +12,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
     this.onEnd  = data.onEnd || null;
     this.npc = data.npc || null;
-    this.puzzles = data.dados;
+    this.puzzles = data.data;
     this.currentPuzzleIndex = 0;
     this.currentPieceIndex = 0;
 
@@ -36,7 +36,6 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   }
 
   create() {
-    console.log('PuzzleLevel2Scene criada com dados:', this.puzzles);
     this.add.rectangle(0, 0, 900, 500, 0x000000, 0.88).setOrigin(0).setScrollFactor(0);
   
     const CX = this.CX;
@@ -52,7 +51,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       ...this.HUD_SM, fill: '#aaaaaa'
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.situationText = this.add.text(CX, CY - 135, this.puzzles[this.currentPuzzleIndex].situacao, {
+    this.situationText = this.add.text(CX, CY - 135, this.puzzles[this.currentPuzzleIndex].situation, {
       ...this.HUD, fill: '#ffff00', align: 'center',
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
@@ -92,18 +91,18 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
     
     // Extrai os 2 types que existem nas opções
-    const types = [...new Set(optionsList.map(opcao => opcao.tipo))];
+    const types = [...new Set(optionsList.map(option => option.type))];
     const typeLeft = types[0] || "ESQUERDA";
     const typeRight = types[1] || "DIREITA";
 
-    const formatOption = (tipo) => {
-        if (tipo === "SENSIVEIS") return "DADOS SENSÍVEIS";
-        if (tipo === "COMUNS") return "DADOS COMUNS";
-        if (tipo === "LIMPOS") return "DADOS LIMPOS";
-        if (tipo === "RUIDOSOS") return "DADOS RUIDOSOS";
-        if (tipo === "NLP_RESOLVE_BEM") return "RESOLVE BEM";
-        if (tipo === "NLP_TEM_DIFICULDADE") return "TEM DIFICULDADE";
-        return tipo.replace(/_/g, " ");
+    const formatOption = (type) => {
+        if (type === "SENSIVEIS") return "data SENSÍVEIS";
+        if (type === "COMUNS") return "data COMUNS";
+        if (type === "LIMPOS") return "data LIMPOS";
+        if (type === "RUIDOSOS") return "data RUIDOSOS";
+        if (type === "NLP_RESOLVE_BEM") return "RESOLVE BEM";
+        if (type === "NLP_TEM_DIFICULDADE") return "TEM DIFICULDADE";
+        return type.replace(/_/g, " ");
     };
 
     // ZONA ESQUERDA
@@ -113,7 +112,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this._drawSlot(this.slotGfxLeft, CX - 240, SLOT_Y + 20, false);
     
     this.slotLeft = this.add.rectangle(CX - 240, SLOT_Y + 20, 240, 90, 0x000000, 0).setInteractive({ dropZone: true });
-    this.slotLeft.setData("tipoZona", typeLeft);
+    this.slotLeft.setData("typeZone", typeLeft);
 
     // ZONA DIREITA
     this.add.text(CX + 240, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
@@ -122,7 +121,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this._drawSlot(this.slotGfxRight, CX + 240, SLOT_Y + 20, false);
     
     this.slotRight = this.add.rectangle(CX + 240, SLOT_Y + 20, 240, 90, 0x000000, 0).setInteractive({ dropZone: true });
-    this.slotRight.setData("tipoZona", typeRight);
+    this.slotRight.setData("typeZone", typeRight);
   }
 
   _drawSlot(gfx, x, y, active) {
@@ -148,7 +147,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.currentPiece.setData("startX", CX);
     this.currentPiece.setData("startY", PIECE_Y);
     this.currentPiece.setData("id", currentOption.id);
-    this.currentPiece.setData("tipoCorreto", currentOption.tipo);
+    this.currentPiece.setData("correctType", currentOption.type);
 
     const gfx = this.add.graphics();
     this._drawPieceUnderline(gfx, false);
@@ -198,15 +197,15 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
     // Quando passa por cima de qualquer zona de drop
     this.input.on("dragenter", (pointer, gameObject, dropZone) => {
-      if(dropZone.getData("tipoZona") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, true);
-      if(dropZone.getData("tipoZona") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, true);
+      if(dropZone.getData("typeZone") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, true);
+      if(dropZone.getData("typeZone") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, true);
       if(dropZone === this.slotLeft)  this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, true);
       if(dropZone === this.slotRight) this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, true);
     });
 
     this.input.on("dragleave", (pointer, gameObject, dropZone) => {
-      if(dropZone.getData("tipoZona") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, false);
-      if(dropZone.getData("tipoZona") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, false);
+      if(dropZone.getData("typeZone") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, false);
+      if(dropZone.getData("typeZone") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, false);
       if(dropZone === this.slotLeft)  this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, false);
       if(dropZone === this.slotRight) this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, false);
     });
@@ -223,8 +222,8 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       container.setDepth(0);
       
       // Lê as informações para checar se IsCorrect
-      const typeOfPiece = container.getData("tipoCorreto");
-      const typeOfSlot = dropZone.getData("tipoZona");
+      const typeOfPiece = container.getData("correctType");
+      const typeOfSlot = dropZone.getData("typeZone");
       
       const IsCorrect = (typeOfPiece === typeOfSlot);
       if(IsCorrect && !this.npc.won[this.currentPieceIndex]) {
@@ -260,38 +259,38 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     }
   }
 
-  showFeedback(escolha, IsCorrect) {
+  showFeedback(choice, IsCorrect) {
     const corTxt = IsCorrect ? "#00ff88" : "#ff4444";
-    const titulo = IsCorrect ? "CORRETO" : "ERRO";
-    const textoFeedback = IsCorrect ? escolha.feedback.acerto : escolha.feedback.erro;
+    const title = IsCorrect ? "CORRETO" : "ERRO";
+    const textFeedback = IsCorrect ? choice.feedback.correct : choice.feedback.error;
 
-    if (textoFeedback == escolha.feedback.acerto) {
+    if (textFeedback == choice.feedback.correct) {
       this.positiveFeedback.play();
     } else {
       this.negativeFeedback.play();
     }
 
-    const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);
+    const windowContainer = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);
 
     const bg = this.add.rectangle(0, 0, 420, 220, 0x000000, 0.95);
-    janela.add(bg);
+    windowContainer.add(bg);
 
     const topGfx = this.add.graphics();
     topGfx.fillStyle(parseInt(corTxt.replace('#', '0x')), 0.8);
     topGfx.fillRect(-210, -110, 420, 2);
-    janela.add(topGfx);
+    windowContainer.add(topGfx);
 
-    janela.add(this.add.text(0, -88, titulo, {
+    windowContainer.add(this.add.text(0, -88, title, {
       ...this.HUD_SM, fill: corTxt
     }).setOrigin(0.5));
 
-    janela.add(this.add.text(0, -18, textoFeedback, {
+    windowContainer.add(this.add.text(0, -18, textFeedback, {
       ...this.HUD, fill: '#ffffff', align: 'center',
       wordWrap: { width: 370 }
     }).setOrigin(0.5));
 
-    const labelBotao = IsCorrect ? "Continuar" : "Tentar Novamente";
-    const btnTxt = this.add.text(0, 80, labelBotao, {
+    const labelButton = IsCorrect ? "Continuar" : "Tentar Novamente";
+    const btnTxt = this.add.text(0, 80, labelButton, {
       ...this.HUD_SM, fill: '#666666'
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
@@ -299,7 +298,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     btnTxt.on("pointerout",  () => btnTxt.setColor('#666666'));
     
     btnTxt.on("pointerdown", () => {
-      janela.destroy();
+      windowContainer.destroy();
       this.input.enabled = true;
 
       if (!IsCorrect) {
@@ -329,13 +328,13 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     }
     );
 
-    janela.add(btnTxt);
-    janela.setScale(0);
-    this.tweens.add({ targets: janela, scale: 1, duration: 250, ease: "Back.easeOut" });
+    windowContainer.add(btnTxt);
+    windowContainer.setScale(0);
+    this.tweens.add({ targets: windowContainer, scale: 1, duration: 250, ease: "Back.easeOut" });
   }
 
-  finishPuzzle(sucesso) {
-    if (sucesso) {
+  finishPuzzle(sucess) {
+    if (sucess) {
       this.musicPuzzle.stop(); // Para a música do puzzle
       // Garante que a pontuação só seja dada 1 vez por NPC ao finalizar o puzzle completo
       // if (this.npc && this.npc.wonLevel2 !== 10) {
@@ -346,7 +345,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
       this.events.emit("PUZZLE_RESOLVIDO");
       if (typeof this.onEnd === 'function') {
-        this.onEnd(sucesso);
+        this.onEnd(sucess);
       }
       this.scene.stop();
     }
@@ -354,7 +353,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
   refreshSituation() {
     if (this.situationText) {
-      this.situationText.setText(this.puzzles[this.currentPuzzleIndex].situacao);
+      this.situationText.setText(this.puzzles[this.currentPuzzleIndex].situation);
     }
   }
 }

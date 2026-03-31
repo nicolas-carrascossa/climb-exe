@@ -10,7 +10,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     this.level = 0;
     this.situationText = null;
     this.npc = data.npc || null;
-    this.dados = data.dados; // Dados do puzzle para passar adiante
+    this.data = data.data; // data do puzzle para passar adiante
 
     this.HUD = {
       fontSize: '20px',
@@ -33,7 +33,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
   }
 
   create() {
-    console.log('PuzzleLevel1Scene criada com dados:', this.dados);
+    console.log('PuzzleLevel1Scene criada com data:', this.data);
     const CX = this.CX;
     const CY = this.CY;
 
@@ -55,7 +55,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
       ...this.HUD_SM, fill: '#aaaaaa'
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.situationText = this.add.text(CX, CY - 148, this.dados[this.level].situacao, {
+    this.situationText = this.add.text(CX, CY - 148, this.data[this.level].situation, {
       ...this.HUD, fill: '#ffff00', align: 'center',
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
@@ -81,7 +81,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     this.slot.setScrollFactor(0);
 
     // ── Pieces ────────────────────────────────────
-    this.pecasParaReset = [];
+    this.resetPieces = [];
     this.criarPecas(this.level);
     this.configurarInput();
 
@@ -115,10 +115,10 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     const CX      = this.CX;
     const PIECE_Y = this.CY + 95;
     const gap     = 220;
-    const total   = this.dados[level].opcoes.length;
+    const total   = this.data[level].opcoes.length;
     const startX  = CX - gap * (total - 1) / 2;
 
-    this.dados[level].opcoes.forEach((opcao, index) => {
+    this.data[level].opcoes.forEach((option, index) => {
       const xPos = startX + index * gap;
 
       const container = this.add.container(xPos, PIECE_Y);
@@ -132,7 +132,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
       const hitArea = this.add.rectangle(0, 0, 190, 70, 0x000000, 0)
         .setInteractive({ draggable: true, useHandCursor: true });
 
-      const label = this.add.text(0, -6, opcao.label, {
+      const label = this.add.text(0, -6, option.label, {
         ...this.HUD, align: 'center', wordWrap: { width: 170 }
       }).setOrigin(0.5);
 
@@ -148,8 +148,8 @@ class PuzzleLevel1Scene extends Phaser.Scene {
       });
 
       container.add([gfx, hitArea, label]);
-      container.setData("id", opcao.id);
-      this.pecasParaReset.push(container);
+      container.setData("id", option.id);
+      this.resetPieces.push(container);
     });
   }
 
@@ -185,25 +185,25 @@ class PuzzleLevel1Scene extends Phaser.Scene {
 
     this.input.on("drop", (pointer, gameObject, dropZone) => {
       const container = gameObject.parentContainer;
-      const escolha = this.dados[this.level].opcoes.find(o => o.id === container.getData("id"));
+      const choice = this.data[this.level].opcoes.find(o => o.id === container.getData("id"));
       container.x = dropZone.x;
       container.y = dropZone.y;
       container.setDepth(0);
       this._drawSlot(false);
       this.slotLabel.setColor('#333333');
-      this.mostrarFeedback(escolha);
+      this.showFeedback(choice);
     });
 
     this.input.on("dragend", (pointer, gameObject, dropped) => {
       if (!dropped) {
         gameObject.parentContainer.setDepth(0);
-        this.retornarPecas();
+        this.returnPieces();
       }
     });
   }
 
-  retornarPecas() {
-    this.pecasParaReset.forEach(c => {
+  returnPieces() {
+    this.resetPieces.forEach(c => {
       this.tweens.add({
         targets: c,
         x: c.getData("startX"),
@@ -213,8 +213,8 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     });
   }
 
-  mostrarFeedback(escolha) {
-    if (escolha.tipo === "CORRETO") {
+  showFeedback(choice) {
+    if (choice.type === "CORRETO") {
         this.positiveFeedback.play();
         if (this.level === 0) {
           if (this.npc.won1 === 0) {
@@ -233,7 +233,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
               this.registry.set('score', this.registry.get('score') + 5);
             }
         }
-    } else if (escolha.tipo === "RIGIDO") {
+    } else if (choice.type === "RIGIDO") {
         this.halfRightFeedback.play();
         if (this.level === 0) {
           if (this.npc.won1 === 0) {
@@ -256,30 +256,30 @@ class PuzzleLevel1Scene extends Phaser.Scene {
       this.negativeFeedback.play();
     }
 
-    const corTxt = escolha.tipo === "CORRETO" ? "#00ff88"
-                 : escolha.tipo === "RIGIDO"  ? "#ffff00"
+    const corTxt = choice.type === "CORRETO" ? "#00ff88"
+                 : choice.type === "RIGIDO"  ? "#ffff00"
                  : "#ff4444";
 
-    const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0); // ← 450, 250
+    const windowContainer = this.add.container(450, 250).setDepth(1000).setScrollFactor(0); // ← 450, 250
 
     const bg = this.add.rectangle(0, 0, 420, 200, 0x000000, 0.92);
-    janela.add(bg);
+    windowContainer.add(bg);
 
     const topGfx = this.add.graphics();
     topGfx.fillStyle(parseInt(corTxt.replace('#', '0x')), 0.8);
     topGfx.fillRect(-210, -100, 420, 2);
-    janela.add(topGfx);
+    windowContainer.add(topGfx);
 
-    janela.add(this.add.text(0, -78, escolha.tipo, {
+    windowContainer.add(this.add.text(0, -78, choice.type, {
       ...this.HUD_SM, fill: corTxt
     }).setOrigin(0.5));
 
-    janela.add(this.add.text(0, -18, escolha.feedback, {
+    windowContainer.add(this.add.text(0, -18, choice.feedback, {
       ...this.HUD, fill: '#ffffff', align: 'center',
       wordWrap: { width: 370 }
     }).setOrigin(0.5));
 
-    const labelBotao = escolha.tipo === "ERRO" ? "Tentar Novamente" : "Continuar";
+    const labelBotao = choice.type === "ERRO" ? "Tentar Novamente" : "Continuar";
     const btnTxt = this.add.text(0, 68, labelBotao, {
       ...this.HUD_SM, fill: '#666666'
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
@@ -287,39 +287,39 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     btnTxt.on("pointerover", () => btnTxt.setColor(corTxt));
     btnTxt.on("pointerout",  () => btnTxt.setColor('#666666'));
     btnTxt.on("pointerdown", () => {
-      janela.destroy();
+      windowContainer.destroy();
       this.input.enabled = true;
-      if (escolha.tipo === "ERRO") {
-        this.retornarPecas();
-      } else if (this.level < this.dados.length - 1) {
+      if (choice.type === "ERRO") {
+        this.returnPieces();
+      } else if (this.level < this.data.length - 1) {
         this.level++;
-        this.pecasParaReset.forEach(c => c.destroy());
-        this.pecasParaReset = [];
+        this.resetPieces.forEach(c => c.destroy());
+        this.resetPieces = [];
         this.refreshSituation();
         this.criarPecas(this.level);
       } else {
-        this.finalizarPuzzle(true);
+        this.finishPuzzle(true);
       }
     });
 
-    janela.add(btnTxt);
+    windowContainer.add(btnTxt);
 
-    janela.setScale(0);
-    this.tweens.add({ targets: janela, scale: 1, duration: 250, ease: "Back.easeOut" });
+    windowContainer.setScale(0);
+    this.tweens.add({ targets: windowContainer, scale: 1, duration: 250, ease: "Back.easeOut" });
   }
 
-  finalizarPuzzle(sucesso) {
-    if (sucesso) {
+  finishPuzzle(sucess) {
+    if (sucess) {
       this.musicPuzzle.stop(); // Para a música do puzzle
       this.events.emit("PUZZLE_RESOLVIDO");
-      this.onEnd(sucesso);
+      this.onEnd(sucess);
       this.scene.stop();
     }
   }
 
   refreshSituation() {
         if (this.situationText) {
-            this.situationText.setText(this.dados[this.level].situacao);
+            this.situationText.setText(this.data[this.level].situation);
         }
     }
 }
