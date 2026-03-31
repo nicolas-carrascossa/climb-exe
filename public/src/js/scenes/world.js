@@ -293,13 +293,13 @@ class World extends Phaser.Scene {
         
         this.anims.create({
             key: 'open_door',
-            frames: this.anims.generateFrameNumbers('glass_door', { start: 0, end: 6 }),
+            frames: this.anims.generateFrameNumbers('glass_door', { start: 0, end: 7 }),
             frameRate: 10,
             repeat: 0
         });
         this.anims.create({
             key: 'close_door',
-            frames: this.anims.generateFrameNumbers('glass_door', { start: 6, end: 0 }),
+            frames: this.anims.generateFrameNumbers('glass_door', { start: 7, end: 0 }),
             frameRate: 10,
             repeat: 0
         });
@@ -586,12 +586,12 @@ class World extends Phaser.Scene {
         });
 
         // Cria zona para o batente ESQUERDO
-        const leftJamb = this.add.zone(door.x - 22, door.y+4, 20, 62);
+        const leftJamb = this.add.zone(door.x - 22, door.y+4, 12, 62);
         this.physics.add.existing(leftJamb, true);
         this.physics.add.collider(this.player, leftJamb);
         
         // Cria zona para o batente DIREITO
-        const rightJamb = this.add.zone(door.x + 22, door.y+4, 20, 62);
+        const rightJamb = this.add.zone(door.x + 22, door.y+4, 12, 62);
         this.physics.add.existing(rightJamb, true);
         this.physics.add.collider(this.player, rightJamb); // true = pixel perfect
         this.physics.add.collider(this.player, door);
