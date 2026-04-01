@@ -63,6 +63,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.nameQuestion = null
         this.timer = null
         this.initCount = 0;
+        this.readTime = 7;
+        this.instructions = null;
     }
 
     preload() {
@@ -129,6 +131,10 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             .setOrigin(0.5)
             .setDepth(5); // must be above button
 
+        this.instructions = this.add.text(450, 370, 'Use Q/E para mover, SPACE para acelerar', this.HUD_SM)
+            .setOrigin(0.5)
+            .setDepth(5)
+            .setVisible(false); // Esconde as instruções inicialmente
         
 
         // Hover effects
@@ -149,6 +155,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             label.destroy();
             puzzleTittle.destroy();
             context.destroy();
+            this.instructions.setVisible(true);
             this.columns.forEach((column, index) => {
                 const zone = this.add.zone(column.x, column.y, 128, 32);
                 let style = {...this.HUD_SM, wordWrap: { width: 128 }, align: "center"}
@@ -163,8 +170,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                         style.fill = "#ff0000";
 
                 }
-                this.question = this.add.text(644, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
-                this.nameQuestion = this.add.text(256, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
+                this.question = this.add.text(256, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
+                this.nameQuestion = this.add.text(644, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
                 this.add.text(column.x, column.y, this.data.classes[index], style)
                     .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
                     .setDepth(5);
@@ -199,11 +206,13 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         if(typeof this.shuffleData[this.index] == 'undefined') return
         const timePassed = Math.floor((this.game.getTime()-this.shuffleData[this.index].creationTime)/1000)
         console.log("creationTime: " + this.shuffleData[this.index].creationTime)
-        if(timePassed < 5) {
-            this.timer.setText(5-timePassed)
+        if(timePassed < this.readTime) {
+            this.timer.setText(this.readTime-timePassed)
             return;
-        } else if (timePassed == 5) {
+        } else if (timePassed == this.readTime) {
             this.timer.setText("")
+            this.nameQuestion.setText("");
+            this.instructions.setVisible(false);
         }
         const currentColumn = this.shuffleData[this.index].currentColumn
         this.shuffleData[this.index].obj.setVelocityY(150);
@@ -263,7 +272,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
         this.shuffleData[this.index].currentColumn = initial_column;
         this.question.setText(this.shuffleData[this.index].question);
-        this.nameQuestion.setText(this.shuffleData[this.index].name)
+        // this.nameQuestion.setText(this.shuffleData[this.index].name)
         this.objects.push(obj);
         this.columns.map((column, index) => {
             obj.check = false
@@ -291,8 +300,12 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
                 if(index == right_column) {
                     this.score += 2
+                    this.nameQuestion.setText("CORRETO!")
                 } else if (index == mid_column) {
+                    this.nameQuestion.setText("MEIO-CERTO!")
                     this.score += 1
+                } else if (index == wrong_column) {
+                    this.nameQuestion.setText("ERRADO!")
                 }
                 obj.check = true
             })
