@@ -531,12 +531,12 @@ Narrativamente, ele é fundamental para validar ao jogador que é perfeitamente 
 
 #### COLEGA DE TRABALHO 2: Vitor
 
-<br><img src="../assets/sprites/vitor.png" width="35%"><br>
+<br><img src="./assets/sprites/vitor.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
 
-<br><img src="../assets/sprites/vitor_character.png" width="35%"><br>
+<br><img src="./assets/sprites/vitor_character.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
@@ -549,12 +549,12 @@ Ele tem o papel crucial de humanizar a história, mostrando que as práticas abu
 
 #### COLEGA DE TRABALHO 3: Luiz
 
-<br><img src="../assets/sprites/luiz.png" width="35%"><br>
+<br><img src="./assets/sprites/luiz.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
 
-<br><img src="../assets/sprites/luiz_character.png" width="35%"><br>
+<br><img src="./assets/sprites/luiz_character.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
@@ -603,58 +603,58 @@ O jogo não tem condições climáticas ou temporais, pois não possui céu e ne
 
 ### 3.3.4. Concept Art (sprint 2)
 
-<img src="../assets/img/tutorial.png"><br>
+<img src="./assets/img/tutorial.png"><br>
 Figura 1: mapa completo do jogo feito no Tiled
 
-<img src="../assets/sprites/door.png"><br>
+<img src="./assets/sprites/door.png"><br>
 Figura 2: spritesheet das portas automáticas que separam as área/fases
 
-<img src="../assets/img/estagiaria.png"><br>
-<img src="../assets/sprites/female_skin_character.png"><br>
-<img src="../assets/sprites/man_skin_character.png"><br>
-<img src="../assets/sprites/man2_skin_character.png"><br>
+<img src="./assets/img/estagiaria.png"><br>
+<img src="./assets/sprites/female_skin_character.png"><br>
+<img src="./assets/sprites/man_skin_character.png"><br>
+<img src="./assets/sprites/man2_skin_character.png"><br>
 Figura 3: personagem Feminina B, FemininaA, MasculinaA, MasculinaB
 
-<img src="../assets/img/secretariaSpritSheet.png"><br>
-<img src="../assets/img/diretorSpriteSheet.png"><br>
-<img src="../assets/sprites/vitor.png"><br>
-<img src="../assets/sprites/luiz.png"><br>
+<img src="./assets/img/secretariaSpritSheet.png"><br>
+<img src="./assets/img/diretorSpriteSheet.png"><br>
+<img src="./assets/sprites/vitor.png"><br>
+<img src="./assets/sprites/luiz.png"><br>
 Figura 4: spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo), spritesheet do chefe/diretor(NPC boss do jogo), spritesheet do Vitor (NPC colega de trabalho), spritesheet do Luiz (NPC colega e trabalho)
 
-<img src="../assets/mapas/tutorial/!modern-edits-doors.png"><br>
+<img src="./assets/mapas/tutorial/!modern-edits-doors.png"><br>
 Figura 5: tileset de portas modernas
 
-<img src="../assets/mapas/tutorial/INTERIOR MODERNO A2.png"><br>
+<img src="./assets/mapas/tutorial/INTERIOR MODERNO A2.png"><br>
 Figura 6: tileset para construção de interior moderno
 
-<img src="../assets/mapas/tutorial/INTERIOR MODERNO A4.png"><br>
+<img src="./assets/mapas/tutorial/INTERIOR MODERNO A4.png"><br>
 Figura 7: tileset para construção de interior moderno
 
-<img src="../assets/mapas/tutorial/INTERIOR MODERNO A5.png"><br>
+<img src="./assets/mapas/tutorial/INTERIOR MODERNO A5.png"><br>
 Figura 8: tileset para construção de interior moderno
 
-<img src="../assets/mapas/tutorial/INTERIOR MODERNO B.png"><br>
+<img src="./assets/mapas/tutorial/INTERIOR MODERNO B.png"><br>
 Figura 9: tileset para construção de interior moderno
 
-<img src="../assets/mapas/tutorial/INTERIOR MODERNO C.png"><br>
+<img src="./assets/mapas/tutorial/INTERIOR MODERNO C.png"><br>
 Figura 10: tileset para construção de interior moderno
 
-<img src="../assets/mapas/tutorial/Interiors_free_32x32.png"><br>
+<img src="./assets/mapas/tutorial/Interiors_free_32x32.png"><br>
 Figura 11: tileset para construção de interior
 
-<img src="../assets/mapas/tutorial/modern-edits-a2.png"><br>
+<img src="./assets/mapas/tutorial/modern-edits-a2.png"><br>
 Figura 12: tileset para construção de interior
 
-<img src="../assets/mapas/tutorial/modern-edits-a4.png"><br>
+<img src="./assets/mapas/tutorial/modern-edits-a4.png"><br>
 Figura 13: tileset para construção de interior
 
-<img src="../assets/mapas/tutorial/modern-edits-a5.png"><br>
+<img src="./assets/mapas/tutorial/modern-edits-a5.png"><br>
 Figura 14: tileset para construção de interior
 
-<img src="../assets/mapas/tutorial/modern-edits-b.png"><br>
+<img src="./assets/mapas/tutorial/modern-edits-b.png"><br>
 Figura 15: tileset para construção de interior
 
-<img src="../assets/mapas/tutorial/officetiles.png"><br>
+<img src="./assets/mapas/tutorial/officetiles.png"><br>
 Figura 16: tileset para construção de escritório
 
 ### 3.3.5. Trilha sonora (sprint 4)
@@ -690,7 +690,7 @@ Supostamente o jogo terá apenas uma batalha, porém ainda não é uma certeza q
 
 O diagrama de cenas é uma representação visual que mapeia a arquitetura de navegação do jogo, demonstrando como o usuário transita entre os diferentes estados da aplicação. Ele é fundamental para o desenvolvimento pois define o fluxo e a estrutura das cenas, bem como o acontecimento de cada uma delas de forma temporal, sequencial e lógica.
 
-<br><img src="../assets/img/diagrama_cenas.png" width="90%"><br>
+<br><img src="./assets/img/diagrama_cenas.png" width="90%"><br>
 <sup>Fonte: Feito pelos autores por meio do site Lucid Chart</sup>
 
 </div>
@@ -941,7 +941,7 @@ startButton.addEventListener('click', ()=>{
 
 Além disso, implementamos a configuração inicial do game e o gerenciamento das cenas baseada em tilemap feita pelo software Tiled, a fim de facilitar a criação das fases planejadas do jogo.
 
-`this.load.tilemapTiledJSON('tutorial', 'assets/mapas/tutorial/tutorial.json')`
+`this.load.tilemapTiledJSON('tutorial', './public/assets/mapas/tutorial/tutorial.json')`
 
 Desenvolvemos também a arquitetura dos mapas, as spritesheets do personagem principal e do chefe, com a movimentação do player (protagonista/estagiário), o movimento de colisão nos obstáculos do cenário e um prompt de interação com NPC.
 
@@ -959,7 +959,7 @@ As implementações a seguir detalham como a lógica de programação foi utiliz
 
 Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alteração de alguns elementos de design do nosso mapa como as cores, objetos, etc, além de adicionar um novo espaço que faz parte do nosso enredo: a secretaria.
 
-<img src="../assets/secretaria1.png" width="35%" ><br>
+<img src="./assets/secretaria1.png" width="35%" ><br>
 <sup>Fonte: domínio gratuito e alterado pelos autores do grupo no Tiled </sup>
 
 </div>
@@ -990,12 +990,12 @@ Nesta parte, focamos na personalização da narrativa e no design da interação
 
 Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
 
-<img src="../assets/textbox_secretaria1.png" width="35%" ><br>
+<img src="./assets/textbox_secretaria1.png" width="35%" ><br>
 <sup>Fonte: feito pelos autores do grupo no Tiled </sup>
 
 </div>
 
-<img src="../assets/nome_usuario.png" width="35%" ><br>
+<img src="./assets/nome_usuario.png" width="35%" ><br>
 <sup> Ferramenta para o usuário inserir um nickname </sup>
 
 ```
@@ -1021,12 +1021,12 @@ Além disso, a DialogScene implementa um efeito de "máquina de escrever" (typew
 Desenvolvemos também um sistema de portas automáticas que reagem à proximidade do jogador. Tecnicamente, utilizamos uma lógica de callback de colisão que verifica o estado da porta. Se o jogador colidir com a porta e ela não estiver bloqueada, a animação open_door (de abrir a porta) é acionada.
 Além disso, caso o jogador não tenha completado a entrevista (conversa/interação com a NPC secretária) ele não consegue atravessar uma porta e avançar para as próximas partes do mapa
 
-<img src="../assets/img/porta_aberta.png" width="35%" ><br>
+<img src="./assets/img/porta_aberta.png" width="35%" ><br>
 <sup> Porta aberta </sup>
 
 </div>
 
-<img src="../assets/img/porta_fechada.png" width="35%" ><br>
+<img src="./assets/img/porta_fechada.png" width="35%" ><br>
 <sup> Porta fechada </sup>
 
 </div>
@@ -1045,7 +1045,7 @@ O primeiro desafio técnico foi criado como um puzzle no estilo "Drag and Drop" 
 
 Implementamos uma lógica de verificação em tempo real que fornece feedback visual ao jogador, indicando se a associação está correta ou incorreta.
 
-<img src="../assets/img/puzzle1.png" width="35%" ><br>
+<img src="./assets/img/puzzle1.png" width="35%" ><br>
 <sup> Primeiro puzzle </sup>
 
 </div>
@@ -1073,7 +1073,7 @@ O desenvolvimento do Climb.exe na terceira sprint teve como finalidade o aprofun
 
 ### 4.3.1 Música de fundo
 
-<img src="../assets/img/menu_som.png" ><br>
+<img src="./assets/img/menu_som.png" ><br>
 <sup> Menu para ligar e desligar som e música do jogo </sup>
 
 Adicionamos ao Climb.exe uma dinâmica de som, implementada através de gerenciadores de áudio que permitem o controle de volume e execução de trilhas.
@@ -1086,7 +1086,7 @@ Buscando aprofundamento na questão de representatividade ao usuário, criamos u
 
 Ainda pecamos nesse aspecto, por não abarcar outras representações como tons de peles mais abrangentes e personagens PCDs. Planejamos adicionar esses personagens futuramente no nosso projeto.
 
-<img src="../assets/img/tela_personagens.png" ><br>
+<img src="./assets/img/tela_personagens.png" ><br>
 <sup> Menu para escolha do personagem </sup>
 
 ### 4.3.3 Menu de pause
@@ -1095,18 +1095,18 @@ Trouxemos um menu de pause que pode ser acionado clicando na tecla ESC. Essa tel
 
 Nessa tela também, faz-se presente um botão de options que abre o menu para ativar e desativar o som e a música. Além disso, essa tela conta com instruções dos botões úteis para os jogadores e a logo do jogo.
 
-<img src="../assets/img/menu_pause.png"  ><br>
+<img src="./assets/img/menu_pause.png"  ><br>
 <sup> Menu de pause</sup>
 
 ### 4.3.4 Tela de contextualização
 
 Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe.
 
-<img src="../assets/img/contexto1.png" width="70%" ><br>
+<img src="./assets/img/contexto1.png" width="70%" ><br>
 
 <sup> Primeira tela de contexto</sup>
 
-<img src="../assets/img/contexto2.png" width="70%" ><br>
+<img src="./assets/img/contexto2.png" width="70%" ><br>
 
 <sup> Segunda tela de contexto</sup>
 
@@ -1213,7 +1213,7 @@ Nessa sprint foi adicionado o restante dos puzzles e a conclusão da fase 1. Hou
 
 <sup> Trecho do código responsável pelo carregamento dos NPCs e seus respectivos diálogos e puzzles </sup>
 
-<img src="../assets/img/exclamacao.png"  ><br>
+<img src="./assets/img/exclamacao.png"  ><br>
 <sup> Representação da indicação de interação disponível</sup>
 
 ### 4.3.7 Desafios e Próximos Passos
@@ -1258,7 +1258,7 @@ _Mais informações nas seções 3.3.5 e 3.3.6_
 
 Para facilitar a navegação, adicionamos um indicador simbolizado por meio de um ponto de exclamação sobre as portas, que sinaliza quando o jogador já pode progredir de nível.
 
-<img src="../assets/sprites/exclamationG.png"  ><br>
+<img src="./assets/sprites/exclamationG.png"  ><br>
 <sup> Representação da indicação de próximo nível alcançado</sup>
 
 ### 4.4.3 Fase 2
@@ -1266,7 +1266,7 @@ Para facilitar a navegação, adicionamos um indicador simbolizado por meio de u
 Agora, o jogo consta com um nível onde o personagem desempenh a a funçãode Analista de dados júnior. Desta forma, seus puzzles são mais complexos e requerem um conhecimento mais aprofundado sobre os conceitos abordados nos cursos da plataforma IBM Skillsbuild.
 Ao avançar de nível, o usuário libera uma nova sala, onde será realizado todos os outros desafios. Essa sala contará com a presença dos mesmos NPCs da fase 1, porém com diferentes diálogos e tarefas passadas para o analista, dessa forma, conseguimos criar uma maior interatividade e linearidade no enredo do jogo.
 
-<img src="../assets/img/puzzle2img.jpeg" width="70%" ><br>
+<img src="./assets/img/puzzle2img.jpeg" width="70%" ><br>
 <sup> Exemplo de puzzle abordado na fase 2</sup>
 
 Trouxemos uma mudança na mecânica do jogo nessa fase. O usuário precisa alocar um card em uma das duas categorias presentes, escolhendo aquela que mais se adequa a situação. Mantivemos o sistema de feedbacks de acertos e erros, porém agora com os efeitos sonoros que trazem maior interatividade com o usuário.
@@ -1305,7 +1305,7 @@ O código abaixo ilustra de forma resumida o formato dos puzzles da fase dois a 
 
 Já nessa fase, o jogador agora desempenha o papel de Especialista em IA aplicada, dessa forma, seus desafios são ainda mais complexos e demandando uma junção entre conhecimentos aprofundados dos conteúdos dos cursos com as habilidades construídas para avançar os puzzles. 
 
-<img src="../assets/img/puzzle3img.jpeg" width="70%" ><br>
+<img src="./assets/img/puzzle3img.jpeg" width="70%" ><br>
 <sup> Exemplo de puzzle abordado na fase 3</sup>
 
 Nessa fase, a mecânica é de movimentar uma caixa caindo no estilo Tetris e alocá-la no local correto conforme a descrição dividida em 2 caixas de texto na tela. Por exemplo, no caso mostrado na imagem, a caixa deverá ser alocada na caixa de "Dado inconclusivo", pois esse engajamento constante não implica que o usuário esteja necessariamente interessado no produto, haja vista que ele nunca compra nada.
