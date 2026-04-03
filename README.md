@@ -30,10 +30,25 @@ Climb.exe's
 
 ## 📜 Descrição
 
-*Descreva seu projeto (até 600 palavras)*
+Bem-vindo ao jogo Clim.Exe! Este projeto é um serious game desenvolvido para ensinar conceitos de inteligência artificial de forma prática e interativa, com foco na aplicação ética da tecnologia no ambiente corporativo. Foi desenvolvido por estudantes do primeiro ano dos cursos de graduação de Adm Tec, Engenharia de Software, Ciências da Computação e Sistemas de Informação do Inteli - Instituto de Tecnologia e Liderança (turma 2026.1).
 
-*Inclua o link para o jogo aqui*
+Como Funciona?
 
+ No Clim.Exe, o jogador assume o papel de um estagiário que ingressa na empresa fictícia Nexus Corp. A partir daí, sua jornada é evoluir dentro da organização, passando por diferentes cargos. Cada nível representa uma etapa da carreira e apresenta desafios em forma de puzzles, nos quais o jogador precisa aplicar conhecimentos de inteligência artificial. Ao longo do jogo, os conteúdos são baseados nos cursos da IBM SkillsBuild, integrando aprendizado com prática de forma dinâmica. Conforme avança, o jogador se aproxima do confronto final contra o chefe da empresa, que utiliza IA de maneira antiética.
+
+Objetivo:
+
+ O objetivo do jogo é desenvolver conhecimentos em inteligência artificial, avançar na carreira dentro da empresa e, ao final, enfrentar o vilão principal, promovendo o uso ético e responsável da tecnologia.
+
+Aprendizado:
+
+ O Clim.Exe ensina conceitos de inteligência artificial de forma ativa, incentivando o jogador a aprender fazendo. Além disso, o jogo reforça a importância da ética no uso da IA, preparando os jogadores para lidar com desafios reais da área.
+
+Diversidade: 
+
+O Clim.Exe valoriza a diversidade e a inclusão, oferecendo diferentes tipos de personagens no jogo. Além disso, pode escolher entre 4 personagens no início do jogo para representar sua jornada. Estamos empenhados em promover uma experiência inclusiva e acolhedora para todos os jogadores.
+
+<a href="https://graduacao.pages.git.inteli.edu.br/2026-1a/t29/g05"> Clique aqui para acessar o jogo!</a> 
 
 ## 📁 Estrutura de pastas
 
