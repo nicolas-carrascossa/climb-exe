@@ -289,7 +289,6 @@ class World extends Phaser.Scene {
                 repeat: -1
             });
         });
-
         
         this.anims.create({
             key: 'open_door',
@@ -310,8 +309,6 @@ class World extends Phaser.Scene {
             frameRate: 10,
             repeat: -1   // -1 = loop infinito; use 0 pra tocar uma vez
         });
-
-        
 
         const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
         this.doors = doorObjects; // Armazena as portas para referência futura
@@ -396,18 +393,14 @@ class World extends Phaser.Scene {
         // tempo do último frame em segundos
         const dt = this.game.loop.delta / 1000;
 
-
         // acumula o tempo total decorrido desde o início da animação
         this.animationTime += dt;
-
 
         // atualiza a velocidade vertical apenas para manter o valor coerente com o movimento
         this.velocity = this.initialVy + this.acceleration * this.animationTime;
 
-
         // movimento horizontal permanece uniforme
         const novaX = this.player.x + this.velocityX * dt;
-
 
         // aplica a fórmula horária da posição no eixo y:
         // y(t) = y0 + v0y*t + (1/2)*ay*t²
@@ -415,7 +408,6 @@ class World extends Phaser.Scene {
             this.initialY +
             this.initialVy * this.animationTime +
             0.5 * this.acceleration * (this.animationTime * this.animationTime);
-
 
         // encerra a animação ao atingir a posição final
         if (novaY >= 1900) {
@@ -425,7 +417,6 @@ class World extends Phaser.Scene {
             this.animating = false;
             return;
         }
-
 
         // move o player para a nova posição calculada
         this.player.setPosition(novaX, novaY);

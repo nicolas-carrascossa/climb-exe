@@ -65,6 +65,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.initCount = 0;
         this.readTime = 7;
         this.instructions = null;
+
+        this.escKey = this.input.keyboard.addKey('ESC');
     }
 
     preload() {
@@ -200,6 +202,13 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     update() {
         if(this.start) {
             this.moveCurrentObj()
+        }
+
+        // Permite sair do puzzle a qualquer momento com ESC e voltar para a cena World
+        if (Phaser.Input.Keyboard.JustDown(this.escKey)) {
+        this.musicPuzzle.stop();
+        this.scene.stop();
+        this.scene.wake('World');
         }
     }
 
