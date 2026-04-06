@@ -1372,7 +1372,22 @@ Já na próxima sprint, planejamos refinar o jogo, fazendo alguns ajustes estét
 
 ## 4.5. Revisão do MVP (sprint 5)
 
-_Descreva e ilustre aqui o desenvolvimento dos refinamentos e revisões da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar._
+
+Na sprint 5, resolvemos alguns bugs ainda presente no jogo, como um pequeno problema na trilha sonora e o travamento do jogo após sair de um dos puzzles da fase 3. Além disso, desenvolvemos algumas features estéticas ao jogo, como a adição de mais enfeites nas salas do escritório e a criação de uma tela de de créditos ao jogo. 
+
+### 4.5.1 Estética do jogo
+
+Resolvemos adicionar mais enfeites ao jogo, a fim de deixa-lo mais atrativo ao público alvo. Adicionamos um layout de setinhas na tela inicial do jogo, representando que o jogador pode utilizar essas teclas para movimentar seu personagem. Ainda na tela inicial, fizemos um novo botão de créditos, que leva o usuário a uma cena com a foto e o nome de todos os integrantes do grupo. 
+Ademais, adicionamos movimentação à exclamação que aparece em cima da porta quando o jogador avança de fase, assim ficando mais claro ao player qual é o próximo passo a ser seguido.
+
+### 4.5.2 Feedbacks do Playtest
+
+Após realizarmos o playtest, tanto com o público alvo, quanto com o próprio representante da IBM, fomos capazes de obter informações de suma importância para melhorar ao máximo a experiência do usuário no Climb.exe.
+Fizemos uma filtragem sobre quais feedbacks valiam a pena serem levados a frente e fizemos a aplicação das mais importantes em nosso projeto, como o aumento da hitbox da porta, o incremento do tempo dedicado a leitura do problema nos puzzles da fase 3 e a adição da funcionalidade de fechar o puzzle com a tecla "esc".
+
+### 4.5.3 Resolução de bugs
+
+A principal missão do grupo foi refinar o jogo e deixa-lo sem bugs para a melhor experiência do usuário final. Desta forma, grande parte do tempo dessa sprint foi dedicado à resolução dessas pequenas falhas técnicas. 
 
 # <a name="c5"></a>5. Testes
 
