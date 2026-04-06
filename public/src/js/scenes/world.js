@@ -374,6 +374,7 @@ class World extends Phaser.Scene {
             }
             this.player.setVelocityX(-100);
             this.player.anims.play('walk-lateral', true);
+            this.player.setFlip(false, false);
         } else {
             this.movePlayer();
             this.animPlayer();
