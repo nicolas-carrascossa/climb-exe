@@ -97,6 +97,7 @@ class World extends Phaser.Scene {
         this.load.audio('openDoor', './assets/audio/snd_elecdoor_open.wav');
         this.load.audio('interaction', './assets/audio/snd_select.wav');
         this.load.audio('bgMusic', './assets/audio/bgMusic.mp3');
+        this.load.audio('hehe', './assets/audio/hehe.mp3');
     }
 
     create() {
@@ -115,6 +116,8 @@ class World extends Phaser.Scene {
         const cam = this.cameras.main;
         this.registry.set('bgMusic', this.sound.add('bgMusic', { loop: true, volume: 1 }));
         this.registry.get('bgMusic').play();
+
+        this.hehe = this.sound.add('hehe', { loop: false, volume: 2 });
 
         const pauseEffect = this.cameras.main.postFX.addPixelate(16);
         // ── Transição de entrada 
@@ -334,6 +337,8 @@ class World extends Phaser.Scene {
             A: 'A', 
             S: 'S', 
             D: 'D', 
+            E: 'E',
+            H: 'H',
             back: 'ESC',
             up: 'UP',
             down: 'DOWN',
@@ -365,8 +370,17 @@ class World extends Phaser.Scene {
     }
 
     update() {
-        this.movePlayer();
-        this.animPlayer();
+        if(this.keyObjects.E.isDown && this.keyObjects.H.isDown) {
+            console.log('Hehe');
+            if(!this.hehe.isPlaying) {
+                this.hehe.play();
+            }
+            this.player.setVelocityX(-100);
+            this.player.anims.play('walk-lateral', true);
+        } else {
+            this.movePlayer();
+            this.animPlayer();
+        }
 
         if(Phaser.Input.Keyboard.JustDown(this.keyObjects.back)) {
             console.log('Voltando para o menu...');
