@@ -16,6 +16,7 @@ class Start extends Phaser.Scene {
         this.load.audio('bgMusic', './assets/audio/bgMusic.mp3');
         this.load.audio('startMusic', './assets/audio/startMusic.mp3');
         this.load.image('credits', './assets/img/creditos_button.png');
+        this.load.image('arrows', './assets/img/arrow_keys.png');
     }
 
     create() {
