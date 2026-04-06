@@ -145,6 +145,8 @@ class World extends Phaser.Scene {
             //     this.music.resume();
             // }
             // this.music.setVolume(1)
+            this.exclamationIcon.setVisible(false)
+            this.dialogIcon.setVisible(false)
             this.music.volume = 1
             // console.log(this.music.volume)
             if (this.skipResumeAnim) {
