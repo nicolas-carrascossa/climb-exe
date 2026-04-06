@@ -16,7 +16,7 @@ Climb.exe's
 - <a href="https://www.linkedin.com/in/melissa-d’angelo-0008a63a0/">Melissa Leonel D’Angelo</a> 
 - <a href="https://www.linkedin.com/in/nicolas-rigolin-carrascossa-4492b2261/">Nicolas Rigolin Carrascossa</a>
 - <a href="https://www.linkedin.com/in/van-carli/">Vanessa Carli Andrade</a> 
-- <a href="https://www.linkedin.com/in/vitor-lisboa-0b22833a9/">Vitor Medrado Lisboa</a>
+- <a href="https://www.linkedin.com/in/lisboavitor/">Vitor Medrado Lisboa</a>
 
 ## 👩‍🏫 Professores:
 ### Orientador(a) 
