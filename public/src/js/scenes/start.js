@@ -8,15 +8,15 @@ class Start extends Phaser.Scene {
 
     preload() {
         this.load.image('start', './assets/img/start_button.png');
-        this.load.image('resume', './assets/img/resumeButton.png');
+        this.load.image('resume', './assets/img/resume_button.png');
         this.load.image('background', './assets/img/start_screen.jpeg');
         this.load.image('title', './assets/img/start_title.png');
         this.load.image('options', './assets/img/options_button.png');
         this.load.image('wasd', './assets/img/wasd.png');
         this.load.audio('bgMusic', './assets/audio/bgMusic.mp3');
         this.load.audio('startMusic', './assets/audio/startMusic.mp3');
-        this.load.image('credits', './assets/img/creditos_button.png');
-        this.load.image('arrows', './public/assets/img/arrow_keys.png');
+        this.load.image('credits', './assets/img/credits_button.png');
+        this.load.image('arrows', './assets/img/arrow_keys.png');
     }
 
     create() {
@@ -47,8 +47,8 @@ class Start extends Phaser.Scene {
             this.scene.bringToTop('Options');
         });
 
-        const creditsButton = this.add.image(450, 412, 'credits').setInteractive();
-        creditsButton.setScale(0.285);
+        const creditsButton = this.add.image(450, 408, 'credits').setInteractive();
+        creditsButton.setScale(0.24);
         creditsButton.on('pointerdown', () => {
             console.log('Credits button clicked');
             this.scene.sleep();
