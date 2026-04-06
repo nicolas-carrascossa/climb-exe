@@ -51,7 +51,7 @@ class DialogScene extends Phaser.Scene {
       if (this.dialogIndex == this.DIALOG.length-1) {
         this.scene.stop();
         if(!this.puzzle && !this.npc) {
-          this.scene.wake("World");
+          this.scene.resume("World");
         } else {
           this.scene.launch(`PuzzleLevel${this.registry.get('role_index')}Scene`, {
             onEnd: this.onEnd,
