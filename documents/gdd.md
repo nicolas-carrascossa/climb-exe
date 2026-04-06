@@ -1370,10 +1370,6 @@ _Mais informações na seção 3.8_
 Tivemos um pequeno problema em relação a implementação da trilha sonora autoral e grande parte do nosso tempo foi alocada no desenvolvimento da fase 2 e 3. 
 Já na próxima sprint, planejamos refinar o jogo, fazendo alguns ajustes estéticos e resolvendo alguns bugs ainda presente em nosso jogo.
 
-### 4.4.7 Link do jogo na Web (deploy git pages):
-
-https://graduacao.pages.git.inteli.edu.br/2026-1a/t29/g05
-
 ## 4.5. Revisão do MVP (sprint 5)
 
 _Descreva e ilustre aqui o desenvolvimento dos refinamentos e revisões da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar._

@@ -2,8 +2,10 @@ image: node:lts
 
 pages:
   stage: deploy
+  script:
+    - echo "Deploying to GitLab Pages..."
   artifacts:
     paths:
-      - public
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+      - public/
+  only:
+    - main

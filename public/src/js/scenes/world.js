@@ -93,7 +93,7 @@ class World extends Phaser.Scene {
         this.load.spritesheet('FemaleB', './public/assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleA',   './public/assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleB',   './public/assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
-        this.load.spritesheet('exclamationG',   './public/assets/sprites/exclamationG.png',   { frameWidth: 1024, frameHeight: 1024 });
+        this.load.spritesheet('exclamationG',   './public/assets/sprites/exclamationG2.png',   { frameWidth: 32, frameHeight: 32 });
         this.load.audio('openDoor', './public/assets/audio/snd_elecdoor_open.wav');
         this.load.audio('interaction', './public/assets/audio/snd_select.wav');
         this.load.audio('bgMusic', './public/assets/audio/bgMusic.mp3');
@@ -303,6 +303,8 @@ class World extends Phaser.Scene {
             frameRate: 10,
             repeat: 0
         });
+
+        
 
         const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
         this.doors = doorObjects; // Armazena as portas para referência futura
@@ -690,7 +692,8 @@ class World extends Phaser.Scene {
             if (d.level === level_index) {
                 console.log(`Destrancando porta do nível ${level_index}`);
                 d.block = false;
-                this.add.sprite( d.x, d.y - 60, 'exclamationG').setScale(0.05).setDepth(200)
+                // this.add.sprite( d.x, d.y - 60, 'exclamationG').setScale(0.05).setDepth(200)
+                this.add.sprite( d.x, d.y - 60, 'exclamationG').setDepth(200)
                
                
             }
