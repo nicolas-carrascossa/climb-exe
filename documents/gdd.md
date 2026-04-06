@@ -749,25 +749,25 @@ renderPosition() {
     const dt = this.game.loop.delta / 1000;
     this.animationTime += dt;
     this.velocity = this.initialVy + this.acceleration * this.animationTime;
-    const novaX = this.player.x + this.velocityX * dt;
+    const newX = this.player.x + this.velocityX * dt;
 
-    const novaY =
+    const newY =
         this.initialY +
         this.initialVy * this.animationTime +
         0.5 * this.acceleration * (this.animationTime * this.animationTime);
     
-    if (novaY >= 1900) {
-        this.player.setPosition(novaX, novaY);
+    if (newY >= 1900) {
+        this.player.setPosition(newX, newY);
         this.velocity = 0;
         this.velocityX = 0;
         this.animating = false;
         return;
     }
 	
-        console.log("MU vx:", this.velocityX, "x:", novaX);
-        console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", novaY);
+        console.log("MU vx:", this.velocityX, "x:", newX);
+        console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", newY);
 
-    this.player.setPosition(novaX, novaY);
+    this.player.setPosition(newX, newY);
 }
 
     update()
@@ -783,7 +783,7 @@ renderPosition() {
     //resto do código...
 ```
 
-3.8.1 Atributos utilizados 
+### 3.8.1. Atributos utilizados 
 
 No constructor da cena são definidos :
 
@@ -805,7 +805,7 @@ Cada um dos atributos representa uma função específica que possibilita a apli
  
 - this.acceleration (a = 800): Aceleração vertical constante, em pixels por segundo
  
-- this.velocity (VoX = 200): Velocidade horizontal constante, em pixels por segundo
+- this.velocityX (VoX = 200): Velocidade horizontal constante, em pixels por segundo
  
 - this.animationTime : Tempo total desde o início da animação, em milissegundos
  
@@ -813,7 +813,7 @@ Cada um dos atributos representa uma função específica que possibilita a apli
 
 - this.initialVy :(VoY= 0) Velocidade vertical inicial do personagem, em pixels por segundo
 
-3.8.1.1 Funções matemáticas do movimento 
+### 3.8.2. Funções matemáticas do movimento 
 ```
 Vx = dX / dT
 X(T) = Xi + Vx * T
@@ -833,7 +833,7 @@ Vy(T) = aY * T
 Y(T) = Yo + aY * T * T * ½ 
 ```
 
-3.8.2 Cálculo do intervalo de tempo
+### 3.8.3. Cálculo do intervalo de tempo
 
 Para aplicar a animação é preciso calcular o tempo entre um frame em outro:
 
@@ -859,7 +859,7 @@ T=~ 0,71
 ```
 Portanto, o tempo total da animação é T= 0,71s.
 
-3.8.3 Atualização da velocidade vertical atual
+### 3.8.4. Atualização da velocidade vertical atual
 
 A velocidade vertical atual é atualizada por meio da seguinte linha:
 
@@ -868,27 +868,27 @@ this.velocity = this.initialVy + this.acceleration * this.animationTime;
 ```
 Essa equação corresponde a ( Vy(T) = aY * T ) => fórmula da velocidade de um corpo com aceleração constante. Dessa maneira, a velocidade vertical atual é calculada em qualquer instante. Com isso a velocidade vertical é atualizada e é mantida a coerência com o movimento
 
-3.8.4 Atualização da posição do personagem
+### 3.8.5. Atualização da posição do personagem
 
 Após calcular a velocidade a função calcula a nova posição do personagem por meio das seguintes linhas:
 ```javascript
     
-    const novaX = this.player.x + this.velocityX * dt;
+    const newX = this.player.x + this.velocityX * dt;
 
-    const novaY =
+    const newY =
         this.initialY +
         this.initialVy * this.animationTime +
         0.5 * this.acceleration * (this.animationTime * this.animationTime);
 ```
-'Const novaX' representa a posição X do personagem, calculada utilizando como princípio a fórmula ( X(T) = Xi + Vx * T ) e const novaY representa a posição Y do personagem, calculada utilizando como princípio a fórmula (S = So + Vo * T + a * t * t * ½). Com isso, novaX descreve um movimento uniforme, já que o personagem se desloca no eixo horizontal de forma constante e novay  descreve um movimento uniformemente variado, já que o personagem desloca no eixo vertical de forma acelerada
+'Const newX' representa a posição X do personagem, calculada utilizando como princípio a fórmula ( X(T) = Xi + Vx * T ) e const newY representa a posição Y do personagem, calculada utilizando como princípio a fórmula (S = So + Vo * T + a * t * t * ½). Com isso, newX descreve um movimento uniforme, já que o personagem se desloca no eixo horizontal de forma constante e newY  descreve um movimento uniformemente variado, já que o personagem desloca no eixo vertical de forma acelerada
 
-3.8.5 Condição de parada da animação
+### 3.8.6. Condição de parada da animação
 
 A animação é encerrada quando a coordenada Y é maior ou igual a 1900:
 
 ```javascript
-if (novaY >= 1900) {
-        this.player.setPosition(novaX, novaY);
+if (newY >= 1900) {
+        this.player.setPosition(newX, newY);
         this.velocity = 0;
         this.velocityX = 0;
         this.animating = false;
@@ -897,11 +897,11 @@ if (novaY >= 1900) {
 ```
 Quando essa condição é verdadeira, o personagem é fixado em sua posição, a velocidade vertical é definida como 0, a velocidade horizontal é definida como 0, a flag this.animating é definida como false, e o return  faz a função retornar.
 
-Além disso, durante a animação, 'console.log("MU vx:", this.velocityX, "x:", novaX)' e 'console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", novaY)'  fazem com que durante cada frame, o programa imprima no console os valores de posição e velocidade no eixo X, e aceleração, velocidade e posição no eixo Y, permitindo a verificação e validação do modelo matemático.
+Além disso, durante a animação, 'console.log("MU vx:", this.velocityX, "x:", newX)' e 'console.log("MUV a:", this.acceleration, "vy:", this.velocity, "y:", newY)'  fazem com que durante cada frame, o programa imprima no console os valores de posição e velocidade no eixo X, e aceleração, velocidade e posição no eixo Y, permitindo a verificação e validação do modelo matemático.
 
-Por fim,  'this.player.setPosition(novaX, novaY)'  faz com que o player seja movido para a posição final calculada (784, 1900).
+Por fim,  'this.player.setPosition(newX, newY)'  faz com que o player seja movido para a posição final calculada (784, 1900).
 
-3.8.6 Atualização no método update()
+### 3.8.7. Atualização no método update()
 
 No update()  a animação é controlada pela condicional:
 ```javascript
@@ -912,7 +912,7 @@ No update()  a animação é controlada pela condicional:
 ```
 Essa condicional verifica se a flag 'this.animating' é true, caso essa verificação seja de fato verdadeira, o método renderPosition() é chamado e a condição é retornada, assim garantindo que ela não continue sendo verificada
 
-3.8.7 Conclusão 
+### 3.8.8. Conclusão 
 
 A função 'renderPosition()' implementa a movimentação do personagem com base em princípios matemáticos da cinemática. O movimento horizontal é uniforme, enquanto o movimento vertical é uniformemente variado, descrito pela fórmula (Y(T) = Yo + aY * T * T * ½ ) Dessa forma, a animação simula um lançamento horizontal, no qual o personagem se desloca para a direita com velocidade constante e simultaneamente sofre aceleração vertical até atingir a posição final definida no cenário. 
 
@@ -959,7 +959,7 @@ As implementações a seguir detalham como a lógica de programação foi utiliz
 
 Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alteração de alguns elementos de design do nosso mapa como as cores, objetos, etc, além de adicionar um novo espaço que faz parte do nosso enredo: a secretaria.
 
-<img src="./assets/secretaria1.png" width="35%" ><br>
+<img src="./assets/img/secretaria.png" width="35%" ><br>
 <sup>Fonte: domínio gratuito e alterado pelos autores do grupo no Tiled </sup>
 
 </div>
@@ -990,12 +990,12 @@ Nesta parte, focamos na personalização da narrativa e no design da interação
 
 Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
 
-<img src="./assets/textbox_secretaria1.png" width="35%" ><br>
+<img src="./assets/img/textbox_secretaria.png" width="35%" ><br>
 <sup>Fonte: feito pelos autores do grupo no Tiled </sup>
 
 </div>
 
-<img src="./assets/nome_usuario.png" width="35%" ><br>
+<img src="./assets/img/nome_usuario.png" width="35%" ><br>
 <sup> Ferramenta para o usuário inserir um nickname </sup>
 
 ```
@@ -1073,7 +1073,7 @@ O desenvolvimento do Climb.exe na terceira sprint teve como finalidade o aprofun
 
 ### 4.3.1 Música de fundo
 
-<img src="./assets/img/menu_som.png" ><br>
+<img src="./assets/img/menu_som.png" width="70%"><br>
 <sup> Menu para ligar e desligar som e música do jogo </sup>
 
 Adicionamos ao Climb.exe uma dinâmica de som, implementada através de gerenciadores de áudio que permitem o controle de volume e execução de trilhas.
@@ -1086,7 +1086,7 @@ Buscando aprofundamento na questão de representatividade ao usuário, criamos u
 
 Ainda pecamos nesse aspecto, por não abarcar outras representações como tons de peles mais abrangentes e personagens PCDs. Planejamos adicionar esses personagens futuramente no nosso projeto.
 
-<img src="./assets/img/tela_personagens.png" ><br>
+<img src="./assets/img/tela_personagens.png" width="70%"><br>
 <sup> Menu para escolha do personagem </sup>
 
 ### 4.3.3 Menu de pause
@@ -1095,18 +1095,18 @@ Trouxemos um menu de pause que pode ser acionado clicando na tecla ESC. Essa tel
 
 Nessa tela também, faz-se presente um botão de options que abre o menu para ativar e desativar o som e a música. Além disso, essa tela conta com instruções dos botões úteis para os jogadores e a logo do jogo.
 
-<img src="./assets/img/menu_pause.png"  ><br>
+<img src="./assets/img/menu_pause.png" width="70%" ><br>
 <sup> Menu de pause</sup>
 
 ### 4.3.4 Tela de contextualização
 
 Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe.
 
-<img src="./assets/img/contexto1.png" width="70%" ><br>
+<img src="./assets/img/contexto1.png" width="50%" ><br>
 
 <sup> Primeira tela de contexto</sup>
 
-<img src="./assets/img/contexto2.png" width="70%" ><br>
+<img src="./assets/img/contexto2.png" width="50%" ><br>
 
 <sup> Segunda tela de contexto</sup>
 

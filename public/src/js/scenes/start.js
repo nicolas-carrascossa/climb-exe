@@ -100,6 +100,12 @@ class Start extends Phaser.Scene {
                 duration: 1000,
                 ease: 'Power2'
             });
+
+            if (this.registry.get('started')) {
+                startButton.setTexture('resume').setScale(0.232);
+            } else {
+                startButton.setTexture('start');
+            }
         });
 
         const style = {

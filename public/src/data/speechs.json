@@ -783,7 +783,7 @@
                         "type": "SENSIVEIS",
                         "feedback": {
                             "correct": "Isso! O rastreamento de localização individual é um risco ético alto.",
-                            "error": "Atenção! A geolocalização precisa pode revelar hábitos íntimos e endereços residenciais. Isso é considerado PII (Personally Identifiable Information) por inferência e deve ser tratado com segurança máxima."
+                            "error": "Atenção! A geolocalização pode revelar hábitos íntimos e endereços residenciais."
                         }
                     },
                     {

@@ -97,6 +97,7 @@ class World extends Phaser.Scene {
         this.load.audio('openDoor', './assets/audio/snd_elecdoor_open.wav');
         this.load.audio('interaction', './assets/audio/snd_select.wav');
         this.load.audio('bgMusic', './assets/audio/bgMusic.mp3');
+        this.load.audio('hehe', './assets/audio/hehe.mp3');
     }
 
     create() {
@@ -115,6 +116,8 @@ class World extends Phaser.Scene {
         const cam = this.cameras.main;
         this.registry.set('bgMusic', this.sound.add('bgMusic', { loop: true, volume: 1 }));
         this.registry.get('bgMusic').play();
+
+        this.hehe = this.sound.add('hehe', { loop: false, volume: 2 });
 
         const pauseEffect = this.cameras.main.postFX.addPixelate(16);
         // ── Transição de entrada 
@@ -291,7 +294,6 @@ class World extends Phaser.Scene {
                 repeat: -1
             });
         });
-
         
         this.anims.create({
             key: 'open_door',
@@ -313,8 +315,6 @@ class World extends Phaser.Scene {
             repeat: -1   // -1 = loop infinito; use 0 pra tocar uma vez
         });
 
-        
-
         const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
         this.doors = doorObjects; // Armazena as portas para referência futura
         doorObjects.forEach(door_obj => {
@@ -334,6 +334,8 @@ class World extends Phaser.Scene {
             A: 'A', 
             S: 'S', 
             D: 'D', 
+            E: 'E',
+            H: 'H',
             back: 'ESC',
             up: 'UP',
             down: 'DOWN',
@@ -365,8 +367,18 @@ class World extends Phaser.Scene {
     }
 
     update() {
-        this.movePlayer();
-        this.animPlayer();
+        if(this.keyObjects.E.isDown && this.keyObjects.H.isDown) {
+            console.log('Hehe');
+            if(!this.hehe.isPlaying) {
+                this.hehe.play();
+            }
+            this.player.setVelocityX(-100);
+            this.player.anims.play('walk-lateral', true);
+            this.player.setFlip(false, false);
+        } else {
+            this.movePlayer();
+            this.animPlayer();
+        }
 
         if(Phaser.Input.Keyboard.JustDown(this.keyObjects.back)) {
             console.log('Voltando para o menu...');
@@ -398,39 +410,33 @@ class World extends Phaser.Scene {
         // tempo do último frame em segundos
         const dt = this.game.loop.delta / 1000;
 
-
         // acumula o tempo total decorrido desde o início da animação
         this.animationTime += dt;
-
 
         // atualiza a velocidade vertical apenas para manter o valor coerente com o movimento
         this.velocity = this.initialVy + this.acceleration * this.animationTime;
 
-
         // movimento horizontal permanece uniforme
-        const novaX = this.player.x + this.velocityX * dt;
-
+        const newX = this.player.x + this.velocityX * dt;
 
         // aplica a fórmula horária da posição no eixo y:
         // y(t) = y0 + v0y*t + (1/2)*ay*t²
-        const novaY =
+        const newY =
             this.initialY +
             this.initialVy * this.animationTime +
             0.5 * this.acceleration * (this.animationTime * this.animationTime);
 
-
         // encerra a animação ao atingir a posição final
-        if (novaY >= 1900) {
-            this.player.setPosition(novaX, novaY);
+        if (newY >= 1900) {
+            this.player.setPosition(newX, newY);
             this.velocity = 0;
             this.velocityX = 0;
             this.animating = false;
             return;
         }
 
-
-        // move o player para a nova posição calculada
-        this.player.setPosition(novaX, novaY);
+        // move o player para a new posição calculada
+        this.player.setPosition(newX, newY);
     }
 
     changeRoleAnim() {
@@ -710,7 +716,7 @@ class World extends Phaser.Scene {
             }
         });
 
-        let warning = this.add.text(this.player.x - 100, this.player.y - 50, 'Nova porta destrancada!', {
+        let warning = this.add.text(this.player.x - 100, this.player.y - 50, 'new porta destrancada!', {
             fontSize: '14px',
             color: '#00ff00',
             backgroundColor: '#00000046',

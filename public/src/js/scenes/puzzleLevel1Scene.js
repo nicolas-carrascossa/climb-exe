@@ -23,6 +23,8 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     };
     this.HUD_SM = { ...this.HUD, fontSize: '15px' };
     this.HUD_LG = { ...this.HUD, fontSize: '26px' };
+
+    this.escKey = this.input.keyboard.addKey('ESC');
   }
 
   preload() {
@@ -98,10 +100,12 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     this.musicPuzzle.play(); // Toca a música do puzzle
   }
 
-  update() {
-    if(Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey('ESC'))) {
+  update() {  
+    // Permite sair do puzzle a qualquer momento com ESC e voltar para a cena World
+    if (Phaser.Input.Keyboard.JustDown(this.escKey)) {
+      this.musicPuzzle.stop();
       this.scene.stop();
-      this.scene.resume('World');
+      this.scene.wake('World');
     }
   }
 
