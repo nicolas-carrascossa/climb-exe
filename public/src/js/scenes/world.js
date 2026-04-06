@@ -113,8 +113,8 @@ class World extends Phaser.Scene {
         const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
         const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
         const cam = this.cameras.main;
-        this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
-        this.music.play()
+        this.registry.set('bgMusic', this.sound.add('bgMusic', { loop: true, volume: 1 }));
+        this.registry.get('bgMusic').play();
 
         const pauseEffect = this.cameras.main.postFX.addPixelate(16);
         // ── Transição de entrada 
@@ -135,7 +135,7 @@ class World extends Phaser.Scene {
             // if (this.music && this.music.isPlaying) {
             //     this.music.pause();
             // }
-            this.music.setVolume(0.2)
+            this.registry.get('bgMusic').pause();
             // console.log("pause: ")
             // console.log(this.music.volume)
         })
@@ -145,9 +145,9 @@ class World extends Phaser.Scene {
             //     this.music.resume();
             // }
             // this.music.setVolume(1)
+            this.registry.get('bgMusic').resume();
             this.exclamationIcon.setVisible(false)
             this.dialogIcon.setVisible(false)
-            this.music.volume = 1
             // console.log(this.music.volume)
             if (this.skipResumeAnim) {
                 this.skipResumeAnim = false; // reseta para o próximo uso normal
@@ -542,15 +542,10 @@ class World extends Phaser.Scene {
             dialog: speechs,
             onEnd: (sucess) => {
                 this.scene.resume('World');
-                this.subirVolume()
             },
             puzzle: puzzle, // Passa o nome da cena do puzzle para o diálogo
             npc: npc_obj // Passa o objeto NPC para o diálogo
         });
-    }
-
-    subirVolume() {
-        this.music.setVolume(1)
     }
 
     configureDoor(door) {
