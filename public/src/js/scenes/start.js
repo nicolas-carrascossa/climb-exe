@@ -15,6 +15,7 @@ class Start extends Phaser.Scene {
         this.load.image('wasd', './public/assets/img/wasd.png');
         this.load.audio('bgMusic', './public/assets/audio/bgMusic.mp3');
         this.load.audio('startMusic', './public/assets/audio/startMusic.mp3');
+        this.load.image('credits', './public/assets/img/creditos_button.png');
     }
 
     create() {
@@ -38,17 +39,24 @@ class Start extends Phaser.Scene {
         const optionsButton = this.add.image(450, 330, 'options').setInteractive();
         optionsButton.setScale(0.45);
         optionsButton.on('pointerdown', () => {
+            console.log('Options button clicked');
             this.scene.sleep();
             this.scene.run('Options');
             this.scene.bringToTop('Options');
         });
 
+        const creditsButton = this.add.image(450, 412, 'credits').setInteractive();
+        creditsButton.setScale(0.285);
+        creditsButton.on('pointerdown', () => {
+            console.log('Credits button clicked');
+            this.scene.sleep();
+            this.scene.run('Credits');
+            this.scene.bringToTop('Credits');
+        });
+
         const startButton = this.add.image(450, 250, 'start').setInteractive();
         startButton.setScale(0.5);
         startButton.on('pointerdown', () => {
-            // if (!this.registry.get('soundOff')) {
-            //     if (!this.music.isPlaying && !this.music.isPaused) this.music.play();
-            // }
             this.musicStart.stop();
 
             const cam = this.cameras.main;
@@ -74,7 +82,6 @@ class Start extends Phaser.Scene {
         });
 
         this.events.on('wake', () => {
-            // this.music.stop();
             if (!this.registry.get('soundOff')) {
                 this.musicStart.play();
             }
