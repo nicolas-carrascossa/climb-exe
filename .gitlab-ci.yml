@@ -2,9 +2,6 @@ image: node:lts
 
 pages:
   stage: deploy
-  script:
-    - mkdir -p public
-    - cp -r assets src documents index.html public/
   artifacts:
     paths:
       - public
