@@ -553,6 +553,9 @@ class World extends Phaser.Scene {
 
     configureDoor(door) {
         this.physics.add.existing(door, true);
+        door.exclamation = this.add.sprite(door.x, door.y - 60, 'exclamationG').setDepth(200);
+        door.firstClose = false;
+        door.exclamation.setVisible(false);
         door.body.setSize(64, 64);
         door.setScale(1.8, 2.2);
         door.y -= 4; // Ajusta a posição para centralizar o sprite
@@ -584,6 +587,11 @@ class World extends Phaser.Scene {
                 door.anims.stop();
                 door.anims.play('close_door', true);
                 door.once('animationcomplete', () => {
+                    if (!door.firstClose) {
+                        door.firstClose = true;
+                        door.exclamation.setVisible(false);
+                        return; // Ignora o primeiro evento de saída para evitar fechar a porta imediatamente após abrir
+                    }
                     door.setFrame(0);
                     door.opened = false;
                     door.body.checkCollision.none = false;
@@ -700,8 +708,8 @@ class World extends Phaser.Scene {
                 console.log(`Destrancando porta do nível ${level_index}`);
                 d.block = false;
                 // this.add.sprite( d.x, d.y - 60, 'exclamationG').setScale(0.05).setDepth(200)
-                const exc = this.add.sprite(d.x, d.y - 60, 'exclamationG').setDepth(200);
-                exc.play('exclamationG_anim');
+                d.exclamation.setVisible(true);
+                d.exclamation.play('exclamationG_anim');
             }
         });
 
