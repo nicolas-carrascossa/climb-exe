@@ -304,6 +304,13 @@ class World extends Phaser.Scene {
             repeat: 0
         });
 
+        this.anims.create({
+            key: 'exclamationG_anim',
+            frames: this.anims.generateFrameNumbers('exclamationG', { start: 0, end: 7 }),
+            frameRate: 10,
+            repeat: -1   // -1 = loop infinito; use 0 pra tocar uma vez
+        });
+
         
 
         const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
@@ -693,9 +700,8 @@ class World extends Phaser.Scene {
                 console.log(`Destrancando porta do nível ${level_index}`);
                 d.block = false;
                 // this.add.sprite( d.x, d.y - 60, 'exclamationG').setScale(0.05).setDepth(200)
-                this.add.sprite( d.x, d.y - 60, 'exclamationG').setDepth(200)
-               
-               
+                const exc = this.add.sprite(d.x, d.y - 60, 'exclamationG').setDepth(200);
+                exc.play('exclamationG_anim');
             }
         });
 
