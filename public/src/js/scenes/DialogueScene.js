@@ -45,8 +45,6 @@ class DialogScene extends Phaser.Scene {
    
     this._buildUI();
     this._showDialog(0);
-
-
     this.input.keyboard.on('keydown-ENTER', () => {
       if (this.inputMode) { this._confirmName(); return; }
       if (this.isTyping)  { this._skipType(); return; }
@@ -310,6 +308,10 @@ _typeText(text) {
 
 
   update() {
+    if(Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey('ESC'))) {
+      this.scene.stop();
+      this.scene.resume('World');
+    }
     if (this.inputMode && this.inputCursor.visible) {
       const val   = this.domInput.value.toUpperCase();
       const blink = Math.floor(this.time.now / 500) % 2 === 0 ? '▮' : ' ';

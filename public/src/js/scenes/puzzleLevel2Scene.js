@@ -73,6 +73,13 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.musicPuzzle.play(); // Toca a música do puzzle
   }
 
+  update() {
+    if(Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey('ESC'))) {
+      this.scene.stop();
+      this.scene.resume('World');
+    }
+  }
+
   createDropZones() {
     const CX = this.CX;
     const CY = this.CY;

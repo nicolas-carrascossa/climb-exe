@@ -202,6 +202,10 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     }
 
     update() {
+        if(Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey('ESC'))) {
+            this.scene.stop();
+            this.scene.resume('World');
+        }
         if(this.start) {
             this.moveCurrentObj()
         }
