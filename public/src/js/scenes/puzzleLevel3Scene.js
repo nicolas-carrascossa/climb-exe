@@ -132,6 +132,10 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             .setOrigin(0.5)
             .setDepth(5); // must be above button
 
+        const instructions = this.add.text(450, 370, 'A caixa verde representa o seu dado, mova-a para que ela possa cair na caixa com a classificação correta.', this.HUD_SM).setOrigin(0.5).setDepth(5);
+
+        const controls = this.add.image(450, 420, 'controls').setDepth(4).setScale(0.5);
+
         this.instructions = this.add.text(450, 370, 'Use Q/E para mover, SPACE para acelerar', this.HUD_SM)
             .setOrigin(0.5)
             .setDepth(5)
