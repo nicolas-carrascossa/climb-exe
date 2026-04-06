@@ -417,26 +417,26 @@ class World extends Phaser.Scene {
         this.velocity = this.initialVy + this.acceleration * this.animationTime;
 
         // movimento horizontal permanece uniforme
-        const novaX = this.player.x + this.velocityX * dt;
+        const newX = this.player.x + this.velocityX * dt;
 
         // aplica a fórmula horária da posição no eixo y:
         // y(t) = y0 + v0y*t + (1/2)*ay*t²
-        const novaY =
+        const newY =
             this.initialY +
             this.initialVy * this.animationTime +
             0.5 * this.acceleration * (this.animationTime * this.animationTime);
 
         // encerra a animação ao atingir a posição final
-        if (novaY >= 1900) {
-            this.player.setPosition(novaX, novaY);
+        if (newY >= 1900) {
+            this.player.setPosition(newX, newY);
             this.velocity = 0;
             this.velocityX = 0;
             this.animating = false;
             return;
         }
 
-        // move o player para a nova posição calculada
-        this.player.setPosition(novaX, novaY);
+        // move o player para a new posição calculada
+        this.player.setPosition(newX, newY);
     }
 
     changeRoleAnim() {
@@ -716,7 +716,7 @@ class World extends Phaser.Scene {
             }
         });
 
-        let warning = this.add.text(this.player.x - 100, this.player.y - 50, 'Nova porta destrancada!', {
+        let warning = this.add.text(this.player.x - 100, this.player.y - 50, 'new porta destrancada!', {
             fontSize: '14px',
             color: '#00ff00',
             backgroundColor: '#00000046',
