@@ -8,15 +8,15 @@ class Options extends Phaser.Scene {
         this.musicOff = false
     }
     preload() {
-        this.load.image('start', './public/assets/img/start_button.png');
-        this.load.image('background', './public/assets/img/start_screen.jpeg');
-        this.load.image('title', './public/assets/img/start_title.png');
-        this.load.image('options', './public/assets/img/options_button.png');
-        this.load.image('soundOn', './public/assets/img/soundOn.png');
-        this.load.image('soundOff', './public/assets/img/soundOff.png');
-        this.load.image('soundLabel', './public/assets/img/soundLabel.png');
-        this.load.image('musicLabel', './public/assets/img/musicLabel.png');
-        this.load.image('backButton', './public/assets/img/backButton.png');
+        this.load.image('start', './assets/img/start_button.png');
+        this.load.image('background', './assets/img/start_screen.jpeg');
+        this.load.image('title', './assets/img/start_title.png');
+        this.load.image('options', './assets/img/options_button.png');
+        this.load.image('soundOn', './assets/img/soundOn.png');
+        this.load.image('soundOff', './assets/img/soundOff.png');
+        this.load.image('soundLabel', './assets/img/soundLabel.png');
+        this.load.image('musicLabel', './assets/img/musicLabel.png');
+        this.load.image('backButton', './assets/img/backButton.png');
     }
     create() {
         this.soundOff = typeof this.registry.get('soundOff') === 'boolean' ? this.registry.get('soundOff') : false;

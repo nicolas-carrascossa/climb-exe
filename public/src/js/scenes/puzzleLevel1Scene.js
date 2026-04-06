@@ -26,10 +26,10 @@ class PuzzleLevel1Scene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.audio('positiveFeedback', './public/assets/audio/large_positive_feedback.mp3');
-    this.load.audio('negativeFeedback', './public/assets/audio/negative_feedback.mp3');
-    this.load.audio('halfRightFeedback', './public/assets/audio/half_right_feedback.mp3');
-    this.load.audio('puzzleMusic', './public/assets/audio/puzzle.mp3'); // Carrega a música do puzzle
+    this.load.audio('positiveFeedback', './assets/audio/large_positive_feedback.mp3');
+    this.load.audio('negativeFeedback', './assets/audio/negative_feedback.mp3');
+    this.load.audio('halfRightFeedback', './assets/audio/half_right_feedback.mp3');
+    this.load.audio('puzzleMusic', './assets/audio/puzzle.mp3'); // Carrega a música do puzzle
   }
 
   create() {

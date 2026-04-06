@@ -5,8 +5,8 @@ class Credits extends Phaser.Scene {
         });
     }
     preload() {
-        this.load.image('sceneCredits', './public/assets/img/sceneCredits.png');
-        this.load.image('backButton', './public/assets/img/backButton.png');
+        this.load.image('sceneCredits', './assets/img/sceneCredits.png');
+        this.load.image('backButton', './assets/img/backButton.png');
     }
     create() {
         this.add.image(450, 300, 'sceneCredits').setScale(0.2);
