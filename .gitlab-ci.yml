@@ -2,6 +2,8 @@ image: node:lts
 
 pages:
   stage: deploy
+  script:
+    - echo "Deploying to GitLab Pages..."
   artifacts:
     paths:
       - public
