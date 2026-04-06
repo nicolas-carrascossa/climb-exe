@@ -20,20 +20,23 @@ class Start extends Phaser.Scene {
     }
 
     create() {
+        this.events.on('wake', () => {
+            this.registry.get('musicStart').resume();
+        });
         this.scene.launch('World');
         this.scene.get('World').events.once('create', () => {
             this.scene.pause('World');
             this.scene.bringToTop('Start');
         });
         
-        this.musicStart = this.sound.add('startMusic', { loop: true, volume: 0.3 });
+        // this.musicStart = this.sound.add('startMusic', { loop: true, volume: 0.3 });
+        this.registry.set('musicStart', this.sound.add('startMusic', { loop: true, volume: 1 }));
+        this.registry.get('musicStart').play();
 
-        if (!this.registry.get('soundOff')) {
-            this.musicStart.play();
-        }
-
-        this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
-        this.registry.set('bgMusic', this.music); // Armazena a instância da música no registro
+        // this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
+        this.registry.set('bgMusic', this.sound.add('bgMusic', { loop: true, volume: 1 })); // Armazena a instância da música no registro
+        this.registry.get('bgMusic').play(); // Toca a música de fundo
+        this.registry.get('bgMusic').pause();
         const title = this.add.image(450, 100, 'title').setScale(1);
         const wasd = this.add.image(100, 460, 'wasd').setScale(0.08);
         const arrows = this.add.image(165, 460, 'arrows').setScale(0.08);
@@ -59,7 +62,7 @@ class Start extends Phaser.Scene {
         const startButton = this.add.image(450, 250, 'start').setInteractive();
         startButton.setScale(0.5);
         startButton.on('pointerdown', () => {
-            this.musicStart.stop();
+            this.registry.get('musicStart').stop();
 
             const cam = this.cameras.main;
             const pixel = cam.postFX.addPixelate(16);
@@ -85,7 +88,7 @@ class Start extends Phaser.Scene {
 
         this.events.on('wake', () => {
             if (!this.registry.get('soundOff')) {
-                this.musicStart.play();
+                this.registry.get('musicStart').play();
             }
             this.cameras.main.postFX.clear();
             const pixel = this.cameras.main.postFX.addPixelate(16);

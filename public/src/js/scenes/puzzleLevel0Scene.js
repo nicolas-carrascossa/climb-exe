@@ -104,6 +104,13 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     this.musicPuzzle.play();
   }
 
+  update() {
+    if(Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey('ESC'))) {
+      this.scene.stop();
+      this.scene.resume('World');
+    }
+  }
+
   _drawSlot(active) {
     const CX = this.CX;
     const Y  = this.SLOT_Y;

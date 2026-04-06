@@ -113,8 +113,8 @@ class World extends Phaser.Scene {
         const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
         const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
         const cam = this.cameras.main;
-        this.music = this.sound.add('bgMusic', { loop: true, volume: 1 });
-        this.music.play()
+        this.registry.set('bgMusic', this.sound.add('bgMusic', { loop: true, volume: 1 }));
+        this.registry.get('bgMusic').play();
 
         const pauseEffect = this.cameras.main.postFX.addPixelate(16);
         // ── Transição de entrada 
@@ -135,7 +135,7 @@ class World extends Phaser.Scene {
             // if (this.music && this.music.isPlaying) {
             //     this.music.pause();
             // }
-            this.music.setVolume(0.2)
+            this.registry.get('bgMusic').pause();
             // console.log("pause: ")
             // console.log(this.music.volume)
         })
@@ -145,7 +145,9 @@ class World extends Phaser.Scene {
             //     this.music.resume();
             // }
             // this.music.setVolume(1)
-            this.music.volume = 1
+            this.registry.get('bgMusic').resume();
+            this.exclamationIcon.setVisible(false)
+            this.dialogIcon.setVisible(false)
             // console.log(this.music.volume)
             if (this.skipResumeAnim) {
                 this.skipResumeAnim = false; // reseta para o próximo uso normal
@@ -531,19 +533,17 @@ class World extends Phaser.Scene {
             dialog: speechs,
             onEnd: (sucess) => {
                 this.scene.resume('World');
-                this.subirVolume()
             },
             puzzle: puzzle, // Passa o nome da cena do puzzle para o diálogo
             npc: npc_obj // Passa o objeto NPC para o diálogo
         });
     }
 
-    subirVolume() {
-        this.music.setVolume(1)
-    }
-
     configureDoor(door) {
         this.physics.add.existing(door, true);
+        door.exclamation = this.add.sprite(door.x, door.y - 60, 'exclamationG').setDepth(200);
+        door.firstClose = false;
+        door.exclamation.setVisible(false);
         door.body.setSize(64, 64);
         door.setScale(1.8, 2.2);
         door.y -= 4; // Ajusta a posição para centralizar o sprite
@@ -575,6 +575,11 @@ class World extends Phaser.Scene {
                 door.anims.stop();
                 door.anims.play('close_door', true);
                 door.once('animationcomplete', () => {
+                    if (!door.firstClose) {
+                        door.firstClose = true;
+                        door.exclamation.setVisible(false);
+                        return; // Ignora o primeiro evento de saída para evitar fechar a porta imediatamente após abrir
+                    }
                     door.setFrame(0);
                     door.opened = false;
                     door.body.checkCollision.none = false;
@@ -691,8 +696,8 @@ class World extends Phaser.Scene {
                 console.log(`Destrancando porta do nível ${level_index}`);
                 d.block = false;
                 // this.add.sprite( d.x, d.y - 60, 'exclamationG').setScale(0.05).setDepth(200)
-                const exc = this.add.sprite(d.x, d.y - 60, 'exclamationG').setDepth(200);
-                exc.play('exclamationG_anim');
+                d.exclamation.setVisible(true);
+                d.exclamation.play('exclamationG_anim');
             }
         });
 
