@@ -783,7 +783,7 @@ renderPosition() {
     //resto do código...
 ```
 
-## 3.8.1. Atributos utilizados 
+### 3.8.1. Atributos utilizados 
 
 No constructor da cena são definidos :
 
@@ -813,7 +813,7 @@ Cada um dos atributos representa uma função específica que possibilita a apli
 
 - this.initialVy :(VoY= 0) Velocidade vertical inicial do personagem, em pixels por segundo
 
-## 3.8.2. Funções matemáticas do movimento 
+### 3.8.2. Funções matemáticas do movimento 
 ```
 Vx = dX / dT
 X(T) = Xi + Vx * T
@@ -833,7 +833,7 @@ Vy(T) = aY * T
 Y(T) = Yo + aY * T * T * ½ 
 ```
 
-## 3.8.3. Cálculo do intervalo de tempo
+### 3.8.3. Cálculo do intervalo de tempo
 
 Para aplicar a animação é preciso calcular o tempo entre um frame em outro:
 
@@ -859,7 +859,7 @@ T=~ 0,71
 ```
 Portanto, o tempo total da animação é T= 0,71s.
 
-## 3.8.4. Atualização da velocidade vertical atual
+### 3.8.4. Atualização da velocidade vertical atual
 
 A velocidade vertical atual é atualizada por meio da seguinte linha:
 
@@ -868,7 +868,7 @@ this.velocity = this.initialVy + this.acceleration * this.animationTime;
 ```
 Essa equação corresponde a ( Vy(T) = aY * T ) => fórmula da velocidade de um corpo com aceleração constante. Dessa maneira, a velocidade vertical atual é calculada em qualquer instante. Com isso a velocidade vertical é atualizada e é mantida a coerência com o movimento
 
-## 3.8.5. Atualização da posição do personagem
+### 3.8.5. Atualização da posição do personagem
 
 Após calcular a velocidade a função calcula a nova posição do personagem por meio das seguintes linhas:
 ```javascript
@@ -882,7 +882,7 @@ Após calcular a velocidade a função calcula a nova posição do personagem po
 ```
 'Const novaX' representa a posição X do personagem, calculada utilizando como princípio a fórmula ( X(T) = Xi + Vx * T ) e const novaY representa a posição Y do personagem, calculada utilizando como princípio a fórmula (S = So + Vo * T + a * t * t * ½). Com isso, novaX descreve um movimento uniforme, já que o personagem se desloca no eixo horizontal de forma constante e novay  descreve um movimento uniformemente variado, já que o personagem desloca no eixo vertical de forma acelerada
 
-## 3.8.6. Condição de parada da animação
+### 3.8.6. Condição de parada da animação
 
 A animação é encerrada quando a coordenada Y é maior ou igual a 1900:
 
@@ -901,7 +901,7 @@ Além disso, durante a animação, 'console.log("MU vx:", this.velocityX, "x:", 
 
 Por fim,  'this.player.setPosition(novaX, novaY)'  faz com que o player seja movido para a posição final calculada (784, 1900).
 
-## 3.8.7. Atualização no método update()
+### 3.8.7. Atualização no método update()
 
 No update()  a animação é controlada pela condicional:
 ```javascript
@@ -912,7 +912,7 @@ No update()  a animação é controlada pela condicional:
 ```
 Essa condicional verifica se a flag 'this.animating' é true, caso essa verificação seja de fato verdadeira, o método renderPosition() é chamado e a condição é retornada, assim garantindo que ela não continue sendo verificada
 
-## 3.8.8. Conclusão 
+### 3.8.8. Conclusão 
 
 A função 'renderPosition()' implementa a movimentação do personagem com base em princípios matemáticos da cinemática. O movimento horizontal é uniforme, enquanto o movimento vertical é uniformemente variado, descrito pela fórmula (Y(T) = Yo + aY * T * T * ½ ) Dessa forma, a animação simula um lançamento horizontal, no qual o personagem se desloca para a direita com velocidade constante e simultaneamente sofre aceleração vertical até atingir a posição final definida no cenário. 
 
