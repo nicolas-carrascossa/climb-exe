@@ -712,11 +712,11 @@ class World extends Phaser.Scene {
     }
 
     async loadSpeechs() {
-        this.speechs = await fetch('./public/src/data/speechs.json').then(res => res.json());
+        this.speechs = await fetch('./src/data/speechs.json').then(res => res.json());
     }
 
     async loadRoles() {
-        this.rolesData = await fetch('./public/src/data/roles.json').then(res => res.json());
+        this.rolesData = await fetch('./src/data/roles.json').then(res => res.json());
     }
 
 }
