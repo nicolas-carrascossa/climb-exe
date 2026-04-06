@@ -102,7 +102,7 @@ class DialogScene extends Phaser.Scene {
 
 
   preload(){
-    this.load.audio('typeText', './public/assets/audio/snd_txtal.wav');
+    this.load.audio('typeText', './assets/audio/snd_txtal.wav');
   }
 
 
