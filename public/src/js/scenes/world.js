@@ -93,7 +93,7 @@ class World extends Phaser.Scene {
         this.load.spritesheet('FemaleB', './assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleA',   './assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleB',   './assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
-        this.load.spritesheet('exclamationG',   './assets/sprites/exclamationG2.png',   { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet('exclamationG',   './assets/sprites/exclamationG.png',   { frameWidth: 32, frameHeight: 32 });
         this.load.audio('openDoor', './assets/audio/snd_elecdoor_open.wav');
         this.load.audio('interaction', './assets/audio/snd_select.wav');
         this.load.audio('bgMusic', './assets/audio/bgMusic.mp3');
