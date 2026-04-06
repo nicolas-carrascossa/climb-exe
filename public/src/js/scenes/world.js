@@ -35,7 +35,7 @@ class World extends Phaser.Scene {
     }
 
     preload() {
-        this.load.tilemapTiledJSON('tutorial', './public/assets/mapas/tutorial/tutorial.json');
+        this.load.tilemapTiledJSON('tutorial', './assets/mapas/tutorial/tutorial.json');
         this.loadSpeechs().then(() => {
             // console.log('Speechs carregados:', this.speechs);
         })
@@ -43,60 +43,60 @@ class World extends Phaser.Scene {
             // console.log('Roles carregados:', this.rolesData);
         })
 
-        this.load.spritesheet('player', './public/assets/sprites/female_character.png', {
+        this.load.spritesheet('player', './assets/sprites/female_character.png', {
             frameWidth: 32,
             frameHeight: 48
         });
 
-        this.load.spritesheet('boss', './public/assets/sprites/officesprites/WorkerSheetBrownWhite.png', { //mudar e ajustar para sprite da secretaria
+        this.load.spritesheet('boss', './assets/sprites/officesprites/WorkerSheetBrownWhite.png', { //mudar e ajustar para sprite da secretaria
             frameWidth: 32,
             frameHeight: 32
         });
 
-        this.load.image('modern-edits-a5', './public/assets/mapas/tutorial/modern-edits-a5.png');
-        this.load.image('INTERIOR MODERNO B', './public/assets/mapas/tutorial/INTERIOR MODERNO B.png');
-        this.load.image('modern-edits-b', './public/assets/mapas/tutorial/modern-edits-b.png');
-        this.load.image('tilesets_modern___mack_by_milkian_dbz1aoz', './public/assets/mapas/tutorial/tilesets_modern___mack_by_milkian_dbz1aoz.png');
-        this.load.image('INTERIOR MODERNO C', './public/assets/mapas/tutorial/INTERIOR MODERNO C.png');
-        this.load.image('tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj', './public/assets/mapas/tutorial/tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj.png');
-        this.load.image('Interiors_free_32x32', './public/assets/mapas/tutorial/Interiors_free_32x32.png');
-        this.load.image('Room_Builder_free_32x32', './public/assets/mapas/tutorial/Room_Builder_free_32x32.png');
-        this.load.image('bulb', './public/assets/sprites/Bulb.png');
-        this.load.spritesheet('glass_door', './public/assets/sprites/door.png', {
+        this.load.image('modern-edits-a5', './assets/mapas/tutorial/modern-edits-a5.png');
+        this.load.image('INTERIOR MODERNO B', './assets/mapas/tutorial/INTERIOR MODERNO B.png');
+        this.load.image('modern-edits-b', './assets/mapas/tutorial/modern-edits-b.png');
+        this.load.image('tilesets_modern___mack_by_milkian_dbz1aoz', './assets/mapas/tutorial/tilesets_modern___mack_by_milkian_dbz1aoz.png');
+        this.load.image('INTERIOR MODERNO C', './assets/mapas/tutorial/INTERIOR MODERNO C.png');
+        this.load.image('tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj', './assets/mapas/tutorial/tilesets_fsm_rm2k3_para_vx_ace__set_escritorio_by_milkian_darwtlj.png');
+        this.load.image('Interiors_free_32x32', './assets/mapas/tutorial/Interiors_free_32x32.png');
+        this.load.image('Room_Builder_free_32x32', './assets/mapas/tutorial/Room_Builder_free_32x32.png');
+        this.load.image('bulb', './assets/sprites/Bulb.png');
+        this.load.spritesheet('glass_door', './assets/sprites/door.png', {
             frameWidth: 64,
             frameHeight: 64
         });
-        this.load.spritesheet('Secretaria', './public/assets/sprites/npcs/secretary.png', {
+        this.load.spritesheet('Secretaria', './assets/sprites/npcs/secretary.png', {
             frameWidth: 32,
             frameHeight: 48
         });
-        this.load.spritesheet('Luiz', './public/assets/sprites/npcs/luiz.png', {
+        this.load.spritesheet('Luiz', './assets/sprites/npcs/luiz.png', {
             frameWidth: 32,
             frameHeight: 48
         });
-        this.load.spritesheet('Vitor', './public/assets/sprites/npcs/vitor.png', {
+        this.load.spritesheet('Vitor', './assets/sprites/npcs/vitor.png', {
             frameWidth: 32,
             frameHeight: 48
         });
-        this.load.spritesheet('Leo', './public/assets/sprites/npcs/mentor.png', {
+        this.load.spritesheet('Leo', './assets/sprites/npcs/mentor.png', {
             frameWidth: 32,
             frameHeight: 48
         });
 
-        this.load.spritesheet('general', './public/assets/sprites/npcs/general.png', {
+        this.load.spritesheet('general', './assets/sprites/npcs/general.png', {
             frameWidth: 32,
             frameHeight: 48
         });
-        this.load.image('exclamation', './public/assets/sprites/exclamation.png');
-        this.load.image('dialogIcon', './public/assets/sprites/dialogIcon.png');
-        this.load.spritesheet('FemaleA', './public/assets/sprites/femaleASpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
-        this.load.spritesheet('FemaleB', './public/assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
-        this.load.spritesheet('MaleA',   './public/assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
-        this.load.spritesheet('MaleB',   './public/assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
-        this.load.spritesheet('exclamationG',   './public/assets/sprites/exclamationG2.png',   { frameWidth: 32, frameHeight: 32 });
-        this.load.audio('openDoor', './public/assets/audio/snd_elecdoor_open.wav');
-        this.load.audio('interaction', './public/assets/audio/snd_select.wav');
-        this.load.audio('bgMusic', './public/assets/audio/bgMusic.mp3');
+        this.load.image('exclamation', './assets/sprites/exclamation.png');
+        this.load.image('dialogIcon', './assets/sprites/dialogIcon.png');
+        this.load.spritesheet('FemaleA', './assets/sprites/femaleASpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('FemaleB', './assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleA',   './assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleB',   './assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('exclamationG',   './assets/sprites/exclamationG.png',   { frameWidth: 32, frameHeight: 32 });
+        this.load.audio('openDoor', './assets/audio/snd_elecdoor_open.wav');
+        this.load.audio('interaction', './assets/audio/snd_select.wav');
+        this.load.audio('bgMusic', './assets/audio/bgMusic.mp3');
     }
 
     create() {
@@ -712,11 +712,11 @@ class World extends Phaser.Scene {
     }
 
     async loadSpeechs() {
-        this.speechs = await fetch('./public/src/data/speechs.json').then(res => res.json());
+        this.speechs = await fetch('./src/data/speechs.json').then(res => res.json());
     }
 
     async loadRoles() {
-        this.rolesData = await fetch('./public/src/data/roles.json').then(res => res.json());
+        this.rolesData = await fetch('./src/data/roles.json').then(res => res.json());
     }
 
 }

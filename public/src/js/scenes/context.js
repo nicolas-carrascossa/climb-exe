@@ -10,10 +10,10 @@ class Context extends Phaser.Scene {
     }
 
     preload() {
-        this.load.audio('typing1', './public/assets/audio/typing1.mp3');
-        this.load.audio('typing2', './public/assets/audio/typing2.mp3');
-        this.load.audio('typing3', './public/assets/audio/typing3.mp3');
-        this.load.audio('typing4', './public/assets/audio/typing4.mp3');
+        this.load.audio('typing1', './assets/audio/typing1.mp3');
+        this.load.audio('typing2', './assets/audio/typing2.mp3');
+        this.load.audio('typing3', './assets/audio/typing3.mp3');
+        this.load.audio('typing4', './assets/audio/typing4.mp3');
     }
  
     create() {
@@ -21,7 +21,7 @@ class Context extends Phaser.Scene {
         this.typing1 = this.sound.add('typing1', { volume: 0.6 });
         this.typing2 = this.sound.add('typing2', { volume: 0.6 });
         this.typing3 = this.sound.add('typing3', { volume: 0.6 });
-        this.typing4 = this.sound.add('typing3', { volume: 0.6 });
+        this.typing4 = this.sound.add('typing4', { volume: 0.6 });
 
         this.audio = [this.typing1, this.typing2, this.typing3, this.typing4];
 

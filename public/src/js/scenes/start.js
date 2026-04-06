@@ -7,15 +7,15 @@ class Start extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('start', './public/assets/img/start_button.png');
-        this.load.image('resume', './public/assets/img/resumeButton.png');
-        this.load.image('background', './public/assets/img/start_screen.jpeg');
-        this.load.image('title', './public/assets/img/start_title.png');
-        this.load.image('options', './public/assets/img/options_button.png');
-        this.load.image('wasd', './public/assets/img/wasd.png');
-        this.load.audio('bgMusic', './public/assets/audio/bgMusic.mp3');
-        this.load.audio('startMusic', './public/assets/audio/startMusic.mp3');
-        this.load.image('credits', './public/assets/img/credits_button.png');
+        this.load.image('start', './assets/img/start_button.png');
+        this.load.image('resume', './assets/img/resumeButton.png');
+        this.load.image('background', './assets/img/start_screen.jpeg');
+        this.load.image('title', './assets/img/start_title.png');
+        this.load.image('options', './assets/img/options_button.png');
+        this.load.image('wasd', './assets/img/wasd.png');
+        this.load.audio('bgMusic', './assets/audio/bgMusic.mp3');
+        this.load.audio('startMusic', './assets/audio/startMusic.mp3');
+        this.load.image('credits', './assets/img/creditos_button.png');
         this.load.image('arrows', './public/assets/img/arrow_keys.png');
     }
 

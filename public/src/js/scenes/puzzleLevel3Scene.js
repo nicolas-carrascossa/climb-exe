@@ -68,15 +68,16 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     }
 
     preload() {
-        this.load.tilemapTiledJSON('Puzzle3', './public/assets/mapas/puzzle3/puzzle3Map.json');
+        this.load.tilemapTiledJSON('Puzzle3', './assets/mapas/puzzle3/puzzle3Map.json');
 
-        this.load.image('factoryTiles',  './public/assets/mapas/puzzle3/factoryTiles.png');
-        this.load.image('monitorTiles',  './public/assets/mapas/puzzle3/monitorTiles.png');
+        this.load.image('factoryTiles',  './assets/mapas/puzzle3/factoryTiles.png');
+        this.load.image('monitorTiles',  './assets/mapas/puzzle3/monitorTiles.png');
 
-        this.load.audio('puzzleMusic', './public/assets/audio/puzzle.mp3'); // Carrega a música do puzzle
-        this.load.image('greenCrate', './public/assets/mapas/puzzle3/greenCrate.png');
-        this.load.image('yellowCrate', './public/assets/mapas/puzzle3/yellowCrate.png');
-        this.load.image('redCrate', './public/assets/mapas/puzzle3/redCrate.png');
+        this.load.audio('puzzleMusic', './assets/audio/puzzle.mp3'); // Carrega a música do puzzle
+        this.load.image('greenCrate', './assets/mapas/puzzle3/greenCrate.png');
+        this.load.image('yellowCrate', './assets/mapas/puzzle3/yellowCrate.png');
+        this.load.image('redCrate', './assets/mapas/puzzle3/redCrate.png');
+        this.load.image('controls', './assets/sprites/puzzle3_controls.png');
     }
 
     create() {

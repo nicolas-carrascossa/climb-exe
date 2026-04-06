@@ -4,10 +4,10 @@ export default class CharacterScene extends Phaser.Scene {
     }
 
     preload() { 
-        this.load.spritesheet('FemaleA', './public/assets/sprites/femaleASpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
-        this.load.spritesheet('FemaleB', './public/assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
-        this.load.spritesheet('MaleA',   './public/assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
-        this.load.spritesheet('MaleB',   './public/assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('FemaleA', './assets/sprites/femaleASpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('FemaleB', './assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleA',   './assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
+        this.load.spritesheet('MaleB',   './assets/sprites/maleBSpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
     }
 
     create() {
