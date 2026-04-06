@@ -35,6 +35,7 @@ class Start extends Phaser.Scene {
         this.registry.set('bgMusic', this.music); // Armazena a instância da música no registro
         const title = this.add.image(450, 100, 'title').setScale(1);
         const wasd = this.add.image(100, 460, 'wasd').setScale(0.08);
+        const arrows = this.add.image(165, 460, 'arrows').setScale(0.08);
 
         const optionsButton = this.add.image(450, 330, 'options').setInteractive();
         optionsButton.setScale(0.45);
@@ -109,9 +110,9 @@ class Start extends Phaser.Scene {
             shadow: { offsetX: 0, offsetY: 0, color: '#6e6bc66a', blur: 10, fill: true }
         };
 
-        this.add.text(20, 375, 'Interagir : "E"', style);
+        this.add.text(20, 375, 'Interagir : Tecla "E"', style);
         this.add.text(20, 425, 'Andar : ', style);
-        this.add.text(20, 400, 'Pular Dialogo : "Enter"', style);
+        this.add.text(20, 400, 'Pular Dialogo : Tecla "Enter"', style);
     }
 }
 
