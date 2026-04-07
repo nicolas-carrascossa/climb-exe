@@ -54,13 +54,15 @@ O Climb.Exe valoriza a diversidade e a inclusão, oferecendo diferentes tipos de
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-- <b>assets</b>: aqui estão os arquivos relacionados a elementos não-estruturados deste repositório, como imagens.
-
 - <b>document</b>: aqui estão todos os documentos do projeto, como o Game Development Document (GDD) bem como documentos complementares, na pasta "other".
 
-- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto do jogo.
+- <b>public</b>: Todo o código fonte criado para o desenvolvimento do projeto do jogo, além dos arquivos de mídia usados na execução do jogo.
 
 - <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto e o jogo (o mesmo que você está lendo agora).
+
+- <b>.gitignore</b>: arquivo que o lista os arquivos e pastas a serem ignorados pelo git ao adicionar arquivos aos commits
+
+- <b>.gitlab-ci.yml</b>: arquivo com as configurações para deploy e build via gitlab
 
 ## 🔧 Como executar o código
 
