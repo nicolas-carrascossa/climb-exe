@@ -67,6 +67,12 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.instructions = null;
 
         this.escKey = this.input.keyboard.addKey('ESC');
+        this.overlay = null;
+        this.btn = null;
+        this.label = null;
+        this.controls = null;
+        this.puzzleTittle = null;
+        this.context = null;
     }
 
     preload() {
@@ -113,30 +119,28 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             });
         }
 
-        let puzzleTittle = this.add.text(this.CX, this.CY, 'Puzzle 3: Filtragem de Dados', this.HUD_LG)
+        this.puzzleTittle = this.add.text(this.CX, this.CY, 'Puzzle 3: Filtragem de Dados', this.HUD_LG)
             .setOrigin(0.5)
             .setDepth(10);
 
         console.log(this.data)
-        let context = this.add.text(this.CX, this.CY+30, this.data.context, this.CONTEXT).setOrigin(0.5, 0).setDepth(10)
+        this.context = this.add.text(this.CX, this.CY+30, this.data.context, this.CONTEXT).setOrigin(0.5, 0).setDepth(10)
 
         this.timer = this.add.text(450, 255, "", this.HUD_LG).setOrigin(0.5,0.5).setDepth(10)
 
-        let overlay = this.add.rectangle(0, 0, 900, 510, 0x000000, 0.88).setOrigin(0).setDepth(3);
+        this.overlay = this.add.rectangle(0, 0, 900, 510, 0x000000, 0.88).setOrigin(0).setDepth(3);
 
         this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 }); // Adiciona a música do puzzle com loop
 
-        const btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
+        this.btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
             .setInteractive()
             .setDepth(4); // must be above overlay (depth 3)
 
-        const label = this.add.text(450, 300, 'Start', this.HUD)
+        this.label = this.add.text(450, 300, 'Start', this.HUD)
             .setOrigin(0.5)
             .setDepth(5); // must be above button
 
-        const instructions = this.add.text(450, 370, 'A caixa verde representa o seu dado, mova-a para que ela possa cair na caixa com a classificação correta.', this.HUD_SM).setOrigin(0.5).setDepth(5);
-
-        const controls = this.add.image(450, 420, 'controls').setDepth(4).setScale(0.5);
+        // this.controls = this.add.image(450, 420, 'controls').setDepth(4).setScale(0.5);
 
         this.instructions = this.add.text(450, 370, 'Use Q/E para mover, SPACE para acelerar', this.HUD_SM)
             .setOrigin(0.5)
@@ -145,52 +149,24 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         
 
         // Hover effects
-        btn.on('pointerover',  () => btn.setFillStyle(0x7b2ff7));
-        btn.on('pointerout',   () => btn.setFillStyle(0x4a00e0));
-        btn.on('pointerdown',  () => btn.setFillStyle(0x2a0080));
-        btn.on('pointerup',    () => {
+        this.btn.on('pointerover',  () => this.btn.setFillStyle(0x7b2ff7));
+        this.btn.on('pointerout',   () => this.btn.setFillStyle(0x4a00e0));
+        this.btn.on('pointerdown',  () => this.btn.setFillStyle(0x2a0080));
+        this.btn.on('pointerup',    () => {
             // alert('o jogo vai ser iniciado')
-            btn.setFillStyle(0x4a00e0);
+            this.btn.setFillStyle(0x4a00e0);
             const bgMusic = this.registry.get('bgMusic');
             if (bgMusic && bgMusic.isPlaying) {
               bgMusic.pause();
             }
             this.musicPuzzle.play(); // Toca a música do puzzle após o clique no botão
             // your action here
-            overlay.destroy();
-            btn.destroy();
-            label.destroy();
-            puzzleTittle.destroy();
-            context.destroy();
-            this.instructions.setVisible(true);
-            this.columns.forEach((column, index) => {
-                const zone = this.add.zone(column.x, column.y, 128, 32);
-                let style = {...this.HUD_SM, wordWrap: { width: 128 }, align: "center"}
-                switch (index) {
-                    case 0:
-                        style.fill = "#2bff00";
-                        break;
-                    case 1:
-                        style.fill = "#ffff00";
-                        break;
-                    case 2:
-                        style.fill = "#ff0000";
-
-                }
-                this.question = this.add.text(256, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
-                this.nameQuestion = this.add.text(644, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
-                this.add.text(column.x, column.y, this.data.classes[index], style)
-                    .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
-                    .setDepth(5);
-                this.physics.add.existing(zone, true)
-                column.zone = zone
-            })
-
-            this.scoreText = this.add.text(20, 20, "Pontos: 0", this.HUD).setDepth(3)
-
-            this.start = true;
-            this.processData();
-            // this.createObject("greenCrate", 0, 0, 0);
+            this.scene.pause();
+            this.scene.launch('Puzzle3TutorialScene', { onEnd: () => {
+                this.scene.stop('Puzzle3TutorialScene');
+                this.scene.resume();
+                this.initPuzzle();
+            } });
 
 
         });
@@ -218,6 +194,43 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.scene.stop();
         this.scene.wake('World');
         }
+    }
+
+    initPuzzle() {
+        this.overlay.destroy();
+        this.btn.destroy();
+        this.label.destroy();
+        this.puzzleTittle.destroy();
+        this.context.destroy();
+        this.instructions.setVisible(true);
+        this.columns.forEach((column, index) => {
+            const zone = this.add.zone(column.x, column.y, 128, 32);
+            let style = {...this.HUD_SM, wordWrap: { width: 128 }, align: "center"}
+            switch (index) {
+                case 0:
+                    style.fill = "#2bff00";
+                    break;
+                case 1:
+                    style.fill = "#ffff00";
+                    break;
+                case 2:
+                    style.fill = "#ff0000";
+
+            }
+            this.question = this.add.text(256, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
+            this.nameQuestion = this.add.text(644, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
+            this.add.text(column.x, column.y, this.data.classes[index], style)
+                .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
+                .setDepth(5);
+            this.physics.add.existing(zone, true)
+            column.zone = zone
+        })
+
+        this.scoreText = this.add.text(20, 20, "Pontos: 0", this.HUD).setDepth(3)
+
+        this.start = true;
+        this.processData();
+        // this.createObject("greenCrate", 0, 0, 0);
     }
 
     moveCurrentObj() {
