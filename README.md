@@ -64,7 +64,41 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 ## 🔧 Como executar o código
 
-*Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços etc.) e instalação básica do projeto, descrevendo eventuais versões utilizadas. Colocar um passo a passo de como o leitor pode baixar o código e executar o jogo a partir de sua máquina ou seu repositório.*
+Pré-requisitos: Para rodar o projeto, é necessário instalar alguns softwares. Seguem as ferramentas essenciais e o link para baixar:
+
+#### GitHub
+
+O GitLab é uma ferramenta online que é usada para armazenar e organizar o código em formato de repositorios. Também salva diferentes versões do projeto facilitando o trabalho em equipe e o controle de alterações.
+
+Para instalar o GitLab <a href="https://about.gitlab.com/install/">clique aqui</a>
+
+#### Código do Visual Studio
+
+O Visual Studio Code é um editor de código onde podemos editar e execultar nosso jogo.
+
+Para instalar o Código do Visual Studio <a href="https://code.visualstudio.com/">clique aqui</a>
+
+#### Live server
+
+O Live server é uma extensão do Visual Studio Code que passa para a página web, que você instala dentro do Visual Studio.
+
+Abaixo estão as ferramentas e tecnologias que utilizamos no desenvolvimento do nosso jogo.
+
+| Ferramenta           | Descrição |
+|----------------------|----------|
+| Slack                | Plataforma de comunicação e colaboração em equipe, utilizada para troca de mensagens e organização do trabalho. |
+| Kanban               | Utilizado para acompanhar o progresso do projeto de forma organizada; no nosso caso, também foi utilizado um quadro físico para organização das tarefas. |
+| Google Drive         | Utilizado para compartilhar arquivos e documentos do projeto. |
+| Canva                | Ferramenta de design utilizada para criação de telas, imagens e slides para apresentações. |
+| HTML                 | Linguagem utilizada para estruturar as páginas web do jogo. |
+| JavaScript           | Linguagem principal utilizada no desenvolvimento do jogo, responsável pela lógica. |
+| Phaser               | Framework de desenvolvimento de jogos 2D baseado em JavaScript, utilizado para mecânicas, movimentação, animações e interações. |
+| Visual Studio Code   | Editor de código utilizado para programar e testar o jogo. |
+| Tiled                | Ferramenta utilizada para criação de cenários. |
+| ChatGPT              | Inteligência artificial utilizada para auxiliar na escrita e no desenvolvimento do projeto. |
+
+
+
 
 ## 🗃 Histórico de lançamentos
 
