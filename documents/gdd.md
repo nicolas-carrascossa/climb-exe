@@ -959,7 +959,7 @@ As implementações a seguir detalham como a lógica de programação foi utiliz
 
 Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alteração de alguns elementos de design do nosso mapa como as cores, objetos, etc, além de adicionar um novo espaço que faz parte do nosso enredo: a secretaria.
 
-<img src="./assets/secretaria1.png" width="35%" ><br>
+<img src="./assets/img/secretaria.png" width="35%" ><br>
 <sup>Fonte: domínio gratuito e alterado pelos autores do grupo no Tiled </sup>
 
 </div>
@@ -990,12 +990,12 @@ Nesta parte, focamos na personalização da narrativa e no design da interação
 
 Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
 
-<img src="./assets/textbox_secretaria1.png" width="35%" ><br>
+<img src="./assets/img/textbox_secretaria.png" width="35%" ><br>
 <sup>Fonte: feito pelos autores do grupo no Tiled </sup>
 
 </div>
 
-<img src="./assets/nome_usuario.png" width="35%" ><br>
+<img src="./assets/img/nome_usuario.png" width="35%" ><br>
 <sup> Ferramenta para o usuário inserir um nickname </sup>
 
 ```
@@ -1073,7 +1073,7 @@ O desenvolvimento do Climb.exe na terceira sprint teve como finalidade o aprofun
 
 ### 4.3.1 Música de fundo
 
-<img src="./assets/img/menu_som.png" ><br>
+<img src="./assets/img/menu_som.png" width="70%"><br>
 <sup> Menu para ligar e desligar som e música do jogo </sup>
 
 Adicionamos ao Climb.exe uma dinâmica de som, implementada através de gerenciadores de áudio que permitem o controle de volume e execução de trilhas.
@@ -1086,7 +1086,7 @@ Buscando aprofundamento na questão de representatividade ao usuário, criamos u
 
 Ainda pecamos nesse aspecto, por não abarcar outras representações como tons de peles mais abrangentes e personagens PCDs. Planejamos adicionar esses personagens futuramente no nosso projeto.
 
-<img src="./assets/img/tela_personagens.png" ><br>
+<img src="./assets/img/tela_personagens.png" width="70%"><br>
 <sup> Menu para escolha do personagem </sup>
 
 ### 4.3.3 Menu de pause
@@ -1095,18 +1095,18 @@ Trouxemos um menu de pause que pode ser acionado clicando na tecla ESC. Essa tel
 
 Nessa tela também, faz-se presente um botão de options que abre o menu para ativar e desativar o som e a música. Além disso, essa tela conta com instruções dos botões úteis para os jogadores e a logo do jogo.
 
-<img src="./assets/img/menu_pause.png"  ><br>
+<img src="./assets/img/menu_pause.png" width="70%" ><br>
 <sup> Menu de pause</sup>
 
 ### 4.3.4 Tela de contextualização
 
 Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe.
 
-<img src="./assets/img/contexto1.png" width="70%" ><br>
+<img src="./assets/img/contexto1.png" width="50%" ><br>
 
 <sup> Primeira tela de contexto</sup>
 
-<img src="./assets/img/contexto2.png" width="70%" ><br>
+<img src="./assets/img/contexto2.png" width="50%" ><br>
 
 <sup> Segunda tela de contexto</sup>
 
@@ -1372,7 +1372,22 @@ Já na próxima sprint, planejamos refinar o jogo, fazendo alguns ajustes estét
 
 ## 4.5. Revisão do MVP (sprint 5)
 
-_Descreva e ilustre aqui o desenvolvimento dos refinamentos e revisões da versão final do jogo, explicando brevemente o que foi entregue em termos de MVP. Utilize prints de tela para ilustrar._
+
+Na sprint 5, resolvemos alguns bugs ainda presente no jogo, como um pequeno problema na trilha sonora e o travamento do jogo após sair de um dos puzzles da fase 3. Além disso, desenvolvemos algumas features estéticas ao jogo, como a adição de mais enfeites nas salas do escritório e a criação de uma tela de de créditos ao jogo. 
+
+### 4.5.1 Estética do jogo
+
+Resolvemos adicionar mais enfeites ao jogo, a fim de deixa-lo mais atrativo ao público alvo. Adicionamos um layout de setinhas na tela inicial do jogo, representando que o jogador pode utilizar essas teclas para movimentar seu personagem. Ainda na tela inicial, fizemos um novo botão de créditos, que leva o usuário a uma cena com a foto e o nome de todos os integrantes do grupo. 
+Ademais, adicionamos movimentação à exclamação que aparece em cima da porta quando o jogador avança de fase, assim ficando mais claro ao player qual é o próximo passo a ser seguido.
+
+### 4.5.2 Feedbacks do Playtest
+
+Após realizarmos o playtest, tanto com o público alvo, quanto com o próprio representante da IBM, fomos capazes de obter informações de suma importância para melhorar ao máximo a experiência do usuário no Climb.exe.
+Fizemos uma filtragem sobre quais feedbacks valiam a pena serem levados a frente e fizemos a aplicação das mais importantes em nosso projeto, como o aumento da hitbox da porta, o incremento do tempo dedicado a leitura do problema nos puzzles da fase 3 e a adição da funcionalidade de fechar o puzzle com a tecla "esc".
+
+### 4.5.3 Resolução de bugs
+
+A principal missão do grupo foi refinar o jogo e deixa-lo sem bugs para a melhor experiência do usuário final. Desta forma, grande parte do tempo dessa sprint foi dedicado à resolução dessas pequenas falhas técnicas. 
 
 # <a name="c5"></a>5. Testes
 

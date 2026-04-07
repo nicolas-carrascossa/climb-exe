@@ -1,7 +1,7 @@
 # Inteli - Instituto de Tecnologia e Liderança 
 
 <p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="./assets/img/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
+<a href= "https://www.inteli.edu.br/"><img src="./documents/assets/img/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
 </p>
 
 <br>
@@ -32,19 +32,19 @@ Climb.exe's
 
 Bem-vindo ao jogo Clim.Exe! Este projeto é um serious game desenvolvido para ensinar conceitos de inteligência artificial de forma prática e interativa, com foco na aplicação ética da tecnologia no ambiente corporativo. Foi desenvolvido por estudantes do primeiro ano dos cursos de graduação de Adm Tec, Engenharia de Software, Ciências da Computação e Sistemas de Informação do Inteli - Instituto de Tecnologia e Liderança (turma 2026.1).
 
-Como Funciona?
+### Como Funciona?
 
  No Clim.Exe, o jogador assume o papel de um estagiário que ingressa na empresa fictícia Nexus Corp. A partir daí, sua jornada é evoluir dentro da organização, passando por diferentes cargos. Cada nível representa uma etapa da carreira e apresenta desafios em forma de puzzles, nos quais o jogador precisa aplicar conhecimentos de inteligência artificial. Ao longo do jogo, os conteúdos são baseados nos cursos da IBM SkillsBuild, integrando aprendizado com prática de forma dinâmica. Conforme avança, o jogador se aproxima do confronto final contra o chefe da empresa, que utiliza IA de maneira antiética.
 
-Objetivo:
+### Objetivo:
 
  O objetivo do jogo é desenvolver conhecimentos em inteligência artificial, avançar na carreira dentro da empresa e, ao final, enfrentar o vilão principal, promovendo o uso ético e responsável da tecnologia.
 
-Aprendizado:
+### Aprendizado:
 
  O Clim.Exe ensina conceitos de inteligência artificial de forma ativa, incentivando o jogador a aprender fazendo. Além disso, o jogo reforça a importância da ética no uso da IA, preparando os jogadores para lidar com desafios reais da área.
 
-Diversidade: 
+### Diversidade: 
 
 O Clim.Exe valoriza a diversidade e a inclusão, oferecendo diferentes tipos de personagens no jogo. Além disso, pode escolher entre 4 personagens no início do jogo para representar sua jornada. Estamos empenhados em promover uma experiência inclusiva e acolhedora para todos os jogadores.
 
@@ -66,25 +66,38 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 *Acrescentar as informações necessárias sobre pré-requisitos (IDEs, serviços etc.) e instalação básica do projeto, descrevendo eventuais versões utilizadas. Colocar um passo a passo de como o leitor pode baixar o código e executar o jogo a partir de sua máquina ou seu repositório.*
 
-
 ## 🗃 Histórico de lançamentos
 
-* 0.1.0 - 13/02/2024
+* 0.1.0 - 13/02/2026
     - Ideia inicial do jogo e definição da narrativa;
     - Criação do mapa no Tiles;
     - Desenvolvimento das spritesheets do personagem principal e do antagonista;
     - Design da tela e botão inicial do jogo.
-* 0.2.0 - 27/02/2024
+* 0.2.0 - 27/02/2026
     - Desenvolvimento das duas cenas principais: entrevista do estagiário (personagem principal) com a secretária e puzzle;
     - Alterações no mapa do jogo (adição da secretaria);
     - Mudanças na estrutura e design das textbox com implementação de ferramenta que possibilite o usuário inserir um nome para o personagem;
     - Implementação da dinâmica de portas (abrir e fechar com a aproximação do personagem).
-* 0.3.0 - XX/XX/2024
-    *
-* 0.4.0 - XX/XX/2024
-    * 
-* 0.5.0 - XX/XX/2024
-    * 
+* 0.3.0 - 13/03/2026
+    - Implementação do som provisório;
+    - Tela de seleção de personagens;
+    - Criação do menu de pause
+    - Tela de contextualização do usuário
+    - Texto de transição entre as fases do jogo (cargos do protagonista)
+* 0.4.0 - 27/03/2026
+    - Criação da trilha sonora personalizada
+    - Sons em momentos de interação
+    - HUD de aviso ao desbloquear novas fases
+    - Implementação das fases 2 e 3
+    - Implementação da movimentação bidimensional no início do jogo utilizando conhecimentos de vetores e cinemática
+* 0.5.0 - 10/04/2026
+    - Implementação da tela de créditos (com fotos e nomes dos integrantes) 
+    - Correção dos efeitos sonoros e da trilha sonora do jogo
+    - Organição do código com renomeação de variáveis
+    - Comentários no código
+    - Implementação da animação das HUD's de exclamação (acima de cada nova fase)
+    - Implementação aa feature de saída dos puzzles a partir da tecla ESC
+    - Tela de tutorial pop-up da fase 3
 
 ## 📋 Licença/License
 
