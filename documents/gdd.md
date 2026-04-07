@@ -667,10 +667,26 @@ No tema inicial, optamos por uma música inspiradora e animada, trazendo emoçã
 | 2 | Tema do jogo | escritório | própria |
 | 3 | Tema Puzzles | tela do puzzle | própria |
 
+
 ### 3.3.6 Efeitos sonoros (Sprint 4)
 
 Além dos temas musicais que compõem o nosso jogo, adicionamos também uma gama de efeitos sonoros, a fim de gerar interatividade e melhorar a experiência do usuário. 
 Foi adicionado os efeitos de feedback dos puzzles, que será emitido um efeito sonoro alegre, caso o jogador acerte o desafio e um efeito triste, para simbolizar o erro do jogador. Além disso, foi implementado sons diegéticos para trabalhar na ambientação do local, como o som de portas abrindo, som de falas e um som de interação dos personagens.
+
+| título | ocorrência | autoria | arquivo |
+| :--- | :--- | :--- | :--- |
+| Feedback Parcial | acerto incompleto | Pixabay | `half_right_feedback.mp3` |
+| Feedback Positivo | acerto de grande importância | Pixabay | `large_positive_feedback.mp3` |
+| Feedback Negativo | erro do jogador | Pixabay | `negative_feedback.mp3` |
+| Porta Eletrônica | abrindo porta | The Sounds Resource | `snd_elecdoor_open.wav` |
+| Interação | Início da interação com NPC | The Sounds Resource | `snd_select.wav` |
+| Som fala NPC | diálogo com NPC | The Sounds Resource | `snd_txtal.wav` |
+| Digitação (Geral) | efeito de teclado | ElevenLabs | `typing.mp3` |
+| Digitação Var. 1 | efeito de teclado (variação) | ElevenLabs | `typing1.mp3` |
+| Digitação Var. 2 | efeito de teclado (variação) | ElevenLabs | `typing2.mp3` |
+| Digitação Var. 3 | efeito de teclado (variação) | ElevenLabs | `typing3.mp3` |
+| Digitação Var. 4 | efeito de teclado (variação) | ElevenLabs | `typing4.mp3` |
+| Som do easter egg | Som do Easter Egg Michael Jackson | Youtube | `hehe.mp3` |
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
@@ -1510,6 +1526,12 @@ UNDERTALE. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 20
 HABBO. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Habbo>. Acesso em: 11 mar. 2026.
 
 PROJECT MANAGEMENT INSTITUTE (PMI). A Guide to the Project Management Body of Knowledge (PMBOK® Guide). 7. ed. Newtown Square, PA: Project Management Institute, 2021. Disponível em: <https://www.pmi.org/pmbok-guide-standards/foundational/pmbok>. Acesso em: 26 mar. 2026.
+
+CHEEZYDIBBZ. Michael Jackson "HEE HEE" Sound Effect (YouTube Video Sound Effect). [S.l.], 9 out. 2022. Disponível em: https://youtube.com/shorts/tCkGAfNHygw. Acesso em: 24 maio 2024.
+
+ELEVENLABS. Sound Effects: computer keyboard. [S.l.], [202-]. Disponível em: https://elevenlabs.io/pt/sound-effects/computer-keyboard. Acesso em: 24 maio 2024.
+
+PIXABAY. Efeitos sonoros de feedback. [S.l.], [202-]. Disponível em: https://pixabay.com/pt/sound-effects/search/feedback/. Acesso em: 24 maio 2024.
 
 # <a name="c8"></a>Anexos
 
