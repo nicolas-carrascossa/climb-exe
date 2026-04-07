@@ -66,19 +66,19 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 Pré-requisitos: Para rodar o projeto, é necessário instalar alguns softwares. Seguem as ferramentas essenciais e o link para baixar:
 
-####GitHub
+#### GitHub
 
 O GitLab é uma ferramenta online que é usada para armazenar e organizar o código em formato de repositorios. Também salva diferentes versões do projeto facilitando o trabalho em equipe e o controle de alterações.
 
 Para instalar o GitLab <a href="https://about.gitlab.com/install/">clique aqui</a>
 
-####Código do Visual Studio
+#### Código do Visual Studio
 
 O Visual Studio Code é um editor de código onde podemos editar e execultar nosso jogo.
 
 Para instalar o Código do Visual Studio <a href="https://code.visualstudio.com/">clique aqui</a>
 
-####Live server
+#### Live server
 
 O Live server é uma extensão do Visual Studio Code que passa para a página web, que você instala dentro do Visual Studio.
 
