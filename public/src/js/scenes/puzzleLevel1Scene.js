@@ -97,13 +97,17 @@ class PuzzleLevel1Scene extends Phaser.Scene {
       bgMusic.pause();
     }
     this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 }); // Adiciona a música do puzzle com loop
-    this.musicPuzzle.play(); // Toca a música do puzzle
+    if (!this.registry.get('musicOff')) {
+      this.musicPuzzle.play();
+    }
   }
 
   update() {  
     // Permite sair do puzzle a qualquer momento com ESC e voltar para a cena World
     if (Phaser.Input.Keyboard.JustDown(this.escKey)) {
-      this.musicPuzzle.stop();
+      if (!this.registry.get('musicOff')) {
+        this.musicPuzzle.stop();
+      }
       this.scene.stop();
       this.scene.wake('World');
     }
@@ -321,7 +325,9 @@ class PuzzleLevel1Scene extends Phaser.Scene {
 
   finishPuzzle(sucess) {
     if (sucess) {
-      this.musicPuzzle.stop(); // Para a música do puzzle
+      if (!this.registry.get('musicOff')) {
+        this.musicPuzzle.stop(); // Para a música do puzzle
+      }
       this.events.emit("PUZZLE_RESOLVIDO");
       this.onEnd(sucess);
       this.scene.stop();
