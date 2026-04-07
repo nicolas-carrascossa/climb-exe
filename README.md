@@ -72,9 +72,9 @@ O GitLab é uma ferramenta online que é usada para armazenar e organizar o cód
 
 Para instalar o GitLab <a href="https://about.gitlab.com/install/">clique aqui</a>
 
-#### Código do Visual Studio
+#### Visual Studio Code
 
-O Visual Studio Code é um editor de código onde podemos editar e execultar nosso jogo.
+O VSCODE (Visual Studio Code) é um editor de código onde podemos editar e executar nosso jogo.
 
 Para instalar o Código do Visual Studio <a href="https://code.visualstudio.com/">clique aqui</a>
 
