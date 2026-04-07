@@ -8,7 +8,7 @@
         {
             "speaker": "Narrador",
             "type": "narrador",
-            "text": "Mas a antes, uma breve descrição do seu cargo:\nIniciante na empresa. Participando de entrevistas e testes para validar conhecimentos básicos de inteligência artificial e tecnologia."
+            "text": "Mas antes, uma breve descrição do seu cargo:\nIniciante na empresa. Participando de entrevistas e testes para validar conhecimentos básicos de inteligência artificial e tecnologia."
         },
         {
             "speaker": "{NAME}",
@@ -20,58 +20,58 @@
         {
             "speaker": "Narrador",
             "type": "narrador",
-            "text": "Parabéns! Você foi promovido(a) a Estagiário(a). Você passou pela fase de candidatura e agora inicia sua jornada como estagiário(a) na empresa. Continue trabalhando nos desafios para ascender ainda mais!"
+            "text": "Parabéns! Você foi promovido(a) a Estagiário(a)! Você passou pela fase de candidatura e agora inicia sua jornada na empresa!\nContinue trabalhando nos desafios para ascender ainda mais!"
         },
         {
             "speaker": "Narrador",
             "type": "narrador",
-            "text": "Informações do seu novo cargo:\nFase de entrada. Aprendendo os fundamentos de IA, trabalhando em projetos menores e ganhando experiência prática sob supervisão."
+            "text": "Informações do seu novo cargo: Você vai aprender os fundamentos de IA, trabalhando em projetos menores e ganhando experiência prática sob supervisão."
         },
         {
             "speaker": "{NAME}",
             "type": "player",
-            "text": "Mal posso esperar pelo dia de amanha! Estou animada para aprender e crescer como estagiário(a). Vou me dedicar ao máximo para aproveitar essa oportunidade e mostrar meu potencial na empresa."
+            "text": "Mal posso esperar pelo dia de amanhã! Estou animada para aprender e crescer como estagiário(a)! Vou me dedicar ao máximo para aproveitar essa oportunidade e mostrar meu potencial!"
         }
     ],
     [
         {
             "speaker": "Secretária",
             "type": "narrador",
-            "text": "Atenção, estagiária. Os relatórios de desempenho técnico acabam de ser atualizados no sistema central e sua pontuação atingiu o nível de proficiência exigido."
+            "text": "Atenção, estagiária. Os relatórios de desempenho técnico acabam de ser atualizados no sistema central e sua pontuação atingiu o nível de proficiência exigido!"
         },
         {
             "speaker": "Secretária",
             "type": "narrador",
-            "text": "Sua fase de experiência foi concluída com sucesso. A partir de agora, você está oficialmente promovida ao cargo de Analista de Dados Júnior. Dirija-se ao setor de desenvolvimento. Sua nova credencial já foi liberada!"
+            "text": "Sua fase de experiência foi concluída com sucesso! A partir de agora, você está oficialmente promovida ao cargo de Analista de Dados Júnior.\nDirija-se ao setor de desenvolvimento. Sua nova credencial já foi liberada!"
         }
     ],
     [
         {
             "speaker": "Narrador",
             "type": "narrador",
-            "text": "Você alcançou um novo patamar! Agora é Gerente, responsável por liderar equipes e projetos técnicos. Sua liderança e expertise são fundamentais para o sucesso da empresa."
+            "text": "Você alcançou um novo patamar! Agora é Especialista em IA, responsável por liderar equipes e projetos técnicos. Sua liderança e expertise são fundamentais para o sucesso da empresa!"
         },
         {
             "speaker": "Narrador",
             "type": "narrador",
-            "text": "Informações do seu novo cargo:\nCargo técnico sênior. Lidera projetos técnicos, aplica soluções de IA em desafios complexos e orienta profissionais júniores."
+            "text": "Informações do seu novo cargo:\nLidera projetos técnicos, aplica soluções de IA em desafios complexos e orienta profissionais júniores."
         },
         {
             "speaker": "{NAME}",
             "type": "player",
-            "text": "É uma honra! Como Gerente, vou trabalhar para inspirar minha equipe e guiá-los através dos desafios mais complexos. Vou aplicar minha experiência para implementar soluções de IA inovadoras e transformadoras."
+            "text": "É uma honra! Vou trabalhar para inspirar minha equipe e guiá-los através dos desafios mais complexos. Vou aplicar minha experiência para implementar soluções de IA inovadoras e transformadoras!"
         }
     ],
     [
         {
             "speaker": "Narrador",
             "type": "narrador",
-            "text": "Parabéns! Você atingiu o topo! Agora é Diretor, liderando toda a organização. Sua visão estratégica e ética em IA guiam os rumos da empresa. O futuro está em suas mãos!"
+            "text": "Parabéns! Você atingiu o topo! Agora é Diretor de Governança e Ética, liderando toda a organização. Sua visão estratégica e ética em IA guiam os rumos da empresa. O futuro está em suas mãos!"
         },
         {
             "speaker": "Narrador",
             "type": "narrador",
-            "text": "Informações do seu novo cargo:\nCargo equivalente ao do chefe. Responsável pela visão geral de IA, estratégia de inovação, ética em IA e liderança da organização."
+            "text": "Informações do seu novo cargo:\nResponsável pela visão geral de IA, estratégia de inovação, ética em IA e liderança da organização."
         },
         {
             "speaker": "{NAME}",

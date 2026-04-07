@@ -57,7 +57,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
       ...this.HUD_SM, fill: '#aaaaaa'
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.situationText = this.add.text(CX, CY - 148, this.data[this.level].situation, {
+    this.situationText = this.add.text(CX, CY - 134, this.data[this.level].situation, {
       ...this.HUD, fill: '#ffff00', align: 'center',
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
