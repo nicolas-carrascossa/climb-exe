@@ -54,23 +54,31 @@ O Climb.Exe valoriza a diversidade e a inclusão, oferecendo diferentes tipos de
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-- <b>assets</b>: aqui estão os arquivos relacionados a elementos não-estruturados deste repositório, como imagens.
-
 - <b>document</b>: aqui estão todos os documentos do projeto, como o Game Development Document (GDD) bem como documentos complementares, na pasta "other".
 
-- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto do jogo.
+- <b>public</b>: Todo o código fonte criado para o desenvolvimento do projeto do jogo, além dos arquivos de mídia usados na execução do jogo.
 
 - <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto e o jogo (o mesmo que você está lendo agora).
+
+- <b>.gitignore</b>: arquivo que o lista os arquivos e pastas a serem ignorados pelo git ao adicionar arquivos aos commits
+
+- <b>.gitlab-ci.yml</b>: arquivo com as configurações para deploy e build via gitlab
 
 ## 🔧 Como executar o código
 
 Pré-requisitos: Para rodar o projeto, é necessário instalar alguns softwares. Seguem as ferramentas essenciais e o link para baixar:
 
-#### GitHub
+#### Git
 
-O GitLab é uma ferramenta online que é usada para armazenar e organizar o código em formato de repositorios. Também salva diferentes versões do projeto facilitando o trabalho em equipe e o controle de alterações.
+O Git é um sistema de controle de versão distribuído que permite rastrear mudanças no código, trabalhar em equipe de forma colaborativa e manter o histórico completo do projeto. Ele é essencial para clonar o repositório do projeto e manter seu código sincronizado com a versão remota.
 
-Para instalar o GitLab <a href="https://about.gitlab.com/install/">clique aqui</a>
+Para instalar o Git <a href="https://git-scm.com/downloads">clique aqui</a>
+
+**Como usar:**
+1. Após instalar, abra o terminal/prompt de comando
+2. Clone o repositório: `git clone <url-do-repositorio>`
+3. Navegue até a pasta: `cd inteli-trabalhos/g05`
+4. Sincronize mudanças: `git pull origin main`
 
 #### Visual Studio Code
 

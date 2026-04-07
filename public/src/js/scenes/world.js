@@ -32,6 +32,7 @@ class World extends Phaser.Scene {
         this.initialY = 1700;    // posição vertical inicial
         this.initialVy = 0;      // velocidade vertical inicial
         this.music = null
+        this.inNpcZone = false;
     }
 
     preload() {
@@ -111,8 +112,6 @@ class World extends Phaser.Scene {
         const decoLayer     = map.createLayer('deco', tilesets, 0, 0);
         const decoObjLayer  = map.createLayer('deco_objects', tilesets, 0, 0);
         const topWallLayer  = map.createLayer('topwall', tilesets, 0, 0);
-        const doorObjectLayer = map.createLayer('door', tilesets, 0, 0);
-        const npcsLayer = map.createLayer('npcs', tilesets, 0, 0);
         const cam = this.cameras.main;
         this.registry.set('bgMusic', this.sound.add('bgMusic', { loop: true, volume: 1 }));
         this.registry.get('bgMusic').play();
@@ -315,18 +314,6 @@ class World extends Phaser.Scene {
             repeat: -1   // -1 = loop infinito; use 0 pra tocar uma vez
         });
 
-        const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
-        this.doors = doorObjects; // Armazena as portas para referência futura
-        doorObjects.forEach(door_obj => {
-            this.configureDoor(door_obj);
-        })
-
-        const npcObjects = map.createFromObjects('npcs', { classType: Phaser.GameObjects.Sprite });
-        this.npcs = npcObjects; // Armazena os NPCs para referência futura
-        npcObjects.forEach(npc_obj => {
-            this.configureNpc(npc_obj);
-        });
-
         // ── Teclas ────────────────────────────────────
         this.keyE = this.input.keyboard.addKey('E');
         this.keyObjects = this.input.keyboard.addKeys({ 
@@ -341,6 +328,26 @@ class World extends Phaser.Scene {
             down: 'DOWN',
             left: 'LEFT',
             right: 'RIGHT'
+        });
+
+        const doorObjects = map.createFromObjects('door', { key: 'glass_door' });
+        this.doors = doorObjects; // Armazena as portas para referência futura
+        doorObjects.forEach(door_obj => {
+            this.configureDoor(door_obj);
+        })
+
+        const npcObjects = map.createFromObjects('npcs', { classType: Phaser.GameObjects.Sprite });
+        this.npcs = npcObjects; // Armazena os NPCs para referência futura
+        npcObjects.forEach(npc_obj => {
+            this.configureNpc(npc_obj);
+        });
+
+        // Criar description zones apenas se a camada existir
+        const descriptionObjectLayer = map.getObjectLayer('description');
+        descriptionObjectLayer.objects.forEach(obj => {
+            const zone = this.add.zone(obj.x, obj.y, obj.width, obj.height).setOrigin(0);
+            zone.desc = obj.properties.find(f => f.name === 'desc')?.value; // Armazena o texto da descrição diretamente na zona
+            this.configureDescriptionZone(zone);
         });
 
         // ── Colisões ──────────────────────────────────
@@ -554,6 +561,18 @@ class World extends Phaser.Scene {
         });
     }
 
+    configureDescriptionZone(zone) {
+        this.physics.add.existing(zone, true);
+        this.physics.add.overlap(this.player, zone, () => {
+            if (this.inNpcZone) return; // Evita conflito com zonas de NPCs
+            if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
+                console.log('Receba');
+                this._abrirDialogo([{ speaker: '', type: 'description', text: zone.desc }]);
+                this.skipResumeAnim = true; // Evita animação de transição ao abrir descrição
+            }
+        }, null, this);
+    }
+
     configureDoor(door) {
         this.physics.add.existing(door, true);
         door.exclamation = this.add.sprite(door.x, door.y - 60, 'exclamationG').setDepth(200);
@@ -618,6 +637,7 @@ class World extends Phaser.Scene {
     }
 
     configureNpc(npc) {
+        console.log(`Altura NPC: ${npc.height}...`);
         this.physics.add.existing(npc, true)
         const name = npc.name;
         const direction = npc.getData('direction');
@@ -678,7 +698,9 @@ class World extends Phaser.Scene {
             this.interactionMensage.setVisible(true).setText(`Pressione E para interagir com ${name}`);
             this.exclamationIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
             npc.messageHappened = true;
+            this.inNpcZone = true;
             if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
+                this.inNpcZone = false;
                 this.sound.play('interaction', { volume: 0.4 });
                 this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
                 this.exclamationIcon.setVisible(false);
@@ -687,6 +709,7 @@ class World extends Phaser.Scene {
         });
         this.physics.add.overlap(this.player, npcZone2, () => {
             if(npc.messageHappened && !npc.nearZone) {
+                this.inNpcZone = false;
                 this.interactionMensage.setVisible(false);
                 this.dialogIcon.setVisible(false);
                 this.exclamationIcon.setVisible(false);
