@@ -174,7 +174,7 @@ class World extends Phaser.Scene {
 
         const fs = 32;
         const pad = { x: 14, y: 8 };
-        const scoreScoreStyle = {
+        const scoreStyle = {
             fontSize: `${20}px`,
             fontFamily: '"Rajdhani", sans-serif',
             fontStyle: 'bold',
