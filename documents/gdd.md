@@ -303,22 +303,23 @@ Dessa forma, o público-alvo definido é coerente com os objetivos do projeto, a
 ## 2.1. Objetivos do Jogo (sprint 2)
 
 O objetivo central do Climb.exe é a ascensão profissional ética dentro da Nexus Corp. Para alcançar a vitória, o jogador deve atingir o objetivo lusório do jogo: chegar ao topo da hierarquia corporativa respeitando as regras e mecânicas estabelecidas pelo sistema.
+
 Ao longo da jornada, o progresso do jogador depende do equilíbrio entre o aprendizado técnico sobre Inteligência Artificial e a investigação das práticas inadequadas da empresa. Dessa forma, a progressão não ocorre apenas pela exploração do mapa, mas pelo cumprimento das regras e desafios propostos pelo jogo.
+
 Para progredir e alcançar o estado de vitória, o jogador deve realizar as seguintes ações:
 
 - Interação com NPCs
-  O jogador deve localizar e dialogar com personagens-chave, como a Secretária, o Supervisor e colegas de trabalho. Essas interações permitem desbloquear tarefas, receber orientações e obter informações importantes para a progressão da história.
+  O jogador deve localizar e dialogar com personagens-chave, como a Secretária e os colegas de trabalho. Essas interações permitem desbloquear tarefas, receber orientações e obter informações importantes para a progressão da história.
 - Resolução de Puzzles Técnicos
   O núcleo da jogabilidade está na resolução de puzzles baseados nos conteúdos da IBM SkillsBuild. O acerto desses desafios é obrigatório para liberar novos espaços do mapa e avançar para as próximas fases do jogo.
-- Sistema de Pontos de Prestígio
+- Sistema de Pontos de Intelecto
   Ao resolver corretamente os puzzles técnicos, o personagem acumula “pontos de prestígio”. Esses pontos representam o desempenho profissional do jogador dentro da empresa e são utilizados como critério para a promoção de cargos.
-- Exploração do Mapa
-  Durante a exploração dos ambientes do jogo, o jogador pode encontrar objetos interativos, como o computador de trabalho presente na Fase 1. Esses elementos revelam informações sobre as práticas éticas da empresa e ajudam a construir o conflito narrativo.
-- Alcance do Nível Diretor
-  O objetivo final da progressão é alcançar o cargo de Diretor e chegar à última sala do mapa, onde ocorre o confronto com o CEO da empresa.
-- Reformulação da Empresa
-  No estágio final do jogo, o jogador tem a oportunidade de implementar novos valores éticos dentro da Nexus Corp. A vitória é consolidada quando o personagem substitui práticas voltadas apenas ao lucro pelo uso responsável da Inteligência Artificial, oficializado por meio de um documento de diretrizes éticas conquistado durante a gameplay.
+  O jogador deve associar corretamente as condutas éticas e técnicas apresentadas nos puzzles. Respostas "Erradas" não pontuam, respostas "Rígidas" entregam apenas pontuação parcial (50%) e as "Corretas" pontuam 100%, exigindo precisão para um avanço eficiente.
+- Condição de Vitória e Fim de Jogo
+  - Visão Completa do Jogo: O objetivo final definitivo consiste em avançar na progressão até que o protagonista atinja o mesmo nível hierárquico do chefe do setor. A vitória sistêmica ocorre quando o jogador atinge a pontuação máxima exigida, destranca a sala final e inicia a interação decisiva onde denuncia as práticas antiéticas do superior para a suprema diretoria, finalizando a partida.
+  - Escopo do MVP: Para a etapa atual de entrega, o objetivo lusório é validar o ciclo principal de jogabilidade (gameplay loop). A progressão exigida do jogador vai até a conquista do nível "Diretor de Governança e Ética". O jogador conclui a experiência do MVP ao atingir o limite de Pontos de Intelecto exigido para este cargo, destrancando a porta correspondente e provando a funcionalidade técnica da mecânica de subida de carreira.
 
+  
 ## 2.2. Características do Jogo (sprint 2)
 
 Esta seção define a identidade técnica e estrutural do Climb.exe. A definição do gênero, da plataforma e das referências é importante para delimitar o escopo do projeto e garantir que as decisões de design estejam alinhadas à experiência de usuário desejada.
@@ -345,10 +346,8 @@ A experiência foi projetada para focar na jornada individual de aprendizado, pe
 
 ### 2.2.4. Títulos semelhantes e inspirações (sprint 2)
 
-Pokémon Fire Red / Undertale
-Servem como referência para a estética pixel art e para as mecânicas de movimentação e exploração em mapas no estilo top-down, desenvolvidos na ferramenta Tiled.
-Habbo Hotel
-Inspirou o design dos ambientes corporativos, especialmente a organização de escritórios e salas de reunião em perspectiva isométrica/top-down, contribuindo para a ambientação do cenário empresarial do jogo.
+- Pokémon Fire Red / Undertale: Servem como referência para a estética pixel art e para as mecânicas de movimentação e exploração em mapas no estilo top-down, desenvolvidos na ferramenta Tiled.
+- Habbo Hotel: Inspirou o design dos ambientes corporativos, especialmente a organização de escritórios e salas de reunião em perspectiva isométrica/top-down, contribuindo para a ambientação do cenário empresarial do jogo.
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
