@@ -352,9 +352,9 @@ Inspirou o design dos ambientes corporativos, especialmente a organização de e
 
 ### 2.2.5. Tempo estimado de jogo (sprint 5)
 
-_Ex. O jogo pode ser concluído em 3 horas passando por todas as fases._
+O MVP do jogo pode ser concluído em até 20 minutos passando por todas as fases e considerando que o jogador leia todas as instruções e diálogos com os NPC's atentamente.
 
-_Ex. cada partida dura até 15 minutos_
+O tempo estimado para o jogo inteiro, finalizado, é de cerca de 40 minutos a 1 (uma) hora, visto que a estrutura do projeto e sua narrativa conta com a possibilidade de implementação de novas fases, novas mecânicas de puzzles e mini-games detalhados. É possível aumentar a segmentação de cargos dentro da história, criar mais NPC's e diálogos para ampliar, inclusive, a complexidade do game.
 
 # <a name="c3"></a>3. Game Design (sprints 2 e 3)
 

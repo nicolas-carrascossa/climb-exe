@@ -68,7 +68,9 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 ## 🔧 Como executar o código
 
-Pré-requisitos: Para rodar o projeto, é necessário instalar alguns softwares. Seguem as ferramentas essenciais e o link para baixar:
+### Pré-requisitos
+
+Para rodar o projeto, é necessário instalar alguns softwares. Seguem as ferramentas essenciais e o link para baixar:
 
 #### Git
 
