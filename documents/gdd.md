@@ -1461,11 +1461,53 @@ _Descreva nesta seção um plano de melhorias sobre o jogo, com base nos resulta
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros (sprint 5)
 
-_Escreva de que formas a solução do jogo atingiu os objetivos descritos na seção 1 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral._
+Ao longo do desenvolvimento do Climb.exe, foi possível observar que a solução proposta conseguiu atender, de forma consistente, aos objetivos definidos na seção inicial do projeto. A principal proposta, de tornar o aprendizado de Inteligência Artificial mais dinâmico e interativo, foi alcançada por meio da utilização de mecânicas baseadas em resolução de problemas e progressão dentro de uma narrativa. Diferentemente de modelos tradicionais de ensino, o jogo exige participação ativa do usuário, o que contribui para maior engajamento.
 
-_Relacione os pontos de melhorias evidenciados nos testes com plano de ações para serem implementadas no jogo. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para futuros desenvolvimentos._
+Além disso, a relação entre teoria e prática foi bem explorada, já que o avanço no jogo depende diretamente da compreensão dos conteúdos apresentados. Esse aspecto contribui para a retenção do conhecimento, uma vez que o jogador precisa aplicar conceitos para progredir. A inserção de dilemas éticos ao longo da narrativa também se mostrou relevante, pois estimula a reflexão crítica sobre o uso da Inteligência Artificial em contextos reais. A estrutura de progressão por níveis, aliada ao sistema de pontuação, reforça a sensação de evolução e contribui para a continuidade da experiência.
 
-_Relacione também quaisquer ideias que o grupo tenha para melhorias futuras_
+### 6.1 Pontos fortes
+
+Entre os principais pontos positivos do projeto, destacam-se:
+
+- A integração entre conteúdo técnico e mecânicas de jogo, favorecendo uma aprendizagem mais ativa;
+- A construção de uma narrativa que contextualiza os desafios e contribui para o engajamento;
+- O uso de feedback imediato, facilitando a compreensão dos erros e acertos;
+- A proposta de gamificação como alternativa aos modelos tradicionais de ensino;
+- A organização modular do jogo, que possibilita expansões futuras.
+
+### 6.2 Pontos a melhorar
+
+Por outro lado, alguns aspectos ainda podem ser aprimorados:
+
+- A interface gráfica, que ainda apresenta limitações em termos de design;
+- O balanceamento da dificuldade dos puzzles, que pode não atender de forma uniforme diferentes perfis de usuários;
+- A necessidade de maior refinamento técnico para evitar falhas de funcionamento;
+- A ausência de elementos adicionais de engajamento, como sistemas de recompensa mais elaborados;
+- A limitação na diversidade de mecânicas ao longo do jogo.
+
+### 6.3 Plano de ações a partir dos testes
+
+Com base nos testes realizados, foram identificadas algumas ações que podem ser implementadas em versões futuras:
+
+- Ajustar a curva de dificuldade, com a inclusão de sistemas de apoio, como dicas progressivas;
+- Revisar e padronizar a interface, buscando melhorar a experiência do usuário;
+- Realizar testes mais aprofundados na lógica dos puzzles, com foco na redução de erros;
+- Melhorar o gerenciamento técnico do jogo, especialmente na transição entre cenas;
+- Incluir novos elementos de incentivo, como pontuações por desempenho ou conquistas.
+
+Essas melhorias podem ser organizadas em um planejamento futuro de desenvolvimento, visando a evolução contínua da solução.
+
+### 6.4 Ideias para melhorias futuras
+
+Além dos ajustes identificados, o grupo também considerou possibilidades de expansão do projeto:
+
+- Desenvolvimento de novos módulos com conteúdos mais avançados de Inteligência Artificial;
+- Integração com plataformas educacionais já existentes;
+- Implementação de sistemas de personalização da experiência do usuário;
+- Expansão do jogo para outras áreas de conhecimento;
+- Inclusão de métricas para acompanhamento do desempenho dos jogadores.
+
+De forma geral, o Climb.exe apresenta uma proposta consistente e alinhada às demandas atuais do ensino digital, demonstrando potencial para evoluções futuras tanto do ponto de vista técnico quanto pedagógico.
 
 # <a name="c7"></a>7. Referências (sprint 5)
 
