@@ -109,7 +109,7 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.4. Proposta de Valor (sprint 4)
 
-<br><img src="../assets/img/Canva_proposta_de_valor.png" width="45%"><br>
+<br><img src="../documents/assets/img/Canva_proposta_de_valor.png" width="45%"><br>
 <sup>Fonte: Elaborado pelos autores, 2026. </sup>
 
 </div>
@@ -182,7 +182,8 @@ Uma gestão de riscos madura reconhece que as incertezas possuem naturezas disti
 
 <b>Ameaças:</b> Riscos com impacto negativo que podem comprometer a entrega. Para estes, elaboram-se planos de resposta focados na mitigação, prevenção ou transferência do problema.
 
-<img src="../assets/img/ameacas.png" alt="Matriz de Risco - Ameaças    " >
+<img src="../documents/assets/img/ameacas.png" alt="Matriz de Risco - Ameaças    " >
+<p align="center"><img src="../documents/assets/img/ameacas.png" alt="Matriz de Risco - Ameaças    " >
 <p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
 
 <b>Conteúdo superficial ou incorreto.</b> Impacto: Alto Probabilidade: 70% Descrição: O jogo pode falhar em abordar os conceitos técnicos exigidos de forma profunda, não cumprindo o objetivo educacional dos cursos da IBM. Plano de Ação: Cruzar o roteiro narrativo e os desafios do jogo com a matriz de competências da IBM, validando o conteúdo frequentemente com o orientador pedagógico.
@@ -201,6 +202,7 @@ Uma gestão de riscos madura reconhece que as incertezas possuem naturezas disti
 
 <b>Oportunidades:</b> Riscos com impacto positivo. Aqui, os planos de ação são desenhados para explorar, potencializar e garantir que essas vantagens competitivas (como aceleração do aprendizado ou reaproveitamento técnico) se concretizem.
 
+<img src="../documents/assets/img/oportunidades.jpeg" alt="Matriz de Risco - Oportunidades" >
 <img src="../documents/assets/img/oportunidades.jpeg" alt="Matriz de Risco - Oportunidades" >
 <p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
 
@@ -362,7 +364,9 @@ _Ex. cada partida dura até 15 minutos_
 
 A/O jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela/e rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela/e aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
 
-<a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
+<a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../documents/assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
+<a href= "https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../documents/assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
+<p align="center"> Narrativa completa realizada na plataforma Excalidraw</p>
 
 </div>
 
@@ -427,13 +431,17 @@ Ela é uma personagem controlável pelo jogador, permitindo uma experiência dir
 Quanto à sua personalidade, é uma mulher determinada, resiliente e inspiradora. Ela demonstra constante interesse em aprender com cada experiência vivenciada, sempre guiada por princípios éticos e pelo uso responsável da tecnologia. Seu objetivo central é mudar o sistema da empresa onde trabalha que possibilita o uso ético da IA. A cada promoção conquistada, a personagem ascende profissionalmente para, então, enfrentar o Diretor na fase final do jogo. Esse antagonista utiliza a Inteligência Artificial de maneira irresponsável e antiética, servindo como contraponto narrativo e pedagógico à postura da protagonista.
 Visualmente, a estudante possui pele parda e cabelos roxos com dreads, características que reforçam sua identidade, diversidade e autenticidade dentro do universo do jogo, além de contribuir para a construção de uma personagem marcante e reconhecível.
 
-<br><img src="../assets/img/estagiariaSpriteSheet.png" width="35%"><br>
+<br><img src="../documents/assets/img/estagiariaSpriteSheet.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 
+<br><p align="center"><img src="../documents/assets/img/estagiariaSpriteSheet.png" width="60%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 </div>
 
-<br><img src="../assets/img/estagiaria.png" width="35%"><br>
+<br><img src="../documents/assets/img/estagiaria.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<br><p align="center"><img src="../documents/assets/img/estagiaria.png" width="50%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
@@ -443,13 +451,17 @@ Essa personagem mantém as mesmas funcionalidades e essência narrativa da prota
 
 Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 
-<br><img src="../assets/sprites/female_skin_character.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/female_skin_character.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/female_skin_character.png" width="50%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
-<br><img src="../assets/sprites/female_skin.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/female_skin.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/female_skin.png" width="60%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
@@ -457,13 +469,17 @@ Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 
 Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina.
 
-<br><img src="../assets/sprites/man_skin_character.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/man_skin_character.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/man_skin_character.png" width="50%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
-<br><img src="../assets/sprites/male_skin_character1.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/male_skin_character1.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/male_skin_character1.png" width="60%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
@@ -501,25 +517,33 @@ Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias cor
 
 Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
 
-<br><img src="../assets/img/secretariaSpritSheet.png" width="35%"><br>
+<br><img src="../documents/assets/img/secretariaSpritSheet.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
+<br><p align="center"><img src="../documents/assets/img/secretariaSpritSheet.png" width="60%"><br>
+<p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo, 2026</p>
 
 </div>
 
-<br><img src="../assets/secretaria.png" width="35%"><br>
+<br><img src="../documents/assets/secretaria.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
+<br><p align="center"><img src="../documents/assets/img/secretaria.png" width="50%"><br>
+<p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo, 2026</p>
 
 </div>
 
 #### COLEGA DE TRABALHO 1: LEO (MENTOR)
 
-<br><img src="../assets/sprites/mentor.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/mentor.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/mentor.png" width="60%"><br>
+<p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
 </div>
 
-<br><img src="../assets/sprites/mentor_character.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/mentor_character.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/mentor_character.png" width="50%"><br>
+<p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
 </div>
 
@@ -531,13 +555,17 @@ Narrativamente, ele é fundamental para validar ao jogador que é perfeitamente 
 
 #### COLEGA DE TRABALHO 2: Vitor
 
-<br><img src="./assets/sprites/vitor.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/vitor.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/vitor.png" width="60%"><br>
+<p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
 </div>
 
-<br><img src="./assets/sprites/vitor_character.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/vitor_character.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/vitor_character.png" width=50%><br>
+<p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
 </div>
 
@@ -549,13 +577,17 @@ Ele tem o papel crucial de humanizar a história, mostrando que as práticas abu
 
 #### COLEGA DE TRABALHO 3: Luiz
 
-<br><img src="./assets/sprites/luiz.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/luiz.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/luiz.png" width="65%"><br>
+<p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
 </div>
 
-<br><img src="./assets/sprites/luiz_character.png" width="35%"><br>
+<br><img src="../documents/assets/sprites/luiz_character.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/luiz_character.png" width="35%"><br>
+<p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
 </div>
 
@@ -713,6 +745,7 @@ Supostamente o jogo terá apenas uma batalha, porém ainda não é uma certeza q
 
 | \#  | inimigo               |                                                              | ocorrências              | função                                                                                                         | impacto                                                                                               | efeito sonoro                                        |
 | --- | --------------------- | ------------------------------------------------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 1   | Chefe (nome a definir) | <img src="../documents/assets/img/diretorSpriteSheet.png" width="10%"> | ao final do quarto cargo | batalhar com o personagem ao final do jogo (final boss battle): perguntas e respostas cronometradas/ a definir | se errar uma resposta ou demorar muito para responder, o/a personagem principal perde 1 ponto de vida | musica dinâmica de fundo, sons de "certo" e "errado" |
 | 1   | Chefe (nome a definir) | <img src="../documents/assets/img/diretorSpriteSheet.png" width="10%"> | ao final do quarto cargo | batalhar com o personagem ao final do jogo (final boss battle): perguntas e respostas cronometradas/ a definir | se errar uma resposta ou demorar muito para responder, o/a personagem principal perde 1 ponto de vida | musica dinâmica de fundo, sons de "certo" e "errado" |
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
@@ -1019,13 +1052,17 @@ Nesta parte, focamos na personalização da narrativa e no design da interação
 
 Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
 
-<img src="./assets/img/textbox_secretaria.png" width="35%" ><br>
+<img src="../documents/assets/img/textbox_secretaria.png" width="35%" ><br>
 <sup>Fonte: feito pelos autores do grupo no Tiled </sup>
+<p align="center"><img src="./assets/img/Textbox_secretaria.png" width="70%" ><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores do grupo no Tiled </p>
 
 </div>
 
-<img src="./assets/img/nome_usuario.png" width="35%" ><br>
+<img src="../documents/assets/img/nome_usuario.png" width="35%" ><br>
 <sup> Ferramenta para o usuário inserir um nickname </sup>
+<p align="center"><img src="./assets/img/nome_usuario.png" width="70%" ><br>
+<p align="center"><b>Fonte:</b> Ferramenta para o usuário inserir um nickname</p>
 
 ```
 _showDialog(index) {
