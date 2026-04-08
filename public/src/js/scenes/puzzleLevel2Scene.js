@@ -279,10 +279,12 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const title = IsCorrect ? "CORRETO" : "ERRO";
     const textFeedback = IsCorrect ? choice.feedback.correct : choice.feedback.error;
 
-    if (textFeedback == choice.feedback.correct) {
-      this.positiveFeedback.play();
-    } else {
-      this.negativeFeedback.play();
+    if (!this.registry.get('soundOff')) {
+      if (textFeedback == choice.feedback.correct) {
+        this.positiveFeedback.play();
+      } else {
+        this.negativeFeedback.play();
+      }
     }
 
     const windowContainer = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);

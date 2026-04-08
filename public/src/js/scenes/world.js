@@ -377,8 +377,7 @@ class World extends Phaser.Scene {
 
     update() {
         if(this.keyObjects.E.isDown && this.keyObjects.H.isDown) {
-            console.log('Hehe');
-            if(!this.hehe.isPlaying) {
+            if(!this.hehe.isPlaying && !this.registry.get('soundOff')) {
                 this.hehe.play();
             }
             this.player.setVelocityX(-100);
@@ -598,7 +597,9 @@ class World extends Phaser.Scene {
             if (!door.block && !door.opened) {
                 this.speed = 50;
                 door.anims.play('open_door', true);
-                this.sound.play('openDoor', { volume: 0.1 });
+                 if (!this.registry.get('soundOff')) {
+                    this.sound.play('openDoor', { volume: 0.1 });
+                }
                 door.once('animationcomplete', () => {
                     this.speed = 150;
                     door.opened = true;
@@ -703,7 +704,9 @@ class World extends Phaser.Scene {
             this.inNpcZone = true;
             if (Phaser.Input.Keyboard.JustDown(this.keyE)) {
                 this.inNpcZone = false;
-                this.sound.play('interaction', { volume: 0.4 });
+                if (!this.registry.get('soundOff')) {
+                    this.sound.play('interaction', { volume: 0.4 });
+                }
                 this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
                 this.exclamationIcon.setVisible(false);
                 this.dialogIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);

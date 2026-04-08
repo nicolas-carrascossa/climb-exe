@@ -147,7 +147,7 @@ class Context extends Phaser.Scene {
                 
                 // Escolhe um índice aleatório (0, 1 ou 2) e toca apenas ele
                 const randomIndex = Phaser.Math.Between(0, this.audio.length - 1);
-                this.audio[randomIndex].play();
+                if (!this.registry.get('soundOff')) this.audio[randomIndex].play();
 
                 if (i == this.currentParagraph.length) {
                     this.isTyping = false;

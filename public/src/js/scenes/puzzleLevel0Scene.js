@@ -239,12 +239,12 @@ class PuzzleLevel0Scene extends Phaser.Scene {
   showFeedback(choice) {
     if (choice.type === "CORRETO") {
       this.registry.set('score', this.registry.get('score') + 10);
-      this.positiveFeedback.play();      
+      if (!this.registry.get('soundOff')) this.positiveFeedback.play();      
     } else if (choice.type === "RIGIDO") {
       this.registry.set('score', this.registry.get('score') + 5);
-      this.halfRightFeedback.play(); 
+      if (!this.registry.get('soundOff')) this.halfRightFeedback.play(); 
     } else {
-      this.negativeFeedback.play();
+      if (!this.registry.get('soundOff')) this.negativeFeedback.play();
     }
 
     const colorTxt = choice.type === "CORRETO" ? "#00ff88"

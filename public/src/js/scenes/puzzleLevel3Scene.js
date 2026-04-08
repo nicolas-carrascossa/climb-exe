@@ -73,6 +73,9 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.puzzleTittle = null;
         this.context = null;
         this.feedbackSignal = null;
+        this.positiveFeedback = null;
+        this.negativeFeedback = null;
+        this.halfRightFeedback = null;
     }
 
     preload() {
@@ -86,6 +89,9 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.load.image('yellowCrate', './assets/mapas/puzzle3/yellowCrate.png');
         this.load.image('redCrate', './assets/mapas/puzzle3/redCrate.png');
         this.load.image('controls', './assets/sprites/puzzle3_controls.png');
+        this.load.audio('positiveFeedback', './assets/audio/large_positive_feedback.mp3');
+        this.load.audio('negativeFeedback', './assets/audio/negative_feedback.mp3');
+        this.load.audio('halfRightFeedback', './assets/audio/half_right_feedback.mp3');
     }
 
     create() {
@@ -118,6 +124,10 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                     .setDepth(3);
             });
         }
+
+        this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
+        this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
+        this.halfRightFeedback = this.sound.add('halfRightFeedback', { volume: 0.6 });
 
         this.puzzleTittle = this.add.text(this.CX, this.CY, 'Puzzle 3: Filtragem de Dados', this.HUD_LG)
             .setOrigin(0.5)
@@ -332,13 +342,16 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
                 if(index == right_column) {
                     this.score += 2
+                    if (!this.registry.get('soundOff')) this.positiveFeedback.play();
                     this.feedbackSignal.setFillStyle(0x00ff00);
                     this.nameQuestion.setText("CORRETO!")
                 } else if (index == mid_column) {
+                    if (!this.registry.get('soundOff')) this.halfRightFeedback.play();
                     this.feedbackSignal.setFillStyle(0xffff00);
                     this.nameQuestion.setText("MEIO-CERTO!")
                     this.score += 1
                 } else if (index == wrong_column) {
+                    if (!this.registry.get('soundOff')) this.negativeFeedback.play();
                     this.feedbackSignal.setFillStyle(0xff4444);
                     this.nameQuestion.setText("ERRADO!")
                 }

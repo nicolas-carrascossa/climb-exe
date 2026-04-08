@@ -230,7 +230,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
 
   showFeedback(choice) {
     if (choice.type === "CORRETO") {
-        this.positiveFeedback.play();
+      if (!this.registry.get('soundOff')) this.positiveFeedback.play();
         if (this.level === 0) {
           if (this.npc.won1 === 0) {
             this.npc.won1 = 10; // Marca que o jogador venceu o primeiro puzzle com esse NPC
@@ -249,7 +249,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
             }
         }
     } else if (choice.type === "RIGIDO") {
-        this.halfRightFeedback.play();
+      if (!this.registry.get('soundOff')) this.halfRightFeedback.play();
         if (this.level === 0) {
           if (this.npc.won1 === 0) {
             this.npc.won1 = 10; // Marca que o jogador venceu o primeiro puzzle com esse NPC
@@ -268,7 +268,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
             }
         }
     } else {
-      this.negativeFeedback.play();
+      if (!this.registry.get('soundOff')) this.negativeFeedback.play();
     }
 
     const corTxt = choice.type === "CORRETO" ? "#00ff88"
