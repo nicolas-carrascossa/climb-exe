@@ -975,5 +975,111 @@
                 ]
             }
         }
+    ],
+    "Boss": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+            "speech": [
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Então… você realmente chegou até aqui."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "De estagiário(a) a Diretor(a) de Governança e Ética. Devo admitir — não esperava isso de você."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Eu sei o que você fez. Os logs, os modelos enviesados, os dados manipulados. Tudo."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Hm. Impressionante. Você reuniu provas, subiu de cargo, ganhou o respeito do conselho…"
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Mas sabe o que é curioso? Você chegou até mim usando exatamente o que eu tentei te ensinar: estratégia, ambição, resultado."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "A diferença é que eu fiz tudo isso sem destruir ninguém no caminho."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "…"
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Você realmente acredita que ética e eficiência andam juntas."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Não acredito. Eu provei."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Então vamos terminar isso aqui. Você contra mim. O confronto final que a Nexus Corp está esperando."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "…"
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Mas… parece que o sistema está falhando."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Arquivos corrompidos. A batalha final… ainda não foi carregada."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Você chegou exatamente onde ninguém mais chegou. E por isso, preciso ser honesto com você."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "A última fase do Climb.exe ainda está sendo desenvolvida. Nosso confronto final virá — e vai valer cada ponto de intelecto que você acumulou."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Por enquanto… a vitória moral já é sua. Você provou que é possível subir sem abrir mão dos seus valores."
+                },
+                {
+                    "speaker": "{NAME}",
+                    "type": "player",
+                    "text": "Então isso ainda não acabou."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Não. Mas quando acabar… eu estarei aqui esperando."
+                },
+                {
+                    "speaker": "DIRETOR",
+                    "type": "boss",
+                    "text": "Até lá — obrigado por jogar o Climb.exe.\nVocê chegou onde poucos chegam, e isso diz muito sobre você."
+                }
+            ]
+        }
     ]
 }
