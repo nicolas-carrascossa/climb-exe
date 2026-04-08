@@ -1,4 +1,4 @@
-<img src="../assets/img/inteli.png">
+<img src="../documents/assets/img/inteli.png">
 
 # GDD - Game Design Document - Módulo 1 - Inteli
 
@@ -109,7 +109,7 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.4. Proposta de Valor (sprint 4)
 
-<br><img src="../documents/assets/img/Canva_proposta_de_valor.png" width="45%"><br>
+<br><img src="../assets/img/Canva_proposta_de_valor.png" width="45%"><br>
 <sup>Fonte: Elaborado pelos autores, 2026. </sup>
 
 </div>
@@ -182,7 +182,7 @@ Uma gestão de riscos madura reconhece que as incertezas possuem naturezas disti
 
 <b>Ameaças:</b> Riscos com impacto negativo que podem comprometer a entrega. Para estes, elaboram-se planos de resposta focados na mitigação, prevenção ou transferência do problema.
 
-<img src="../documents/assets/img/ameacas.png" alt="Matriz de Risco - Ameaças    " >
+<img src="../assets/img/ameacas.png" alt="Matriz de Risco - Ameaças    " >
 <p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
 
 <b>Conteúdo superficial ou incorreto.</b> Impacto: Alto Probabilidade: 70% Descrição: O jogo pode falhar em abordar os conceitos técnicos exigidos de forma profunda, não cumprindo o objetivo educacional dos cursos da IBM. Plano de Ação: Cruzar o roteiro narrativo e os desafios do jogo com a matriz de competências da IBM, validando o conteúdo frequentemente com o orientador pedagógico.
@@ -362,9 +362,9 @@ _Ex. cada partida dura até 15 minutos_
 
 A/O jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela/e rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela/e aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
 
-<a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../documents/assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
+<a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
 
-<figcaption>Narrativa completa realizada na plataforma excalidraw.</figcaption>
+</div>
 
 ### 3.1.1 Arco narrativo de contexto
 
@@ -427,12 +427,12 @@ Ela é uma personagem controlável pelo jogador, permitindo uma experiência dir
 Quanto à sua personalidade, é uma mulher determinada, resiliente e inspiradora. Ela demonstra constante interesse em aprender com cada experiência vivenciada, sempre guiada por princípios éticos e pelo uso responsável da tecnologia. Seu objetivo central é mudar o sistema da empresa onde trabalha que possibilita o uso ético da IA. A cada promoção conquistada, a personagem ascende profissionalmente para, então, enfrentar o Diretor na fase final do jogo. Esse antagonista utiliza a Inteligência Artificial de maneira irresponsável e antiética, servindo como contraponto narrativo e pedagógico à postura da protagonista.
 Visualmente, a estudante possui pele parda e cabelos roxos com dreads, características que reforçam sua identidade, diversidade e autenticidade dentro do universo do jogo, além de contribuir para a construção de uma personagem marcante e reconhecível.
 
-<br><img src="../documents/assets/img/estagiariaSpriteSheet.png" width="35%"><br>
+<br><img src="../assets/img/estagiariaSpriteSheet.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 
 </div>
 
-<br><img src="../documents/assets/img/estagiaria.png" width="35%"><br>
+<br><img src="../assets/img/estagiaria.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 
 </div>
@@ -443,12 +443,12 @@ Essa personagem mantém as mesmas funcionalidades e essência narrativa da prota
 
 Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 
-<br><img src="../documents/assets/sprites/female_skin_character.png" width="35%"><br>
+<br><img src="../assets/sprites/female_skin_character.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 
 </div>
 
-<br><img src="../documents/assets/sprites/female_skin.png" width="35%"><br>
+<br><img src="../assets/sprites/female_skin.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 
 </div>
@@ -457,12 +457,12 @@ Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 
 Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina.
 
-<br><img src="../documents/assets/sprites/man_skin_character.png" width="35%"><br>
+<br><img src="../assets/sprites/man_skin_character.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 
 </div>
 
-<br><img src="../documents/assets/sprites/male_skin_character1.png" width="35%"><br>
+<br><img src="../assets/sprites/male_skin_character1.png" width="35%"><br>
 <sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 
 </div>
@@ -471,13 +471,13 @@ Essa personagem mantém as mesmas funcionalidades e essência narrativa da prota
 
 Essa personagem também mantém as mesmas características da protagonista apresentada anteriormente. Também é uma skin masculina alternativa com cor de pele e cabelo diferentes.
 
-<br><img src="../assets/sprites/man2_skin_character.png" width="35%"><br>
-<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/man2_skin_character.png" width="50%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
-<br><img src="../assets/sprites/male_skin_character2.png" width="35%"><br>
-<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<br><p align="center"><img src="../documents/assets/sprites/male_skin_character2.png" width="60%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
@@ -487,13 +487,13 @@ Essa personagem também mantém as mesmas características da protagonista apres
 
 Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias corporativas mascara suas verdadeiras intenções. Embora projete uma imagem pública de profissionalismo e estrito alinhamento às diretrizes da empresa, ele opera, secretamente, um esquema de uso antiético e irresponsável de Inteligência Artificial para consolidar seu poder , obter vantagens pessoais ilícitas e alcançar o lucro máximo. Sua autoridade é exercida de forma impositiva, delegando ordens constantemente para ocultar seus rastros e manter o controle sobre a organização. No contexto do jogo, ele simboliza o risco sistêmico da tecnologia quando desprovida de supervisão ética, atuando como o obstáculo final que Maya deve desmascarar para restaurar a integridade da instituição.
 
-<br><img src="../assets/img/diretorSpriteSheet.png" width="35%"><br>
-<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<br><p align="center"><img src="../documents/assets/img/diretorSpriteSheet.png" width="60%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
-<br><img src="../assets/img/diretor.png" width="35%"><br>
-<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+<br><p align="center"><img src="../documents/assets/img/diretor.png" width="50%"><br>
+<p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
@@ -501,24 +501,24 @@ Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias cor
 
 Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
 
-<br><img src="../documents/assets/img/secretariaSpritSheet.png" width="35%"><br>
+<br><img src="../assets/img/secretariaSpritSheet.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 
 </div>
 
-<br><img src="../documents/assets/secretaria.png" width="35%"><br>
+<br><img src="../assets/secretaria.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 
 </div>
 
 #### COLEGA DE TRABALHO 1: LEO (MENTOR)
 
-<br><img src="../documents/assets/sprites/mentor.png" width="35%"><br>
+<br><img src="../assets/sprites/mentor.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
 
-<br><img src="../documents/assets/sprites/mentor_character.png" width="35%"><br>
+<br><img src="../assets/sprites/mentor_character.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
@@ -531,12 +531,12 @@ Narrativamente, ele é fundamental para validar ao jogador que é perfeitamente 
 
 #### COLEGA DE TRABALHO 2: Vitor
 
-<br><img src="../documents/assets/sprites/vitor.png" width="35%"><br>
+<br><img src="./assets/sprites/vitor.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
 
-<br><img src="../documents/assets/sprites/vitor_character.png" width="35%"><br>
+<br><img src="./assets/sprites/vitor_character.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
@@ -549,12 +549,12 @@ Ele tem o papel crucial de humanizar a história, mostrando que as práticas abu
 
 #### COLEGA DE TRABALHO 3: Luiz
 
-<br><img src="../documents/assets/sprites/luiz.png" width="35%"><br>
+<br><img src="./assets/sprites/luiz.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
 
-<br><img src="../documents/assets/sprites/luiz_character.png" width="35%"><br>
+<br><img src="./assets/sprites/luiz_character.png" width="35%"><br>
 <sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 
 </div>
@@ -603,59 +603,72 @@ O jogo não tem condições climáticas ou temporais, pois não possui céu e ne
 
 ### 3.3.4. Concept Art (sprint 2)
 
-<img src="./assets/img/tutorial.png"><br>
-Figura 1: mapa completo do jogo feito no Tiled
+<p align="center"><img src="./assets/img/tutorial.png"><br>
+<p align="center"><b>Figura 1:</b> Mapa completo do jogo feito no Tiled</p>
+ 
+<p align="center"><img src="./assets/sprites/door.png"><br>
+<p align="center"><b>Figura 2:</b> spritesheet das portas automáticas que separam as área/fases</p>
 
-<img src="./assets/sprites/door.png"><br>
-Figura 2: spritesheet das portas automáticas que separam as área/fases
+</div>
 
-<img src="./assets/img/estagiaria.png"><br>
-<img src="./assets/sprites/female_skin_character.png"><br>
-<img src="./assets/sprites/man_skin_character.png"><br>
-<img src="./assets/sprites/man2_skin_character.png"><br>
-Figura 3: personagem Feminina B, FemininaA, MasculinaA, MasculinaB
+<p align="center"><img src="./assets/img/estagiaria.png" width="40%"><br>
 
-<img src="./assets/img/secretariaSpritSheet.png"><br>
-<img src="./assets/img/diretorSpriteSheet.png"><br>
-<img src="./assets/sprites/vitor.png"><br>
-<img src="./assets/sprites/luiz.png"><br>
-Figura 4: spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo), spritesheet do chefe/diretor(NPC boss do jogo), spritesheet do Vitor (NPC colega de trabalho), spritesheet do Luiz (NPC colega e trabalho)
+</div>
+<p align="center"><img src="./assets/sprites/female_skin_character.png" width="40%"><br>
 
+</div>
+
+<p align="center"><img src="./assets/sprites/man_skin_character.png" width="40%"><br>
+
+</div>
+
+<p align="center"><img src="./assets/sprites/man2_skin_character.png" width="40%"><br>
+
+<p align="center"><b>Figura 3:</b>Personagens acima - Feminina B, FemininaA, MasculinaA, MasculinaB</p>
+
+<p align="center"><img src="./assets/img/secretariaSpritSheet.png" width="60%"><br>
+<p align="center"><img src="./assets/img/diretorSpriteSheet.png" width="60%"><br>
+<p align="center"><p align="center"><img src="./assets/sprites/vitor.png" width="60%"><br>
+<p align="center"><img src="./assets/sprites/luiz.png" width="60%"><br>
+
+<p align="center"><b>Figura 4:</b>Spritesheets acima - spritesheet da secretária (NPC que realiza o primeiro puzzle do jogo), spritesheet do chefe/diretor(NPC boss do jogo), spritesheet do Vitor (NPC colega de trabalho), spritesheet do Luiz (NPC colega e trabalho)</p>
+
+</div>
 <img src="./assets/mapas/tutorial/!modern-edits-doors.png"><br>
-Figura 5: tileset de portas modernas
+<p align="center"><b>Figura 5:</b> tileset de portas modernas</p>
 
-<img src="./assets/mapas/tutorial/INTERIOR MODERNO A2.png"><br>
-Figura 6: tileset para construção de interior moderno
+<p align="center"><img src="./assets/mapas/tutorial/INTERIOR MODERNO A2.png"><br>
+<p align="center"><b>Figura 6:</b> tileset para construção de interior moderno</p>
 
-<img src="./assets/mapas/tutorial/INTERIOR MODERNO A4.png"><br>
-Figura 7: tileset para construção de interior moderno
+<p align="center"><img src="./assets/mapas/tutorial/INTERIOR MODERNO A4.png"><br>
+<p align="center"><b>Figura 7:</b> tileset para construção de interior moderno</p>
 
-<img src="./assets/mapas/tutorial/INTERIOR MODERNO A5.png"><br>
-Figura 8: tileset para construção de interior moderno
+<p align="center"><img src="./assets/mapas/tutorial/INTERIOR MODERNO A5.png"><br>
+<p align="center"><b>Figura 8:</b> tileset para construção de interior moderno</p>
 
-<img src="./assets/mapas/tutorial/INTERIOR MODERNO B.png"><br>
-Figura 9: tileset para construção de interior moderno
+<p align="center"><img src="./assets/mapas/tutorial/INTERIOR MODERNO B.png"><br>
+<p align="center"><b>Figura 9:</b> tileset para construção de interior moderno</p>
 
-<img src="./assets/mapas/tutorial/INTERIOR MODERNO C.png"><br>
-Figura 10: tileset para construção de interior moderno
+<p align="center"><img src="./assets/mapas/tutorial/INTERIOR MODERNO C.png"><br>
+<p align="center"><b>Figura 10:</b> stileset para construção de interior moderno</p>
 
-<img src="./assets/mapas/tutorial/Interiors_free_32x32.png"><br>
-Figura 11: tileset para construção de interior
+<p align="center"><img src="./assets/mapas/tutorial/Interiors_free_32x32.png"><br>
+<p align="center"><b>Figura 11:</b> tileset para construção de interior</p>
 
-<img src="./assets/mapas/tutorial/modern-edits-a2.png"><br>
-Figura 12: tileset para construção de interior
+<p align="center"><img src="./assets/mapas/tutorial/modern-edits-a2.png"><br>
+<p align="center"><b>Figura 12:</b> tileset para construção de interior</p>
 
-<img src="./assets/mapas/tutorial/modern-edits-a4.png"><br>
-Figura 13: tileset para construção de interior
+<p align="center"><img src="./assets/mapas/tutorial/modern-edits-a4.png"><br>
+<p align="center"><b>Figura 13:</b> tileset para construção de interior</p>
 
-<img src="./assets/mapas/tutorial/modern-edits-a5.png"><br>
-Figura 14: tileset para construção de interior
+<p align="center"><img src="./assets/mapas/tutorial/modern-edits-a5.png"><br>
+<p align="center"><b>Figura 14:</b> tileset para construção de interior</p>
 
-<img src="./assets/mapas/tutorial/modern-edits-b.png"><br>
-Figura 15: tileset para construção de interior
+<p align="center"><img src="./assets/mapas/tutorial/modern-edits-b.png"><br>
+<p align="center"><b>Figura 15:</b> tileset para construção de interior</p>
 
-<img src="./assets/mapas/tutorial/officetiles.png"><br>
-Figura 16: tileset para construção de escritório
+<p align="center"><img src="./assets/mapas/tutorial/officetiles.png"><br>
+<p align="center"><b>Figura 16:</b> tileset para construção de escritório</p>
 
 ### 3.3.5. Trilha sonora (sprint 4)
 
@@ -975,8 +988,8 @@ As implementações a seguir detalham como a lógica de programação foi utiliz
 
 Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alteração de alguns elementos de design do nosso mapa como as cores, objetos, etc, além de adicionar um novo espaço que faz parte do nosso enredo: a secretaria.
 
-<img src="./assets/img/secretaria.png" width="35%" ><br>
-<sup>Fonte: domínio gratuito e alterado pelos autores do grupo no Tiled </sup>
+<p align="center"><img src="../documents/assets/img/secretaria.png" width="50%" ><br>
+<p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Tiled</p>
 
 </div>
 
@@ -1006,12 +1019,12 @@ Nesta parte, focamos na personalização da narrativa e no design da interação
 
 Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
 
-<img src="../documents/assets/img/textbox_secretaria.png" width="35%" ><br>
+<img src="./assets/img/textbox_secretaria.png" width="35%" ><br>
 <sup>Fonte: feito pelos autores do grupo no Tiled </sup>
 
 </div>
 
-<img src="../documents/assets/img/nome_usuario.png" width="35%" ><br>
+<img src="./assets/img/nome_usuario.png" width="35%" ><br>
 <sup> Ferramenta para o usuário inserir um nickname </sup>
 
 ```
@@ -1037,13 +1050,13 @@ Além disso, a DialogScene implementa um efeito de "máquina de escrever" (typew
 Desenvolvemos também um sistema de portas automáticas que reagem à proximidade do jogador. Tecnicamente, utilizamos uma lógica de callback de colisão que verifica o estado da porta. Se o jogador colidir com a porta e ela não estiver bloqueada, a animação open_door (de abrir a porta) é acionada.
 Além disso, caso o jogador não tenha completado a entrevista (conversa/interação com a NPC secretária) ele não consegue atravessar uma porta e avançar para as próximas partes do mapa
 
-<img src="./assets/img/porta_aberta.png" width="35%" ><br>
-<sup> Porta aberta </sup>
+<p align="center"><img src="../documents/assets/img/porta_aberta.png" width="60%" ><br>
+<p align="center"><b>Figura:</b> Porta aberta</p>
 
 </div>
 
-<img src="./assets/img/porta_fechada.png" width="35%" ><br>
-<sup> Porta fechada </sup>
+<p align="center"><img src="../documents/assets/img/porta_fechada.png" width="60%" ><br>
+<p align="center"><b>Figura:</b> Porta fechada</p>
 
 </div>
 
@@ -1061,8 +1074,8 @@ O primeiro desafio técnico foi criado como um puzzle no estilo "Drag and Drop" 
 
 Implementamos uma lógica de verificação em tempo real que fornece feedback visual ao jogador, indicando se a associação está correta ou incorreta.
 
-<img src="./assets/img/puzzle1.png" width="35%" ><br>
-<sup> Primeiro puzzle </sup>
+<p align="center"><img src="../documents/assets/img/puzzle1.png" width="70%" ><br>
+<p align="center"><b>Figura:</b> Primeiro puzzle</p>
 
 </div>
 
@@ -1089,8 +1102,8 @@ O desenvolvimento do Climb.exe na terceira sprint teve como finalidade o aprofun
 
 ### 4.3.1 Música de fundo
 
-<img src="./assets/img/menu_som.png" width="70%"><br>
-<sup> Menu para ligar e desligar som e música do jogo </sup>
+<p align="center"><img src="../documents/assets/img/menu_som.png" width="70%"><br>
+<p align="center"><b>Figura:</b> Menu para ligar e desligar som e música do jogo</p>
 
 Adicionamos ao Climb.exe uma dinâmica de som, implementada através de gerenciadores de áudio que permitem o controle de volume e execução de trilhas.
 
@@ -1102,8 +1115,8 @@ Buscando aprofundamento na questão de representatividade ao usuário, criamos u
 
 Ainda pecamos nesse aspecto, por não abarcar outras representações como tons de peles mais abrangentes e personagens PCDs. Planejamos adicionar esses personagens futuramente no nosso projeto.
 
-<img src="./assets/img/tela_personagens.png" width="70%"><br>
-<sup> Menu para escolha do personagem </sup>
+<p align="center"><img src="../documents/assets/img/tela_personagens.png" width="70%"><br>
+<p align="center"><b>Figura:</b> Menu para escolha do personagem</p>
 
 ### 4.3.3 Menu de pause
 
@@ -1111,20 +1124,18 @@ Trouxemos um menu de pause que pode ser acionado clicando na tecla ESC. Essa tel
 
 Nessa tela também, faz-se presente um botão de options que abre o menu para ativar e desativar o som e a música. Além disso, essa tela conta com instruções dos botões úteis para os jogadores e a logo do jogo.
 
-<img src="./assets/img/menu_pause.png" width="70%" ><br>
-<sup> Menu de pause</sup>
+<img src="../documents/assets/img/menu_pause.png" width="70%" ><br>
+<p align="center"><b>Figura:</b> Menu de pause</p>
 
 ### 4.3.4 Tela de contextualização
 
 Foi implantada também uma tela de contextualização ao usuário que aparece ao iniciar o jogo pela primeira vez. Tal cena serve para explicar um pouco do background e introduzir o jogador na narrativa do Climb.exe.
 
-<img src="./assets/img/contexto1.png" width="50%" ><br>
+<p align="center"><img src="../documents/assets/img/contexto1.png" width="50%" ><br>
+<p align="center"><b>Figura:</b> Primeira tela de contexto</p>
 
-<sup> Primeira tela de contexto</sup>
-
-<img src="./assets/img/contexto2.png" width="50%" ><br>
-
-<sup> Segunda tela de contexto</sup>
+<img src="../documents/assets/img/contexto2.png" width="50%" ><br>
+<p align="center"><b>Figura:</b> Segunda tela de contexto</p>
 
 ### 4.3.5 Mudanças de cargo
 
@@ -1229,8 +1240,8 @@ Nessa sprint foi adicionado o restante dos puzzles e a conclusão da fase 1. Hou
 
 <sup> Trecho do código responsável pelo carregamento dos NPCs e seus respectivos diálogos e puzzles </sup>
 
-<img src="./assets/img/exclamacao.png"  ><br>
-<sup> Representação da indicação de interação disponível</sup>
+<p align="center"><img src="../documents/assets/img/exclamacao.png" width="50%" ><br>
+<p align="center"><b>Figura:</b> Representação da indicação de interação disponível</p>
 
 ### 4.3.7 Desafios e Próximos Passos
 
@@ -1275,15 +1286,15 @@ _Mais informações nas seções 3.3.5 e 3.3.6_
 Para facilitar a navegação, adicionamos um indicador simbolizado por meio de um ponto de exclamação sobre as portas, que sinaliza quando o jogador já pode progredir de nível.
 
 <img src="./assets/sprites/exclamationG.png"  ><br>
-<sup> Representação da indicação de próximo nível alcançado</sup>
+<p align="center"><b>Figura:</b> Representação da indicação de próximo nível alcançado</p>
 
 ### 4.4.3 Fase 2
 
 Agora, o jogo consta com um nível onde o personagem desempenh a a funçãode Analista de dados júnior. Desta forma, seus puzzles são mais complexos e requerem um conhecimento mais aprofundado sobre os conceitos abordados nos cursos da plataforma IBM Skillsbuild.
 Ao avançar de nível, o usuário libera uma nova sala, onde será realizado todos os outros desafios. Essa sala contará com a presença dos mesmos NPCs da fase 1, porém com diferentes diálogos e tarefas passadas para o analista, dessa forma, conseguimos criar uma maior interatividade e linearidade no enredo do jogo.
 
-<img src="./assets/img/puzzle2img.jpeg" width="70%" ><br>
-<sup> Exemplo de puzzle abordado na fase 2</sup>
+<p align="center"><img src="../documents/assets/img/puzzle2img.jpeg" width="70%" ><br>
+<p align="center"><b>Figura:</b> Exemplo de puzzle abordado na fase 2</p>
 
 Trouxemos uma mudança na mecânica do jogo nessa fase. O usuário precisa alocar um card em uma das duas categorias presentes, escolhendo aquela que mais se adequa a situação. Mantivemos o sistema de feedbacks de acertos e erros, porém agora com os efeitos sonoros que trazem maior interatividade com o usuário.
 
@@ -1321,8 +1332,8 @@ O código abaixo ilustra de forma resumida o formato dos puzzles da fase dois a 
 
 Já nessa fase, o jogador agora desempenha o papel de Especialista em IA aplicada, dessa forma, seus desafios são ainda mais complexos e demandando uma junção entre conhecimentos aprofundados dos conteúdos dos cursos com as habilidades construídas para avançar os puzzles. 
 
-<img src="./assets/img/puzzle3img.jpeg" width="70%" ><br>
-<sup> Exemplo de puzzle abordado na fase 3</sup>
+<p align="center"><img src="./assets/img/puzzle3img.jpeg" width="70%" ><br>
+<p align="center"><b>Figura:</b> Exemplo de puzzle abordado na fase 3</p>
 
 Nessa fase, a mecânica é de movimentar uma caixa caindo no estilo Tetris e alocá-la no local correto conforme a descrição dividida em 2 caixas de texto na tela. Por exemplo, no caso mostrado na imagem, a caixa deverá ser alocada na caixa de "Dado inconclusivo", pois esse engajamento constante não implica que o usuário esteja necessariamente interessado no produto, haja vista que ele nunca compra nada.
 
@@ -1461,11 +1472,53 @@ _Descreva nesta seção um plano de melhorias sobre o jogo, com base nos resulta
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros (sprint 5)
 
-_Escreva de que formas a solução do jogo atingiu os objetivos descritos na seção 1 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral._
+Ao longo do desenvolvimento do Climb.exe, foi possível observar que a solução proposta conseguiu atender, de forma consistente, aos objetivos definidos na seção inicial do projeto. A principal proposta, de tornar o aprendizado de Inteligência Artificial mais dinâmico e interativo, foi alcançada por meio da utilização de mecânicas baseadas em resolução de problemas e progressão dentro de uma narrativa. Diferentemente de modelos tradicionais de ensino, o jogo exige participação ativa do usuário, o que contribui para maior engajamento.
 
-_Relacione os pontos de melhorias evidenciados nos testes com plano de ações para serem implementadas no jogo. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para futuros desenvolvimentos._
+Além disso, a relação entre teoria e prática foi bem explorada, já que o avanço no jogo depende diretamente da compreensão dos conteúdos apresentados. Esse aspecto contribui para a retenção do conhecimento, uma vez que o jogador precisa aplicar conceitos para progredir. A inserção de dilemas éticos ao longo da narrativa também se mostrou relevante, pois estimula a reflexão crítica sobre o uso da Inteligência Artificial em contextos reais. A estrutura de progressão por níveis, aliada ao sistema de pontuação, reforça a sensação de evolução e contribui para a continuidade da experiência.
 
-_Relacione também quaisquer ideias que o grupo tenha para melhorias futuras_
+### 6.1 Pontos fortes
+
+Entre os principais pontos positivos do projeto, destacam-se:
+
+- A integração entre conteúdo técnico e mecânicas de jogo, favorecendo uma aprendizagem mais ativa;
+- A construção de uma narrativa que contextualiza os desafios e contribui para o engajamento;
+- O uso de feedback imediato, facilitando a compreensão dos erros e acertos;
+- A proposta de gamificação como alternativa aos modelos tradicionais de ensino;
+- A organização modular do jogo, que possibilita expansões futuras.
+
+### 6.2 Pontos a melhorar
+
+Por outro lado, alguns aspectos ainda podem ser aprimorados:
+
+- A interface gráfica, que ainda apresenta limitações em termos de design;
+- O balanceamento da dificuldade dos puzzles, que pode não atender de forma uniforme diferentes perfis de usuários;
+- A necessidade de maior refinamento técnico para evitar falhas de funcionamento;
+- A ausência de elementos adicionais de engajamento, como sistemas de recompensa mais elaborados;
+- A limitação na diversidade de mecânicas ao longo do jogo.
+
+### 6.3 Plano de ações a partir dos testes
+
+Com base nos testes realizados, foram identificadas algumas ações que podem ser implementadas em versões futuras:
+
+- Ajustar a curva de dificuldade, com a inclusão de sistemas de apoio, como dicas progressivas;
+- Revisar e padronizar a interface, buscando melhorar a experiência do usuário;
+- Realizar testes mais aprofundados na lógica dos puzzles, com foco na redução de erros;
+- Melhorar o gerenciamento técnico do jogo, especialmente na transição entre cenas;
+- Incluir novos elementos de incentivo, como pontuações por desempenho ou conquistas.
+
+Essas melhorias podem ser organizadas em um planejamento futuro de desenvolvimento, visando a evolução contínua da solução.
+
+### 6.4 Ideias para melhorias futuras
+
+Além dos ajustes identificados, o grupo também considerou possibilidades de expansão do projeto:
+
+- Desenvolvimento de novos módulos com conteúdos mais avançados de Inteligência Artificial;
+- Integração com plataformas educacionais já existentes;
+- Implementação de sistemas de personalização da experiência do usuário;
+- Expansão do jogo para outras áreas de conhecimento;
+- Inclusão de métricas para acompanhamento do desempenho dos jogadores.
+
+De forma geral, o Climb.exe apresenta uma proposta consistente e alinhada às demandas atuais do ensino digital, demonstrando potencial para evoluções futuras tanto do ponto de vista técnico quanto pedagógico.
 
 # <a name="c7"></a>7. Referências (sprint 5)
 
