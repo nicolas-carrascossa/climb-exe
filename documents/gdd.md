@@ -109,8 +109,8 @@ Aprendizagem interativa, uso responsável da Inteligência Artificial,dinamizaç
 
 ### 1.1.4. Proposta de Valor (sprint 4)
 
-<img src="../documents/assets/img/Canva_proposta_de_valor.png" width="80%">
-<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+<br><img src="../documents/assets/img/Canva_proposta_de_valor.png" width="45%"><br>
+<sup>Fonte: Elaborado pelos autores, 2026. </sup>
 
 </div>
 
@@ -182,6 +182,7 @@ Uma gestão de riscos madura reconhece que as incertezas possuem naturezas disti
 
 <b>Ameaças:</b> Riscos com impacto negativo que podem comprometer a entrega. Para estes, elaboram-se planos de resposta focados na mitigação, prevenção ou transferência do problema.
 
+<img src="../documents/assets/img/ameacas.png" alt="Matriz de Risco - Ameaças    " >
 <p align="center"><img src="../documents/assets/img/ameacas.png" alt="Matriz de Risco - Ameaças    " >
 <p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
 
@@ -201,6 +202,7 @@ Uma gestão de riscos madura reconhece que as incertezas possuem naturezas disti
 
 <b>Oportunidades:</b> Riscos com impacto positivo. Aqui, os planos de ação são desenhados para explorar, potencializar e garantir que essas vantagens competitivas (como aceleração do aprendizado ou reaproveitamento técnico) se concretizem.
 
+<img src="../documents/assets/img/oportunidades.jpeg" alt="Matriz de Risco - Oportunidades" >
 <img src="../documents/assets/img/oportunidades.jpeg" alt="Matriz de Risco - Oportunidades" >
 <p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
 
@@ -361,6 +363,7 @@ O tempo estimado para o jogo inteiro, finalizado, é de cerca de 40 minutos a 1 
 
 A/O jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela/e rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela/e aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
 
+<a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../documents/assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
 <a href= "https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../documents/assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
 <p align="center"> Narrativa completa realizada na plataforma Excalidraw</p>
 
@@ -427,10 +430,15 @@ Ela é uma personagem controlável pelo jogador, permitindo uma experiência dir
 Quanto à sua personalidade, é uma mulher determinada, resiliente e inspiradora. Ela demonstra constante interesse em aprender com cada experiência vivenciada, sempre guiada por princípios éticos e pelo uso responsável da tecnologia. Seu objetivo central é mudar o sistema da empresa onde trabalha que possibilita o uso ético da IA. A cada promoção conquistada, a personagem ascende profissionalmente para, então, enfrentar o Diretor na fase final do jogo. Esse antagonista utiliza a Inteligência Artificial de maneira irresponsável e antiética, servindo como contraponto narrativo e pedagógico à postura da protagonista.
 Visualmente, a estudante possui pele parda e cabelos roxos com dreads, características que reforçam sua identidade, diversidade e autenticidade dentro do universo do jogo, além de contribuir para a construção de uma personagem marcante e reconhecível.
 
+<br><img src="../documents/assets/img/estagiariaSpriteSheet.png" width="35%"><br>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
+
 <br><p align="center"><img src="../documents/assets/img/estagiariaSpriteSheet.png" width="60%"><br>
 <p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 </div>
 
+<br><img src="../documents/assets/img/estagiaria.png" width="35%"><br>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 <br><p align="center"><img src="../documents/assets/img/estagiaria.png" width="50%"><br>
 <p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
@@ -442,11 +450,15 @@ Essa personagem mantém as mesmas funcionalidades e essência narrativa da prota
 
 Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 
+<br><img src="../documents/assets/sprites/female_skin_character.png" width="35%"><br>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/female_skin_character.png" width="50%"><br>
 <p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
+<br><img src="../documents/assets/sprites/female_skin.png" width="35%"><br>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/female_skin.png" width="60%"><br>
 <p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
@@ -456,11 +468,15 @@ Fisicamente, a personagem apresenta cabelos curtos e castanhos e pele clara.
 
 Essa personagem mantém as mesmas funcionalidades e essência narrativa da protagonista anterior, funcionando então como uma skin alternativa, agora masculina.
 
+<br><img src="../documents/assets/sprites/man_skin_character.png" width="35%"><br>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/man_skin_character.png" width="50%"><br>
 <p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
 </div>
 
+<br><img src="../documents/assets/sprites/male_skin_character1.png" width="35%"><br>
+<sup>Fonte: Feito pelos autores por meio de ferramentas Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/male_skin_character1.png" width="60%"><br>
 <p align="center"><b>Fonte:</b> Feito pelos autores por meio de ferramentas Piskel, 2026</p>
 
@@ -500,11 +516,15 @@ Um homem branco de cabelos grisalhos, cuja vasta experiência em tecnologias cor
 
 Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fundamental na dinâmica diária do escritório. Como personagem coadjuvante, ela desempenha um papel informativo essencial, servindo como a ponte de comunicação entre a alta diretoria e a protagonista, além de transmitir as ordens do diretor.
 
+<br><img src="../documents/assets/img/secretariaSpritSheet.png" width="35%"><br>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 <br><p align="center"><img src="../documents/assets/img/secretariaSpritSheet.png" width="60%"><br>
 <p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo, 2026</p>
 
 </div>
 
+<br><img src="../documents/assets/secretaria.png" width="35%"><br>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo</sup>
 <br><p align="center"><img src="../documents/assets/img/secretaria.png" width="50%"><br>
 <p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo, 2026</p>
 
@@ -512,11 +532,15 @@ Uma mulher de meia-idade com cabelos escuros e pele clara que atua como peça fu
 
 #### COLEGA DE TRABALHO 1: LEO (MENTOR)
 
+<br><img src="../documents/assets/sprites/mentor.png" width="35%"><br>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/mentor.png" width="60%"><br>
 <p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
 </div>
 
+<br><img src="../documents/assets/sprites/mentor_character.png" width="35%"><br>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/mentor_character.png" width="50%"><br>
 <p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
@@ -530,11 +554,15 @@ Narrativamente, ele é fundamental para validar ao jogador que é perfeitamente 
 
 #### COLEGA DE TRABALHO 2: Vitor
 
+<br><img src="../documents/assets/sprites/vitor.png" width="35%"><br>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/vitor.png" width="60%"><br>
 <p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
 </div>
 
+<br><img src="../documents/assets/sprites/vitor_character.png" width="35%"><br>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/vitor_character.png" width=50%><br>
 <p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
@@ -548,11 +576,15 @@ Ele tem o papel crucial de humanizar a história, mostrando que as práticas abu
 
 #### COLEGA DE TRABALHO 3: Luiz
 
+<br><img src="../documents/assets/sprites/luiz.png" width="35%"><br>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/luiz.png" width="65%"><br>
 <p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
 </div>
 
+<br><img src="../documents/assets/sprites/luiz_character.png" width="35%"><br>
+<sup>Fonte: Domínio gratuito e alterado pelos autores do grupo no Piskel</sup>
 <br><p align="center"><img src="../documents/assets/sprites/luiz_character.png" width="35%"><br>
 <p align="center"><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Piskel, 2026</p>
 
@@ -712,6 +744,7 @@ Supostamente o jogo terá apenas uma batalha, porém ainda não é uma certeza q
 
 | \#  | inimigo               |                                                              | ocorrências              | função                                                                                                         | impacto                                                                                               | efeito sonoro                                        |
 | --- | --------------------- | ------------------------------------------------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 1   | Chefe (nome a definir) | <img src="../documents/assets/img/diretorSpriteSheet.png" width="10%"> | ao final do quarto cargo | batalhar com o personagem ao final do jogo (final boss battle): perguntas e respostas cronometradas/ a definir | se errar uma resposta ou demorar muito para responder, o/a personagem principal perde 1 ponto de vida | musica dinâmica de fundo, sons de "certo" e "errado" |
 | 1   | Chefe (nome a definir) | <img src="../documents/assets/img/diretorSpriteSheet.png" width="10%"> | ao final do quarto cargo | batalhar com o personagem ao final do jogo (final boss battle): perguntas e respostas cronometradas/ a definir | se errar uma resposta ou demorar muito para responder, o/a personagem principal perde 1 ponto de vida | musica dinâmica de fundo, sons de "certo" e "errado" |
 
 ## 3.5. Gameflow (Diagrama de cenas) (sprint 2)
@@ -1018,12 +1051,16 @@ Nesta parte, focamos na personalização da narrativa e no design da interação
 
 Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
 
-<p align="center"><img src="../documents/assets/img/textbox_secretaria.png" width="70%" ><br>
+<img src="../documents/assets/img/textbox_secretaria.png" width="35%" ><br>
+<sup>Fonte: feito pelos autores do grupo no Tiled </sup>
+<p align="center"><img src="./assets/img/Textbox_secretaria.png" width="70%" ><br>
 <p align="center"><b>Fonte:</b> Feito pelos autores do grupo no Tiled </p>
 
 </div>
 
-<p align="center"><img src="../documents/assets/img/nome_usuario.png" width="70%" ><br>
+<img src="../documents/assets/img/nome_usuario.png" width="35%" ><br>
+<sup> Ferramenta para o usuário inserir um nickname </sup>
+<p align="center"><img src="./assets/img/nome_usuario.png" width="70%" ><br>
 <p align="center"><b>Fonte:</b> Ferramenta para o usuário inserir um nickname</p>
 
 ```
@@ -1521,11 +1558,17 @@ De forma geral, o Climb.exe apresenta uma proposta consistente e alinhada às de
 
 # <a name="c7"></a>7. Referências (sprint 5)
 
+ALURA. Alura | Cursos online de Tecnologia. [2026]. Disponível em: https://www.alura.com.br/. Acesso em: 8 abr. 2026.
+
+ANTHROPIC. Claude. Disponível em: https://claude.ai/. Acesso em: 8 abr. 2026.
+
 CHEEZYDIBBZ. Michael Jackson "HEE HEE" Sound Effect (YouTube Video Sound Effect). [S. l.], 9 out. 2022. Disponível em: https://youtube.com/shorts/tCkGAfNHygw. Acesso em: 24 maio 2024.
 
 COURSERA. Coursera for Business. [S. l.], [202-]. Disponível em: https://www.coursera.org/business. Acesso em: 24 fev. 2026.
 
 COURSERA. Coursera Reports Fourth Quarter and Full Year 2024 Financial Results. [S. l.], 2025. Disponível em: https://investor.coursera.com/news/news-details/2025/Coursera-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx. Acesso em: 24 fev. 2026.
+
+DEEPSEEK. DeepSeek AI. Disponível em: https://www.deepseek.com/. Acesso em: 8 abr. 2026.
 
 ELEVENLABS. Sound Effects: computer keyboard. [S. l.], [202-]. Disponível em: https://elevenlabs.io/pt/sound-effects/computer-keyboard. Acesso em: 24 maio 2024.
 
@@ -1535,11 +1578,15 @@ FREEMAN, S. et al. Active learning increases student performance in science, eng
 
 GAME DESIGN CHARACTER WRITING TUTORIAL. GameDevAcademy.org, [S. l.], [s. d.]. Disponível em: https://gamedevacademy.org/game-design-character-writing-tutorial/. Acesso em: 23 fev. 2026.
 
+GOOGLE. Gemini. Disponível em: https://gemini.google.com/. Acesso em: 8 abr. 2026.
+
 HABBO. In: WIKIPÉDIA: a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: https://pt.wikipedia.org/wiki/Habbo. Acesso em: 11 mar. 2026.
 
 IBM. What is artificial intelligence? [S. l.], 2026. Disponível em: https://www.ibm.com/topics/artificial-intelligence. Acesso em: 26 mar. 2026.
 
-IBGE. Censo Demográfico 2022: Identificação étnico-racial da população, por sexo e idade. Rio de Janeiro: IBGE, 2023. Disponível em: https://agenciadenoticias.ibge.gov.br/. Acesso em: 10 mar. 2026.
+IBM. IBM SkillsBuild. Disponível em: https://skillsbuild.org/. Acesso em: 8 abr. 2026.
+
+IBGE. Censo Demográfico 2022: resultados do universo. Rio de Janeiro: IBGE, 2023. Disponível em: https://biblioteca.ibge.gov.br/index.php/biblioteca-catalogo?view=detalhes&id=2102068. Acesso em: 8 abr. 2026.
 
 INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). PNAD Contínua: Acesso à internet e à televisão e posse de telefone móvel celular para uso pessoal 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/41026-em-2023-88-0-das-pessoas-com-10-anos-ou-mais-utilizaram-internet. Acesso em: 19 mar. 2026.
 
@@ -1551,17 +1598,29 @@ INTRODUCTION TO CHARACTER DESIGN: BASIC CONCEPTS AND PRINCIPLES OF GAME DESIGN. 
 
 KAPP, Karl M. The gamification of learning and instruction: game-based methods and strategies for training and education. San Francisco: Pfeiffer, 2012.
 
+KHAN ACADEMY. Khan Academy. Disponível em: https://pt.khanacademy.org/. Acesso em: 8 abr. 2026.
+
 LINKEDIN. LinkedIn Learning Content Library. [S. l.], [202-]. Disponível em: https://learning.linkedin.com/content-library. Acesso em: 24 fev. 2026.
 
 LUCID SOFTWARE. Requisitos do projeto e expectativas das partes interessadas. Lucidchart, [s. d.]. Disponível em: https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas. Acesso em: 27 fev. 2026.
 
 MAYER, Richard E. Multimedia learning. 2. ed. New York: Cambridge University Press, 2009.
 
+MDN WEB DOCS. JavaScript. Disponível em: https://developer.mozilla.org/pt-BR/docs/Web/JavaScript. Acesso em: 8 abr. 2026.
+
+MDN WEB DOCS. HTML: Linguagem de Marcação de Hipertexto. Disponível em: https://developer.mozilla.org/pt-BR/docs/Web/HTML. Acesso em: 8 abr. 2026.
+
+MDN WEB DOCS. CSS: Folhas de Estilo em Cascata. Disponível em: https://developer.mozilla.org/pt-BR/docs/Web/CSS. Acesso em: 8 abr. 2026.
+
+OPENAI. ChatGPT. Disponível em: https://chatgpt.com/. Acesso em: 8 abr. 2026.
+
 PGB. Pesquisa Game Brasil 2024. Go Gamers, SX Group e ESPM, 2024. Disponível em: https://www.pesquisagamebrasil.com.br/. Acesso em: 10 mar. 2026.
 
 PIXABAY. Efeitos sonoros de feedback. [S. l.], [202-]. Disponível em: https://pixabay.com/pt/sound-effects/search/feedback/. Acesso em: 24 maio 2024.
 
 PIXEL-ART SPRITE SHEETS. Pinterest, [s. d.]. Disponível em: https://www.pinterest.com/vernonfrancis/pixel-art-sprite-sheets/. Acesso em: 23 fev. 2026.
+
+PHASER. Phaser: Desktop and Mobile HTML5 Game Framework. Disponível em: https://phaser.io/. Acesso em: 8 abr. 2026.
 
 PLURALSIGHT. Pluralsight – Technology Skills Platform. [S. l.], [202-]. Disponível em: https://www.pluralsight.com/. Acesso em: 24 fev. 2026.
 
@@ -1575,11 +1634,15 @@ SKILLSOFT. Form 10-K Annual Report – Fiscal Year 2025. [S. l.], 2025. Disponí
 
 SOMMERVILLE, Ian. Engenharia de software. 9. ed. São Paulo: Pearson Prentice Hall, 2011.
 
+TILED. Tiled: flexible level editor. Disponível em: https://www.mapeditor.org/. Acesso em: 8 abr. 2026.
+
 UDEMY. Udemy – Online Courses Platform. [S. l.], [202-]. Disponível em: https://www.udemy.com/. Acesso em: 24 fev. 2026.
 
 UNDERTALE. In: WIKIPÉDIA: a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: https://pt.wikipedia.org/wiki/Undertale. Acesso em: 11 mar. 2026.
 
 WORLD ECONOMIC FORUM (WEF). The Future of Jobs Report 2023. Geneva: WEF, 2023. Disponível em: https://www.weforum.org/publications/the-future-of-jobs-report-2023/. Acesso em: 10 mar. 2026.
+
+YOUTUBE. Disponível em: https://www.youtube.com/. Acesso em: 8 abr. 2026.
 
 # <a name="c8"></a>Anexos
 
