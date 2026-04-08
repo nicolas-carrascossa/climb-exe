@@ -54,7 +54,9 @@ O Climb.Exe valoriza a diversidade e a inclusão, oferecendo diferentes tipos de
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-- <b>document</b>: aqui estão todos os documentos do projeto, como o Game Development Document (GDD) bem como documentos complementares, na pasta "other".
+- <b>assets</b>: aqui estão os arquivos relacionados a elementos não-estruturados deste repositório, como imagens.
+
+- <b>documents</b>: aqui estão todos os documentos do projeto, como o Game Development Document (GDD) bem como documentos complementares, na pasta "other".
 
 - <b>public</b>: Todo o código fonte criado para o desenvolvimento do projeto do jogo, além dos arquivos de mídia usados na execução do jogo.
 
@@ -66,7 +68,9 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 ## 🔧 Como executar o código
 
-Pré-requisitos: Para rodar o projeto, é necessário instalar alguns softwares. Seguem as ferramentas essenciais e o link para baixar:
+### Pré-requisitos
+
+Para rodar o projeto, é necessário instalar alguns softwares. Seguem as ferramentas essenciais e o link para baixar:
 
 #### Git
 
