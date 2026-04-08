@@ -1019,7 +1019,7 @@ Nesta parte, focamos na personalização da narrativa e no design da interação
 
 Nela melhoramos esteticamente as caixas de texto utilizadas nas interações com NPC’s e desenvolvemos uma ferramenta que permite o usuário interagir diretamente com a narrativa, inserindo seu próprio nome, tornando o jogo mais personalizado e criando uma conexão maior entre o jogador e a personagem.
 
-<p align="center"><img src="./assets/img/textbox_secretaria.png" width="70%" ><br>
+<p align="center"><img src="./assets/img/Textbox_secretaria.png" width="70%" ><br>
 <p align="center"><b>Fonte:</b> Feito pelos autores do grupo no Tiled </p>
 
 </div>
