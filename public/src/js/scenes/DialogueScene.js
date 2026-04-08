@@ -199,7 +199,7 @@ _typeText(text) {
     delay: 48,
     callback: () => {
       i++;
-      if (!this.typeSound.isPlaying) { // só toca se o anterior terminou
+      if (!this.typeSound.isPlaying && !this.registry.get('soundOff')) { // só toca se o anterior terminou
         this.typeSound.play();
       }
       this.dialogText.setText(text.substring(0, i));

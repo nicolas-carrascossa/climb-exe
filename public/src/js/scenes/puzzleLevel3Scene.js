@@ -63,8 +63,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.nameQuestion = null
         this.timer = null
         this.initCount = 0;
-        this.readTime = 7;
-        this.instructions = null;
+        this.readTime = 10;
 
         this.escKey = this.input.keyboard.addKey('ESC');
         this.overlay = null;
@@ -73,6 +72,10 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.controls = null;
         this.puzzleTittle = null;
         this.context = null;
+        this.feedbackSignal = null;
+        this.positiveFeedback = null;
+        this.negativeFeedback = null;
+        this.halfRightFeedback = null;
     }
 
     preload() {
@@ -86,6 +89,9 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.load.image('yellowCrate', './assets/mapas/puzzle3/yellowCrate.png');
         this.load.image('redCrate', './assets/mapas/puzzle3/redCrate.png');
         this.load.image('controls', './assets/sprites/puzzle3_controls.png');
+        this.load.audio('positiveFeedback', './assets/audio/large_positive_feedback.mp3');
+        this.load.audio('negativeFeedback', './assets/audio/negative_feedback.mp3');
+        this.load.audio('halfRightFeedback', './assets/audio/half_right_feedback.mp3');
     }
 
     create() {
@@ -119,6 +125,10 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             });
         }
 
+        this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
+        this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
+        this.halfRightFeedback = this.sound.add('halfRightFeedback', { volume: 0.6 });
+
         this.puzzleTittle = this.add.text(this.CX, this.CY, 'Puzzle 3: Filtragem de Dados', this.HUD_LG)
             .setOrigin(0.5)
             .setDepth(10);
@@ -141,11 +151,6 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             .setDepth(5); // must be above button
 
         // this.controls = this.add.image(450, 420, 'controls').setDepth(4).setScale(0.5);
-
-        this.instructions = this.add.text(450, 370, 'Use Q/E para mover, SPACE para acelerar', this.HUD_SM)
-            .setOrigin(0.5)
-            .setDepth(5)
-            .setVisible(false); // Esconde as instruções inicialmente
         
 
         // Hover effects
@@ -159,7 +164,9 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             if (bgMusic && bgMusic.isPlaying) {
               bgMusic.pause();
             }
-            this.musicPuzzle.play(); // Toca a música do puzzle após o clique no botão
+            if (!this.registry.get('musicOff')) {
+                this.musicPuzzle.play();
+            } // Toca a música do puzzle após o clique no botão
             // your action here
             this.scene.pause();
             this.scene.launch('Puzzle3TutorialScene', { onEnd: () => {
@@ -190,7 +197,9 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
         // Permite sair do puzzle a qualquer momento com ESC e voltar para a cena World
         if (Phaser.Input.Keyboard.JustDown(this.escKey)) {
-        this.musicPuzzle.stop();
+        if (!this.registry.get('musicOff')) {
+            this.musicPuzzle.stop();
+        }
         this.scene.stop();
         this.scene.wake('World');
         }
@@ -202,21 +211,20 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.label.destroy();
         this.puzzleTittle.destroy();
         this.context.destroy();
-        this.instructions.setVisible(true);
         this.columns.forEach((column, index) => {
             const zone = this.add.zone(column.x, column.y, 128, 32);
             let style = {...this.HUD_SM, wordWrap: { width: 128 }, align: "center"}
-            switch (index) {
-                case 0:
-                    style.fill = "#2bff00";
-                    break;
-                case 1:
-                    style.fill = "#ffff00";
-                    break;
-                case 2:
-                    style.fill = "#ff0000";
+            // switch (index) {
+            //     case 0:
+            //         style.fill = "#2bff00";
+            //         break;
+            //     case 1:
+            //         style.fill = "#ffff00";
+            //         break;
+            //     case 2:
+            //         style.fill = "#ff0000";
 
-            }
+            // }
             this.question = this.add.text(256, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
             this.nameQuestion = this.add.text(644, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
             this.add.text(column.x, column.y, this.data.classes[index], style)
@@ -227,6 +235,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         })
 
         this.scoreText = this.add.text(20, 20, "Pontos: 0", this.HUD).setDepth(3)
+        this.feedbackSignal = this.add.rectangle(640, 208, 180, 208, 0x000000).setOrigin(0.5,0.5).setDepth(99).setVisible(true);
 
         this.start = true;
         this.processData();
@@ -236,14 +245,16 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     moveCurrentObj() {
         if(typeof this.shuffleData[this.index] == 'undefined') return
         const timePassed = Math.floor((this.game.getTime()-this.shuffleData[this.index].creationTime)/1000)
-        console.log("creationTime: " + this.shuffleData[this.index].creationTime)
+        // console.log("timePassed: " + timePassed)
+        if(timePassed == 2) {
+            this.feedbackSignal.setFillStyle(0x000000);
+        }
         if(timePassed < this.readTime) {
             this.timer.setText(this.readTime-timePassed)
             return;
         } else if (timePassed == this.readTime) {
             this.timer.setText("")
             this.nameQuestion.setText("");
-            this.instructions.setVisible(false);
         }
         const currentColumn = this.shuffleData[this.index].currentColumn
         this.shuffleData[this.index].obj.setVelocityY(150);
@@ -331,11 +342,17 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
                 if(index == right_column) {
                     this.score += 2
+                    if (!this.registry.get('soundOff')) this.positiveFeedback.play();
+                    this.feedbackSignal.setFillStyle(0x00ff00);
                     this.nameQuestion.setText("CORRETO!")
                 } else if (index == mid_column) {
+                    if (!this.registry.get('soundOff')) this.halfRightFeedback.play();
+                    this.feedbackSignal.setFillStyle(0xffff00);
                     this.nameQuestion.setText("MEIO-CERTO!")
                     this.score += 1
                 } else if (index == wrong_column) {
+                    if (!this.registry.get('soundOff')) this.negativeFeedback.play();
+                    this.feedbackSignal.setFillStyle(0xff4444);
                     this.nameQuestion.setText("ERRADO!")
                 }
                 obj.check = true
@@ -405,7 +422,9 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 this.npc.won[0] = this.score;
             }
             janela.destroy();
-            this.musicPuzzle.stop(); // Para a música do puzzle
+            if (!this.registry.get('musicOff')) {
+                this.musicPuzzle.stop(); // Para a música do puzzle
+            }
             this.scene.stop()
             this.scene.resume('World')
         });

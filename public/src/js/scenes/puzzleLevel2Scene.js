@@ -72,13 +72,17 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       bgMusic.pause();
     }
     this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 }); // Adiciona a música do puzzle com loop
-    this.musicPuzzle.play(); // Toca a música do puzzle
+    if (!this.registry.get('musicOff')) {
+      this.musicPuzzle.play(); // Para a música do puzzle
+    }
   }
 
   update() {  
     // Permite sair do puzzle a qualquer momento com ESC e voltar para a cena World
     if (Phaser.Input.Keyboard.JustDown(this.escKey)) {
-      this.musicPuzzle.stop();
+      if (!this.registry.get('musicOff')) {
+        this.musicPuzzle.stop(); // Para a música do puzzle
+      }
       this.scene.stop();
       this.scene.wake('World');
     }
@@ -275,10 +279,12 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const title = IsCorrect ? "CORRETO" : "ERRO";
     const textFeedback = IsCorrect ? choice.feedback.correct : choice.feedback.error;
 
-    if (textFeedback == choice.feedback.correct) {
-      this.positiveFeedback.play();
-    } else {
-      this.negativeFeedback.play();
+    if (!this.registry.get('soundOff')) {
+      if (textFeedback == choice.feedback.correct) {
+        this.positiveFeedback.play();
+      } else {
+        this.negativeFeedback.play();
+      }
     }
 
     const windowContainer = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);
@@ -346,7 +352,9 @@ class PuzzleLevel2Scene extends Phaser.Scene {
 
   finishPuzzle(sucess) {
     if (sucess) {
-      this.musicPuzzle.stop(); // Para a música do puzzle
+      if (!this.registry.get('musicOff')) {
+        this.musicPuzzle.stop(); // Para a música do puzzle
+      } // Para a música do puzzle
       // Garante que a pontuação só seja dada 1 vez por NPC ao finalizar o puzzle completo
       // if (this.npc && this.npc.wonLevel2 !== 10) {
       //   this.npc.wonLevel2 = 10;

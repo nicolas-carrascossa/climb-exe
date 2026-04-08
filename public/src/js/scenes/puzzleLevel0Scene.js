@@ -60,7 +60,7 @@ class PuzzleLevel0Scene extends Phaser.Scene {
       ...this.HUD_SM, fill: '#aaaaaa'
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.add.text(CX, CY - 148, this.data.situation, {
+    this.add.text(CX, CY - 142, this.data.situation, {
       ...this.HUD, fill: '#ffff00', align: 'center',
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
@@ -101,11 +101,16 @@ class PuzzleLevel0Scene extends Phaser.Scene {
     //   bgMusic.pause();
     // }
     this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 }); // Adicionado loop: true
-    this.musicPuzzle.play();
+    if (!this.registry.get('musicOff')) {
+        this.musicPuzzle.play();
+    }
   }
 
   update() {
     if(Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey('ESC'))) {
+      if (!this.registry.get('musicOff')) {
+        this.musicPuzzle.stop(); // Para a música do puzzle
+      }
       this.scene.stop();
       this.scene.resume('World');
     }
@@ -234,12 +239,12 @@ class PuzzleLevel0Scene extends Phaser.Scene {
   showFeedback(choice) {
     if (choice.type === "CORRETO") {
       this.registry.set('score', this.registry.get('score') + 10);
-      this.positiveFeedback.play();      
+      if (!this.registry.get('soundOff')) this.positiveFeedback.play();      
     } else if (choice.type === "RIGIDO") {
       this.registry.set('score', this.registry.get('score') + 5);
-      this.halfRightFeedback.play(); 
+      if (!this.registry.get('soundOff')) this.halfRightFeedback.play(); 
     } else {
-      this.negativeFeedback.play();
+      if (!this.registry.get('soundOff')) this.negativeFeedback.play();
     }
 
     const colorTxt = choice.type === "CORRETO" ? "#00ff88"
@@ -291,7 +296,9 @@ class PuzzleLevel0Scene extends Phaser.Scene {
 
   finishPuzzle(success) {
     if (success) {
-      this.musicPuzzle.stop(); // Para a música do puzzle
+      if (!this.registry.get('musicOff')) {
+        this.musicPuzzle.stop(); // Para a música do puzzle
+      }
       this.events.emit("PUZZLE_RESOLVIDO");
       this.onEnd(success);
       this.scene.stop();

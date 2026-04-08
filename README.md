@@ -30,11 +30,11 @@ Climb.exe's
 
 ## 📜 Descrição
 
-Bem-vindo ao jogo Clim.Exe! Este projeto é um serious game desenvolvido para ensinar conceitos de inteligência artificial de forma prática e interativa, com foco na aplicação ética da tecnologia no ambiente corporativo. Foi desenvolvido por estudantes do primeiro ano dos cursos de graduação de Adm Tec, Engenharia de Software, Ciências da Computação e Sistemas de Informação do Inteli - Instituto de Tecnologia e Liderança (turma 2026.1).
+Bem-vindo ao jogo Climb.Exe! Este projeto é um serious game desenvolvido para ensinar conceitos de inteligência artificial de forma prática e interativa, com foco na aplicação ética da tecnologia no ambiente corporativo. Foi desenvolvido por estudantes do primeiro ano dos cursos de graduação de Adm Tec, Engenharia de Software, Ciências da Computação e Sistemas de Informação do Inteli - Instituto de Tecnologia e Liderança (turma 2026.1).
 
 ### Como Funciona?
 
- No Clim.Exe, o jogador assume o papel de um estagiário que ingressa na empresa fictícia Nexus Corp. A partir daí, sua jornada é evoluir dentro da organização, passando por diferentes cargos. Cada nível representa uma etapa da carreira e apresenta desafios em forma de puzzles, nos quais o jogador precisa aplicar conhecimentos de inteligência artificial. Ao longo do jogo, os conteúdos são baseados nos cursos da IBM SkillsBuild, integrando aprendizado com prática de forma dinâmica. Conforme avança, o jogador se aproxima do confronto final contra o chefe da empresa, que utiliza IA de maneira antiética.
+ No Climb.Exe, o jogador assume o papel de um estagiário que ingressa na empresa fictícia Nexus Corp. A partir daí, sua jornada é evoluir dentro da organização, passando por diferentes cargos. Cada nível representa uma etapa da carreira e apresenta desafios em forma de puzzles, nos quais o jogador precisa aplicar conhecimentos de inteligência artificial. Ao longo do jogo, os conteúdos são baseados nos cursos da IBM SkillsBuild, integrando aprendizado com prática de forma dinâmica. Conforme avança, o jogador se aproxima do confronto final contra o chefe da empresa, que utiliza IA de maneira antiética.
 
 ### Objetivo:
 
@@ -42,11 +42,11 @@ Bem-vindo ao jogo Clim.Exe! Este projeto é um serious game desenvolvido para en
 
 ### Aprendizado:
 
- O Clim.Exe ensina conceitos de inteligência artificial de forma ativa, incentivando o jogador a aprender fazendo. Além disso, o jogo reforça a importância da ética no uso da IA, preparando os jogadores para lidar com desafios reais da área.
+ O Climb.Exe ensina conceitos de inteligência artificial de forma ativa, incentivando o jogador a aprender fazendo. Além disso, o jogo reforça a importância da ética no uso da IA, preparando os jogadores para lidar com desafios reais da área.
 
 ### Diversidade: 
 
-O Clim.Exe valoriza a diversidade e a inclusão, oferecendo diferentes tipos de personagens no jogo. Além disso, pode escolher entre 4 personagens no início do jogo para representar sua jornada. Estamos empenhados em promover uma experiência inclusiva e acolhedora para todos os jogadores.
+O Climb.Exe valoriza a diversidade e a inclusão, oferecendo diferentes tipos de personagens no jogo. Além disso, pode escolher entre 4 personagens no início do jogo para representar sua jornada. Estamos empenhados em promover uma experiência inclusiva e acolhedora para todos os jogadores.
 
 <a href="https://graduacao.pages.git.inteli.edu.br/2026-1a/t29/g05"> Clique aqui para acessar o jogo!</a> 
 
@@ -54,27 +54,35 @@ O Clim.Exe valoriza a diversidade e a inclusão, oferecendo diferentes tipos de 
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-- <b>assets</b>: aqui estão os arquivos relacionados a elementos não-estruturados deste repositório, como imagens.
-
 - <b>document</b>: aqui estão todos os documentos do projeto, como o Game Development Document (GDD) bem como documentos complementares, na pasta "other".
 
-- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto do jogo.
+- <b>public</b>: Todo o código fonte criado para o desenvolvimento do projeto do jogo, além dos arquivos de mídia usados na execução do jogo.
 
 - <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto e o jogo (o mesmo que você está lendo agora).
+
+- <b>.gitignore</b>: arquivo que o lista os arquivos e pastas a serem ignorados pelo git ao adicionar arquivos aos commits
+
+- <b>.gitlab-ci.yml</b>: arquivo com as configurações para deploy e build via gitlab
 
 ## 🔧 Como executar o código
 
 Pré-requisitos: Para rodar o projeto, é necessário instalar alguns softwares. Seguem as ferramentas essenciais e o link para baixar:
 
-#### GitHub
+#### Git
 
-O GitLab é uma ferramenta online que é usada para armazenar e organizar o código em formato de repositorios. Também salva diferentes versões do projeto facilitando o trabalho em equipe e o controle de alterações.
+O Git é um sistema de controle de versão distribuído que permite rastrear mudanças no código, trabalhar em equipe de forma colaborativa e manter o histórico completo do projeto. Ele é essencial para clonar o repositório do projeto e manter seu código sincronizado com a versão remota.
 
-Para instalar o GitLab <a href="https://about.gitlab.com/install/">clique aqui</a>
+Para instalar o Git <a href="https://git-scm.com/downloads">clique aqui</a>
 
-#### Código do Visual Studio
+**Como usar:**
+1. Após instalar, abra o terminal/prompt de comando
+2. Clone o repositório: `git clone <url-do-repositorio>`
+3. Navegue até a pasta: `cd inteli-trabalhos/g05`
+4. Sincronize mudanças: `git pull origin main`
 
-O Visual Studio Code é um editor de código onde podemos editar e execultar nosso jogo.
+#### Visual Studio Code
+
+O VSCODE (Visual Studio Code) é um editor de código onde podemos editar e executar nosso jogo.
 
 Para instalar o Código do Visual Studio <a href="https://code.visualstudio.com/">clique aqui</a>
 
@@ -135,6 +143,6 @@ Abaixo estão as ferramentas e tecnologias que utilizamos no desenvolvimento do 
 
 ## 📋 Licença/License
 
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Intelihub/Template_M1">MODELO GIT INTELI</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/Intelihub/Template_M1">Inteli, Júlia Soares Silva, Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leonel D’Angelo, Nicolas Rigolin Carrascossa, Vanessa Carli de Andrade, Vitor Medrado Lisboa</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Intelihub/Template_M1"> MODELO GIT INTELI</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/"> Inteli</a>, <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.linkedin.com/in/leonardo-a-afonso-18460b242/"> Leonardo Augusto Afonso</a>, <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.linkedin.com/in/luiz-eduardo-assis-campos-505a973aa/"> Luiz Eduardo Campos</a>,<a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.linkedin.com/in/melissa-d’angelo-0008a63a0/"> Melissa Leonel D’Angelo</a>, <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.linkedin.com/in/nicolas-rigolin-carrascossa-4492b2261/"> Nicolas Rigolin Carrascossa</a>,<a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.linkedin.com/in/van-carli/"> Vanessa Carli de Andrade</a>, <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.linkedin.com/in/lisboavitor/"> Vitor Medrado Lisboa</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
 
 
