@@ -1469,69 +1469,65 @@ _Relacione também quaisquer ideias que o grupo tenha para melhorias futuras_
 
 # <a name="c7"></a>7. Referências (sprint 5)
 
-KAPP, Karl M. The gamification of learning and instruction: game-based methods and strategies for training and education. San Francisco: Pfeiffer, 2012.
+CHEEZYDIBBZ. Michael Jackson "HEE HEE" Sound Effect (YouTube Video Sound Effect). [S. l.], 9 out. 2022. Disponível em: https://youtube.com/shorts/tCkGAfNHygw. Acesso em: 24 maio 2024.
 
-MAYER, Richard E. Multimedia learning. 2. ed. New York: Cambridge University Press, 2009.
+COURSERA. Coursera for Business. [S. l.], [202-]. Disponível em: https://www.coursera.org/business. Acesso em: 24 fev. 2026.
 
-IBM. What is artificial intelligence? Disponível em: https://www.ibm.com/topics/artificial-intelligence. Acesso em: 26 mar. 2026.
+COURSERA. Coursera Reports Fourth Quarter and Full Year 2024 Financial Results. [S. l.], 2025. Disponível em: https://investor.coursera.com/news/news-details/2025/Coursera-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx. Acesso em: 24 fev. 2026.
 
-FREEMAN, S. et al. Active learning increases student performance in science, engineering, and mathematics. PNAS, 2014.
+ELEVENLABS. Sound Effects: computer keyboard. [S. l.], [202-]. Disponível em: https://elevenlabs.io/pt/sound-effects/computer-keyboard. Acesso em: 24 maio 2024.
 
-INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. PNAD Contínua: Acesso à internet e à televisão e posse de telefone móvel celular para uso pessoal 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/41026-em-2023-88-0-das-pessoas-com-10-anos-ou-mais-utilizaram-internet. Acesso em: 19 mar. 2026.
+FORBES. Estudo aponta que a IA está reduzindo a capacidade cognitiva das pessoas. Forbes Tech, [S. l.], 2025. Disponível em: https://forbes.com.br/forbes-tech/2025/01/estudo-aponta-que-a-ia-esta-reduzindo-a-capacidade-cognitiva-das-pessoas/. Acesso em: 24 fev. 2026.
 
-INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. PNAD Contínua: Educação 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/educacao/17270-pnad-continua.html. Acesso em: 19 mar. 2026.
+FREEMAN, S. et al. Active learning increases student performance in science, engineering, and mathematics. PNAS, [S. l.], v. 111, n. 23, 2014.
+
+GAME DESIGN CHARACTER WRITING TUTORIAL. GameDevAcademy.org, [S. l.], [s. d.]. Disponível em: https://gamedevacademy.org/game-design-character-writing-tutorial/. Acesso em: 23 fev. 2026.
+
+HABBO. In: WIKIPÉDIA: a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: https://pt.wikipedia.org/wiki/Habbo. Acesso em: 11 mar. 2026.
+
+IBM. What is artificial intelligence? [S. l.], 2026. Disponível em: https://www.ibm.com/topics/artificial-intelligence. Acesso em: 26 mar. 2026.
 
 IBGE. Censo Demográfico 2022: Identificação étnico-racial da população, por sexo e idade. Rio de Janeiro: IBGE, 2023. Disponível em: https://agenciadenoticias.ibge.gov.br/. Acesso em: 10 mar. 2026.
 
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). PNAD Contínua: Acesso à internet e à televisão e posse de telefone móvel celular para uso pessoal 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/41026-em-2023-88-0-das-pessoas-com-10-anos-ou-mais-utilizaram-internet. Acesso em: 19 mar. 2026.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). PNAD Contínua: Educação 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/educacao/17270-pnad-continua.html. Acesso em: 19 mar. 2026.
+
+INTELI. Protótipos entregues. [S. l.], 2026. Disponível em: https://www.inteli.edu.br/prototipos-entregues/. Acesso em: 20 fev. 2026.
+
+INTRODUCTION TO CHARACTER DESIGN: BASIC CONCEPTS AND PRINCIPLES OF GAME DESIGN. PSU.com News, [S. l.], 19 maio 2023. Disponível em: https://www.psu.com/news/introduction-to-character-design-basic-concepts-and-principles-of-game-design/. Acesso em: 24 fev. 2026.
+
+KAPP, Karl M. The gamification of learning and instruction: game-based methods and strategies for training and education. San Francisco: Pfeiffer, 2012.
+
+LINKEDIN. LinkedIn Learning Content Library. [S. l.], [202-]. Disponível em: https://learning.linkedin.com/content-library. Acesso em: 24 fev. 2026.
+
+LUCID SOFTWARE. Requisitos do projeto e expectativas das partes interessadas. Lucidchart, [s. d.]. Disponível em: https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas. Acesso em: 27 fev. 2026.
+
+MAYER, Richard E. Multimedia learning. 2. ed. New York: Cambridge University Press, 2009.
+
 PGB. Pesquisa Game Brasil 2024. Go Gamers, SX Group e ESPM, 2024. Disponível em: https://www.pesquisagamebrasil.com.br/. Acesso em: 10 mar. 2026.
 
-LUCID Software. **Requisitos do projeto e expectativas das partes interessadas**. Lucidchart, [s.d.]. Disponível em: <https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas>. Acesso em: 27 fev. 2026.
+PIXABAY. Efeitos sonoros de feedback. [S. l.], [202-]. Disponível em: https://pixabay.com/pt/sound-effects/search/feedback/. Acesso em: 24 maio 2024.
 
-INTELI. **Protótipos entregues**. Disponível em: https://www.inteli.edu.br/prototipos-entregues/. Acesso em: 20 fev. 2026 <br>
+PIXEL-ART SPRITE SHEETS. Pinterest, [s. d.]. Disponível em: https://www.pinterest.com/vernonfrancis/pixel-art-sprite-sheets/. Acesso em: 23 fev. 2026.
 
-PIXEL-ART SPRITE SHEETS. Pinterest.com, [s.d.]. Disponível em: <https://www.pinterest.com/vernonfrancis/pixel-art-sprite-sheets/>. Acesso em: 23 fev. 2026.
+PLURALSIGHT. Pluralsight – Technology Skills Platform. [S. l.], [202-]. Disponível em: https://www.pluralsight.com/. Acesso em: 24 fev. 2026.
 
-GAME DESIGN CHARACTER WRITING TUTORIAL. GameDevAcademy.org, [s.d.]. Disponível em: <https://gamedevacademy.org/game-design-character-writing-tutorial/>. Acesso em: 23 fev. 2026.
+POKÉMON FireRed e LeafGreen. In: WIKIPÉDIA: a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: https://pt.wikipedia.org/wiki/Pok%C3%A9mon_FireRed_e_LeafGreen. Acesso em: 11 mar. 2026.
 
-INTRODUCTION TO CHARACTER DESIGN: BASIC CONCEPTS AND PRINCIPLES OF GAME DESIGN. PSU.com News, 19 mai. 2023. Disponível em: <https://www.psu.com/news/introduction-to-character-design-basic-concepts-and-principles-of-game-design/?utm_source=chatgpt.com>. Acesso em: 24 fev. 2026.
+PROJECT MANAGEMENT INSTITUTE (PMI). A Guide to the Project Management Body of Knowledge (PMBOK® Guide). 7. ed. Newtown Square, PA: PMI, 2021.
 
-COURSERA. **Coursera for Business**. Disponível em: <https://www.coursera.org/business>. Acesso em: 24 fev. 2026.
+REUTERS. Coursera to buy Udemy, creating $2.5 billion firm to target AI training. [S. l.], 17 dez. 2025. Disponível em: https://www.reuters.com/business/coursera-udemy-merge-deal-valuing-combined-firm-25-billion-2025-12-17/. Acesso em: 24 fev. 2026.
 
-COURSERA. **Coursera Reports Fourth Quarter and Full Year 2024 Financial Results**. 2025. Disponível em: <https://investor.coursera.com/news/news-details/2025/Coursera-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx>. Acesso em: 24 fev. 2026.
+SKILLSOFT. Form 10-K Annual Report – Fiscal Year 2025. [S. l.], 2025. Disponível em: https://www.sec.gov/Archives/edgar/data/1774675/000143774925011912/skil20250131_10k.htm. Acesso em: 24 fev. 2026.
 
-FORBES. **Estudo aponta que a IA está reduzindo a capacidade cognitiva das pessoas**. Forbes Tech, 2025. Disponível em: <https://forbes.com.br/forbes-tech/2025/01/estudo-aponta-que-a-ia-esta-reduzindo-a-capacidade-cognitiva-das-pessoas/>. Acesso em: 24 fev. 2026.
+SOMMERVILLE, Ian. Engenharia de software. 9. ed. São Paulo: Pearson Prentice Hall, 2011.
 
-LINKEDIN. **LinkedIn Learning Content Library**. Disponível em: <https://learning.linkedin.com/content-library>. Acesso em: 24 fev. 2026.
+UDEMY. Udemy – Online Courses Platform. [S. l.], [202-]. Disponível em: https://www.udemy.com/. Acesso em: 24 fev. 2026.
 
-PLURALSIGHT. **Pluralsight – Technology Skills Platform**. Disponível em: <https://www.pluralsight.com/>. Acesso em: 24 fev. 2026.
+UNDERTALE. In: WIKIPÉDIA: a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: https://pt.wikipedia.org/wiki/Undertale. Acesso em: 11 mar. 2026.
 
-REUTERS. **Coursera to buy Udemy, creating $2.5 billion firm to target AI training**. 17 dez. 2025. Disponível em: <https://www.reuters.com/business/coursera-udemy-merge-deal-valuing-combined-firm-25-billion-2025-12-17/>. Acesso em: 24 fev. 2026.
-
-SKILLSOFT. **Form 10-K Annual Report – Fiscal Year 2025**. Disponível em: <https://www.sec.gov/Archives/edgar/data/1774675/000143774925011912/skil20250131_10k.htm>. Acesso em: 24 fev. 2026.
-
-UDEMY. **Udemy – Online Courses Platform**. Disponível em: <https://www.udemy.com/>. Acesso em: 24 fev. 2026.
-
-WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: https://www.weforum.org/publications/the-future-of-jobs-report-2023/
-. Acesso em: 10 mar. 2026.
-
-SOMMERVILLE, Ian. **Engenharia de software**. 9.ed. São Paulo: Pearson Prentice Hall, 2011.
-
-WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: <https://www.weforum.org/publications/the-future-of-jobs-report-2023/>
-. Acesso em: 10 mar. 2026.
-
-POKÉMON FireRed e LeafGreen. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Pok%C3%A9mon_FireRed_e_LeafGreen>. Acesso em: 11 mar. 2026.
-
-UNDERTALE. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Undertale>. Acesso em: 11 mar. 2026.
-
-HABBO. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Habbo>. Acesso em: 11 mar. 2026.
-
-PROJECT MANAGEMENT INSTITUTE (PMI). A Guide to the Project Management Body of Knowledge (PMBOK® Guide). 7. ed. Newtown Square, PA: Project Management Institute, 2021. Disponível em: <https://www.pmi.org/pmbok-guide-standards/foundational/pmbok>. Acesso em: 26 mar. 2026.
-
-CHEEZYDIBBZ. Michael Jackson "HEE HEE" Sound Effect (YouTube Video Sound Effect). [S.l.], 9 out. 2022. Disponível em: https://youtube.com/shorts/tCkGAfNHygw. Acesso em: 24 maio 2024.
-
-ELEVENLABS. Sound Effects: computer keyboard. [S.l.], [202-]. Disponível em: https://elevenlabs.io/pt/sound-effects/computer-keyboard. Acesso em: 24 maio 2024.
-
-PIXABAY. Efeitos sonoros de feedback. [S.l.], [202-]. Disponível em: https://pixabay.com/pt/sound-effects/search/feedback/. Acesso em: 24 maio 2024.
+WORLD ECONOMIC FORUM (WEF). The Future of Jobs Report 2023. Geneva: WEF, 2023. Disponível em: https://www.weforum.org/publications/the-future-of-jobs-report-2023/. Acesso em: 10 mar. 2026.
 
 # <a name="c8"></a>Anexos
 
