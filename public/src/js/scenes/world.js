@@ -346,11 +346,13 @@ class World extends Phaser.Scene {
 
         // Criar description zones apenas se a camada existir
         const descriptionObjectLayer = map.getObjectLayer('description');
-        descriptionObjectLayer.objects.forEach(obj => {
-            const zone = this.add.zone(obj.x, obj.y, obj.width, obj.height).setOrigin(0);
-            zone.desc = obj.properties.find(f => f.name === 'desc')?.value; // Armazena o texto da descrição diretamente na zona
-            this.configureDescriptionZone(zone);
-        });
+        if (descriptionObjectLayer) {
+            descriptionObjectLayer.objects.forEach(obj => {
+                const zone = this.add.zone(obj.x, obj.y, obj.width, obj.height).setOrigin(0);
+                zone.desc = obj.properties.find(f => f.name === 'desc')?.value; // Armazena o texto da descrição diretamente na zona
+                this.configureDescriptionZone(zone);
+            });
+        }
 
         // ── Colisões ──────────────────────────────────
         wallLayer.setCollisionByExclusion([-1]);
