@@ -835,6 +835,28 @@
                  "width":32,
                  "x":607.666666666666,
                  "y":1014.66666666667
+                }, 
+                {
+                 "height":32,
+                 "id":33,
+                 "name":"Boos",
+                 "properties":[
+                        {
+                         "name":"direction",
+                         "type":"string",
+                         "value":"down"
+                        }, 
+                        {
+                         "name":"level",
+                         "type":"int",
+                         "value":4
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":993,
+                 "y":608
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1025,7 +1047,7 @@
          "y":0
         }],
  "nextlayerid":16,
- "nextobjectid":33,
+ "nextobjectid":34,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
