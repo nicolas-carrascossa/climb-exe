@@ -680,10 +680,26 @@ No tema inicial, optamos por uma música inspiradora e animada, trazendo emoçã
 | 2 | Tema do jogo | escritório | própria |
 | 3 | Tema Puzzles | tela do puzzle | própria |
 
+
 ### 3.3.6 Efeitos sonoros (Sprint 4)
 
 Além dos temas musicais que compõem o nosso jogo, adicionamos também uma gama de efeitos sonoros, a fim de gerar interatividade e melhorar a experiência do usuário. 
 Foi adicionado os efeitos de feedback dos puzzles, que será emitido um efeito sonoro alegre, caso o jogador acerte o desafio e um efeito triste, para simbolizar o erro do jogador. Além disso, foi implementado sons diegéticos para trabalhar na ambientação do local, como o som de portas abrindo, som de falas e um som de interação dos personagens.
+
+| título | ocorrência | autoria | arquivo |
+| :--- | :--- | :--- | :--- |
+| Feedback Parcial | acerto incompleto | Pixabay | `half_right_feedback.mp3` |
+| Feedback Positivo | acerto de grande importância | Pixabay | `large_positive_feedback.mp3` |
+| Feedback Negativo | erro do jogador | Pixabay | `negative_feedback.mp3` |
+| Porta Eletrônica | abrindo porta | The Sounds Resource | `snd_elecdoor_open.wav` |
+| Interação | Início da interação com NPC | The Sounds Resource | `snd_select.wav` |
+| Som fala NPC | diálogo com NPC | The Sounds Resource | `snd_txtal.wav` |
+| Digitação (Geral) | efeito de teclado | ElevenLabs | `typing.mp3` |
+| Digitação Var. 1 | efeito de teclado (variação) | ElevenLabs | `typing1.mp3` |
+| Digitação Var. 2 | efeito de teclado (variação) | ElevenLabs | `typing2.mp3` |
+| Digitação Var. 3 | efeito de teclado (variação) | ElevenLabs | `typing3.mp3` |
+| Digitação Var. 4 | efeito de teclado (variação) | ElevenLabs | `typing4.mp3` |
+| Som do easter egg | Som do Easter Egg Michael Jackson | Youtube | `hehe.mp3` |
 
 ## 3.4. Inventário e Bestiário (sprint 3)
 
@@ -1456,71 +1472,115 @@ _Descreva nesta seção um plano de melhorias sobre o jogo, com base nos resulta
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros (sprint 5)
 
-_Escreva de que formas a solução do jogo atingiu os objetivos descritos na seção 1 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral._
+Ao longo do desenvolvimento do Climb.exe, foi possível observar que a solução proposta conseguiu atender, de forma consistente, aos objetivos definidos na seção inicial do projeto. A principal proposta, de tornar o aprendizado de Inteligência Artificial mais dinâmico e interativo, foi alcançada por meio da utilização de mecânicas baseadas em resolução de problemas e progressão dentro de uma narrativa. Diferentemente de modelos tradicionais de ensino, o jogo exige participação ativa do usuário, o que contribui para maior engajamento.
 
-_Relacione os pontos de melhorias evidenciados nos testes com plano de ações para serem implementadas no jogo. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para futuros desenvolvimentos._
+Além disso, a relação entre teoria e prática foi bem explorada, já que o avanço no jogo depende diretamente da compreensão dos conteúdos apresentados. Esse aspecto contribui para a retenção do conhecimento, uma vez que o jogador precisa aplicar conceitos para progredir. A inserção de dilemas éticos ao longo da narrativa também se mostrou relevante, pois estimula a reflexão crítica sobre o uso da Inteligência Artificial em contextos reais. A estrutura de progressão por níveis, aliada ao sistema de pontuação, reforça a sensação de evolução e contribui para a continuidade da experiência.
 
-_Relacione também quaisquer ideias que o grupo tenha para melhorias futuras_
+### 6.1 Pontos fortes
+
+Entre os principais pontos positivos do projeto, destacam-se:
+
+- A integração entre conteúdo técnico e mecânicas de jogo, favorecendo uma aprendizagem mais ativa;
+- A construção de uma narrativa que contextualiza os desafios e contribui para o engajamento;
+- O uso de feedback imediato, facilitando a compreensão dos erros e acertos;
+- A proposta de gamificação como alternativa aos modelos tradicionais de ensino;
+- A organização modular do jogo, que possibilita expansões futuras.
+
+### 6.2 Pontos a melhorar
+
+Por outro lado, alguns aspectos ainda podem ser aprimorados:
+
+- A interface gráfica, que ainda apresenta limitações em termos de design;
+- O balanceamento da dificuldade dos puzzles, que pode não atender de forma uniforme diferentes perfis de usuários;
+- A necessidade de maior refinamento técnico para evitar falhas de funcionamento;
+- A ausência de elementos adicionais de engajamento, como sistemas de recompensa mais elaborados;
+- A limitação na diversidade de mecânicas ao longo do jogo.
+
+### 6.3 Plano de ações a partir dos testes
+
+Com base nos testes realizados, foram identificadas algumas ações que podem ser implementadas em versões futuras:
+
+- Ajustar a curva de dificuldade, com a inclusão de sistemas de apoio, como dicas progressivas;
+- Revisar e padronizar a interface, buscando melhorar a experiência do usuário;
+- Realizar testes mais aprofundados na lógica dos puzzles, com foco na redução de erros;
+- Melhorar o gerenciamento técnico do jogo, especialmente na transição entre cenas;
+- Incluir novos elementos de incentivo, como pontuações por desempenho ou conquistas.
+
+Essas melhorias podem ser organizadas em um planejamento futuro de desenvolvimento, visando a evolução contínua da solução.
+
+### 6.4 Ideias para melhorias futuras
+
+Além dos ajustes identificados, o grupo também considerou possibilidades de expansão do projeto:
+
+- Desenvolvimento de novos módulos com conteúdos mais avançados de Inteligência Artificial;
+- Integração com plataformas educacionais já existentes;
+- Implementação de sistemas de personalização da experiência do usuário;
+- Expansão do jogo para outras áreas de conhecimento;
+- Inclusão de métricas para acompanhamento do desempenho dos jogadores.
+
+De forma geral, o Climb.exe apresenta uma proposta consistente e alinhada às demandas atuais do ensino digital, demonstrando potencial para evoluções futuras tanto do ponto de vista técnico quanto pedagógico.
 
 # <a name="c7"></a>7. Referências (sprint 5)
 
-KAPP, Karl M. The gamification of learning and instruction: game-based methods and strategies for training and education. San Francisco: Pfeiffer, 2012.
+CHEEZYDIBBZ. Michael Jackson "HEE HEE" Sound Effect (YouTube Video Sound Effect). [S. l.], 9 out. 2022. Disponível em: https://youtube.com/shorts/tCkGAfNHygw. Acesso em: 24 maio 2024.
 
-MAYER, Richard E. Multimedia learning. 2. ed. New York: Cambridge University Press, 2009.
+COURSERA. Coursera for Business. [S. l.], [202-]. Disponível em: https://www.coursera.org/business. Acesso em: 24 fev. 2026.
 
-IBM. What is artificial intelligence? Disponível em: https://www.ibm.com/topics/artificial-intelligence. Acesso em: 26 mar. 2026.
+COURSERA. Coursera Reports Fourth Quarter and Full Year 2024 Financial Results. [S. l.], 2025. Disponível em: https://investor.coursera.com/news/news-details/2025/Coursera-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx. Acesso em: 24 fev. 2026.
 
-FREEMAN, S. et al. Active learning increases student performance in science, engineering, and mathematics. PNAS, 2014.
+ELEVENLABS. Sound Effects: computer keyboard. [S. l.], [202-]. Disponível em: https://elevenlabs.io/pt/sound-effects/computer-keyboard. Acesso em: 24 maio 2024.
 
-INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. PNAD Contínua: Acesso à internet e à televisão e posse de telefone móvel celular para uso pessoal 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/41026-em-2023-88-0-das-pessoas-com-10-anos-ou-mais-utilizaram-internet. Acesso em: 19 mar. 2026.
+FORBES. Estudo aponta que a IA está reduzindo a capacidade cognitiva das pessoas. Forbes Tech, [S. l.], 2025. Disponível em: https://forbes.com.br/forbes-tech/2025/01/estudo-aponta-que-a-ia-esta-reduzindo-a-capacidade-cognitiva-das-pessoas/. Acesso em: 24 fev. 2026.
 
-INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. PNAD Contínua: Educação 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/educacao/17270-pnad-continua.html. Acesso em: 19 mar. 2026.
+FREEMAN, S. et al. Active learning increases student performance in science, engineering, and mathematics. PNAS, [S. l.], v. 111, n. 23, 2014.
+
+GAME DESIGN CHARACTER WRITING TUTORIAL. GameDevAcademy.org, [S. l.], [s. d.]. Disponível em: https://gamedevacademy.org/game-design-character-writing-tutorial/. Acesso em: 23 fev. 2026.
+
+HABBO. In: WIKIPÉDIA: a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: https://pt.wikipedia.org/wiki/Habbo. Acesso em: 11 mar. 2026.
+
+IBM. What is artificial intelligence? [S. l.], 2026. Disponível em: https://www.ibm.com/topics/artificial-intelligence. Acesso em: 26 mar. 2026.
 
 IBGE. Censo Demográfico 2022: Identificação étnico-racial da população, por sexo e idade. Rio de Janeiro: IBGE, 2023. Disponível em: https://agenciadenoticias.ibge.gov.br/. Acesso em: 10 mar. 2026.
 
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). PNAD Contínua: Acesso à internet e à televisão e posse de telefone móvel celular para uso pessoal 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/41026-em-2023-88-0-das-pessoas-com-10-anos-ou-mais-utilizaram-internet. Acesso em: 19 mar. 2026.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). PNAD Contínua: Educação 2023. Rio de Janeiro: IBGE, 2024. Disponível em: https://www.ibge.gov.br/estatisticas/sociais/educacao/17270-pnad-continua.html. Acesso em: 19 mar. 2026.
+
+INTELI. Protótipos entregues. [S. l.], 2026. Disponível em: https://www.inteli.edu.br/prototipos-entregues/. Acesso em: 20 fev. 2026.
+
+INTRODUCTION TO CHARACTER DESIGN: BASIC CONCEPTS AND PRINCIPLES OF GAME DESIGN. PSU.com News, [S. l.], 19 maio 2023. Disponível em: https://www.psu.com/news/introduction-to-character-design-basic-concepts-and-principles-of-game-design/. Acesso em: 24 fev. 2026.
+
+KAPP, Karl M. The gamification of learning and instruction: game-based methods and strategies for training and education. San Francisco: Pfeiffer, 2012.
+
+LINKEDIN. LinkedIn Learning Content Library. [S. l.], [202-]. Disponível em: https://learning.linkedin.com/content-library. Acesso em: 24 fev. 2026.
+
+LUCID SOFTWARE. Requisitos do projeto e expectativas das partes interessadas. Lucidchart, [s. d.]. Disponível em: https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas. Acesso em: 27 fev. 2026.
+
+MAYER, Richard E. Multimedia learning. 2. ed. New York: Cambridge University Press, 2009.
+
 PGB. Pesquisa Game Brasil 2024. Go Gamers, SX Group e ESPM, 2024. Disponível em: https://www.pesquisagamebrasil.com.br/. Acesso em: 10 mar. 2026.
 
-LUCID Software. **Requisitos do projeto e expectativas das partes interessadas**. Lucidchart, [s.d.]. Disponível em: <https://lucid.co/pt/blog/requisitos-do-projeto-e-expectativas-das-partes-interessadas>. Acesso em: 27 fev. 2026.
+PIXABAY. Efeitos sonoros de feedback. [S. l.], [202-]. Disponível em: https://pixabay.com/pt/sound-effects/search/feedback/. Acesso em: 24 maio 2024.
 
-INTELI. **Protótipos entregues**. Disponível em: https://www.inteli.edu.br/prototipos-entregues/. Acesso em: 20 fev. 2026 <br>
+PIXEL-ART SPRITE SHEETS. Pinterest, [s. d.]. Disponível em: https://www.pinterest.com/vernonfrancis/pixel-art-sprite-sheets/. Acesso em: 23 fev. 2026.
 
-PIXEL-ART SPRITE SHEETS. Pinterest.com, [s.d.]. Disponível em: <https://www.pinterest.com/vernonfrancis/pixel-art-sprite-sheets/>. Acesso em: 23 fev. 2026.
+PLURALSIGHT. Pluralsight – Technology Skills Platform. [S. l.], [202-]. Disponível em: https://www.pluralsight.com/. Acesso em: 24 fev. 2026.
 
-GAME DESIGN CHARACTER WRITING TUTORIAL. GameDevAcademy.org, [s.d.]. Disponível em: <https://gamedevacademy.org/game-design-character-writing-tutorial/>. Acesso em: 23 fev. 2026.
+POKÉMON FireRed e LeafGreen. In: WIKIPÉDIA: a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: https://pt.wikipedia.org/wiki/Pok%C3%A9mon_FireRed_e_LeafGreen. Acesso em: 11 mar. 2026.
 
-INTRODUCTION TO CHARACTER DESIGN: BASIC CONCEPTS AND PRINCIPLES OF GAME DESIGN. PSU.com News, 19 mai. 2023. Disponível em: <https://www.psu.com/news/introduction-to-character-design-basic-concepts-and-principles-of-game-design/?utm_source=chatgpt.com>. Acesso em: 24 fev. 2026.
+PROJECT MANAGEMENT INSTITUTE (PMI). A Guide to the Project Management Body of Knowledge (PMBOK® Guide). 7. ed. Newtown Square, PA: PMI, 2021.
 
-COURSERA. **Coursera for Business**. Disponível em: <https://www.coursera.org/business>. Acesso em: 24 fev. 2026.
+REUTERS. Coursera to buy Udemy, creating $2.5 billion firm to target AI training. [S. l.], 17 dez. 2025. Disponível em: https://www.reuters.com/business/coursera-udemy-merge-deal-valuing-combined-firm-25-billion-2025-12-17/. Acesso em: 24 fev. 2026.
 
-COURSERA. **Coursera Reports Fourth Quarter and Full Year 2024 Financial Results**. 2025. Disponível em: <https://investor.coursera.com/news/news-details/2025/Coursera-Reports-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx>. Acesso em: 24 fev. 2026.
+SKILLSOFT. Form 10-K Annual Report – Fiscal Year 2025. [S. l.], 2025. Disponível em: https://www.sec.gov/Archives/edgar/data/1774675/000143774925011912/skil20250131_10k.htm. Acesso em: 24 fev. 2026.
 
-FORBES. **Estudo aponta que a IA está reduzindo a capacidade cognitiva das pessoas**. Forbes Tech, 2025. Disponível em: <https://forbes.com.br/forbes-tech/2025/01/estudo-aponta-que-a-ia-esta-reduzindo-a-capacidade-cognitiva-das-pessoas/>. Acesso em: 24 fev. 2026.
+SOMMERVILLE, Ian. Engenharia de software. 9. ed. São Paulo: Pearson Prentice Hall, 2011.
 
-LINKEDIN. **LinkedIn Learning Content Library**. Disponível em: <https://learning.linkedin.com/content-library>. Acesso em: 24 fev. 2026.
+UDEMY. Udemy – Online Courses Platform. [S. l.], [202-]. Disponível em: https://www.udemy.com/. Acesso em: 24 fev. 2026.
 
-PLURALSIGHT. **Pluralsight – Technology Skills Platform**. Disponível em: <https://www.pluralsight.com/>. Acesso em: 24 fev. 2026.
+UNDERTALE. In: WIKIPÉDIA: a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: https://pt.wikipedia.org/wiki/Undertale. Acesso em: 11 mar. 2026.
 
-REUTERS. **Coursera to buy Udemy, creating $2.5 billion firm to target AI training**. 17 dez. 2025. Disponível em: <https://www.reuters.com/business/coursera-udemy-merge-deal-valuing-combined-firm-25-billion-2025-12-17/>. Acesso em: 24 fev. 2026.
-
-SKILLSOFT. **Form 10-K Annual Report – Fiscal Year 2025**. Disponível em: <https://www.sec.gov/Archives/edgar/data/1774675/000143774925011912/skil20250131_10k.htm>. Acesso em: 24 fev. 2026.
-
-UDEMY. **Udemy – Online Courses Platform**. Disponível em: <https://www.udemy.com/>. Acesso em: 24 fev. 2026.
-
-WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: https://www.weforum.org/publications/the-future-of-jobs-report-2023/
-. Acesso em: 10 mar. 2026.
-
-SOMMERVILLE, Ian. **Engenharia de software**. 9.ed. São Paulo: Pearson Prentice Hall, 2011.
-
-WORLD ECONOMIC FORUM. The Future of Jobs Report 2023. Geneva: World Economic Forum, 2023. Disponível em: <https://www.weforum.org/publications/the-future-of-jobs-report-2023/>
-. Acesso em: 10 mar. 2026.
-
-POKÉMON FireRed e LeafGreen. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Pok%C3%A9mon_FireRed_e_LeafGreen>. Acesso em: 11 mar. 2026.
-
-UNDERTALE. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Undertale>. Acesso em: 11 mar. 2026.
-
-HABBO. WIKIPÉDIA, a enciclopédia livre. Flórida: Wikimedia Foundation, 2026. Disponível em: <https://pt.wikipedia.org/wiki/Habbo>. Acesso em: 11 mar. 2026.
-
-PROJECT MANAGEMENT INSTITUTE (PMI). A Guide to the Project Management Body of Knowledge (PMBOK® Guide). 7. ed. Newtown Square, PA: Project Management Institute, 2021. Disponível em: <https://www.pmi.org/pmbok-guide-standards/foundational/pmbok>. Acesso em: 26 mar. 2026.
+WORLD ECONOMIC FORUM (WEF). The Future of Jobs Report 2023. Geneva: WEF, 2023. Disponível em: https://www.weforum.org/publications/the-future-of-jobs-report-2023/. Acesso em: 10 mar. 2026.
 
 # <a name="c8"></a>Anexos
 
