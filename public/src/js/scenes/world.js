@@ -396,8 +396,6 @@ class World extends Phaser.Scene {
             });
         }
 
-        document.title = `x: ${Math.floor(this.player.x)}  y: ${Math.floor(this.player.y)}`;
-
         // Animação de entrada customizada
         if (this.animating) {
             this.renderPosition();
