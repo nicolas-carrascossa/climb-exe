@@ -1618,9 +1618,17 @@ De forma geral, os principais pontos identificados foram:
 * **Engajamento:** Feedback positivo e interesse mantido nas primeiras fases.
 
 
-### 5.2.2 Melhorias
+### 5.2.3 Melhorias
 
-_Descreva nesta seção um plano de melhorias sobre o jogo, com base nos resultados dos testes de jogabilidade_
+Com base nos resultados dos testes de jogabilidade, foram realizadas melhorias focadas principalmente na fase 3 e na interface do jogo, que foram os pontos com maior incidência de dificuldades entre os jogadores.
+
+Na fase 3, foram feitos ajustes para melhorar a compreensão e reduzir a dificuldade. O tempo de queda da caixa foi aumentado, assim como o tempo disponível para o jogador ler as instruções. Além disso, foi adicionada uma tela de instrução antes do início da fase, apresentando seu funcionamento de forma mais visual e intuitiva.
+
+Também foram implementados feedbacks visuais e sonoros durante a fase 3, com o objetivo de tornar as ações do jogador mais claras e facilitar a compreensão das interações.
+
+Em relação à interface, foram realizados ajustes nos elementos do HUD, como a adição de movimentação no ponto de exclamação para aumentar sua visibilidade. Além disso, esse elemento foi configurado para desaparecer quando uma nova fase é liberada, evitando poluição visual.
+
+Por fim, foram adicionados elementos decorativos ao mapa, tornando o ambiente mais agradável e contribuindo para uma experiência mais imersiva.
 
 
 # <a name="c6"></a>6. Conclusões e trabalhos futuros (sprint 5)
