@@ -363,9 +363,8 @@ O tempo estimado para o jogo inteiro, finalizado, é de cerca de 40 minutos a 1 
 
 A/O jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela/e rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela/e aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
 
-<a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../documents/assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
 <a href= "https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../documents/assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
-<p align="center"> Narrativa completa realizada na plataforma Excalidraw</p>
+<p align="center"><b>Figura:</b> Narrativa completa realizada na plataforma Excalidraw</p>
 
 </div>
 
@@ -760,25 +759,67 @@ Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](htt
 
 ## 3.6. Regras do jogo (sprint 3)
 
-Antes de começar a jogar, o/a jogador/jogadora deve realizar os respectivos módulos dos cursos do IBM SKILLS BUILD sobre inteligencia artificial, o jogo deve ser jogado ao final de cada módulo, e quando o jogador/jogadora identificar um conteúdo nunca visto ele/a deve voltar para o curso e realizar o próximo módulo, o jogo é uma ferramenta de teste/fixação de aprendizados. 
+### 3.6.1. Preparação para o jogo
 
-Haja vista esses requisitos, para completar o jogo, o/a jogador/jogadora deve avançar na narrativa resolvendo corretamente os puzzles, sem consultar os estudos feitos antes de jogar, relacionados a conceitos de Inteligência Artificial apresentados durante os cursos do IBM SKILLS BUILD, por meio de interações com NPCs. 
+O Climb.exe foi desenhado para interagir com o conteúdo dos cursos de Inteligência Artificial do IBM SkillsBuild, funcionando com um duplo propósito: aprender e revisar.
 
-Cada puzzle completo de forma 100% correta tem como recompensa 10 pontos de intelecto e cada puzzle completo de forma parcialmente correta tem 5 pontos de intelecto. Os realizados de maneira errada 0 pontos de intelecto podem ser refeitos, porém o player não receberá recompensas extras ao acertá-los. 
+Para garantir a fluidez da experiência e evitar que o jogador precise pausar a partida para ler textos externos, a preparação funciona da seguinte maneira:
 
-Com isso, essa pontuação deve ser conquistada para desbloquear novas fases e conseguir evoluir de cargo na empresa. A cada 55 pontos, ele/a avança de cargo passando por estagiário/a , analista de dados júnior, especialista em IA aplicada e diretor/diretora de governança e ética. Ao se tornar diretor/diretora de governança e ética, o/a jogador/jogadora adquire autoridade para aplicar os conhecimentos acumulados, ao longo do jogo e antes do jogo, corrigindo práticas injustas, filtrando vieses nos processos e orientando o uso responsável da IA dentro da organização. Por fim, ele/a deve desbancar o chefe do setor de IA em uma “batalha final”( essa parte ainda não foi definida por completo, a "batalha final" talvez não exista na versão fina). Portanto, o/a player consegue cumprir seu principal objetivo, que é transformar a cultura desse setor promovendo um uso da inteligência artificial mais justo, responsável e estabelecendo a consciência social no ambiente.
+- Para novos alunos (Ferramenta de aprendizado): Não é obrigatório realizar o curso antes de dar o "Start". O jogador pode iniciar a partida e aprender os conceitos na prática. Se errar, o próprio feedback do jogo atuará como professor. Ao final do jogo, ele será direcionado aos módulos da IBM para aprofundar o que aprendeu.
+
+- Para alunos veteranos (Ferramenta de revisão): Para quem já realizou os cursos da IBM previamente, o jogo atua como uma ferramenta de teste e fixação de aprendizados. O jogador testará sua memória resolvendo os desafios corporativos sem consultar os estudos originais, visando a pontuação máxima.
+
+### 3.6.2. Regras
+
+Para completar o jogo e transformar a cultura do setor, o/a jogador/jogadora deve avançar na narrativa resolvendo puzzles baseados nos conceitos de IA, por meio de interações com os NPCs. O sistema obedece às seguintes regras:
+
+- Sistema de Pontuação (Pontos de Intelecto):
+
+    - Acerto 100% correto: Recompensa de 10 pontos.
+
+    - Acerto parcialmente correto: Recompensa de 5 pontos.
+
+    - Erro: 0 pontos. Puzzles errados podem ser refeitos para permitir o avanço do jogador, porém não concederão recompensas extras (pontos) ao acertá-los na nova tentativa.
+
+- Progressão de Cargos: Para evoluir na empresa e desbloquear novas fases, o jogador deve acumular os pontos de intelecto. A cada 55 pontos, o personagem avança para o próximo nível hierárquico, seguindo a ordem:
+
+    1. Estagiário(a)
+
+    2. Analista de Dados Júnior
+
+    3. Especialista em IA Aplicada
+
+    4. Diretor(a) de Governança e Ética
+
+- Condição de Vitória: Ao se tornar Diretor(a), o/a jogador/jogadora adquire autoridade para aplicar os conhecimentos acumulados, corrigindo práticas injustas, filtrando vieses e orientando o uso responsável da IA. A jornada é concluída ao desbancar o chefe do setor em uma "batalha final" (mecânica a ser definida para a versão final), promovendo a consciência social no ambiente.
 
 ## 3.7. Mecânicas do jogo (sprint 3)
 
-No jogo “CLIMB.EXE”, o/a jogador/jogadora pode selecionar as ações “START” e “OPTIONS” no menu utilizando o botão esquerdo do mouse (“MOUSE1”). Ao clicar em “OPTIONS”, ele/a pode silenciar a música e/ou o som clicando com o botão esquerdo do mouse (“MOUSE1”) sobre os botões “SOUND” e/ou “MUSIC”. Para voltar ao menu principal, ele/a pode clicar com o botão esquerdo do mouse (“MOUSE1”) no ícone de voltar. Ao clicar no botão “START”, o/a jogador/jogadora pode usar a tecla “ESC” para abrir o menu principal e clicar com o botão esquerdo do mouse ("MOUSE1") em "RESUME" para voltar ao jogo. 
+As interações do usuário com o sistema estão categorizadas abaixo para facilitar a compreensão dos controles e da jogabilidade.
 
-Para se movimentar, ele/a pode utilizar as teclas “W” (para frente), “A” (para a esquerda), “S” (para trás) e “D” (para a direita). Além disso, ele/a pode interagir com NPCs usando a tecla “E”. 
+#### Interface e Menus
 
-Para pular ou avançar os diálogos com os NPCs, ele/a pode utilizar a tecla “ENTER” ou clicar com o botão esquerdo do mouse (“MOUSE1”) na tela. 
+- Botão Esquerdo do Mouse: Utilizado para selecionar “START” e “OPTIONS”, silenciar áudio/música (botões "SOUND" e "MUSIC") e interagir com botões de retorno (voltar/resume);
 
-Ademais, ao iniciar os puzzles das fases 1 e 2, o/a jogador/jogadora pode clicar com o botão esquerdo do mouse (“MOUSE1”) e segurar sobre os cards para arrastá-los até a caixa de resposta. Nos puzzles da fase 3, a dinâmica é diferente: o jogador deve utilizar a tecla “Q” para mover os recursos que caem do topo da tela para a esquerda e a tecla “E” para mover os recursos para a direita. Já na fase 4, o jogador pode clicar com o botão esquerdo do mouse (“MOUSE1”) sobre as checkboxes para marcá-las e clicar no botão “ENVIAR” para enviar os relatórios. 
+- Tecla ESC: Abre o menu principal (para tornar possível o acesso aos ajustes de sons e música pelo usuário), pausa o jogo e pode ser utilizado para fechar os puzzles (feature que facilita a saída do usuário dos puzzles, caso entre em algum mini-game de forma repetida).
 
-Sobre a última fase (TALVEZ NÃO EXISTA NA VERSÃO FINAL), correrá uma "batalha final" contra o chefe, o/a jogador/jogadora deve utilizar o botão esquerdo do mouse ("MOUSE1") para selecionar as ações que devem ser tomadas durante a batalha.
+#### Movimentação e diálogos
+
+- Teclas W, A, S, D e as setinhas: Responsáveis pela movimentação do personagem pelo mapa (para cima, esquerda, baixo e direita);
+
+- Tecla E: Utilizada para interagir com os NPCs ao se aproximar deles;
+
+- Tecla ENTER (ou mouse): Utilizada para avançar ou pular os diálogos nas caixas de texto.
+
+#### Resolução de Puzzles (por fase)
+
+- Fases 1: Utiliza-se a mecânica de Drag and Drop (arrastar e soltare). O jogador deve clicar, segurar e arrastar os cards de opção até a caixa de resposta;
+
+- Fase 2: Também utiliza a mecânica de Drag and Drop, mas há duas caixas de respostas onde o usuário deve alocar os cards de acordo com o tipo;
+
+- Fase 3: Funciona como um minigame de coleta. O jogador utiliza a tecla Q para mover os recursos que caem do topo para a esquerda, e a tecla E para movê-los para a direita. É possível acelerar a queda das caixas (recursos) com a tecla ESPAÇO;
+
+- Fase 4 (Batalha Final): O MVP contempla uma interação com o supervisor (chefe) como finalização do jogo. A ideia pensada para ser implementada nas próximas versões possuirá mecânicas diferentes, como confrontos argumentativos envolvendo questões éticas do uso da IA.
 
 ## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
 
