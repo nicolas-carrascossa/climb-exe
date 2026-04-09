@@ -1523,6 +1523,39 @@ No entanto, surgiram padrões claros de dificuldade em momentos mais avançados 
 
 Além disso, três participantes relataram algum tipo de dificuldade ao longo da progressão, o que reforça a necessidade de ajustes pontuais na clareza visual e no balanceamento das fases. A repetição desses pontos entre diferentes jogadores indica consistência nos problemas identificados.
 
+#### 5.2.1.2 Registro dos testes com público-alvo 
+
+Os testes com público-alvo foram realizados com estudantes universitários, que representam diretamente os jogadores para os quais o jogo foi desenvolvido.
+
+Diferente dos testes de guerrilha, os participantes já tinham maior familiaridade com jogos, o que permitiu uma análise mais focada na experiência, dificuldade e clareza das mecânicas. Essa etapa teve como objetivo avaliar o desempenho dos jogadores ao longo da experiência completa, identificando pontos de dificuldade específicos e aspectos relacionados à interface e ao feedback do jogo.
+
+##### Tabela de Registro – Público-Alvo
+
+| Questão | Enzo Faria | Dominique | Pablo Marchina | Arthur Dantas | Lucas Daddazio |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Experiência prévia com games?** | Sim | Sim | Sim | Sim | Sim |
+| **Conseguiu iniciar o jogo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu o objetivo do jogo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu as regras e mecânicas?** | Sim | Sim | Sim | Parcial (fase 3) | Parcial (fase 3) |
+| **Conseguiu progredir no jogo?** | Sim | Sim | Sim | Sim | Parcial |
+| **Apresentou dificuldades?** | Não | Não | Sim | Sim | Sim |
+| **Que nota deu ao jogo?** | 8 | 8 | 8 | 7,5 | 7 |
+| **O que gostou no jogo?** | Puzzles | Narrativa | Desafio | Ideia | Proposta |
+| **O que poderia melhorar no jogo?** | Pontuação | Pontuação | Clareza | Interface | Interface |
+
+##### Observações dos testes com público-alvo
+
+| Jogador | Observações | Sugestões |
+| :--- | :--- | :--- |
+| **Enzo Faria** | Sentiu falta de um indicador claro de progressão | Mostrar pontos necessários para avançar |
+| **Dominique** | Teve experiência tranquila, mas comentou sobre feedback limitado | Melhorar retorno visual |
+| **Pablo Marchina** | Ignorou algumas instruções e teve leve dificuldade depois | Destacar melhor instruções |
+| **Arthur Dantas** | Teve dificuldade na fase 3, principalmente no puzzle | Ajustar dificuldade e explicar melhor |
+| **Lucas Daddazio** | Também achou a fase 3 confusa e cansativa | Simplificar ou dividir puzzles |
+
+
+ De forma geral, os jogadores apresentaram boa compreensão inicial do jogo, conseguindo iniciar e progredir nas primeiras fases sem dificuldades. No entanto, foram identificados padrões de dificuldade em momentos mais avançados, especialmente na fase 3, mencionada por dois participantes de forma direta. Além disso, aspectos relacionados à interface e ao sistema de progressão também foram apontados, indicando a necessidade de maior clareza nessas áreas.
+
 
 ### 5.2.2 Melhorias
 
