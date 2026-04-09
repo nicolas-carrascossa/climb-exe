@@ -6,7 +6,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   }
 
   init(data) {
-    // Centros
+    // Configuração inicial
     this.CX     = 450;
     this.CY     = 250;
 
@@ -16,6 +16,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.currentPuzzleIndex = 0;
     this.currentPieceIndex = 0;
 
+    // Estilos de texto
     this.HUD = {
       fontSize: '20px',
       fontFamily: '"Rajdhani", sans-serif',
@@ -32,18 +33,20 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   }
 
   preload() {
+    // Sons de feedback e música
     this.load.audio('positiveFeedback', './assets/audio/large_positive_feedback.mp3');
     this.load.audio('negativeFeedback', './assets/audio/negative_feedback.mp3');
-    this.load.audio('puzzleMusic', './assets/audio/puzzle.mp3'); // Carrega a música do puzzle
+    this.load.audio('puzzleMusic', './assets/audio/puzzle.mp3');
   }
 
   create() {
+    // Overlay semi-transparente
     this.add.rectangle(0, 0, 900, 500, 0x000000, 0.88).setOrigin(0).setScrollFactor(0);
   
     const CX = this.CX;
     const CY = this.CY;
 
-    // Cria uma linha horizontal para dividir o título da 'situação' que vem logo abaixo
+    // Separador visual
     const div = this.add.graphics().setScrollFactor(0);
     div.fillStyle(0x6e6bc6, 0.4);
     div.fillRect(CX - 200, CY - 190, 400, 1);
@@ -58,30 +61,30 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       wordWrap: { width: 580 }
     }).setOrigin(0.5).setScrollFactor(0);
 
-    this.createDropZones()
-
+    this.createDropZones();
     this.createCurrentPiece();
     this.configureInput();
 
-    // Audio
+    // Sons
     this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
     this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
 
+    // Música do puzzle
     const bgMusic = this.registry.get('bgMusic');
     if (bgMusic && bgMusic.isPlaying) {
       bgMusic.pause();
     }
-    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 }); // Adiciona a música do puzzle com loop
+    this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 });
     if (!this.registry.get('musicOff')) {
-      this.musicPuzzle.play(); // Para a música do puzzle
+      this.musicPuzzle.play();
     }
   }
 
   update() {  
-    // Permite sair do puzzle a qualquer momento com ESC e voltar para a cena World
+    // ESC para sair
     if (Phaser.Input.Keyboard.JustDown(this.escKey)) {
       if (!this.registry.get('musicOff')) {
-        this.musicPuzzle.stop(); // Para a música do puzzle
+        this.musicPuzzle.stop();
       }
       this.scene.stop();
       this.scene.wake('World');
@@ -93,7 +96,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     const CY = this.CY;
     const SLOT_Y = CY - 10;
 
-    // Limpa as zonas de drop antigas caso a cena avance para o próximo puzzle
+    // Limpa zonas antigas
     if (this.leftLabel) this.leftLabel.destroy();
     if (this.rightLabel) this.rightLabel.destroy();
     if (this.slotGfxLeft) this.slotGfxLeft.destroy();
@@ -101,11 +104,11 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     if (this.slotLeft) this.slotLeft.destroy();
     if (this.slotRight) this.slotRight.destroy();
 
-    // Extrai as opções do puzzle atual a partir do JSON
+    // Extrai opções do puzzle atual
     const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
     const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
     
-    // Extrai os 2 types que existem nas opções
+    // Pega os 2 tipos de categorias
     const types = [...new Set(optionsList.map(option => option.type))];
     const typeLeft = types[0] || "ESQUERDA";
     const typeRight = types[1] || "DIREITA";
@@ -120,7 +123,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
         return type.replace(/_/g, " ");
     };
 
-    // ZONA ESQUERDA
+    // Zona esquerda
     this.add.text(CX - 240, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
     this.leftLabel = this.add.text(CX - 240, SLOT_Y - 50, formatOption(typeLeft), { ...this.HUD_SM, fill: '#66ccff' }).setOrigin(0.5);
     this.slotGfxLeft = this.add.graphics();
@@ -129,7 +132,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.slotLeft = this.add.rectangle(CX - 240, SLOT_Y + 20, 240, 90, 0x000000, 0).setInteractive({ dropZone: true });
     this.slotLeft.setData("typeZone", typeLeft);
 
-    // ZONA DIREITA
+    // Zona direita
     this.add.text(CX + 240, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
     this.rightLabel = this.add.text(CX + 240, SLOT_Y - 50, formatOption(typeRight), { ...this.HUD_SM, fill: '#ff6666' }).setOrigin(0.5);
     this.slotGfxRight = this.add.graphics();
@@ -140,20 +143,22 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   }
 
   _drawSlot(gfx, x, y, active) {
+    // Desenha slot com cor ativa/inativa
     gfx.clear();
     const color = active ? 0x6e6bc6 : 0x333355;
     gfx.fillStyle(color, active ? 0.8 : 0.4);
-    gfx.fillRect(x - 140, y - 50, 280, 2); // Cima
-    gfx.fillRect(x - 140, y + 48, 280, 2); // Baixo
-    gfx.fillRect(x - 140, y - 50, 2,  100); // Esquerda
-    gfx.fillRect(x + 138, y - 50, 2,  100); // Direita
+    gfx.fillRect(x - 140, y - 50, 280, 2); // Top
+    gfx.fillRect(x - 140, y + 48, 280, 2); // Bottom
+    gfx.fillRect(x - 140, y - 50, 2,  100); // Left
+    gfx.fillRect(x + 138, y - 50, 2,  100); // Right
   }
 
   createCurrentPiece() {
+    // Cria peça draggable atual
     const CX = this.CX;
     const PIECE_Y = this.CY + 120;
 
-    // Pega as opções do array baseando-se no índice atual
+    // Pega opção atual
     const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
     const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
     const currentOption = optionsList[this.currentPieceIndex];
@@ -173,6 +178,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       ...this.HUD, align: 'center', wordWrap: { width: 270 }
     }).setOrigin(0.5);
 
+    // Hover effects
     hitArea.on("pointerover", () => {
       this._drawPieceUnderline(gfx, true);
       label.setColor('#ffff00');
@@ -187,30 +193,30 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.currentPiece.add([gfx, hitArea, label]);
   }
 
-  // Desenha a barra colorida que fica abaixo de cada opção de resposta
   _drawPieceUnderline(gfx, hover) {
+    // Underline da peça
     gfx.clear();
     gfx.fillStyle(hover ? 0xffff00 : 0x6e6bc6, hover ? 0.9 : 0.5);
     gfx.fillRect(-110, 30, 220, 2);
   }
 
-  // registra os eventos de arrastar e soltar os cards (opções de resposta)
   configureInput() {
-    // quando o jogador inicia o arrasto
+    // Drag start
     this.input.on("dragstart", (pointer, gameObject) => {
       const c = gameObject.parentContainer;
       c.dragOffsetX = pointer.x - c.x;
       c.dragOffsetY = pointer.y - c.y;
       c.setDepth(10);
     });
-    // quando o jogador move o mouse
+    
+    // Drag movement
     this.input.on("drag", (pointer, gameObject) => {
       const c = gameObject.parentContainer;
       c.x = pointer.x - c.dragOffsetX;
       c.y = pointer.y - c.dragOffsetY;
     });
 
-    // Quando passa por cima de qualquer zona de drop
+    // Hover nas zonas
     this.input.on("dragenter", (pointer, gameObject, dropZone) => {
       if(dropZone.getData("typeZone") === "SENSIVEIS") this._drawSlot(this.slotGfxLeft, this.CX - 240, this.CY + 10, true);
       if(dropZone.getData("typeZone") === "COMUNS")    this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, true);
@@ -225,7 +231,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       if(dropZone === this.slotRight) this._drawSlot(this.slotGfxRight, this.CX + 240, this.CY + 10, false);
     });
 
-    // Quando solta a carta dentro de uma das caixas
+    // Drop na zona
     this.input.on("drop", (pointer, gameObject, dropZone) => {
       const container = gameObject.parentContainer;
       
@@ -236,7 +242,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       container.y = dropZone.y;
       container.setDepth(0);
       
-      // Lê as informações para checar se IsCorrect
+      // Verifica se acertou
       const typeOfPiece = container.getData("correctType");
       const typeOfSlot = dropZone.getData("typeZone");
       
@@ -253,7 +259,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       this.showFeedback(optionComplete, IsCorrect);
     });
 
-    // quando solta o card em um lugar vazio/inválido     
+    // Drag end sem drop    
     this.input.on("dragend", (pointer, gameObject, dropped) => {
       if (!dropped) {
         gameObject.parentContainer.setDepth(0);
@@ -262,8 +268,8 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     });
   }
 
-  // Devolve somente a peça atual caso o jogador solte no vazio
   returnPiece() {
+    // Anima peça voltando ao lugar
     if (this.currentPiece) {
         this.tweens.add({
             targets: this.currentPiece,
@@ -275,6 +281,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
   }
 
   showFeedback(choice, IsCorrect) {
+    // Cor e áudio de feedback
     const corTxt = IsCorrect ? "#00ff88" : "#ff4444";
     const title = IsCorrect ? "CORRETO" : "ERRO";
     const textFeedback = IsCorrect ? choice.feedback.correct : choice.feedback.error;
@@ -287,25 +294,30 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       }
     }
 
+    // Janela de feedback
     const windowContainer = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);
 
     const bg = this.add.rectangle(0, 0, 420, 220, 0x000000, 0.95);
     windowContainer.add(bg);
 
+    // Linha decorativa
     const topGfx = this.add.graphics();
     topGfx.fillStyle(parseInt(corTxt.replace('#', '0x')), 0.8);
     topGfx.fillRect(-210, -110, 420, 2);
     windowContainer.add(topGfx);
 
+    // Tipo de resposta
     windowContainer.add(this.add.text(0, -88, title, {
       ...this.HUD_SM, fill: corTxt
     }).setOrigin(0.5));
 
+    // Mensagem de feedback
     windowContainer.add(this.add.text(0, -18, textFeedback, {
       ...this.HUD, fill: '#ffffff', align: 'center',
       wordWrap: { width: 370 }
     }).setOrigin(0.5));
 
+    // Botão
     const labelButton = IsCorrect ? "Continuar" : "Tentar Novamente";
     const btnTxt = this.add.text(0, 80, labelButton, {
       ...this.HUD_SM, fill: '#666666'
@@ -322,24 +334,26 @@ class PuzzleLevel2Scene extends Phaser.Scene {
         this.returnPiece();
         return;
       }
+      
+      // Próxima peça
       this.currentPiece.destroy();
       this.currentPieceIndex++;
 
       const currentPuzzle = this.puzzles[this.currentPuzzleIndex];
       const optionsList = currentPuzzle.opcoes || currentPuzzle.cards;
 
-      // Verifica se ainda tem mais opções de resposta no JSON deste puzzle
       if (this.currentPieceIndex < optionsList.length) {
+          // Próxima opção
           this.createCurrentPiece();
       } else if (this.currentPuzzleIndex < this.puzzles.length - 1) {
-          // Avança para o próximo puzzle
+          // Próximo puzzle
           this.currentPuzzleIndex++;
           this.currentPieceIndex = 0;
           this.refreshSituation();
           this.createDropZones();
           this.createCurrentPiece();
       } else {
-          // Fim das opções do puzzle
+          // Fim
           this.finishPuzzle(true);
       }
     }
@@ -350,27 +364,22 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.tweens.add({ targets: windowContainer, scale: 1, duration: 250, ease: "Back.easeOut" });
   }
 
-  finishPuzzle(sucess) {
-    if (sucess) {
+  finishPuzzle(success) {
+    // Finaliza o puzzle
+    if (success) {
       if (!this.registry.get('musicOff')) {
-        this.musicPuzzle.stop(); // Para a música do puzzle
-      } // Para a música do puzzle
-      // Garante que a pontuação só seja dada 1 vez por NPC ao finalizar o puzzle completo
-      // if (this.npc && this.npc.wonLevel2 !== 10) {
-      //   this.npc.wonLevel2 = 10;
-      //   // Dá 20 pontos por puzzle concluído
-      //   this.registry.set('score', this.registry.get('score') + 10);
-      // }
-
+        this.musicPuzzle.stop();
+      }
       this.events.emit("PUZZLE_RESOLVIDO");
       if (typeof this.onEnd === 'function') {
-        this.onEnd(sucess);
+        this.onEnd(success);
       }
       this.scene.stop();
     }
   }
 
   refreshSituation() {
+    // Atualiza texto da situação para o puzzle atual
     if (this.situationText) {
       this.situationText.setText(this.puzzles[this.currentPuzzleIndex].situation);
     }

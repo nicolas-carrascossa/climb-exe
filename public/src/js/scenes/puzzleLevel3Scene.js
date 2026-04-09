@@ -4,6 +4,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     }
 
     init(data) {
+        // Configuração inicial
         this.onEnd  = data.onEnd || null;
         this.CX     = 450;
         this.CY     = 160;
@@ -12,8 +13,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.npc    = data.npc || null;
         this.data  = data.data;
 
-        console.log(data.data)
-
+        // Estilos de texto
         this.HUD = {
             fontSize: '20px',
             fontFamily: '"Rajdhani", sans-serif',
@@ -40,6 +40,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             align: 'center',
             wordWrap: {width: 170}
         }
+        
+        // Física do objeto que cai
         this.acceleration = 2;
         this.time = 0;
         this.greenCrate = null;
@@ -47,6 +49,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         this.start = false;
         this.velocity = 0;
         this.objects = [];
+        
+        // Colunas de drop
         this.columns = [
             {x: 64, y: 478 },
             {x: 448, y: 478 },
@@ -79,86 +83,75 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     }
 
     preload() {
+        // Mapas e tilesets
         this.load.tilemapTiledJSON('Puzzle3', './assets/mapas/puzzle3/puzzle3Map.json');
-
         this.load.image('factoryTiles',  './assets/mapas/puzzle3/factoryTiles.png');
         this.load.image('monitorTiles',  './assets/mapas/puzzle3/monitorTiles.png');
 
-        this.load.audio('puzzleMusic', './assets/audio/puzzle.mp3'); // Carrega a música do puzzle
+        // Áudio
+        this.load.audio('puzzleMusic', './assets/audio/puzzle.mp3');
+        this.load.audio('positiveFeedback', './assets/audio/large_positive_feedback.mp3');
+        this.load.audio('negativeFeedback', './assets/audio/negative_feedback.mp3');
+        this.load.audio('halfRightFeedback', './assets/audio/half_right_feedback.mp3');
+        
+        // Imagens
         this.load.image('greenCrate', './assets/mapas/puzzle3/greenCrate.png');
         this.load.image('yellowCrate', './assets/mapas/puzzle3/yellowCrate.png');
         this.load.image('redCrate', './assets/mapas/puzzle3/redCrate.png');
         this.load.image('controls', './assets/sprites/puzzle3_controls.png');
-        this.load.audio('positiveFeedback', './assets/audio/large_positive_feedback.mp3');
-        this.load.audio('negativeFeedback', './assets/audio/negative_feedback.mp3');
-        this.load.audio('halfRightFeedback', './assets/audio/half_right_feedback.mp3');
     }
 
     create() {
-        // Sem gravidade global - só vamos aplicar nos objetos que caem
-        console.log('Dados recebidos em PuzzleLevel3Scene:', this.data);
-
+        // Carregamento do mapa e tilesets
         const map = this.make.tilemap({ key: 'Puzzle3' });
-
-        // Names must match the (now fixed) dataPuzzle.json tileset names
         const tilesets = [
             map.addTilesetImage('factoryTiles',  'factoryTiles'),
             map.addTilesetImage('monitorTiles',  'monitorTiles'),
         ];
 
-        // Tile layers — bg underneath, path on top
+        // Camadas do mapa
         const bgLayer   = map.createLayer('bgLayer',   tilesets, 0, 0).setDepth(0);
         const pathLayer = map.createLayer('pathLayer', tilesets, 0, 0).setDepth(1);
         const dropLayer = map.createLayer('dropLayer', tilesets, 0, 0).setDepth(3)
 
-        // 'monitors' is an object layer (objectgroup), not a tile layer
+        // Coloca monitores (objetos) nas posições do mapa
         const monitorsLayer = map.getObjectLayer('monitorObjLayer');
         if (monitorsLayer) {
             monitorsLayer.objects.forEach(obj => {
                 this.physics.add.existing(obj, true)
                 this.columnsBox.push(obj)
-                console.log(obj.x)
-                console.log(this.data.classes[obj.id-1])
                 this.add.text(obj.x+64, obj.y+16, this.data.classes[obj.id-1], this.HUD_SM)
-                    .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
+                    .setOrigin(0.5, 0.5)
                     .setDepth(3);
             });
         }
 
+        // Áudio de feedbacks
         this.positiveFeedback = this.sound.add('positiveFeedback', { volume: 0.6 });
         this.negativeFeedback = this.sound.add('negativeFeedback', { volume: 0.9 });
         this.halfRightFeedback = this.sound.add('halfRightFeedback', { volume: 0.6 });
 
+        // Interface de tela inicial
         this.puzzleTittle = this.add.text(this.CX, this.CY, 'Puzzle 3: Filtragem de Dados', this.HUD_LG)
             .setOrigin(0.5)
             .setDepth(10);
-
-        console.log(this.data)
         this.context = this.add.text(this.CX, this.CY+30, this.data.context, this.CONTEXT).setOrigin(0.5, 0).setDepth(10)
-
         this.timer = this.add.text(450, 255, "", this.HUD_LG).setOrigin(0.5,0.5).setDepth(10)
-
         this.overlay = this.add.rectangle(0, 0, 900, 510, 0x000000, 0.88).setOrigin(0).setDepth(3);
+        this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 });
 
-        this.musicPuzzle = this.sound.add('puzzleMusic', { loop: true, volume: 0.7 }); // Adiciona a música do puzzle com loop
-
+        // Botão de início com hover effects
         this.btn = this.add.rectangle(450, 300, 200, 50, 0x4a00e0)
             .setInteractive()
-            .setDepth(4); // must be above overlay (depth 3)
-
+            .setDepth(4);
         this.label = this.add.text(450, 300, 'Start', this.HUD)
             .setOrigin(0.5)
-            .setDepth(5); // must be above button
+            .setDepth(5);
 
-        // this.controls = this.add.image(450, 420, 'controls').setDepth(4).setScale(0.5);
-        
-
-        // Hover effects
         this.btn.on('pointerover',  () => this.btn.setFillStyle(0x7b2ff7));
         this.btn.on('pointerout',   () => this.btn.setFillStyle(0x4a00e0));
         this.btn.on('pointerdown',  () => this.btn.setFillStyle(0x2a0080));
         this.btn.on('pointerup',    () => {
-            // alert('o jogo vai ser iniciado')
             this.btn.setFillStyle(0x4a00e0);
             const bgMusic = this.registry.get('bgMusic');
             if (bgMusic && bgMusic.isPlaying) {
@@ -166,89 +159,79 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             }
             if (!this.registry.get('musicOff')) {
                 this.musicPuzzle.play();
-            } // Toca a música do puzzle após o clique no botão
-            // your action here
+            }
             this.scene.pause();
             this.scene.launch('Puzzle3TutorialScene', { onEnd: () => {
                 this.scene.stop('Puzzle3TutorialScene');
                 this.scene.resume();
                 this.initPuzzle();
             } });
-
-
         });
 
+        // Controles de teclado
         this.keyObjects = this.input.keyboard.addKeys({ 
             left: 'Q',
             right: "E",
             special: "SPACE"
         });
-
     }
 
     update() {
+        // ESC sai do puzzle
         if(Phaser.Input.Keyboard.JustDown(this.input.keyboard.addKey('ESC'))) {
+            if (!this.registry.get('musicOff')) {
+                this.musicPuzzle.stop();
+            }
             this.scene.stop();
-            this.scene.resume('World');
+            this.scene.wake('World');
         }
+        
+        // Executa movimento durante o jogo
         if(this.start) {
             this.moveCurrentObj()
-        }
-
-        // Permite sair do puzzle a qualquer momento com ESC e voltar para a cena World
-        if (Phaser.Input.Keyboard.JustDown(this.escKey)) {
-        if (!this.registry.get('musicOff')) {
-            this.musicPuzzle.stop();
-        }
-        this.scene.stop();
-        this.scene.wake('World');
         }
     }
 
     initPuzzle() {
+        // Limpa interface de carregamento
         this.overlay.destroy();
         this.btn.destroy();
         this.label.destroy();
         this.puzzleTittle.destroy();
         this.context.destroy();
+
+        // Cria zonas de queda para cada coluna com labels
         this.columns.forEach((column, index) => {
             const zone = this.add.zone(column.x, column.y, 128, 32);
             let style = {...this.HUD_SM, wordWrap: { width: 128 }, align: "center"}
-            // switch (index) {
-            //     case 0:
-            //         style.fill = "#2bff00";
-            //         break;
-            //     case 1:
-            //         style.fill = "#ffff00";
-            //         break;
-            //     case 2:
-            //         style.fill = "#ff0000";
-
-            // }
             this.question = this.add.text(256, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
             this.nameQuestion = this.add.text(644, 208, "", this.QUESTION).setOrigin(0.5,0.5).setDepth(6);
             this.add.text(column.x, column.y, this.data.classes[index], style)
-                .setOrigin(0.5, 0.5) // Tiled y is bottom-left of object
+                .setOrigin(0.5, 0.5)
                 .setDepth(5);
             this.physics.add.existing(zone, true)
             column.zone = zone
         })
 
+        // UI de pontos e feedback visual
         this.scoreText = this.add.text(20, 20, "Pontos: 0", this.HUD).setDepth(3)
         this.feedbackSignal = this.add.rectangle(640, 208, 180, 208, 0x000000).setOrigin(0.5,0.5).setDepth(99).setVisible(true);
 
+        // Inicia jogo
         this.start = true;
         this.processData();
-        // this.createObject("greenCrate", 0, 0, 0);
     }
 
     moveCurrentObj() {
         if(typeof this.shuffleData[this.index] == 'undefined') return
         const timePassed = Math.floor((this.game.getTime()-this.shuffleData[this.index].creationTime)/1000)
-        // console.log("timePassed: " + timePassed)
+        
+        // Feedback visual desaparece após 2 segundos
         if(timePassed == 2) {
             this.feedbackSignal.setFillStyle(0x000000);
         }
+        
+        // Mostra o tempo restante para ler a pergunta
         if(timePassed < this.readTime) {
             this.timer.setText(this.readTime-timePassed)
             return;
@@ -256,8 +239,11 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             this.timer.setText("")
             this.nameQuestion.setText("");
         }
+
+        // Movimento vertical e horizontal
         const currentColumn = this.shuffleData[this.index].currentColumn
         this.shuffleData[this.index].obj.setVelocityY(150);
+        
         if (Phaser.Input.Keyboard.JustDown(this.keyObjects.left)) {
             if (currentColumn == 0) {
                 this.shuffleData[this.index].obj.setPosition(this.columns[this.columns.length - 1].x, this.shuffleData[this.index].obj.y)
@@ -267,6 +253,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 this.shuffleData[this.index].currentColumn -= 1 
             }
         }
+        
         if (Phaser.Input.Keyboard.JustDown(this.keyObjects.right)){
             if (currentColumn == this.columns.length - 1) {
                 this.shuffleData[this.index].obj.setPosition(this.columns[0].x, this.shuffleData[this.index].obj.y)
@@ -276,13 +263,16 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 this.shuffleData[this.index].currentColumn += 1 
             }
         }
+        
+        // Velocidade aumentada com boost
         if (this.keyObjects.special.isDown) this.shuffleData[this.index].obj.setVelocityY(this.speed * 4);
     }
 
     processData(data) {
-
+        // Embaralha dados para ordem aleatória
         this.shuffleData = this.shuffleArray(this.data.objs)
 
+        // Cria objeto para o item atual
         const currentData = this.shuffleData[this.index];
         this.shuffleData[this.index].obj = this.createObject(
             currentData.texture,
@@ -292,15 +282,18 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             currentData.wrong_column
         )
 
+        // Atualiza exibição de pontos
         this.scoreText.setText("Pontos: " + this.score)
     }
 
     getRandomInt(min, max) {
+        // Retorna número inteiro aleatório entre min e max
         return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
     shuffleArray(array) {
-        const newArray = [...array]; // Cria cópia
+        // Fisher-Yates shuffle
+        const newArray = [...array];
         for (let i = newArray.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
@@ -309,24 +302,30 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     }
 
     createObject(texture = "greenCrate", initial_column, right_column, mid_column, wrong_column) {
+        // Cria física e posiciona no topo
         const obj = this.physics.add.image(this.columns[initial_column].x, 40, texture).setScale(0.5).setDepth(2);
         this.shuffleData[this.index].creationTime = this.game.getTime()
 
         this.shuffleData[this.index].currentColumn = initial_column;
         this.question.setText(this.shuffleData[this.index].question);
-        // this.nameQuestion.setText(this.shuffleData[this.index].name)
         this.objects.push(obj);
+
+        // Detecta colisão com zonas (colunas)
         this.columns.map((column, index) => {
             obj.check = false
             this.physics.add.overlap(obj, column.zone, () => {
+                // Remove objeto após atingir a zona de queda
                 if(obj.y >= this.columns[right_column].y) {
                     obj.destroy()
                     this.index += 1
                     this.scoreText.setText("Pontos: " + this.score)
+                    
                     if(this.index == this.shuffleData.length) {
                         this.finishGame();
                         return
                     }
+                    
+                    // Próximo objeto
                     const currentData = this.shuffleData[this.index];
                     this.shuffleData[this.index].obj = this.createObject(
                         currentData.texture,
@@ -338,8 +337,10 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                     return
                 }
 
+                // Não permite múltiplas colisões
                 if (obj.check) return;
 
+                // Verifica se colisão está na coluna correta e aplica pontuação
                 if(index == right_column) {
                     this.score += 2
                     if (!this.registry.get('soundOff')) this.positiveFeedback.play();
@@ -358,6 +359,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
                 obj.check = true
             })
         })
+        
+        // Guarda propriedades para referência
         obj.right_column = right_column;
         obj.mid_column = mid_column;
         obj.wrong_column = wrong_column;
@@ -368,6 +371,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     }
     
     finishGame() {
+        // Define feedback e cor baseado na pontuação
         let corTxt = null;
         let feedback = null;
         if(this.score > 15) {
@@ -381,7 +385,8 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             feedback = "Por favor, tente novamente"
         }
 
-        const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0); // ← 450, 250
+        // Janela de feedback
+        const janela = this.add.container(450, 250).setDepth(1000).setScrollFactor(0);
 
         const bg = this.add.rectangle(0, 0, 420, 200, 0x000000, 0.92);
         janela.add(bg);
@@ -400,6 +405,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         wordWrap: { width: 370 }
         }).setOrigin(0.5));
 
+        // Botão continuar / reiniciar
         const labelBotao = "Continuar";
         const btnTxt = this.add.text(0, 68, labelBotao, {
         ...this.HUD_SM, fill: '#666666'
@@ -408,12 +414,14 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         btnTxt.on("pointerover", () => btnTxt.setColor(corTxt));
         btnTxt.on("pointerout",  () => btnTxt.setColor('#666666'));
         btnTxt.on("pointerup", () => {
+            // Reinicia se score é baixo
             if(this.score < 10) {
                 this.scene.restart()
                 return
             }
+            
+            // Atualiza estado de vitória do NPC
             const score_registry = this.registry.get('score')
-            console.log(this.npc.won[0])
             if (typeof this.npc.won[0] == "undefined") {
                 this.registry.set('score', score_registry + this.score)
                 this.npc.won[0] = this.score;
@@ -423,7 +431,7 @@ class PuzzleLevel3Scene extends Phaser.Scene {
             }
             janela.destroy();
             if (!this.registry.get('musicOff')) {
-                this.musicPuzzle.stop(); // Para a música do puzzle
+                this.musicPuzzle.stop();
             }
             this.scene.stop()
             this.scene.resume('World')
@@ -431,12 +439,13 @@ class PuzzleLevel3Scene extends Phaser.Scene {
 
         janela.add(btnTxt);
 
+        // Animação de entrada
         janela.setScale(0);
         this.tweens.add({ targets: janela, scale: 1, duration: 250, ease: "Back.easeOut" });
     }
 
     createNextObject() {
-        console.log(this.shuffleData[this.index])
+        // Cria próximo objeto se houver
         if (this.index < this.shuffleData.length) {
             const currentData = this.shuffleData[this.index];
             this.shuffleData[this.index].obj = this.createObject(
@@ -450,18 +459,15 @@ class PuzzleLevel3Scene extends Phaser.Scene {
     }
 
     isInColumn(column, obj) {
-        
+        // Verifica se objeto está dentro de uma coluna
         const result = obj.x < this.columns[column].x + 128 && obj.x > this.columns[column].x && obj.y  > this.columns[column].y
-        if (result) {
-            console.log("True")
-        }
         return result
     }
 
     removeObject(obj) {
+        // Remove objeto da física e lista de objetos
         obj.destroy();
         this.objects = this.objects.filter(o => o !== obj);
-
     }
 
     // renderPosition(box) {

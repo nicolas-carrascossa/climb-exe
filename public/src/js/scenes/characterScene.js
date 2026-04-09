@@ -4,6 +4,7 @@ export default class CharacterScene extends Phaser.Scene {
     }
 
     preload() { 
+        // Carrega sprites dos personagens
         this.load.spritesheet('FemaleA', './assets/sprites/femaleASpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('FemaleB', './assets/sprites/femaleBSpriteSheet.png', { frameWidth: 32, frameHeight: 48 });
         this.load.spritesheet('MaleA',   './assets/sprites/maleASpriteSheet.png',   { frameWidth: 32, frameHeight: 48 });
@@ -11,6 +12,7 @@ export default class CharacterScene extends Phaser.Scene {
     }
 
     create() {
+        // Efeito de desfoque saindo do pixelado
         this.cameras.main.postFX.clear();
         const remsumeEffect = this.cameras.main.postFX.addPixelate(-1);
 
@@ -19,20 +21,21 @@ export default class CharacterScene extends Phaser.Scene {
             amount: { from: 16, to: -1},
             duration: 900,
             ease: 'Power2'
-            // onComplete: () => {
-            //     this.cameras.main.postFX.clear(); // remove todos os efeitos da câmera
-            // }
         });
+        
+        // Dimensões dos personagens
         const widthE = 80;
         const heightE  = 140;
 
+        // Pega tamanho da tela
         const { width, height } = this.scale;
         const y = height / 2;
 
+        // Personagens disponíveis
         const keys  = ['FemaleA', 'MaleA', 'MaleB', 'FemaleB'];
         
 
-        // Espaça os 4 botões igualmente pela largura da tela
+        // Distribui botões na tela
         const spacing = width / (keys.length + 1);
 
         const buttons = keys.map((key, i) => {
@@ -45,23 +48,28 @@ export default class CharacterScene extends Phaser.Scene {
             return btn;
         });
 
+        // Eventos dos botões de personagem
         buttons.forEach((btn, i) => {
+            // Aumenta ao passar o mouse
             btn.on('pointerover', () => {
                 this.tweens.add({ targets: btn, displayWidth: widthE * 1.2, displayHeight: heightE * 1.2, duration: 150, ease: 'Power2' });
             });
+            
+            // Volta ao tamanho normal
             btn.on('pointerout', () => {
                 this.tweens.add({ targets: btn, displayWidth: widthE, displayHeight: heightE, duration: 150, ease: 'Power2' });
             });
+            
+            // Seleciona personagem e vai para próxima cena
             btn.on('pointerdown', () => {
                 this.scene.sleep();
-                // this.scene.resume('World');
                 this.registry.set('character', keys[i]);
                 this.registry.set('started', true);
-                // this.scene.pause("World");
                 this.scene.launch("Context");
             });
         });
 
+        // Título da tela
         this.add.text(width / 2, 60, 'Escolha seu Personagem', {
             fontSize: '20px',
             fontFamily: '"Rajdhani", sans-serif',

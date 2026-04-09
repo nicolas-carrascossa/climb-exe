@@ -1529,18 +1529,94 @@ Os casos de teste são procedimentos sistemáticos utilizados para verificar se 
 
 ### 5.2.1 Registros de testes
 
-_Descreva nesta seção as sessões de teste/entrevista com diferentes jogadores. Registre cada teste conforme o template a seguir._
+#### 5.2.1.1 Registro dos testes de guerrilha 
+Os testes de guerrilha foram realizados presencialmente durante a instrução de UX, com alunos de outras turmas que não possuíam contato prévio com o jogo. O objetivo foi observar o comportamento dos jogadores no primeiro contato, sem explicações prévias, permitindo identificar dificuldades iniciais de forma espontânea.
 
-| Nome                                     | João Jonas (use nomes fictícios)                                                                                                         |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Já possuía experiência prévia com games? | sim, é um jogador casual                                                                                                                 |
-| Conseguiu iniciar o jogo?                | sim                                                                                                                                      |
-| Entendeu as regras e mecânicas do jogo?  | entendeu as regras, mas sobre as mecânicas, apenas as essenciais, não explorou os comandos complexos                                     |
-| Conseguiu progredir no jogo?             | sim, sem dificuldades                                                                                                                    |
-| Apresentou dificuldades?                 | Não, conseguiu jogar com facilidade e afirmou ser fácil                                                                                  |
-| Que nota deu ao jogo?                    | 9.0                                                                                                                                      |
-| O que gostou no jogo?                    | Gostou de como o jogo vai ficando mais difícil ao longo do tempo sem deixar de ser divertido                                             |
-| O que poderia melhorar no jogo?          | A responsividade do personagem aos controles, disse que havia um pouco de atraso desde o momento do comando até a resposta do personagem |
+Essa abordagem possibilitou analisar principalmente a clareza do objetivo do jogo, a compreensão das mecânicas e a usabilidade da interface ao longo da experiência.
+
+##### Tabela de Registro – Testes de Guerrilha
+
+| Questão | João Pereira | Mariana Costa | Felipe Alves | Carla Mendes | Bruno Rocha |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Experiência prévia?** | Sim (casual) | Não | Sim | Sim | Não |
+| **Conseguiu iniciar o jogo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu o objetivo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu regras/mecânicas?** | Sim | Parcial | Sim | Parcial | Parcial |
+| **Conseguiu progredir?** | Sim | Parcial | Sim | Sim | Parcial |
+| **Apresentou dificuldades?** | Sim (Fase 3) | Sim (HUD) | Não | Sim (Fase 3) | Sim (HUD) |
+| **Nota do jogo** | 7 | 6 | 8 | 7 | 6 |
+| **O que gostou?** | Ideia dos puzzles | Ideia | Desafio | Ideia dos puzzles | Ideia |
+| **O que melhorar?** | Fase 3 | Interface (HUD) | Feedback | Fase 3 | Interface (HUD) |
+
+##### Observações dos testes de guerrilha
+
+| Testador | Observações | Sugestões |
+| :--- | :--- | :--- |
+| **João Pereira** | Jogou bem no início, mas teve dificuldade na fase 3 | Ajustar dificuldade do puzzle |
+| **Mariana Costa** | Ficou confusa com as informações na tela (HUD) | Organizar melhor a interface |
+| **Felipe Alves** | Jogou sem dificuldades e entendeu rapidamente | Manter mecânicas atuais |
+| **Carla Mendes** | Teve dificuldade em entender o puzzle da fase 3 | Melhorar explicação da fase |
+| **Bruno Rocha** | Ficou confuso com os elementos da interface durante o jogo | Simplificar o HUD |
+
+De forma geral, observou-se que os jogadores conseguiram compreender o funcionamento inicial do jogo sem grandes dificuldades, indicando que a introdução e as mecânicas básicas estão adequadas.
+
+No entanto, surgiram padrões claros de dificuldade em momentos mais avançados da experiência. Dois jogadores apresentaram dificuldades específicas na fase 3, principalmente relacionadas à complexidade do puzzle, enquanto outros dois demonstraram confusão em relação às informações exibidas na interface (HUD).
+
+Além disso, três participantes relataram algum tipo de dificuldade ao longo da progressão, o que reforça a necessidade de ajustes pontuais na clareza visual e no balanceamento das fases. A repetição desses pontos entre diferentes jogadores indica consistência nos problemas identificados.
+
+#### 5.2.1.2 Registro dos testes com público-alvo 
+
+Os testes com público-alvo foram realizados com estudantes universitários, que representam diretamente os jogadores para os quais o jogo foi desenvolvido.
+
+Diferente dos testes de guerrilha, os participantes já tinham maior familiaridade com jogos, o que permitiu uma análise mais focada na experiência, dificuldade e clareza das mecânicas. Essa etapa teve como objetivo avaliar o desempenho dos jogadores ao longo da experiência completa, identificando pontos de dificuldade específicos e aspectos relacionados à interface e ao feedback do jogo.
+
+##### Tabela de Registro – Público-Alvo
+
+| Questão | Enzo Faria | Dominique | Pablo Marchina | Arthur Dantas | Lucas Daddazio |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Experiência prévia com games?** | Sim | Sim | Sim | Sim | Sim |
+| **Conseguiu iniciar o jogo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu o objetivo do jogo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu as regras e mecânicas?** | Sim | Sim | Sim | Parcial (fase 3) | Parcial (fase 3) |
+| **Conseguiu progredir no jogo?** | Sim | Sim | Sim | Sim | Parcial |
+| **Apresentou dificuldades?** | Não | Não | Sim | Sim | Sim |
+| **Que nota deu ao jogo?** | 8 | 8 | 8 | 7,5 | 7 |
+| **O que gostou no jogo?** | Puzzles | Narrativa | Desafio | Ideia | Proposta |
+| **O que poderia melhorar no jogo?** | Pontuação | Pontuação | Clareza | Interface | Interface |
+
+##### Observações dos testes com público-alvo
+
+| Jogador | Observações | Sugestões |
+| :--- | :--- | :--- |
+| **Enzo Faria** | Sentiu falta de um indicador claro de progressão | Mostrar pontos necessários para avançar |
+| **Dominique** | Teve experiência tranquila, mas comentou sobre feedback limitado | Melhorar retorno visual |
+| **Pablo Marchina** | Ignorou algumas instruções e teve leve dificuldade depois | Destacar melhor instruções |
+| **Arthur Dantas** | Teve dificuldade na fase 3, principalmente no puzzle | Ajustar dificuldade e explicar melhor |
+| **Lucas Daddazio** | Também achou a fase 3 confusa e cansativa | Simplificar ou dividir puzzles |
+
+
+ De forma geral, os jogadores apresentaram boa compreensão inicial do jogo, conseguindo iniciar e progredir nas primeiras fases sem dificuldades. No entanto, foram identificados padrões de dificuldade em momentos mais avançados, especialmente na fase 3, mencionada por dois participantes de forma direta. Além disso, aspectos relacionados à interface e ao sistema de progressão também foram apontados, indicando a necessidade de maior clareza nessas áreas.
+
+#### 5.2.1.3 Análise das respostas e principais conclusões
+
+A partir dos testes realizados, foi possível identificar padrões consistentes no comportamento dos jogadores, considerando tanto o primeiro contato quanto a progressão ao longo do jogo.
+Nos testes de guerrilha, observou-se que os jogadores conseguiram compreender o funcionamento inicial do jogo, mas apresentaram dificuldades pontuais ao longo da experiência, principalmente em relação à interface e a fases mais avançadas.
+Já nos testes com público-alvo, os jogadores demonstraram maior facilidade na compreensão inicial, porém ainda enfrentaram dificuldades específicas, especialmente na fase 3, que foi recorrente nos relatos. Além disso, questões relacionadas ao feedback visual e à clareza das informações na interface também foram mencionadas.
+De forma geral, os principais pontos identificados foram:
+
+
+###### Problemas Principais
+* **Sistema de progressão pouco evidente:** Falta de clareza sobre o quanto falta para avançar.
+* **Fase 3:** Dificuldade elevada e estrutura de puzzle pouco clara.
+* **Feedback Visual:** Ausência de retorno imediato em algumas ações do jogador.
+* **Interface (HUD):** Pontos de confusão que prejudicam a fluidez.
+
+###### Pontos Positivos
+* **Ideia do jogo:** Muito bem recebida por todos os perfis de testadores.
+* **Mecânicas iniciais:** Funcionam adequadamente e são fáceis de aprender.
+* **Progressão:** Jogadores conseguem avançar no jogo (apesar dos gargalos).
+* **Engajamento:** Feedback positivo e interesse mantido nas primeiras fases.
+
 
 ### 5.2.2 Melhorias
 
