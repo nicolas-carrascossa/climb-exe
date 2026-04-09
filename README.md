@@ -70,47 +70,44 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 ### Pré-requisitos
 
-Para rodar o projeto, é necessário instalar alguns softwares. Seguem as ferramentas essenciais e o link para baixar:
+Como o jogo utiliza o framework **Phaser 3**, as políticas de segurança dos navegadores exigem que o projeto seja executado através de um **servidor web local** para carregar os recursos visuais e sonoros. Não é possível jogar abrindo o arquivo `index.html` diretamente com um duplo clique.
 
-#### Git
+### 1. Ferramentas Necessárias
 
-O Git é um sistema de controle de versão distribuído que permite rastrear mudanças no código, trabalhar em equipe de forma colaborativa e manter o histórico completo do projeto. Ele é essencial para clonar o repositório do projeto e manter seu código sincronizado com a versão remota.
+Antes de começar, certifique-se de ter os seguintes softwares instalados:
 
-Para instalar o Git <a href="https://git-scm.com/downloads">clique aqui</a>
+- **[Git](https://git-scm.com/downloads)**: Sistema de controle de versão, essencial para clonar (baixar) o repositório do projeto para a sua máquina.
 
-**Como usar:**
-1. Após instalar, abra o terminal/prompt de comando
-2. Clone o repositório: `git clone <url-do-repositorio>`
-3. Navegue até a pasta: `cd inteli-trabalhos/g05`
-4. Sincronize mudanças: `git pull origin main`
+- **[Visual Studio Code (VS Code)](https://code.visualstudio.com/)**: Editor de código leve e versátil onde executaremos o projeto.
 
-#### Visual Studio Code
+- **Live Server**: Extensão do VS Code que cria o servidor local necessário para contornar os bloqueios do navegador.
 
-O VSCODE (Visual Studio Code) é um editor de código onde podemos editar e executar nosso jogo.
+### 2. Passo a passo para rodar o jogo
 
-Para instalar o Código do Visual Studio <a href="https://code.visualstudio.com/">clique aqui</a>
+**Passo 1: Baixar o código**
 
-#### Live server
+Abra o terminal do seu computador e execute os comandos abaixo para clonar o repositório e acessar a pasta oficial do grupo:
 
-O Live server é uma extensão do Visual Studio Code que passa para a página web, que você instala dentro do Visual Studio.
+```bash
+# Clone o repositório
+git clone [https://git.inteli.edu.br/graduacao/2026-1a/t29/g05.git](https://git.inteli.edu.br/graduacao/2026-1a/t29/g05.git)
 
-Abaixo estão as ferramentas e tecnologias que utilizamos no desenvolvimento do nosso jogo.
+# Navegue até a pasta do projeto
+cd g05
+```
 
-| Ferramenta           | Descrição |
-|----------------------|----------|
-| Slack                | Plataforma de comunicação e colaboração em equipe, utilizada para troca de mensagens e organização do trabalho. |
-| Kanban               | Utilizado para acompanhar o progresso do projeto de forma organizada; no nosso caso, também foi utilizado um quadro físico para organização das tarefas. |
-| Google Drive         | Utilizado para compartilhar arquivos e documentos do projeto. |
-| Canva                | Ferramenta de design utilizada para criação de telas, imagens e slides para apresentações. |
-| HTML                 | Linguagem utilizada para estruturar as páginas web do jogo. |
-| JavaScript           | Linguagem principal utilizada no desenvolvimento do jogo, responsável pela lógica. |
-| Phaser               | Framework de desenvolvimento de jogos 2D baseado em JavaScript, utilizado para mecânicas, movimentação, animações e interações. |
-| Visual Studio Code   | Editor de código utilizado para programar e testar o jogo. |
-| Tiled                | Ferramenta utilizada para criação de cenários. |
-| ChatGPT              | Inteligência artificial utilizada para auxiliar na escrita e no desenvolvimento do projeto. |
+**Passo 2: Preparar o ambiente**
 
+1. Abra o Visual Studio Code.
+2. Vá em `File > Open Folder...` (Arquivo > Abrir Pasta...) e selecione a pasta `g05` que você acabou de acessar via terminal.
+3. Se ainda não tiver a extensão Live Server instalada, vá na aba de Extensões do VS Code (ou aperte `Ctrl+Shift+X`), busque por "Live Server" e clique em instalar.
 
+**Passo 3: Iniciar o jogo**
 
+1. No explorador de arquivos do VS Code (barra lateral esquerda), localize o arquivo raiz chamado `index.html`.
+2. Clique com o botão direito sobre o arquivo `index.html`.
+3. Selecione a opção **"Open with Live Server"** (ou clique no botão **"Go Live"** na barra inferior do editor).
+4. O jogo abrirá automaticamente no seu navegador padrão.
 
 ## 🗃 Histórico de lançamentos
 
