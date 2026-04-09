@@ -363,9 +363,8 @@ O tempo estimado para o jogo inteiro, finalizado, é de cerca de 40 minutos a 1 
 
 A/O jovem protagonista ingressa na Nexus Corp, uma gigante da Inteligência Artificial, com o sonho de transformar o mundo através da tecnologia. No entanto, ela/e rapidamente percebe que a empresa prioriza o lucro e a velocidade acima da ética e da privacidade. Sob a mentoria de Leo, um desenvolvedor sênior que opera "sob o radar", ela/e aprende que a única forma de mudar o sistema é subindo na hierarquia. A trama foca na dualidade de entregar resultados impecáveis para agradar a gestão agressiva, enquanto implementa filtros éticos e proteções de dados de forma oculta, preparando o terreno para uma futura governança real.
 
-<a href="https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../documents/assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
 <a href= "https://excalidraw.com/#room=dc2073d43484e93b1d67,dNZYqHssJGWO9WWAdj0omg"><img src="../documents/assets/img/enredo.png" alt = "Imagem da narrativa do jogo"></a>
-<p align="center"> Narrativa completa realizada na plataforma Excalidraw</p>
+<p align="center"><b>Figura:</b> Narrativa completa realizada na plataforma Excalidraw</p>
 
 </div>
 
@@ -760,25 +759,67 @@ Para visualizar o diagrama com de forma mais detalhada, acesse o link [aqui](htt
 
 ## 3.6. Regras do jogo (sprint 3)
 
-Antes de começar a jogar, o/a jogador/jogadora deve realizar os respectivos módulos dos cursos do IBM SKILLS BUILD sobre inteligencia artificial, o jogo deve ser jogado ao final de cada módulo, e quando o jogador/jogadora identificar um conteúdo nunca visto ele/a deve voltar para o curso e realizar o próximo módulo, o jogo é uma ferramenta de teste/fixação de aprendizados. 
+### 3.6.1. Preparação para o jogo
 
-Haja vista esses requisitos, para completar o jogo, o/a jogador/jogadora deve avançar na narrativa resolvendo corretamente os puzzles, sem consultar os estudos feitos antes de jogar, relacionados a conceitos de Inteligência Artificial apresentados durante os cursos do IBM SKILLS BUILD, por meio de interações com NPCs. 
+O Climb.exe foi desenhado para interagir com o conteúdo dos cursos de Inteligência Artificial do IBM SkillsBuild, funcionando com um duplo propósito: aprender e revisar.
 
-Cada puzzle completo de forma 100% correta tem como recompensa 10 pontos de intelecto e cada puzzle completo de forma parcialmente correta tem 5 pontos de intelecto. Os realizados de maneira errada 0 pontos de intelecto podem ser refeitos, porém o player não receberá recompensas extras ao acertá-los. 
+Para garantir a fluidez da experiência e evitar que o jogador precise pausar a partida para ler textos externos, a preparação funciona da seguinte maneira:
 
-Com isso, essa pontuação deve ser conquistada para desbloquear novas fases e conseguir evoluir de cargo na empresa. A cada 55 pontos, ele/a avança de cargo passando por estagiário/a , analista de dados júnior, especialista em IA aplicada e diretor/diretora de governança e ética. Ao se tornar diretor/diretora de governança e ética, o/a jogador/jogadora adquire autoridade para aplicar os conhecimentos acumulados, ao longo do jogo e antes do jogo, corrigindo práticas injustas, filtrando vieses nos processos e orientando o uso responsável da IA dentro da organização. Por fim, ele/a deve desbancar o chefe do setor de IA em uma “batalha final”( essa parte ainda não foi definida por completo, a "batalha final" talvez não exista na versão fina). Portanto, o/a player consegue cumprir seu principal objetivo, que é transformar a cultura desse setor promovendo um uso da inteligência artificial mais justo, responsável e estabelecendo a consciência social no ambiente.
+- Para novos alunos (Ferramenta de aprendizado): Não é obrigatório realizar o curso antes de dar o "Start". O jogador pode iniciar a partida e aprender os conceitos na prática. Se errar, o próprio feedback do jogo atuará como professor. Ao final do jogo, ele será direcionado aos módulos da IBM para aprofundar o que aprendeu.
+
+- Para alunos veteranos (Ferramenta de revisão): Para quem já realizou os cursos da IBM previamente, o jogo atua como uma ferramenta de teste e fixação de aprendizados. O jogador testará sua memória resolvendo os desafios corporativos sem consultar os estudos originais, visando a pontuação máxima.
+
+### 3.6.2. Regras
+
+Para completar o jogo e transformar a cultura do setor, o/a jogador/jogadora deve avançar na narrativa resolvendo puzzles baseados nos conceitos de IA, por meio de interações com os NPCs. O sistema obedece às seguintes regras:
+
+- Sistema de Pontuação (Pontos de Intelecto):
+
+    - Acerto 100% correto: Recompensa de 10 pontos.
+
+    - Acerto parcialmente correto: Recompensa de 5 pontos.
+
+    - Erro: 0 pontos. Puzzles errados podem ser refeitos para permitir o avanço do jogador, porém não concederão recompensas extras (pontos) ao acertá-los na nova tentativa.
+
+- Progressão de Cargos: Para evoluir na empresa e desbloquear novas fases, o jogador deve acumular os pontos de intelecto. A cada 55 pontos, o personagem avança para o próximo nível hierárquico, seguindo a ordem:
+
+    1. Estagiário(a)
+
+    2. Analista de Dados Júnior
+
+    3. Especialista em IA Aplicada
+
+    4. Diretor(a) de Governança e Ética
+
+- Condição de Vitória: Ao se tornar Diretor(a), o/a jogador/jogadora adquire autoridade para aplicar os conhecimentos acumulados, corrigindo práticas injustas, filtrando vieses e orientando o uso responsável da IA. A jornada é concluída ao desbancar o chefe do setor em uma "batalha final" (mecânica a ser definida para a versão final), promovendo a consciência social no ambiente.
 
 ## 3.7. Mecânicas do jogo (sprint 3)
 
-No jogo “CLIMB.EXE”, o/a jogador/jogadora pode selecionar as ações “START” e “OPTIONS” no menu utilizando o botão esquerdo do mouse (“MOUSE1”). Ao clicar em “OPTIONS”, ele/a pode silenciar a música e/ou o som clicando com o botão esquerdo do mouse (“MOUSE1”) sobre os botões “SOUND” e/ou “MUSIC”. Para voltar ao menu principal, ele/a pode clicar com o botão esquerdo do mouse (“MOUSE1”) no ícone de voltar. Ao clicar no botão “START”, o/a jogador/jogadora pode usar a tecla “ESC” para abrir o menu principal e clicar com o botão esquerdo do mouse ("MOUSE1") em "RESUME" para voltar ao jogo. 
+As interações do usuário com o sistema estão categorizadas abaixo para facilitar a compreensão dos controles e da jogabilidade.
 
-Para se movimentar, ele/a pode utilizar as teclas “W” (para frente), “A” (para a esquerda), “S” (para trás) e “D” (para a direita). Além disso, ele/a pode interagir com NPCs usando a tecla “E”. 
+#### Interface e Menus
 
-Para pular ou avançar os diálogos com os NPCs, ele/a pode utilizar a tecla “ENTER” ou clicar com o botão esquerdo do mouse (“MOUSE1”) na tela. 
+- Botão Esquerdo do Mouse: Utilizado para selecionar “START” e “OPTIONS”, silenciar áudio/música (botões "SOUND" e "MUSIC") e interagir com botões de retorno (voltar/resume);
 
-Ademais, ao iniciar os puzzles das fases 1 e 2, o/a jogador/jogadora pode clicar com o botão esquerdo do mouse (“MOUSE1”) e segurar sobre os cards para arrastá-los até a caixa de resposta. Nos puzzles da fase 3, a dinâmica é diferente: o jogador deve utilizar a tecla “Q” para mover os recursos que caem do topo da tela para a esquerda e a tecla “E” para mover os recursos para a direita. Já na fase 4, o jogador pode clicar com o botão esquerdo do mouse (“MOUSE1”) sobre as checkboxes para marcá-las e clicar no botão “ENVIAR” para enviar os relatórios. 
+- Tecla ESC: Abre o menu principal (para tornar possível o acesso aos ajustes de sons e música pelo usuário), pausa o jogo e pode ser utilizado para fechar os puzzles (feature que facilita a saída do usuário dos puzzles, caso entre em algum mini-game de forma repetida).
 
-Sobre a última fase (TALVEZ NÃO EXISTA NA VERSÃO FINAL), correrá uma "batalha final" contra o chefe, o/a jogador/jogadora deve utilizar o botão esquerdo do mouse ("MOUSE1") para selecionar as ações que devem ser tomadas durante a batalha.
+#### Movimentação e diálogos
+
+- Teclas W, A, S, D e as setinhas: Responsáveis pela movimentação do personagem pelo mapa (para cima, esquerda, baixo e direita);
+
+- Tecla E: Utilizada para interagir com os NPCs ao se aproximar deles;
+
+- Tecla ENTER (ou mouse): Utilizada para avançar ou pular os diálogos nas caixas de texto.
+
+#### Resolução de Puzzles (por fase)
+
+- Fases 1: Utiliza-se a mecânica de Drag and Drop (arrastar e soltare). O jogador deve clicar, segurar e arrastar os cards de opção até a caixa de resposta;
+
+- Fase 2: Também utiliza a mecânica de Drag and Drop, mas há duas caixas de respostas onde o usuário deve alocar os cards de acordo com o tipo;
+
+- Fase 3: Funciona como um minigame de coleta. O jogador utiliza a tecla Q para mover os recursos que caem do topo para a esquerda, e a tecla E para movê-los para a direita. É possível acelerar a queda das caixas (recursos) com a tecla ESPAÇO;
+
+- Fase 4 (Batalha Final): O MVP contempla uma interação com o supervisor (chefe) como finalização do jogo. A ideia pensada para ser implementada nas próximas versões possuirá mecânicas diferentes, como confrontos argumentativos envolvendo questões éticas do uso da IA.
 
 ## 3.8. Implementação Matemática de Animação/Movimento (sprint 4)
 
@@ -1488,18 +1529,94 @@ Os casos de teste são procedimentos sistemáticos utilizados para verificar se 
 
 ### 5.2.1 Registros de testes
 
-_Descreva nesta seção as sessões de teste/entrevista com diferentes jogadores. Registre cada teste conforme o template a seguir._
+#### 5.2.1.1 Registro dos testes de guerrilha 
+Os testes de guerrilha foram realizados presencialmente durante a instrução de UX, com alunos de outras turmas que não possuíam contato prévio com o jogo. O objetivo foi observar o comportamento dos jogadores no primeiro contato, sem explicações prévias, permitindo identificar dificuldades iniciais de forma espontânea.
 
-| Nome                                     | João Jonas (use nomes fictícios)                                                                                                         |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Já possuía experiência prévia com games? | sim, é um jogador casual                                                                                                                 |
-| Conseguiu iniciar o jogo?                | sim                                                                                                                                      |
-| Entendeu as regras e mecânicas do jogo?  | entendeu as regras, mas sobre as mecânicas, apenas as essenciais, não explorou os comandos complexos                                     |
-| Conseguiu progredir no jogo?             | sim, sem dificuldades                                                                                                                    |
-| Apresentou dificuldades?                 | Não, conseguiu jogar com facilidade e afirmou ser fácil                                                                                  |
-| Que nota deu ao jogo?                    | 9.0                                                                                                                                      |
-| O que gostou no jogo?                    | Gostou de como o jogo vai ficando mais difícil ao longo do tempo sem deixar de ser divertido                                             |
-| O que poderia melhorar no jogo?          | A responsividade do personagem aos controles, disse que havia um pouco de atraso desde o momento do comando até a resposta do personagem |
+Essa abordagem possibilitou analisar principalmente a clareza do objetivo do jogo, a compreensão das mecânicas e a usabilidade da interface ao longo da experiência.
+
+##### Tabela de Registro – Testes de Guerrilha
+
+| Questão | João Pereira | Mariana Costa | Felipe Alves | Carla Mendes | Bruno Rocha |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Experiência prévia?** | Sim (casual) | Não | Sim | Sim | Não |
+| **Conseguiu iniciar o jogo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu o objetivo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu regras/mecânicas?** | Sim | Parcial | Sim | Parcial | Parcial |
+| **Conseguiu progredir?** | Sim | Parcial | Sim | Sim | Parcial |
+| **Apresentou dificuldades?** | Sim (Fase 3) | Sim (HUD) | Não | Sim (Fase 3) | Sim (HUD) |
+| **Nota do jogo** | 7 | 6 | 8 | 7 | 6 |
+| **O que gostou?** | Ideia dos puzzles | Ideia | Desafio | Ideia dos puzzles | Ideia |
+| **O que melhorar?** | Fase 3 | Interface (HUD) | Feedback | Fase 3 | Interface (HUD) |
+
+##### Observações dos testes de guerrilha
+
+| Testador | Observações | Sugestões |
+| :--- | :--- | :--- |
+| **João Pereira** | Jogou bem no início, mas teve dificuldade na fase 3 | Ajustar dificuldade do puzzle |
+| **Mariana Costa** | Ficou confusa com as informações na tela (HUD) | Organizar melhor a interface |
+| **Felipe Alves** | Jogou sem dificuldades e entendeu rapidamente | Manter mecânicas atuais |
+| **Carla Mendes** | Teve dificuldade em entender o puzzle da fase 3 | Melhorar explicação da fase |
+| **Bruno Rocha** | Ficou confuso com os elementos da interface durante o jogo | Simplificar o HUD |
+
+De forma geral, observou-se que os jogadores conseguiram compreender o funcionamento inicial do jogo sem grandes dificuldades, indicando que a introdução e as mecânicas básicas estão adequadas.
+
+No entanto, surgiram padrões claros de dificuldade em momentos mais avançados da experiência. Dois jogadores apresentaram dificuldades específicas na fase 3, principalmente relacionadas à complexidade do puzzle, enquanto outros dois demonstraram confusão em relação às informações exibidas na interface (HUD).
+
+Além disso, três participantes relataram algum tipo de dificuldade ao longo da progressão, o que reforça a necessidade de ajustes pontuais na clareza visual e no balanceamento das fases. A repetição desses pontos entre diferentes jogadores indica consistência nos problemas identificados.
+
+#### 5.2.1.2 Registro dos testes com público-alvo 
+
+Os testes com público-alvo foram realizados com estudantes universitários, que representam diretamente os jogadores para os quais o jogo foi desenvolvido.
+
+Diferente dos testes de guerrilha, os participantes já tinham maior familiaridade com jogos, o que permitiu uma análise mais focada na experiência, dificuldade e clareza das mecânicas. Essa etapa teve como objetivo avaliar o desempenho dos jogadores ao longo da experiência completa, identificando pontos de dificuldade específicos e aspectos relacionados à interface e ao feedback do jogo.
+
+##### Tabela de Registro – Público-Alvo
+
+| Questão | Enzo Faria | Dominique | Pablo Marchina | Arthur Dantas | Lucas Daddazio |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Experiência prévia com games?** | Sim | Sim | Sim | Sim | Sim |
+| **Conseguiu iniciar o jogo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu o objetivo do jogo?** | Sim | Sim | Sim | Sim | Sim |
+| **Entendeu as regras e mecânicas?** | Sim | Sim | Sim | Parcial (fase 3) | Parcial (fase 3) |
+| **Conseguiu progredir no jogo?** | Sim | Sim | Sim | Sim | Parcial |
+| **Apresentou dificuldades?** | Não | Não | Sim | Sim | Sim |
+| **Que nota deu ao jogo?** | 8 | 8 | 8 | 7,5 | 7 |
+| **O que gostou no jogo?** | Puzzles | Narrativa | Desafio | Ideia | Proposta |
+| **O que poderia melhorar no jogo?** | Pontuação | Pontuação | Clareza | Interface | Interface |
+
+##### Observações dos testes com público-alvo
+
+| Jogador | Observações | Sugestões |
+| :--- | :--- | :--- |
+| **Enzo Faria** | Sentiu falta de um indicador claro de progressão | Mostrar pontos necessários para avançar |
+| **Dominique** | Teve experiência tranquila, mas comentou sobre feedback limitado | Melhorar retorno visual |
+| **Pablo Marchina** | Ignorou algumas instruções e teve leve dificuldade depois | Destacar melhor instruções |
+| **Arthur Dantas** | Teve dificuldade na fase 3, principalmente no puzzle | Ajustar dificuldade e explicar melhor |
+| **Lucas Daddazio** | Também achou a fase 3 confusa e cansativa | Simplificar ou dividir puzzles |
+
+
+ De forma geral, os jogadores apresentaram boa compreensão inicial do jogo, conseguindo iniciar e progredir nas primeiras fases sem dificuldades. No entanto, foram identificados padrões de dificuldade em momentos mais avançados, especialmente na fase 3, mencionada por dois participantes de forma direta. Além disso, aspectos relacionados à interface e ao sistema de progressão também foram apontados, indicando a necessidade de maior clareza nessas áreas.
+
+#### 5.2.1.3 Análise das respostas e principais conclusões
+
+A partir dos testes realizados, foi possível identificar padrões consistentes no comportamento dos jogadores, considerando tanto o primeiro contato quanto a progressão ao longo do jogo.
+Nos testes de guerrilha, observou-se que os jogadores conseguiram compreender o funcionamento inicial do jogo, mas apresentaram dificuldades pontuais ao longo da experiência, principalmente em relação à interface e a fases mais avançadas.
+Já nos testes com público-alvo, os jogadores demonstraram maior facilidade na compreensão inicial, porém ainda enfrentaram dificuldades específicas, especialmente na fase 3, que foi recorrente nos relatos. Além disso, questões relacionadas ao feedback visual e à clareza das informações na interface também foram mencionadas.
+De forma geral, os principais pontos identificados foram:
+
+
+###### Problemas Principais
+* **Sistema de progressão pouco evidente:** Falta de clareza sobre o quanto falta para avançar.
+* **Fase 3:** Dificuldade elevada e estrutura de puzzle pouco clara.
+* **Feedback Visual:** Ausência de retorno imediato em algumas ações do jogador.
+* **Interface (HUD):** Pontos de confusão que prejudicam a fluidez.
+
+###### Pontos Positivos
+* **Ideia do jogo:** Muito bem recebida por todos os perfis de testadores.
+* **Mecânicas iniciais:** Funcionam adequadamente e são fáceis de aprender.
+* **Progressão:** Jogadores conseguem avançar no jogo (apesar dos gargalos).
+* **Engajamento:** Feedback positivo e interesse mantido nas primeiras fases.
+
 
 ### 5.2.2 Melhorias
 
