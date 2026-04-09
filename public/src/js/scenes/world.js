@@ -18,7 +18,8 @@ class World extends Phaser.Scene {
         this.scorePainel = null;
         this.roles = ['Candidato', 'Estagiário', 'Analista', 'Gerente', 'Diretor'];
         this.rolesData = [];
-        this.roles_score_thresholds = [0, 5, 60, 88, 138];
+        this.roles_score_thresholds = [5, 50, 15, 32];
+        this.roleThreshold = this.roles_score_thresholds[0];
         this.npcs = null;
         this.speechs = null;
         this.skipResumeAnim = false;
@@ -212,8 +213,10 @@ class World extends Phaser.Scene {
         this.registry.events.on('changedata-score', (parent, value) => {
             this.textScore.setText(`: ${value}`);
             this.textRole.setText(`Cargo: ${this.roles[this.registry.get('role_index')]}`);
-            if (value >= this.roles_score_thresholds[this.registry.get('role_index') + 1]) {
+            if (value >= this.roleThreshold) {
                 this.registry.set('role_index', this.registry.get('role_index') + 1);
+                this.roleThreshold = value + this.roles_score_thresholds[this.registry.get('role_index')];
+                console.log('Next role threshold: ' + this.roleThreshold);
             }
         });
         this.registry.events.on('changedata-role_index', (parent, value) => {
