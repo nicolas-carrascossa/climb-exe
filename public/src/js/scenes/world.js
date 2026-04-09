@@ -691,7 +691,8 @@ class World extends Phaser.Scene {
                 if (!this.registry.get('soundOff')) {
                     this.sound.play('interaction', { volume: 0.4 });
                 }
-                this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, this.speechs[name][this.registry.get('role_index')].puzzle, npc);
+                const puzzle = this.speechs[name][this.registry.get('role_index')].puzzle ? this.speechs[name][this.registry.get('role_index')].puzzle : false;
+                this._abrirDialogo(this.speechs[name][this.registry.get('role_index')].speech, puzzle, npc);
                 this.exclamationIcon.setVisible(false);
                 this.dialogIcon.setVisible(true).setPosition(npc.x + 5, npc.y - 25).setDepth(100);
             }
