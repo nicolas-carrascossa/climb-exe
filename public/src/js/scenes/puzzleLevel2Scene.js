@@ -30,6 +30,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
     this.HUD_LG = { ...this.HUD, fontSize: '26px' };
 
     this.escKey = this.input.keyboard.addKey('ESC');
+    this.score = 0;
   }
 
   preload() {
@@ -248,7 +249,8 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       
       const IsCorrect = (typeOfPiece === typeOfSlot);
       if(IsCorrect && !this.npc.won[this.currentPieceIndex]) {
-        this.registry.set('score', this.registry.get("score")+1)
+        // this.registry.set('score', this.registry.get("score")+1)
+        this.score += 1;
         this.npc.won[this.currentPieceIndex] = 1
       }
       
@@ -374,6 +376,7 @@ class PuzzleLevel2Scene extends Phaser.Scene {
       if (typeof this.onEnd === 'function') {
         this.onEnd(success);
       }
+      this.registry.set('score', this.registry.get("score")+this.score)
       this.scene.stop();
     }
   }

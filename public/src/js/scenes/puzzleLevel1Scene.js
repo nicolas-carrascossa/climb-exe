@@ -27,6 +27,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
     this.HUD_LG = { ...this.HUD, fontSize: '26px' };
 
     this.escKey = this.input.keyboard.addKey('ESC');
+    this.score = 0;
   }
 
   preload() {
@@ -252,10 +253,12 @@ class PuzzleLevel1Scene extends Phaser.Scene {
       const wonProperty = this.level === 0 ? 'won1' : 'won2';
       if (this.npc[wonProperty] === 0) {
         this.npc[wonProperty] = 10;
-        this.registry.set('score', this.registry.get('score') + 10);
+        this.score += 10;
+        // this.registry.set('score', this.registry.get('score') + 10);
       } else if (this.npc[wonProperty] === 5) {
         this.npc[wonProperty] += 5;
-        this.registry.set('score', this.registry.get('score') + 5);
+        this.score += 5;
+        // this.registry.set('score', this.registry.get('score') + 5);
       }
     } else {
       if (!this.registry.get('soundOff')) this.negativeFeedback.play();
@@ -329,6 +332,7 @@ class PuzzleLevel1Scene extends Phaser.Scene {
       }
       this.events.emit("PUZZLE_RESOLVIDO");
       this.onEnd(success);
+      this.registry.set('score', this.registry.get("score") + this.score);
       this.scene.stop();
     }
   }
