@@ -34,6 +34,7 @@ class World extends Phaser.Scene {
         this.initialVy = 0;      // velocidade vertical inicial
         this.music = null
         this.inNpcZone = false;
+        this.blockEsc = false;
     }
 
     preload() {
@@ -379,6 +380,9 @@ class World extends Phaser.Scene {
         }
 
         if(Phaser.Input.Keyboard.JustDown(this.keyObjects.back)) {
+            if(this.blockEsc) return;
+            this.blockEsc = true;
+
             this.scene.wake('Start');
             const pauseEffect = this.cameras.main.postFX.addPixelate(16);
             this.tweens.add({
