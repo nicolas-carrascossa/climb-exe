@@ -1,6 +1,5 @@
 <div align="center">
   <img src="../documents/assets/img/inteli.png">
-  <p><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
 </div>
 
 
