@@ -50,11 +50,6 @@ class World extends Phaser.Scene {
             frameHeight: 48
         });
 
-        this.load.spritesheet('boss', './assets/sprites/officesprites/WorkerSheetBrownWhite.png', {
-            frameWidth: 32,
-            frameHeight: 32
-        });
-
         // Tilesets
         this.load.image('modern-edits-a5', './assets/mapas/tutorial/modern-edits-a5.png');
         this.load.image('INTERIOR MODERNO B', './assets/mapas/tutorial/INTERIOR MODERNO B.png');
@@ -83,6 +78,10 @@ class World extends Phaser.Scene {
             frameHeight: 48
         });
         this.load.spritesheet('Leo', './assets/sprites/npcs/mentor.png', {
+            frameWidth: 32,
+            frameHeight: 48
+        });
+        this.load.spritesheet('Boss', './assets/sprites/npcs/boss.png', {
             frameWidth: 32,
             frameHeight: 48
         });
