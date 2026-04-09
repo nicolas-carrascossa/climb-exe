@@ -1556,6 +1556,26 @@ Diferente dos testes de guerrilha, os participantes já tinham maior familiarida
 
  De forma geral, os jogadores apresentaram boa compreensão inicial do jogo, conseguindo iniciar e progredir nas primeiras fases sem dificuldades. No entanto, foram identificados padrões de dificuldade em momentos mais avançados, especialmente na fase 3, mencionada por dois participantes de forma direta. Além disso, aspectos relacionados à interface e ao sistema de progressão também foram apontados, indicando a necessidade de maior clareza nessas áreas.
 
+#### 5.2.1.3 Análise das respostas e principais conclusões
+
+A partir dos testes realizados, foi possível identificar padrões consistentes no comportamento dos jogadores, considerando tanto o primeiro contato quanto a progressão ao longo do jogo.
+Nos testes de guerrilha, observou-se que os jogadores conseguiram compreender o funcionamento inicial do jogo, mas apresentaram dificuldades pontuais ao longo da experiência, principalmente em relação à interface e a fases mais avançadas.
+Já nos testes com público-alvo, os jogadores demonstraram maior facilidade na compreensão inicial, porém ainda enfrentaram dificuldades específicas, especialmente na fase 3, que foi recorrente nos relatos. Além disso, questões relacionadas ao feedback visual e à clareza das informações na interface também foram mencionadas.
+De forma geral, os principais pontos identificados foram:
+
+
+###### Problemas Principais
+* **Sistema de progressão pouco evidente:** Falta de clareza sobre o quanto falta para avançar.
+* **Fase 3:** Dificuldade elevada e estrutura de puzzle pouco clara.
+* **Feedback Visual:** Ausência de retorno imediato em algumas ações do jogador.
+* **Interface (HUD):** Pontos de confusão que prejudicam a fluidez.
+
+###### Pontos Positivos
+* **Ideia do jogo:** Muito bem recebida por todos os perfis de testadores.
+* **Mecânicas iniciais:** Funcionam adequadamente e são fáceis de aprender.
+* **Progressão:** Jogadores conseguem avançar no jogo (apesar dos gargalos).
+* **Engajamento:** Feedback positivo e interesse mantido nas primeiras fases.
+
 
 ### 5.2.2 Melhorias
 
