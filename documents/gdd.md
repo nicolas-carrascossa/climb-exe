@@ -1,8 +1,8 @@
 <div align="center">
-    <img src="../documents/assets/img/inteli.png">
+  <img src="../documents/assets/img/inteli.png">
+  <p><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
 </div>
 
-<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
 
 # GDD - Game Design Document - Módulo 1 - Inteli
 
@@ -623,18 +623,18 @@ O jogo não tem condições climáticas ou temporais, pois não possui céu e ne
 </div>
 
 <div align="center">
-  <img src="./assets/img/estagiaria.png" width="35%">
-  <img src="./assets/sprites/female_skin_character.png" width="35%">
-  <img src="./assets/sprites/man_skin_character.png" width="35%">
-  <img src="./assets/sprites/man2_skin_character.png" width="35%">
+  <img src="./assets/img/estagiaria.png" width="20%">
+  <img src="./assets/sprites/female_skin_character.png" width="20%">
+  <img src="./assets/sprites/man_skin_character.png" width="20%">
+  <img src="./assets/sprites/man2_skin_character.png" width="20%">
   <p><b>Figura 3:</b> Personagens acima - Feminina B, Feminina A, Masculina A, Masculina B</p>
 </div>
 
 <div align="center">
-  <img src="./assets/img/secretariaSpritSheet.png" width="35%">
-  <img src="./assets/img/diretorSpriteSheet.png" width="35%">
-  <img src="./assets/sprites/vitor.png" width="35%">
-  <img src="./assets/sprites/luiz.png" width="35%">
+  <img src="./assets/img/secretariaSpritSheet.png" width="20%">
+  <img src="./assets/img/diretorSpriteSheet.png" width="20%">
+  <img src="./assets/sprites/vitor.png" width="20%">
+  <img src="./assets/sprites/luiz.png" width="20%">
   <p><b>Figura 4:</b> Spritesheets acima - secretária, diretor (boss), Vitor e Luiz</p>
 </div>
 
