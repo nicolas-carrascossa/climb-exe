@@ -5,7 +5,7 @@
 ## Nome do Grupo: Climb.exe
 
 #### Nomes dos integrantes do grupo
-Leonardo Augusto Afonso, Luiz Eduardo Campos, Melissa Leonel D’Angelo, Nicolas Rigolin Carrascossa, Vanessa Carli Andrade e Vitor Medrado Lisboa.
+Leonardo Augusto Afonso, Luiz Eduardo Assis Campos, Melissa Leonel D’Angelo, Nicolas Rigolin Carrascossa, Vanessa Carli Andrade e Vitor Medrado Lisboa.
 
 ## Sumário
 
