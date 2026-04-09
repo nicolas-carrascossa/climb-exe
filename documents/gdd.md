@@ -1055,7 +1055,7 @@ Nesta etapa, aprimoramos inicialmente a identidade visual da empresa, com a alte
 
 
 <div align="center">
-  <img src="../documents/assets/img/secretaria.png" width="35%">
+  <img src="../documents/assets/img/secretaria.png" width="25%">
   <p><b>Fonte:</b> Domínio gratuito e alterado pelos autores do grupo no Tiled</p>
 </div>
 
@@ -1119,12 +1119,12 @@ Desenvolvemos também um sistema de portas automáticas que reagem à proximidad
 Além disso, caso o jogador não tenha completado a entrevista (conversa/interação com a NPC secretária) ele não consegue atravessar uma porta e avançar para as próximas partes do mapa
 
 <div align="center">
-  <img src="../documents/assets/img/porta_aberta.png" width="45%">
+  <img src="../documents/assets/img/porta_aberta.png" width="35%">
   <p><b>Figura:</b> Porta aberta</p>
 </div>
 
 <div align="center">
-  <img src="../documents/assets/img/porta_fechada.png" width="45%">
+  <img src="../documents/assets/img/porta_fechada.png" width="35%">
   <p><b>Figura:</b> Porta fechada</p>
 </div>
 
@@ -1321,7 +1321,7 @@ Nessa sprint foi adicionado o restante dos puzzles e a conclusão da fase 1. Hou
 </div>
 
 <div align="center">
-  <img src="../documents/assets/img/exclamacao.png" width="50%">
+  <img src="../documents/assets/img/exclamacao.png" width="35%">
   <p><b>Figura:</b> Representação da indicação de interação disponível</p>
 </div>
 
@@ -1487,10 +1487,9 @@ Já na próxima sprint, planejamos refinar o jogo, fazendo alguns ajustes estét
 
 ## 4.5. Revisão do MVP (sprint 5)
 
-
 Na sprint 5, resolvemos alguns bugs ainda presente no jogo, como um pequeno problema na trilha sonora e o travamento do jogo após sair de um dos puzzles da fase 3. Além disso, desenvolvemos algumas features estéticas ao jogo, como a adição de mais enfeites nas salas do escritório e a criação de uma tela de de créditos ao jogo. 
 
-### 4.5.1 Estética do jogo
+### 4.5.1. Estética do jogo
 
 Resolvemos adicionar mais enfeites ao jogo, a fim de deixa-lo mais atrativo ao público alvo. Adicionamos um layout de setinhas na tela inicial do jogo, representando que o jogador pode utilizar essas teclas para movimentar seu personagem. Ainda na tela inicial, fizemos um novo botão de créditos, que leva o usuário a uma cena com a foto e o nome de todos os integrantes do grupo. 
 Ademais, adicionamos movimentação à exclamação que aparece em cima da porta quando o jogador avança de fase, assim ficando mais claro ao player qual é o próximo passo a ser seguido.
@@ -1503,6 +1502,29 @@ Fizemos uma filtragem sobre quais feedbacks valiam a pena serem levados a frente
 ### 4.5.3 Resolução de bugs
 
 A principal missão do grupo foi refinar o jogo e deixa-lo sem bugs para a melhor experiência do usuário final. Desta forma, grande parte do tempo dessa sprint foi dedicado à resolução dessas pequenas falhas técnicas. 
+
+### 4.5.4 Expansão Narrativa e Interatividade
+
+Para aumentar a imersão e deixar o ambiente corporativo da Nexus Corp mais vivo e responsivo, implementamos um sistema de interação com elementos secundários do cenário. Agora, ao explorar o escritório e se aproximar de certos objetos, o jogador recebe mensagens contextuais — como, por exemplo, o texto "Vai um cafezinho aí?" ao interagir com a máquina de café.
+
+<div align="center">
+  <img src="../documents/assets/img/interacao1.png" width="35%" >
+  <img src="../documents/assets/img/interacao2.png" width="35%" >
+  <p><b>Figuras:</b> Interação com objetos do mapa</p>
+</div>
+
+Além disso, estruturamos a conclusão narrativa desta etapa do projeto com a adição da interação com o antagonista. O jogador agora chega à fase final do MVP, que consiste em um diálogo decisivo contra o chefe do setor de IA. Para alinhar as expectativas em relação ao escopo, incluímos uma indicação visual nessa cena informando que as mecânicas completas dessa "batalha final" ainda estão em desenvolvimento para as versões futuras do jogo.
+
+<div align="center">
+  <img src="../documents/assets/img/interacao1_chefe.png" width="35%" >
+  <img src="../documents/assets/img/interacao2_chefe.png" width="35%" >
+  <p><b>Figuras:</b> Interação e diálogo com o chefe (supervisor)</p>
+</div>
+
+<div align="center">
+  <img src="../documents/assets/img/fase4.png" width="35%" >
+  <p><b>Figuras:</b> Informação sobre a fase em desenvolvimento</p>
+</div>
 
 # <a name="c5"></a>5. Testes
 
