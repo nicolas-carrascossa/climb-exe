@@ -1508,21 +1508,21 @@ A principal missão do grupo foi refinar o jogo e deixa-lo sem bugs para a melho
 Para aumentar a imersão e deixar o ambiente corporativo da Nexus Corp mais vivo e responsivo, implementamos um sistema de interação com elementos secundários do cenário. Agora, ao explorar o escritório e se aproximar de certos objetos, o jogador recebe mensagens contextuais — como, por exemplo, o texto "Vai um cafezinho aí?" ao interagir com a máquina de café.
 
 <div align="center">
-  <img src="../documents/assets/img/interacao1.png" width="35%" >
-  <img src="../documents/assets/img/interacao2.png" width="35%" >
+  <img src="../documents/assets/img/interacao1.jpeg" width="35%" >
+  <img src="../documents/assets/img/interacao2.jpeg" width="35%" >
   <p><b>Figuras:</b> Interação com objetos do mapa</p>
 </div>
 
 Além disso, estruturamos a conclusão narrativa desta etapa do projeto com a adição da interação com o antagonista. O jogador agora chega à fase final do MVP, que consiste em um diálogo decisivo contra o chefe do setor de IA. Para alinhar as expectativas em relação ao escopo, incluímos uma indicação visual nessa cena informando que as mecânicas completas dessa "batalha final" ainda estão em desenvolvimento para as versões futuras do jogo.
 
 <div align="center">
-  <img src="../documents/assets/img/interacao1_chefe.png" width="35%" >
-  <img src="../documents/assets/img/interacao2_chefe.png" width="35%" >
+  <img src="../documents/assets/img/interacao1_chefe.jpeg" width="35%" >
+  <img src="../documents/assets/img/interacao2_chefe.jpeg" width="35%" >
   <p><b>Figuras:</b> Interação e diálogo com o chefe (supervisor)</p>
 </div>
 
 <div align="center">
-  <img src="../documents/assets/img/fase4.png" width="35%" >
+  <img src="../documents/assets/img/fase4.jpeg" width="35%" >
   <p><b>Figuras:</b> Informação sobre a fase em desenvolvimento</p>
 </div>
 
