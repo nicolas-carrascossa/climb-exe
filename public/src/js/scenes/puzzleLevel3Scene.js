@@ -416,6 +416,9 @@ class PuzzleLevel3Scene extends Phaser.Scene {
         btnTxt.on("pointerup", () => {
             // Reinicia se score é baixo
             if(this.score < 10) {
+                if (!this.registry.get('musicOff')) {
+                    this.musicPuzzle.stop();
+                }
                 this.scene.restart()
                 return
             }
