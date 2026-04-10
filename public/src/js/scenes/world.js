@@ -392,6 +392,7 @@ class World extends Phaser.Scene {
                 ease: 'Power2',
                 onComplete: () => {
                     this.scene.pause();
+                    this.blockEsc = false;
                 }
             });
         }
